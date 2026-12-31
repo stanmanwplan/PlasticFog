@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "catalog": {
+    "applicationId": "radio_five",
+    "title": "The radio station: two studios, one night engineer",
+    "tags": [
+      "example",
+      "price_directed",
+      "flat"
+    ]
+  },
+  "problem": {
+    "id": "radio_five",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "The radio station with five formats for each studio.",
+    "metadata": {
+      "expectedObjective": "1.5"
+    }
+  },
+  "resources": {
+    "models": {
+      "station_master": {
+        "language": "zimpl",
+        "source": {
+          "file": "Pf.zpl"
+        },
+        "metadata": {}
+      },
+      "studio_show": {
+        "language": "zimpl",
+        "source": {
+          "file": "studio_show.zpl"
+        },
+        "metadata": {}
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "file": "subprobs.data"
+        },
+        "metadata": {
+          "note": "The children's service ids. The runtime writes this file from the placements of the document; the copy in the tree shows what it will hold."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "rmp.data"
+        },
+        "metadata": {}
+      },
+      "formats": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# studio  format  cost  engineer-hours\n10058   live    2     4\n10058   taped   6     2\n10058   remote  1     3\n10048   live    3     4\n10048   taped   5     1\n10048   remote  1     2\n10058   rerun   9     0\n10058   podcast 0.5   2\n10048   rerun   9     0\n10048   phone   8     1\n"
+        },
+        "metadata": {}
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "station",
+    "nodes": {
+      "station": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "station_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      },
+      "studio_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "studio_show",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "formats"
+            ],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      },
+      "studio_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "studio_show",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "formats"
+            ],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "station_to_studio_a": {
+        "parentNodeId": "station",
+        "childNodeId": "studio_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      },
+      "station_to_studio_b": {
+        "parentNodeId": "station",
+        "childNodeId": "studio_b",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

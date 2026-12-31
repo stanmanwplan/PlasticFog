@@ -1,0 +1,2 @@
+ASSERT PASS  (pfe006-mixed-policy) -- 16 check(s)
+RESULT: PASS (pfe006-mixed-policy, Ns)

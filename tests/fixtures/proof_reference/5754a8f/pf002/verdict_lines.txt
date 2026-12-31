@@ -1,0 +1,11 @@
+PASS  objective: 5.33 (expected 5.33 +/-0.005)
+PASS  bound: BestLB 5.33000 (expected 5.33 +/-0.005, the five decimals the legacy path prints)
+PASS  status: Optimal
+PASS  generate-vars count: 6 (>= 2, distributed columns entering the master)
+PASS  participation: sub1 published 8 cost replies (expected 8)
+PASS  participation: sub2 published 8 cost replies (expected 8)
+PASS  participation: sub3 published 8 cost replies (expected 8)
+PASS  pricing overlap: 6 of 6 round(s) overlapped
+PASS  path lengths: 1.18000000 1.48000000 1.49000000 (expected 1.18 1.48 1.49 +/-0.005 each)
+ASSERT PASS  (pf002, strict)
+RESULT: PASS (pf002, Ns)

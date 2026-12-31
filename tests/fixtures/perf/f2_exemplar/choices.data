@@ -1,0 +1,11 @@
+# mid_id  option  root_cost  resource_use
+#
+# Each mid's options: the cost the root pays and the root's shared resource the option uses.
+1048     oa         18           0
+1048     ob         12           2
+1048     oc         3            6
+1048     od         0            10
+1058     oa         8            0
+1058     ob         4            2
+1058     oc         2            4
+1058     od         0            8

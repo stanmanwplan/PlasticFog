@@ -1,0 +1,9 @@
+# child_id  device_id
+#
+# Each flex device with the child whose subtree holds it (the child itself when it is the device).
+10018      200020
+10008      200021
+10008      200024
+9998       200025
+9998       200028
+9988       200029

@@ -1,0 +1,18 @@
+{
+  "bottom": "dw",
+  "code": null,
+  "configId": "d3-ref-benders-over-dw",
+  "depth": 3,
+  "engines": [
+    "cbc@resourceMaster@0",
+    "clp@resourceSubproblem@1",
+    "dip@priceMaster@1",
+    "symphony@priceSubproblem@2"
+  ],
+  "gate": "note",
+  "kind": "refuse",
+  "noteFragment": "The current OverallProblem listener implements only price-directed",
+  "placement": "explicit",
+  "seed": 20260906,
+  "source": "refusal inventory entry 1 (resource-over-price mid, NOTE); pf_ProblemGraph_Builder.cpp's runtime note"
+}

@@ -1,0 +1,1 @@
+const-ben-leaf: constant 10 in resource LEAF A's objective. Base optimum 42 -> 52 (the recourse cost carries the constant).

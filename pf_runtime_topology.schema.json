@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:plasticfog:schema:runtime-topology:v1",
+  "title": "PlasticFog Runtime Topology Summary",
+  "description": "The runtime-side view of a submitted problem: what each logical node IS (role, up/down paradigms, solver engines, resolved placement) and what it is DOING (run state). It is persisted beside a results document so a later spot update can be validated against a live solve by pf_ProblemInput_Manager::validateUpdateAgainstRuntime. NOTHING IN THE SCHEMA LAYER PRODUCES ONE: populating a summary from real service state is the submitting application's job.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "problemId",
+    "nodes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "pf.runtime_topology.v1"
+    },
+    "problemId": {
+      "$ref": "#/$defs/stableId"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "The problem revision this summary describes. A summary whose revision differs from the active one is stale and is refused as a basis for update validation."
+    },
+    "contentHash": {
+      "type": "string",
+      "description": "Optional SHA-256 of the canonical problem document the summary describes."
+    },
+    "correlationId": {
+      "type": "string",
+      "description": "The correlation id of the submission that wrote the snapshot; a command addressed through it names that campaign's token. Absent from an older snapshot."
+    },
+    "overallProblemServiceId": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The OverallProblem service the submission resolved and published to; an update addressed through the snapshot is sent to it."
+    },
+    "problem": {
+      "type": "object",
+      "description": "The pf.problem_definition.v1 document the snapshot describes, embedded whole (an update is applied to it; a command's targets resolve against it)."
+    },
+    "resultsWaitSeconds": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The results window the submission stamped on its masters. Absent from an older snapshot."
+    },
+    "resultsWaitSource": {
+      "enum": [
+        "argument",
+        "document"
+      ],
+      "description": "Where resultsWaitSeconds came from -- the submission's --wait (argument) or execution.results.waitSeconds (document)."
+    },
+    "nodes": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/stableId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/nodeSummary"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    },
+    "paradigm": {
+      "enum": [
+        "price_directed",
+        "resource_directed"
+      ]
+    },
+    "solver": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "cpu",
+            "gpu"
+          ],
+          "default": "cpu"
+        },
+        "engine": {
+          "enum": [
+            "symphony",
+            "dip",
+            "clp",
+            "cbc",
+            "highs",
+            "cuopt",
+            "custom"
+          ]
+        },
+        "options": {
+          "type": "object",
+          "default": {}
+        }
+      },
+      "additionalProperties": false
+    },
+    "nodeSummary": {
+      "type": "object",
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "master",
+            "mid",
+            "subproblem"
+          ]
+        },
+        "upParadigm": {
+          "$ref": "#/$defs/paradigm",
+          "description": "The paradigm of the boundary above this node. Absent at the root."
+        },
+        "downParadigm": {
+          "$ref": "#/$defs/paradigm",
+          "description": "The paradigm shared by the boundaries below this node. Absent at a leaf. A single value suffices because the definition schema requires all of one node's child boundaries to share a paradigm."
+        },
+        "enginesByRole": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "priceMaster",
+              "priceSubproblem",
+              "resourceMaster",
+              "resourceSubproblem"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/solver"
+          },
+          "default": {}
+        },
+        "placementServiceIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "default": [],
+          "description": "The service IDs this node's roles resolved to. Query placements resolve at submit, so a summary derived from a definition alone lists only explicit IDs."
+        },
+        "modelRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The resources.models ids this node's bindings name, sorted and de-duplicated -- how a patch's modelRefs target resolves to instances. Absent from an older snapshot."
+        },
+        "runState": {
+          "enum": [
+            "idle",
+            "setup",
+            "solving",
+            "paused",
+            "stopped",
+            "failed",
+            "unknown"
+          ],
+          "default": "unknown",
+          "description": "'unknown' is the honest default and is NOT treated as running: a summary that cannot say what a node is doing must not block an update by accident."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

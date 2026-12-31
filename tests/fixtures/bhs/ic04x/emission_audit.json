@@ -1,0 +1,168 @@
+{
+  "allMidsUncapped": true,
+  "assumptions": [],
+  "auxiliaryBoxLeaves": [
+    {
+      "boxLeaf": "AUX_R",
+      "master": "R",
+      "preservesFourValues": "Each auxiliary leaf has an integer-bounded box; its integer hull is precisely the old relaxed master-variable box. Objective and coupling rows are renamed exactly.",
+      "reason": "per_service_id source is built from subproblemServiceIds, excluding the root; move root-owned variables to a box child so the standard objective guard preserves their costs.",
+      "role": "root",
+      "variableMap": {
+        "R.u": "AUX_R.u"
+      }
+    }
+  ],
+  "nodes": {
+    "M": {
+      "blockFile": "L1_sub.zpl",
+      "emittedVisibleColumns": {
+        "M.b_copy": "V$11002$b_copy",
+        "M.t_copy": "V$11002$t_copy",
+        "M.x_copy": "V$11002$x_copy",
+        "M.y": "V$11002$y",
+        "N.b": "V$11003$b",
+        "N.t": "V$11003$t",
+        "N.x": "V$11003$x"
+      },
+      "integerizedMasterRows": [
+        {
+          "coeffs": {
+            "M.y": 1,
+            "N.t": -1,
+            "N.x": -1
+          },
+          "name": "report",
+          "rhs": 0,
+          "scale": 1,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "N.x": 1
+          },
+          "name": "mid_cap",
+          "rhs": 2,
+          "scale": 1,
+          "sense": "<="
+        },
+        {
+          "coeffs": {
+            "M.x_copy": 1,
+            "N.x": -1
+          },
+          "name": "expose_N_x",
+          "rhs": 0,
+          "scale": 1,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "M.b_copy": 1,
+            "N.b": -1
+          },
+          "name": "expose_N_b",
+          "rhs": 0,
+          "scale": 1,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "M.t_copy": 1,
+            "N.t": -1
+          },
+          "name": "expose_N_t",
+          "rhs": 0,
+          "scale": 1,
+          "sense": "="
+        }
+      ],
+      "masterFile": "L1_master.zpl",
+      "serviceId": 11002
+    },
+    "N": {
+      "blockFile": "L2_sub.zpl",
+      "emittedVisibleColumns": {
+        "L.b": "V$11004$b",
+        "L.t": "V$11004$t",
+        "L.x": "V$11004$x",
+        "N.b": "V$11003$b",
+        "N.t": "V$11003$t",
+        "N.x": "V$11003$x"
+      },
+      "integerizedMasterRows": [
+        {
+          "coeffs": {
+            "L.x": -1,
+            "N.x": 1
+          },
+          "name": "relay_x",
+          "rhs": 0,
+          "scale": 1,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "L.b": -1,
+            "N.b": 1
+          },
+          "name": "relay_b",
+          "rhs": 0,
+          "scale": 1,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "L.t": -1,
+            "N.t": 1
+          },
+          "name": "relay_t",
+          "rhs": 0,
+          "scale": 1,
+          "sense": "="
+        }
+      ],
+      "masterFile": "L2_master.zpl",
+      "serviceId": 11003
+    },
+    "R": {
+      "blockFile": "L0_sub.zpl",
+      "emittedVisibleColumns": {
+        "AUX_R.u": "V$11005$u",
+        "M.b_copy": "V$11002$b_copy",
+        "M.t_copy": "V$11002$t_copy",
+        "M.x_copy": "V$11002$x_copy",
+        "M.y": "V$11002$y"
+      },
+      "integerizedMasterRows": [
+        {
+          "coeffs": {
+            "AUX_R.u": 1,
+            "M.y": 1
+          },
+          "name": "coupling",
+          "rhs": 6,
+          "scale": 1,
+          "sense": "<="
+        },
+        {
+          "coeffs": {
+            "AUX_R.u": 3
+          },
+          "name": "root_fraction",
+          "rhs": 2,
+          "scale": 1,
+          "sense": "<="
+        }
+      ],
+      "masterFile": "Pf.zpl",
+      "serviceId": 11001
+    }
+  },
+  "schemaSHA256": "c946689f670c745ae689ecf827995d4b88f4af9cce18093986a6f26593f97c7d",
+  "schemaValidation": {
+    "errors": [],
+    "method": "jsonschema"
+  },
+  "zimplCompiled": false
+}

@@ -1,0 +1,24 @@
+{
+  "sense": "min",
+  "constant": "7",
+  "columns": {
+    "root_p": {"lower":"0","upper":"4","integer":false,"cost":"1"},
+    "north_x": {"lower":"0","upper":"3","integer":true,"cost":"2"},
+    "south_x": {"lower":"0","upper":"3","integer":true,"cost":"3"},
+    "north_p": {"lower":"0","upper":"3","integer":false,"cost":"0"},
+    "south_p": {"lower":"1","upper":"1","integer":false,"cost":"0"},
+    "z": {"lower":null,"upper":null,"integer":false,"cost":"0"},
+    "held": {"lower":"2","upper":"2","integer":false,"cost":"0"},
+    "unused": {"lower":null,"upper":null,"integer":false,"cost":"0"}
+  },
+  "rows": {
+    "DEMAND":{"lower":"5","upper":null,"terms":{"north_x":"1","south_x":"2"}},
+    "NORTH_EQ":{"lower":"1","upper":"1","terms":{"north_x":"1","north_p":"-1"}},
+    "SOUTH_FLOOR":{"lower":"0","upper":null,"terms":{"south_x":"1","south_p":"-1"}},
+    "Z_BALANCE":{"lower":"0","upper":"0","terms":{"z":"1","north_x":"-1","south_x":"1"}},
+    "TOTAL_LOAD":{"lower":null,"upper":"4","terms":{"north_x":"1","south_x":"1"}},
+    "NORTH_RANGE":{"lower":"1","upper":"2","terms":{"north_p":"1"}},
+    "EMPTY_OK":{"lower":"0","upper":"0","terms":{}},
+    "FREE_ROW":{"lower":null,"upper":null,"terms":{"unused":"1","z":"-2"}}
+  }
+}

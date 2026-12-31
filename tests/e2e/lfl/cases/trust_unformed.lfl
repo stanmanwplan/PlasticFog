@@ -1,0 +1,16 @@
+# trust_unformed.lfl -- A CERTIFICATE WITHOUT THE COMPLETE TRUST-PRICE ROUND. The integer like-for-like row (mipa_s3's instance: the root's fused MIP proves it at round zero, every mid's plan confirmed) with one mid whose price at u* carries no proof word (the test hook of trust_unformed.env). The certificate is issued; its other bound, L(u*), is not formed; the answer is optimal, and its proof word is proven_under_contract with contract shipped_models -- never the strict word.
+row       f4_d3_c44_plan_p16_n100_int_s3_ub_xp
+instance  generate
+engine    cbc
+columns   1
+timeout   1800
+discovery repository
+env       trust_unformed.env
+expect status optimal
+expect proofStatus proven_under_contract
+expect contract shipped_models
+expect objective 117645.99999999987
+expect proof certified_mip
+expect rounds 0
+expect confirmed 4
+expect root_record PF_CONTRACT_PROOF_WORD event=envelope service=1038 status=optimal proof_status=proven_under_contract contract=shipped_models trust_round=incomplete why=block_[0-9]+_(lost|inexact_without_bound)

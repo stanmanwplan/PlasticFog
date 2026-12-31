@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "negcost_certify",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "THE CERTIFICATION lane (E-track pass 4). pfe001's models, byte for byte, with solver.guarantee added to all three bindings. Both children stay on highs -- a CANDIDATE engine for this purpose -- and PF_PRICING_FORCE_UNPROVEN marks one child's rounds unproven so the certification branch is reachable on a machine with no GPU. The oracle is pfe001's own 6.0 and is READ from assert_pfe001.sh rather than re-typed.",
+    "metadata": {
+      "expectedObjective": "6.0",
+      "oracle": "6.0, and it is pfe001's oracle rather than a new one. assert_pfe_certify.sh reads the value out of assert_pfe001.sh so the two cannot drift, exactly as assert_pfe004h.sh reads pf004b's 40.0 out of assert_resource.sh.",
+      "handEnumeration": "Four combinations. (a1,b1): cost 3 but shared use 2 > cap 1, INFEASIBLE. (a1,b2): cost 7, use 1. (a2,b1): cost 6, use 1. (a2,b2): cost 10, use 0. Minimum 6.0 at (a2,b1), and it is UNIQUE -- 6 < 7 < 10 with no tie.",
+      "whyCoordinationIsRequired": "Each child's own cheapest option consumes the single unit of capacity: A wants a1 (cost 1) and B wants b1 (cost 2), so independent solves produce an INFEASIBLE pair. The uncoordinated sum of the per-child minima is 3, strictly BETTER than the true optimum of 6.0 and unreachable. A run that failed to coordinate could not land on 6.0 by accident.",
+      "whyParticipationIsAsserted": "DIP prices an unanswered block locally with its internal CBC fallback (finding F25), and that fallback would reproduce 6.0 exactly. A correct objective is therefore NOT by itself evidence that anything was distributed, so the lane asserts the per-boundary traffic as EQUALITY -- each child answered exactly as many times as the root asked -- as run_nested.sh does.",
+      "whyBothChildrenBindHighs": "One child on highs would leave the other as a control but would also let a single working engine carry the lane. Both on highs makes the assertion unambiguous: every priced column in this campaign came out of HiGHS. The MIXED lane pfe-mixed is where the per-binding control lives, with sub1 on symphony and sub2 on highs against the same oracle.",
+      "sourceRoot": "Run with --source-root pointing at the directory holding Pf.zpl (Pf_e001.zpl installed under that name), Sub_01.zpl and the .data files.",
+      "whyTheGuaranteeIsOnAllTHREEBindings": "The two CHILDREN carry it because they are where an uncertified pricing round can occur: onUncertified {fallback, symphony} says what to do about one. The ROOT carries it because a node writes per-node provenance only when its own binding asked for a certificate, and the root's proofStatus is the field this lane asserts. The root's action stays W0's default refuse and names no engine: a price master is pinned to dip, so any fallback engine named there would be refused by solver.guarantee_fallback_engine_role_incompatible -- and a guarantee whose fallback could never be taken is worse than no fallback.",
+      "whyHighsAndNotCuopt": "cuopt answers caps().proofStatuses FALSE, so every one of its empty rounds is uncertified with no hook at all -- but cuopt needs a GPU and a cuOpt install, and this lane runs on the default CPU matrix. highs answers proofStatuses TRUE, which is why the hook exists: it is the only way to reach the uncertified branch on the hardware this campaign actually has."
+    }
+  },
+  "resources": {
+    "models": {
+      "rmp_master": {
+        "language": "zimpl",
+        "source": {
+          "file": "Pf.zpl"
+        },
+        "metadata": {
+          "mustBeNamedPfZpl": "The RMP service hardcodes the Zimpl output basename and looks for Pf.tbl/Pf.mps, so the root model source must be installed as Pf.zpl. The harness installs Pf_e001.zpl under that name.",
+          "note": "Coupling constraints live between #@begin_constraints and #@end_constraints and are named rmp_*. genBlockFile() assigns those to block 0 and assigns every other row to the block of whichever child service id appears in the row name."
+        }
+      },
+      "subproblem_model": {
+        "language": "zimpl",
+        "source": {
+          "file": "Sub_01.zpl"
+        },
+        "metadata": {
+          "note": "The per-child block rows. Published to each child prefaced with the master's declaration stub, because a price subproblem IS a block of the master's model and has to declare the same interface columns the master prices."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "file": "subprobs.data"
+        },
+        "metadata": {
+          "note": "The service-IDs collection. Generated from the resolved placements rather than from the file, and narrowed to the recipient's own id when published to each subproblem service."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "rmp.data"
+        },
+        "metadata": {}
+      },
+      "choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "choices.data"
+        },
+        "metadata": {
+          "note": "The root's original-cost data. It stays parent-side in the arithmetic sense -- a child receives folded reduced costs and never the original costs -- but the file travels because the child's compiled model is indexed over the same choices set."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "root",
+    "nodes": {
+      "root": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "rmp_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {},
+              "guarantee": {
+                "requirement": "exact_required",
+                "onUncertified": {
+                  "action": "refuse"
+                }
+              }
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip, and dip is the ONLY engine legal at a price master. E2 adds per-binding dispatch on priceSubproblem, resourceSubproblem and resourceMaster and deliberately not here: AlpsDecompModel::solve() is a COORDINATOR that selects its own IP solver internally, so there is no seam site to dispatch at, and the engine/role table refuses any other engine at this role. Stated explicitly rather than defaulted, so the document says what the runtime will do.",
+              "guaranteeNote": "requirement exact_required with W0's default onUncertified action of refuse, and deliberately NO fallback engine: dip is the only engine legal at a price master."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "child_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "subproblem_model",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {},
+              "guarantee": {
+                "requirement": "exact_required",
+                "onUncertified": {
+                  "action": "fallback",
+                  "engine": "symphony"
+                }
+              }
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {
+              "note": "highs. The child's model is still loaded into the SYMPHONY interface this service owns -- the CONTAINER does not change -- and the selected engine solves it by READING that container. See docs/design/engine_runtime.md.",
+              "guaranteeNote": "symphony is the certifying engine: it is legal at a priceSubproblem per the engine/role table (the SAME table solver.engine_role_incompatible uses, reused and not restated) and it answers caps().proofStatuses TRUE."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "child_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "subproblem_model",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {},
+              "guarantee": {
+                "requirement": "exact_required",
+                "onUncertified": {
+                  "action": "fallback",
+                  "engine": "symphony"
+                }
+              }
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {
+              "guaranteeNote": "symphony is the certifying engine: it is legal at a priceSubproblem per the engine/role table (the SAME table solver.engine_role_incompatible uses, reused and not restated) and it answers caps().proofStatuses TRUE."
+            }
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "root_to_child_a": {
+        "parentNodeId": "root",
+        "childNodeId": "child_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {
+          "note": "authoring_convention: the interface is the PICK$<child>$<option> full-name contract the model already encodes, which is what the price path has always used."
+        }
+      },
+      "root_to_child_b": {
+        "parentNodeId": "root",
+        "childNodeId": "child_b",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

@@ -1,0 +1,13 @@
+# k4_wide_root_cpu.lfl -- THE K = 4 WIDE ROOT, CPU: 256 devices, four feeders under one root, the fused LP solved by the CPU engine. One round, to the digit.
+row       f5_n256_t96_s20262201_wide_root_k4_lean
+instance  kept
+engine    highs
+columns   1
+timeout   900
+discovery rtps
+env       k4_wide_root.env
+expect status optimal
+expect proofStatus proven
+expect objective 310.88128624947217
+expect rounds 1
+expect verdict at-oracle

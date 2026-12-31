@@ -1,0 +1,11 @@
+"native_detail":"block=10058; round=1; event=certified_inline; draw=0.36262359898843977; proof_debt=0
+"native_detail":"block=10058; round=1; event=audit_fail; escalated=1; first_escalation=1; proof_debt=0
+"native_detail":"block=10058; round=2; event=certified_inline; escalated=1; proof_debt=0
+"native_detail":"block=10058; round=2; event=audit_fail; escalated=1; first_escalation=0; proof_debt=0
+"native_detail":"block=10058; round=3; event=certified_inline; escalated=1; proof_debt=0
+"native_detail":"block=10058; round=3; event=audit_fail; escalated=1; first_escalation=0; proof_debt=0
+"native_detail":"block=10058; round=4; event=certified_inline; escalated=1; proof_debt=0
+"native_detail":"block=10058; round=5; event=certified_inline; escalated=1; proof_debt=0
+"native_detail":"block=10048; round=6; event=certified_inline; escalated=1; proof_debt=0
+"native_detail":"block=10058; round=6; event=certified_inline; escalated=1; proof_debt=0
+"native_detail":"block=10048; round=6; event=inline_unsettled; cause=timeout; claim_kind=inline_certify; proof_debt=1

@@ -1,0 +1,12 @@
+role=rmp
+entryFileName=Pf.zpl
+conNameFormat=Full
+generateTbl=1
+storageMode=MemoryOnly
+sourceFiles=1
+dataFiles=4
+source Pf.zpl 4511
+data Sub_01.zpl 1601
+data choices.data 209
+data subprobs.data 22
+data rmp.data 29

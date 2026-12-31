@@ -1,0 +1,11 @@
+limits-resolve: d2-dw-leaf-highs (root 1038 over leaves 20048 and 20038, both
+bindings naming the template tmpl_l0) with three reply limits, one per level of the resolution:
+resources.models.tmpl_l0.limits.replyTimeoutSeconds 7 (the template default), nb_leaf_b's binding
+replyTimeoutSeconds 3, and nb_leaf_a's solver.limits.perServiceId.20048.replyTimeoutSeconds 2 (the
+instance override). Pf.zpl, L0_sub.zpl and subprobs.data are d2-dw-leaf-highs's, byte for byte.
+
+A dry-run fixture (no lane). `pf_App --dry-run --deep` prints the limits table: 20048 -> 2 (instance),
+20038 -> 3 (binding), the root's readiness 60 (environment); the graph carries
+pf.limits.20048.replyTimeoutSeconds=2 and pf.limits.20038.replyTimeoutSeconds=3 on the root's module
+and nothing on a leaf's. With nb_leaf_b's binding limit removed, 20038 inherits the template's 7
+(model). pf_DeepCheck_Tests reads this document (testTheLimitsTable).

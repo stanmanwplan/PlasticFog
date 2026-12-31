@@ -1,0 +1,2 @@
+d4-state-iterlimit -- depth4 | STATE iteration_limit | depth 4, staircase root, pf.oracle.placement=mids (with nothing set, pf.oracle.placement=all, the root closes at its round zero, before its first pricing round, and the answer is `optimal` 4.0, `proven_under_contract` (`shipped_models`))
+rounds: DIP does not compare execution.maxIterations in its phase I and always runs one phase-II round, so a cap of N stops the root after max(N, phase-I rounds + 1) pricing rounds; measured here, 3 rounds against the cap of 2

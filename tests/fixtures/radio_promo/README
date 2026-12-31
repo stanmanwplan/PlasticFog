@@ -1,0 +1,6 @@
+The radio station (examples/radio_station) with promos: each studio airs two shows a night (a format at most twice,
+AIR integer 0..2) and may record a promo (PROMO binary) that earns 1 and takes one engineer hour. A promo column appears in the
+station's engineer-hours row and in the objective, and in no row of the studio that owns it: a yes-or-no column in none
+of its child's rows. The studios price with SYMPHONY. The optimum is 12.
+
+The lane pf_e2e_radio_promo_symphony runs it.

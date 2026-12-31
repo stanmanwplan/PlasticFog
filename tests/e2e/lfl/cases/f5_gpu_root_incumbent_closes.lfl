@@ -1,0 +1,45 @@
+# f5_gpu_root_incumbent_closes.lfl -- THE GPU ROOT'S ROUND ZERO CLOSES ON ITS INCUMBENT AND THE VALID BOUND. The f5 row
+# of 1,024 devices under 16 coordinators, cuOpt's PDLP at the root for any size (pf.oracle.engine_gpu=cuopt_pdlp,
+# engine_gpu_min_rows=1), the engine and the application contract at 1e-9. The first document closes at round zero on
+# the master's value (round_zero closed=1). The SECOND REVISION lowers the energy price per slot and the peak price by 5%
+# (updates/f5_prices.update.json), sent whole by the same application: its point is admitted under the contract and
+# seeded; DIP's own test of the master's first point files a one-column point that the check accepts, and round zero's
+# offer of the master's second point is refused (a mixture of columns, beyond 1e-9 on a linking row). The master's value
+# then lies below that incumbent by more than the close's tolerance, while the incumbent's own value lies within it of
+# the valid bound: the close on the master's value does not close (round_zero closed=0), and the step on the incumbent
+# closes on the incumbent and the bound (PF_SEEDS_CLOSE way=incumbent) at round zero, proven_under_contract with its
+# contract named and the way named (seeds_close=incumbent), the value the revision's optimum within 1e-9. The same
+# revision sent again from one more client closes the same way. Skipped where cuOpt cannot run.
+row       f5_n1024_t96_s20262201_wide_coord_k16_lean
+instance  kept
+engine    highs
+columns   1
+timeout   900
+discovery rtps
+env       f5_wide_coord.env
+needs     cuopt
+key       pf.oracle.engine_gpu=cuopt_pdlp
+key       pf.oracle.engine_gpu_min_rows=1
+key       pf.oracle.point_contract=1e-9
+expect status optimal
+expect proofStatus proven_under_contract
+expect contract app1e-9
+expect diagnostic proof=at-oracle;contract=app1e-9
+expect envelope_rounds 0
+expect root_record PF_ENGINE_POINT event=admitted .*engine=cuopt_pdlp .*point_contract=app:1e-9
+expect verdict at-oracle
+revision  f5_prices.update.json 5 same
+expect revision_status optimal
+expect revision_proofStatus proven_under_contract
+expect revision_contract app1e-9
+expect revision_diagnostic seeds_close=incumbent
+expect revision_envelope_rounds 0
+expect revision_objective_within 1047.3218111832987 1e-9
+expect root_record PF_ORACLE_INTEGER event=round_zero service=1038 campaign=root .* closed=0 certified=0
+expect root_record PF_SEEDS_CLOSE event=decided service=1038 campaign=root way=incumbent closed=1 incumbent=
+again     5
+expect again_status optimal
+expect again_proofStatus proven_under_contract
+expect again_diagnostic seeds_close=incumbent
+expect again_envelope_rounds 0
+expect again_objective @revision

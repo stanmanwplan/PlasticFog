@@ -1,0 +1,89 @@
+{
+  "allMidsUncapped": true,
+  "assumptions": [],
+  "auxiliaryBoxLeaves": [],
+  "nodes": {
+    "M": {
+      "blockFile": "L1_sub.zpl",
+      "emittedVisibleColumns": {
+        "A.x": "V$11003$x",
+        "B.x": "V$11004$x",
+        "M.A_x_copy": "V$11002$A_x_copy",
+        "M.B_x_copy": "V$11002$B_x_copy",
+        "M.y": "V$11002$y"
+      },
+      "integerizedMasterRows": [
+        {
+          "coeffs": {
+            "A.x": -1,
+            "B.x": -1,
+            "M.y": 1
+          },
+          "name": "report",
+          "rhs": 0,
+          "scale": 1,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "A.x": 2,
+            "B.x": 2
+          },
+          "name": "mid_capacity",
+          "rhs": 3,
+          "scale": 1,
+          "sense": "<="
+        },
+        {
+          "coeffs": {
+            "A.x": -1,
+            "M.A_x_copy": 1
+          },
+          "name": "expose_A_x",
+          "rhs": 0,
+          "scale": 1,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "B.x": -1,
+            "M.B_x_copy": 1
+          },
+          "name": "expose_B_x",
+          "rhs": 0,
+          "scale": 1,
+          "sense": "="
+        }
+      ],
+      "masterFile": "L1_master.zpl",
+      "serviceId": 11002
+    },
+    "R": {
+      "blockFile": "L0_sub.zpl",
+      "emittedVisibleColumns": {
+        "M.A_x_copy": "V$11002$A_x_copy",
+        "M.B_x_copy": "V$11002$B_x_copy",
+        "M.y": "V$11002$y"
+      },
+      "integerizedMasterRows": [
+        {
+          "coeffs": {
+            "M.y": 1
+          },
+          "name": "root_cap",
+          "rhs": 2,
+          "scale": 1,
+          "sense": "<="
+        }
+      ],
+      "masterFile": "Pf.zpl",
+      "serviceId": 11001
+    }
+  },
+  "schemaSHA256": "c946689f670c745ae689ecf827995d4b88f4af9cce18093986a6f26593f97c7d",
+  "schemaValidation": {
+    "errors": [],
+    "method": "jsonschema"
+  },
+  "zimplCompiled": false
+}

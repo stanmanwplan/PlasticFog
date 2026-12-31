@@ -1,0 +1,22 @@
+PASS  app exit: 10 -- the run completes despite a child lying on every round it had something to say (feasible: its proof withheld)
+PASS  results document: present at app/results.json
+PASS  envelope status: feasible
+PASS  envelope bestBound: absent, and the envelope says so (absent=bestBound)
+PASS  envelope objective: -61.0 (ORACLE -61.0 +/-0.005) -- THE TERMINAL INVARIANT'S GUARANTEE: a lying child does not move the answer
+PASS  pricing rounds: 7 (bound: 1 <= rounds <= 12 -- a LIVENESS bound, not a predicted schedule)
+PASS  farm stamps: exactly 5 in the run (child B at rounds 1 to 5, under the gate at alpha)
+PASS  farm rounds on child B (10048): 1,2,3,4,5 -- the gate at alpha adds rounds 1, 2 and 4
+PASS  child A (10058) never farms -- the lying child claims emptiness and is not perturbed
+PASS  round 3 child B: the farm that PAYS -- distinct 2
+PASS  rounds 1, 2, 4 and 5 child B: distinct 1 on all four -- provably inert farms
+PASS  audit_failures: 3 (>= 1) -- a certification FOUND an improving column where the claim said there was none
+PASS  audit_fail events: 3 (>= 1) -- each stamped with the block and the round it fired on
+PASS  escalated: true -- the run's REMAINDER moved to rider-on-every-claim, with no further draws
+PASS  settlement stamp: present -- the run reached a TRUE terminal and settled
+PASS  D7 identity 1: claims (7) == certified_clean (1) + audit_settled (6) + skipped (0)
+PASS  D7 identity 2: skipped (0) >= certified_at_terminal (0)
+PASS  D7 identity 3: audit_settled (6) <= certified_inline (7) + certified_at_terminal (0), and 0 unless audit_failures (3) >= 1 with escalated (1)
+PASS  every terminal claim proven-or-certified: no residual debt carries the terminal round (6)
+PASS  rider exchanges: 9 published (>= 1 -- escalation issues riders)
+PASS  state machines: zero state.command_rejected records on any stream -- riders and farmed exchanges are ORDINARY reduced-costs cycles
+ASSERT PASS  (pfe006-escalate) -- 21 check(s)

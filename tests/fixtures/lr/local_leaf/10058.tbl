@@ -1,0 +1,4 @@
+zimpl	v       0	PICK$1@0	"PICK$10058$a1"
+zimpl	v       1	PICK$1@1	"PICK$10058$a2"
+zimpl	c       0	sub000@0	"sub000_001_1"	0.0000000000000000e+00
+zimpl	o       0	total_@0	"total_cost"

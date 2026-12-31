@@ -1,0 +1,14 @@
+# engine_limit_clp_ample.lfl -- A NAMED ENGINE LIMIT THAT DOES NOT FIRE TAKES NOTHING FROM THE PROOF. The clean LP cell with pf.oracle.engine_s named at 10 s: every engine solve of the oracle runs under the limit and none meets it, and the campaign answers as the cell does with no limit named (x_lp_clean): optimal and proven, one round, at the oracle's optimum to the digit. The twin of engine_limit_clp, whose limit fires.
+row       f4_d3_c44_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       x_lp_clean.env
+key       pf.oracle.engine_s=10
+expect status optimal
+expect proofStatus proven
+expect objective 2573.7879925660686
+expect rounds 1
+expect verdict at-oracle

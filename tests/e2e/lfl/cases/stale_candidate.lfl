@@ -1,0 +1,19 @@
+# stale_candidate.lfl -- A CHILD'S MODEL MOVES BETWEEN THE CERTIFICATE AND THE CANDIDATE. The integer like-for-like instance; the mid 1048 confirms its plan, answers its price at u*, and then loosens one bound of its own model (the test hooks of stale_candidate.env), so the fused MIP its parent solved and the trust-price round beside it stand over a model that child no longer holds. The candidate's confirmation is declined `stale`; nothing formed over the old model is filed as a bound, and the campaign prices on to the optimum of the model the child then holds, one below the old one. The mids' live bounds do not close their certificates, so the answer stands under the models the children shipped: proven_under_contract, contract shipped_models, through the price below.
+row       f4_d3_c44_plan_p16_n100_int_s3_ub_xp
+instance  generate
+engine    cbc
+columns   1
+timeout   1800
+discovery repository
+env       stale_candidate.env
+expect status optimal
+expect proofStatus proven_under_contract
+expect contract shipped_models
+expect objective 117644.99997653184
+expect bound 117644.99997653184
+expect envelope_rounds 18
+# the candidate's confirmation is declined stale, and what the root formed over the old model is withheld: no bound
+# filed before the move stands (the final fields alone cannot tell a bound that is filed and later replaced)
+expect root_record PF_CAMPAIGN_REVISION event=asked_again service=1038 .* child=1048 declined=[^ ]*;stale
+expect root_record PF_CAMPAIGN_REVISION event=bounds_withheld service=1038 .* child=1048
+expect root_record PF_CONTRACT_PROOF_WORD event=envelope service=1038 status=optimal proof_status=proven_under_contract contract=shipped_models trust_round=none why=a_price_below_was_under_contract live_bound=none price_below_under_contract=1

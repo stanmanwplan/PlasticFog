@@ -1,0 +1,1 @@
+d2-dw-mixed-local -- depth2 | price_directed:dantzig_wolfe | highs@priceSubproblem@1 | MIXED placement: leaf A LOCAL (placement.local, priced in the master's process), leaf B REMOTE (placement.explicit)

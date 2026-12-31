@@ -1,0 +1,14 @@
+# site_id  mode  hq_cost  trucking_slots
+#
+# The three modes the northern site advertises upward.
+#
+#   a  cheapest for HQ, but needs two trucking slots -- HQ's OWN row refuses it
+#   b  needs no trucking, so HQ accepts it -- but the SITE cannot deliver it
+#   c  one slot and deliverable -- the only mode that survives both levels
+#
+# With neither row, a at 2.0 is the cheapest, and the site's row alone leaves a
+# at 2.0 too.  HQ's row alone refuses a (two slots, one allowed) and, ignoring
+# the site's structure, buys b at 4.0.  Both rows together leave c, at 6.0.
+1048       a     2.0      2
+1048       b     4.0      0
+1048       c     6.0      1

@@ -1,0 +1,31 @@
+# x_lp_mid_revised.lfl -- A REVISION THAT MOVES ONE SIDE OF A MID'S MODEL. The clean LP cell (x_lp_clean.lfl); then a
+# SECOND REVISION lowers the mid 1048's base capacity of the resource ua from 139 to 130
+# (updates/x_lp_mid_capacity.update.json): one data file of the mid's module, the side of one row of its model. The mid
+# patches the model it compiled (PF_ZIMPL revision outcome=patched class=sides, one row) and ships it under the stamp
+# of the revision it holds then, 2000001 where its first ship carried 1000001 (the document's revision x 1,000,000 +
+# the mid's own count). One side of the root's fused LP moves, and the root resumes that LP from the basis it kept
+# (PF_ORACLE_START start=warm). No test hook acts. The answer is the one the same case gives with every revision
+# compiled (x_lp_mid_revised_compiled.lfl), to the digit: optimal, proven, 2576.557223335299, in one round.
+row       f4_d3_c44_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       x_lp_clean.env
+expect status optimal
+expect proofStatus proven
+expect objective 2573.7879925660686
+expect rounds 1
+expect verdict at-oracle
+expect fault_fired no
+revision  x_lp_mid_capacity.update.json 1
+expect mid_record PF_ZIMPL revision role=rmp revision=2 outcome=patched class=sides columns=0 rows=1 .*reason="basecap"
+expect mid_record PF_SUBTREE_MODEL event=ship service=1048 parent_service=1038 .*;rev=1000001( |$)
+expect mid_record PF_SUBTREE_MODEL event=ship service=1048 parent_service=1038 .*;rev=2000001( |$)
+expect root_record PF_ORACLE_START service=1038 campaign=root revision=2 start=warm why=data col_bounds=0 row_sides=1 costs=0 .*engine=clp engine_start=warm engine_start_why=kept
+expect revision_status optimal
+expect revision_proofStatus proven
+expect revision_objective 2576.557223335299
+expect revision_bound 2576.5572233352987
+expect revision_envelope_rounds 1

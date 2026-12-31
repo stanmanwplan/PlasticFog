@@ -1,0 +1,16 @@
+{
+  "bottom": "dw",
+  "configId": "d3-state-infeasible-mid",
+  "depth": 3,
+  "engines": [
+    "dip@priceMaster@0",
+    "dip@priceMaster@1",
+    "symphony@priceSubproblem@1",
+    "symphony@priceSubproblem@2"
+  ],
+  "kind": "state",
+  "placement": "explicit",
+  "seed": 20260906,
+  "status": "infeasible",
+  "why": "the MID's own per-child template is contradictory, so both of the mid's leaves are infeasible one level down and the envelope must say `infeasible` rather than time out"
+}

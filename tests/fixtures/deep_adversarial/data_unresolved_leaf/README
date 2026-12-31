@@ -1,0 +1,3 @@
+The leaf template reads "absent.data", which no data resource declares, so it
+is attached to no service and is in no compile unit. Nothing else is wrong.
+The objective is minimize, not maximize (a maximise objective is refused at staging, zimpl.maximize_unsupported); the defect above is the same under either sense.

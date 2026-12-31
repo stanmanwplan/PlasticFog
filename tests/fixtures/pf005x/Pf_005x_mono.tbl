@@ -1,0 +1,18 @@
+zimpl	v       0	PICK_m1 	"PICK_m1"
+zimpl	v       1	PICK_m2 	"PICK_m2"
+zimpl	v       2	PICK_l1 	"PICK_l1"
+zimpl	v       3	PICK_l2 	"PICK_l2"
+zimpl	v       4	g1      	"g1"
+zimpl	v       5	g2      	"g2"
+zimpl	v       6	x1      	"x1"
+zimpl	v       7	x2      	"x2"
+zimpl	c       0	cap_    	"cap_"	0.0000000000000000e+00
+zimpl	c       1	one_m_  	"one_m_"	0.0000000000000000e+00
+zimpl	c       2	one_l_  	"one_l_"	0.0000000000000000e+00
+zimpl	c       3	g1_link_	"g1_link_"	0.0000000000000000e+00
+zimpl	c       4	g2_link_	"g2_link_"	0.0000000000000000e+00
+zimpl	c       5	r1_need_	"r1_need_"	0.0000000000000000e+00
+zimpl	c       6	r1_cap_ 	"r1_cap_"	0.0000000000000000e+00
+zimpl	c       7	r2_need_	"r2_need_"	0.0000000000000000e+00
+zimpl	c       8	r2_cap_ 	"r2_cap_"	0.0000000000000000e+00
+zimpl	o       0	total_@0	"total_cost"

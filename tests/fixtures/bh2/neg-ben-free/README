@@ -1,0 +1,1 @@
+neg-ben-free: neg-ben with theta's floor at -1000 instead of 0, so the epigraph CAN carry a negative recourse. Optimum -5 at y=(1,0) z=(1,1).

@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pfecuopt_legal_role",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "The cuOpt CONDITIONAL lane, LEGAL-ROLE document. pfe001's shape with both price subproblems rebound to engine 'cuopt' -- priceSubproblem is one of the two roles cuopt is legal at in v1. Each cuopt child carries the terminal-only certification policy of Pf_e006_debt_cuopt (written by pass cuopt1, row 19.B32, XX-027's run half): a cuopt price child with no certifier that proves could never close its claims, so review refuses it. The point of this document is that its acceptance depends ENTIRELY on the probe: refused with PF_CUOPT_FORCE_UNAVAILABLE=1, accepted with PF_CUOPT_LIB pointed at the stub. Both lanes run it through pf_App --dry-run, which enforces the same compatibility gate a real submit does and creates no DDS participant.",
+    "metadata": {
+      "whyDryRunOnly": "This document is NEVER solved. The stub does no mathematics -- see tests/tools/cuopt_stub/README.md -- so asking a constellation to run it would prove nothing and could only produce a wrong number. The lane stops at validation, which is exactly where the conditional refusal lives.",
+      "whyBothChildren": "Both children carry the binding so the document has no cuopt-free path through it. A single bound child would leave the acceptance branch satisfiable by a builder that skipped one service.",
+      "theRoleIsLegalDeliberately": "priceSubproblem is legal for cuopt under the v1 role table, so the ONLY thing that can refuse this document is executability. A binding at a master role would be refused by the ROLE rule first (DELTAS (4): role first, then probe) and would tell us nothing about the probe.",
+      "sourceRoot": "Run with --source-root pointing at a directory holding Pf.zpl (pfe001's relaxed/Pf_e001.zpl installed under that name), relaxed/Sub_01.zpl and pfe001's three .data files. The lane stages them. The relaxed pair is the LP relaxation of pfe001's models, so each cuopt block is continuous and the deep review accepts the binding as well."
+    }
+  },
+  "resources": {
+    "models": {
+      "rmp_master": {
+        "language": "zimpl",
+        "source": {
+          "file": "Pf.zpl"
+        },
+        "metadata": {
+          "mustBeNamedPfZpl": "The RMP service hardcodes the Zimpl output basename and looks for Pf.tbl/Pf.mps, so the root model source must be installed as Pf.zpl. The harness installs Pf_e001.zpl under that name.",
+          "note": "Coupling constraints live between #@begin_constraints and #@end_constraints and are named rmp_*. genBlockFile() assigns those to block 0 and assigns every other row to the block of whichever child service id appears in the row name."
+        }
+      },
+      "subproblem_model": {
+        "language": "zimpl",
+        "source": {
+          "file": "Sub_01.zpl"
+        },
+        "metadata": {
+          "note": "The per-child block rows. Published to each child prefaced with the master's declaration stub, because a price subproblem IS a block of the master's model and has to declare the same interface columns the master prices."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "file": "subprobs.data"
+        },
+        "metadata": {
+          "note": "The service-IDs collection. Generated from the resolved placements rather than from the file, and narrowed to the recipient's own id when published to each subproblem service."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "rmp.data"
+        },
+        "metadata": {}
+      },
+      "choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "choices.data"
+        },
+        "metadata": {
+          "note": "The root's original-cost data. It stays parent-side in the arithmetic sense -- a child receives folded reduced costs and never the original costs -- but the file travels because the child's compiled model is indexed over the same choices set."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "root",
+    "nodes": {
+      "root": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "rmp_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip, and dip is the ONLY engine legal at a price master. E2 adds per-binding dispatch on priceSubproblem, resourceSubproblem and resourceMaster and deliberately not here: AlpsDecompModel::solve() is a COORDINATOR that selects its own IP solver internally, so there is no seam site to dispatch at, and the engine/role table refuses any other engine at this role. Stated explicitly rather than defaulted, so the document says what the runtime will do."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "child_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "subproblem_model",
+            "solver": {
+              "kind": "cpu",
+              "engine": "cuopt",
+              "options": {},
+              "guarantee": {
+                "requirement": "exact_required",
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                }
+              }
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {
+              "note": "cuopt at a priceSubproblem: LEGAL under the v1 role table. Whether it may actually run is measured by pf_CuOptProbe at validation time."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "child_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "subproblem_model",
+            "solver": {
+              "kind": "cpu",
+              "engine": "cuopt",
+              "options": {},
+              "guarantee": {
+                "requirement": "exact_required",
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                }
+              }
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {
+              "note": "cuopt at a priceSubproblem: LEGAL under the v1 role table. Whether it may actually run is measured by pf_CuOptProbe at validation time."
+            }
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "root_to_child_a": {
+        "parentNodeId": "root",
+        "childNodeId": "child_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {
+          "note": "authoring_convention: the interface is the PICK$<child>$<option> full-name contract the model already encodes, which is what the price path has always used."
+        }
+      },
+      "root_to_child_b": {
+        "parentNodeId": "root",
+        "childNodeId": "child_b",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

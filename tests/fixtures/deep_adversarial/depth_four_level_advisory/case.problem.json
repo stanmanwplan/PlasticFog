@@ -1,0 +1,262 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "codec_depth_four_level",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "A FOUR-level price topology, authored to be otherwise clean. See this case's README for what it measures.",
+    "metadata": {
+      "whatThisMeasures": "Whether the codec refuses a fourth level BEFORE --deep. It does not: topology.depth_limit is bounded by pf_ProblemInput_Options::maxTopologyDepth, which is 64 and which pf_App does not lower, so this document exits 0 with the flag off. What speaks about depth 4 is the coverage ADVISORY, at /topology, and it says EXECUTABLE and UNPROVEN."
+    }
+  },
+  "resources": {
+    "models": {
+      "root_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# One level of a FOUR-level price topology.\nset subprob_ids := {read \"subprobs.data\" as \"<1s>\"};\nset choices := {read \"choices.data\" as \"<1s,2s>\" comment \"#\"};\nparam choices_cost[choices] := read \"choices.data\" as \"<1s,2s> 3n\" comment \"#\";\n\nvar RUN[choices] binary;\n\nminimize level_cost:\n  sum <s,o> in choices with <s> in subprob_ids do (choices_cost[s,o] * RUN[s,o]);\n\n#@begin_constraints\nsubto rmp_001: sum <s,o> in choices: RUN[s,o] <= 2;\n#@end_constraints\n\ninclude \"child_t.zpl\";\n"
+        }
+      },
+      "child_t": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# The per-child block row for one level of the four-level probe.\nsubto sub000_001: forall <s> in subprob_ids with card({<s,o> in choices}) > 0 do\n  sum <s,o> in choices: RUN[s,o] == 1;\n"
+        }
+      },
+      "mid_a_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# One level of a FOUR-level price topology.\nset subprob_ids := {read \"subprobs.data\" as \"<1s>\"};\nset a_choices := {read \"a_choices.data\" as \"<1s,2s>\" comment \"#\"};\nparam a_choices_cost[a_choices] := read \"a_choices.data\" as \"<1s,2s> 3n\" comment \"#\";\n\nvar RUN[a_choices] binary;\n\n# THE INTERFACE COLUMN this level's PARENT prices, declared here because a\n# master half is self-contained: the runtime compiles exactly this source plus\n# its children's stubs and never splices the parent's stub into it.\nset own_ids := { \"1048\" };\nvar OWN[own_ids] binary;\n\nminimize level_cost:\n  sum <s,o> in a_choices with <s> in subprob_ids do (a_choices_cost[s,o] * RUN[s,o]) + sum <o> in own_ids do (0 * OWN[o]);\n\n#@begin_constraints\nsubto rmp_001: sum <s,o> in a_choices: RUN[s,o] <= 2;\n#@end_constraints\n\ninclude \"a_child.zpl\";\n"
+        }
+      },
+      "a_child": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# The per-child block row for one level of the four-level probe.\nsubto sub000_001: forall <s> in subprob_ids with card({<s,o> in a_choices}) > 0 do\n  sum <s,o> in a_choices: RUN[s,o] == 1;\n"
+        }
+      },
+      "mid_b_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# One level of a FOUR-level price topology.\nset subprob_ids := {read \"subprobs.data\" as \"<1s>\"};\nset b_choices := {read \"b_choices.data\" as \"<1s,2s>\" comment \"#\"};\nparam b_choices_cost[b_choices] := read \"b_choices.data\" as \"<1s,2s> 3n\" comment \"#\";\n\nvar RUN[b_choices] binary;\n\n# THE INTERFACE COLUMN this level's PARENT prices, declared here because a\n# master half is self-contained: the runtime compiles exactly this source plus\n# its children's stubs and never splices the parent's stub into it.\nset own_ids := { \"1058\" };\nvar OWN[own_ids] binary;\n\nminimize level_cost:\n  sum <s,o> in b_choices with <s> in subprob_ids do (b_choices_cost[s,o] * RUN[s,o]) + sum <o> in own_ids do (0 * OWN[o]);\n\n#@begin_constraints\nsubto rmp_001: sum <s,o> in b_choices: RUN[s,o] <= 2;\n#@end_constraints\n\ninclude \"b_child.zpl\";\n"
+        }
+      },
+      "b_child": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# The per-child block row for one level of the four-level probe.\nsubto sub000_001: forall <s> in subprob_ids with card({<s,o> in b_choices}) > 0 do\n  sum <s,o> in b_choices: RUN[s,o] == 1;\n"
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "inline": "1048\n"
+        }
+      },
+      "choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# child_id  option  cost\n1048       a       1.0\n"
+        }
+      },
+      "inner_a": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "inner/subprobs.data"
+        }
+      },
+      "a_choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# child_id  option  cost\n1058       a       1.0\n"
+        }
+      },
+      "inner_b": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "inner2/subprobs.data"
+        }
+      },
+      "b_choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# child_id  option  cost\n10058      a       1.0\n"
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "n0",
+    "nodes": {
+      "n0": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "root_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip"
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": []
+          }
+        }
+      },
+      "n1": {
+        "role": "mid",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "child_t",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony"
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "choices"
+            ]
+          },
+          "priceMaster": {
+            "modelRef": "mid_a_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip"
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1048
+                ]
+              }
+            },
+            "dataRefs": []
+          }
+        }
+      },
+      "n2": {
+        "role": "mid",
+        "level": 2,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "a_child",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony"
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1058
+                ]
+              }
+            },
+            "dataRefs": [
+              "inner_a",
+              "a_choices"
+            ]
+          },
+          "priceMaster": {
+            "modelRef": "mid_b_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip"
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1058
+                ]
+              }
+            },
+            "dataRefs": []
+          }
+        }
+      },
+      "n3": {
+        "role": "subproblem",
+        "level": 3,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "b_child",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony"
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "inner_b",
+              "b_choices"
+            ]
+          }
+        }
+      }
+    },
+    "boundaries": {
+      "b0": {
+        "parentNodeId": "n0",
+        "childNodeId": "n1",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        }
+      },
+      "b1": {
+        "parentNodeId": "n1",
+        "childNodeId": "n2",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        }
+      },
+      "b2": {
+        "parentNodeId": "n2",
+        "childNodeId": "n3",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        }
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 10,
+    "results": {
+      "return": "overall"
+    }
+  }
+}

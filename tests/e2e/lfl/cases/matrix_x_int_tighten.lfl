@@ -1,0 +1,20 @@
+# matrix_x_int_tighten.lfl -- THE FAULT MATRIX, row x_int_tighten: fault=tighten@1048. Held to what the row publishes under the keys' defaults.
+# objective, bound, envelope_rounds: the row's with every column kept at the root (pf.oracle.root_compress, default off) -- its rounds
+# take the path that gives. With that key on the row publishes objective 117645.99999999988, bound 117645.99999999965, envelope_rounds 23.
+row       f4_d3_c44_plan_p16_n100_int_s3_ub_xp
+instance  generate
+engine    cbc
+columns   1
+timeout   1800
+discovery repository
+env       matrix_11.env
+expect status optimal
+expect proofStatus proven_under_contract
+expect contract shipped_models
+expect objective 117645.99998426787
+expect bound 117645.99998426787
+expect envelope_rounds 19
+# the fault is this row's subject: the answer carries its tag, and a service recorded that it acted
+expect diagnostic fault=(.*,)?tighten@1048
+expect fault_fired yes
+expect root_record PF_CONTRACT_PROOF_WORD event=envelope service=1038 status=optimal proof_status=proven_under_contract contract=shipped_models trust_round=none why=a_price_below_was_under_contract live_bound=none price_below_under_contract=1

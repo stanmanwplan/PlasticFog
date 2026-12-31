@@ -1,0 +1,19 @@
+# node_tag  frontier_id
+#
+# The non-master physical nodes THIS master owns (between it and its children), each with the frontier its capacity row sums.
+100001     1048
+100001     1058
+100001     1068
+100001     1078
+100002     1088
+100002     1098
+100002     1108
+100002     1118
+100003     1128
+100003     1138
+100003     1148
+100003     1158
+100004     1168
+100004     1178
+100004     1188
+100004     1198

@@ -1,0 +1,10 @@
+role=rmp
+entryFileName=M_rmp.zpl
+conNameFormat=Full
+generateTbl=1
+storageMode=MemoryOnly
+sourceFiles=1
+dataFiles=2
+source M_rmp.zpl 5285
+data Robot_R2.zpl 2300
+data Robot_R1.zpl 2300

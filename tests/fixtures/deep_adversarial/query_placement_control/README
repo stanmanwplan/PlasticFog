@@ -1,0 +1,6 @@
+No defect. It is the EXISTING tests/fixtures/wb002/Wb_002_query.problem.json, a
+document the wb-discover lane submits, whose four bindings all use query
+placement. --deep refuses it with placement.deep_requires_explicit at each
+binding and compiles nothing, because a dry run resolves a query placement to a
+placeholder id (9000000000000000NN) and the document's data files are keyed by
+real ids. NOTHING IS COPIED: case.env below POINTS AT the fixture, read-only.

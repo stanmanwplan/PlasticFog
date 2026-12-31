@@ -1,0 +1,52 @@
+# matrix.txt -- THE FAULT MATRIX: 47 rows. Clean cells, and cells in which ONE named service is made to misbehave by a test
+# hook (PF_TEST_FAULT_*: a mid that ships a relaxed, tightened or stale model, a child that corrupts a plan or lies in a
+# confirmation, a parent that seeds what is not checked), on an LP tree and an integer tree, at two depths. Every row is held
+# to the status, the proof word, the objective, the bound and the rounds it published: 36 correct, 2 correct and unproven,
+# 9 honest ends with a valid bound; none wrong, none with an invalid bound.
+matrix_x_lp_clean
+matrix_x_lp_relax
+matrix_x_lp_tighten
+matrix_x_lp_stale
+matrix_x_lp_corrupt
+matrix_x_lp_lie
+matrix_x_lp_lie_alone
+matrix_x_lp_corruptseed
+matrix_x_lp_stale_loose
+matrix_x_lp4_clean
+matrix_x_lp4_corrupt
+matrix_x_lp4_corrupt_l2
+matrix_x_int_tighten
+matrix_x_int_clean
+matrix_x_int_clean_trust
+matrix_x_int_tighten_trust
+matrix_x_int_relax
+matrix_x_int_stale
+matrix_x_int_corrupt
+matrix_x_int_lie
+matrix_x_int_lie_alone
+matrix_x_int_corruptseed
+matrix_x_int_stale_loose
+matrix_x_int_stale_loose_trust
+matrix_x5_lp_stale
+matrix_x5_lp_stale_loose
+matrix_x5_lp_clean
+matrix_x5_int_stale
+matrix_x5_int_stale_loose
+matrix_x5_int_clean
+matrix_x5_int_tighten
+matrix_x_lpmip_clean
+matrix_x_lpmip_tighten
+matrix_x_mipm_clean
+matrix_x_mipm_corrupt_leaf
+matrix_x_t_lp_clean
+matrix_x_t_lp_tighten
+matrix_x_t_int_clean
+matrix_x_lp_lie_decl
+matrix_x_int_lie_decl
+matrix_x_lp_clean_decl
+matrix_x_int_clean_decl
+matrix_x_int_corruptseed_rgu
+matrix_x_int_clean_rgu
+matrix_x_lp_relax_cap
+matrix_x_lp_lie_cap
+matrix_x_lp_lie_cap_decl

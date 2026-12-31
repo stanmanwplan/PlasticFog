@@ -1,0 +1,131 @@
+{
+  "format": "pf-nested-integer-v1",
+  "id": "ic07n",
+  "meta": {
+    "argument": "Every subtree's integer interface set is {0,2}; its convex hull is [0,2]. The root intersection is [0,1], and min -x chooses x=1 with value -1 under all three relaxations. Its only leaf lift has b=1/2; there is no integer subtree witness. The true integer problem can choose only x=0 and has value 0. A method that accepts integral visible coordinates as an integer-feasibility certificate can falsely report -1 even when every priced leaf point is individually integer and feasible.",
+    "depth": 3,
+    "exposure": {
+      "copies": [
+        {
+          "copy": "x_copy",
+          "how": "copy linked by expose_L_x",
+          "mid": "M",
+          "origin": "L.x"
+        }
+      ],
+      "cost": "copies carry no objective coefficient; only the root objective survives",
+      "definition": "Every integer decision below a mid is visible, as an integer column, to the master that mixes that mid's columns.",
+      "from": "ic07_hidden_projection"
+    },
+    "hand_values": {
+      "z_DW_int": "-1",
+      "z_DW_rel": "-1",
+      "z_IP": "0",
+      "z_LP": "-1"
+    },
+    "inner_iteration_caps": "none on every mid",
+    "intent": "EXPOSED VARIANT of ic07_hidden_projection. The root sees only its mid child's integer-valued report x; the binary decision lives below that mid. The subtree can realize x=0 or x=2. Root capacity x<=1 makes its optimal report x=1: integral in every visible coordinate but absent from the projected subtree integer set. This failure survives even an exact convex hull of integer subtree points; master enforcement alone and branching only on visible original variables cannot discover the hidden half-and-half lift.",
+    "tags": [
+      "integral_interface_hole",
+      "projected_lift_required",
+      "hidden_integer_decision"
+    ]
+  },
+  "nodes": [
+    {
+      "children": [
+        "M"
+      ],
+      "id": "R",
+      "interface": [],
+      "rows": [
+        {
+          "coeffs": {
+            "M.x": 1
+          },
+          "name": "root_cap",
+          "rhs": 1,
+          "sense": "<="
+        }
+      ],
+      "variables": {}
+    },
+    {
+      "children": [
+        "L"
+      ],
+      "id": "M",
+      "interface": [
+        "x",
+        "x_copy"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "L.x": -1,
+            "M.x": 1
+          },
+          "name": "relay",
+          "rhs": 0,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "L.x": -1,
+            "M.x_copy": 1
+          },
+          "name": "expose_L_x",
+          "rhs": 0,
+          "sense": "="
+        }
+      ],
+      "variables": {
+        "x": {
+          "lb": 0,
+          "ub": 2
+        },
+        "x_copy": {
+          "lb": 0,
+          "ub": 2
+        }
+      }
+    },
+    {
+      "children": [],
+      "id": "L",
+      "interface": [
+        "x",
+        "b"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "L.b": -2,
+            "L.x": 1
+          },
+          "name": "hidden_parity",
+          "rhs": 0,
+          "sense": "="
+        }
+      ],
+      "variables": {
+        "b": {
+          "lb": 0,
+          "ub": 1
+        },
+        "x": {
+          "lb": 0,
+          "ub": 2
+        }
+      }
+    }
+  ],
+  "objective": {
+    "coeffs": {
+      "M.x": -1
+    },
+    "constant": 0
+  },
+  "root": "R",
+  "seed": 1601
+}

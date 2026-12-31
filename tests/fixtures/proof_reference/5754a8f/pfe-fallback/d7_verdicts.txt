@@ -1,0 +1,14 @@
+PASS  negative: pf_App exited 4 -- the ray-incapable fallback is REFUSED at validation
+PASS  negative: the refusal NAMES the capability (dualRays)
+PASS  negative: refused through solver.guarantee_fallback_ray_incapable
+PASS  negative: NO role-incompatibility refusal -- the fallback is role-LEGAL and was refused on CAPABILITY (DELTAS (4))
+PASS  app exit: 0 -- a ray-incapable engine WITH a ray-capable fallback is accepted
+PASS  envelope status: optimal
+PASS  envelope objective: 40.0 (pf004b's own oracle 40.0 +/-0.005, read from assert_resource.sh)
+PASS  ray fallback: 6 record(s) tagging cuopt -> clp as the cut's SOURCE ENGINE
+PASS  ray fallback: clp performed 6 recourse re-solve(s) at the fallback role
+PASS  primary: cuopt performed 6 recourse solve(s) -- the ray-incapable engine really was the binding's engine
+PASS  cuts: 2 feasibility cut(s) installed -- and every one of them was built from clp's certificate
+PASS  cuts: 1 optimality cut(s) installed
+PASS  state machines: zero state.command_rejected records on any stream
+ASSERT PASS  (pfe-fallback) -- 13 check(s)

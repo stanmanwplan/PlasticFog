@@ -1,0 +1,21 @@
+PASS  paradigm: the RMP service entered resource-directed mode
+PASS  paradigm: both robots entered resource-directed mode
+PASS  integer recourse: both robots confirmed a continuous compiled model under highs
+PASS  engine (master): highs performed 3 integral master solve(s)
+PASS  engine (master): zero cbc solves -- the role default was not used
+PASS  engine (sub1): highs performed 3 recourse LP solve(s)
+PASS  engine (sub1): zero clp solves -- the role default was not used
+PASS  engine (sub2): highs performed 3 recourse LP solve(s)
+PASS  engine (sub2): zero clp solves -- the role default was not used
+PASS  cuts: at least one FEASIBILITY cut was installed (2) -- the transported Farkas ray path ran
+PASS  cuts: at least one OPTIMALITY cut was installed (1) -- the transported duals path ran
+PASS  rounds: the loop ran more than one round (3)
+PASS  participation: the robots sent 6 cut messages between them
+PASS  app exit: 0
+PASS  results document: present at app/results.json
+PASS  envelope status: optimal
+PASS  envelope objective: 40.0 (shared oracle 40.0 +/-0.005) -- HiGHS agrees with Clp/Cbc
+PASS  envelope provenance: paradigm = resource_directed
+PASS  convergence: the gap closed (0.0)
+PASS  state machines: zero state.command_rejected records on any stream
+ASSERT PASS  (pfe004h) -- 20 check(s)

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "microfactory_mixed_nested_demo",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "Site-to-line Benders decomposition with a nested line-to-cell Dantzig-Wolfe decomposition.",
+    "metadata": {
+      "author": "LLM tooling example"
+    }
+  },
+  "resources": {
+    "models": {
+      "site_resource_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "var site_allocation real >= 0;\nminimize site_cost: site_allocation;\n"
+        },
+        "metadata": {}
+      },
+      "line_resource_subproblem": {
+        "language": "zimpl",
+        "source": {
+          "inline": "var line_need real >= 0;\nminimize line_cost: line_need;\n"
+        },
+        "metadata": {}
+      },
+      "line_price_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "var line_capacity real >= 0;\nminimize line_master_cost: line_capacity;\n"
+        },
+        "metadata": {}
+      },
+      "cell_price_subproblem": {
+        "language": "zimpl",
+        "source": {
+          "inline": "var cell_output real >= 0;\nminimize cell_cost: cell_output;\n"
+        },
+        "metadata": {}
+      }
+    },
+    "data": {
+      "demand": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "param demand := 25;\n"
+        },
+        "metadata": {}
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "site",
+    "nodes": {
+      "site": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "resourceMaster": {
+            "modelRef": "site_resource_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [1001]
+              }
+            },
+            "dataRefs": ["demand"],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      },
+      "line_a": {
+        "role": "mid",
+        "level": 1,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "line_resource_subproblem",
+            "placement": {
+              "explicit": {
+                "serviceIds": [2001]
+              }
+            },
+            "dataRefs": ["demand"],
+            "metadata": {}
+          },
+          "priceMaster": {
+            "modelRef": "line_price_master",
+            "placement": {
+              "query": {
+                "type": "R",
+                "count": 1,
+                "requireCapabilities": ["dantzig_wolfe"],
+                "availableOnly": true,
+                "selection": "least_loaded"
+              }
+            },
+            "dataRefs": ["demand"],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      },
+      "cell_a": {
+        "role": "subproblem",
+        "level": 2,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "cell_price_subproblem",
+            "placement": {
+              "explicit": {
+                "serviceIds": [3001]
+              }
+            },
+            "dataRefs": ["demand"],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "site_to_line_a": {
+        "parentNodeId": "site",
+        "childNodeId": "line_a",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "energy_budget_site_line",
+              "kind": "variable",
+              "parentSymbol": "site_allocation",
+              "childSymbol": "line_need",
+              "ownerNodeId": "site",
+              "valueType": "continuous",
+              "promotion": {
+                "id": "energy_budget_promotion",
+                "role": "origin"
+              },
+              "metadata": {}
+            }
+          ]
+        },
+        "options": {
+          "cutPolicy": "multi_cut"
+        },
+        "metadata": {}
+      },
+      "line_a_to_cell_a": {
+        "parentNodeId": "line_a",
+        "childNodeId": "cell_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "energy_budget_line_cell",
+              "kind": "variable",
+              "parentSymbol": "line_capacity",
+              "childSymbol": "cell_output",
+              "ownerNodeId": "line_a",
+              "valueType": "continuous",
+              "promotion": {
+                "id": "energy_budget_promotion",
+                "role": "terminus"
+              },
+              "metadata": {}
+            }
+          ]
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 200,
+    "timeLimitSeconds": 60.0,
+    "convergenceTolerance": 0.000001,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall_and_subproblems",
+      "output": "results.json",
+      "waitSeconds": 600,
+      "variableFilter": [],
+      "interimProgress": true
+    },
+    "metadata": {}
+  }
+}

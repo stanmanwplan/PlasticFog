@@ -1,0 +1,26 @@
+# x_lp_same.lfl -- THE SAME DOCUMENT AGAIN. The clean LP cell (x_lp_clean.lfl), then its first document submitted
+# again, whole, by the application that submitted it, 1 s after its answer (updates/x_lp_same.update.json: no
+# operation). The root's fused LP and its costs are, bit for bit, the ones its kept answer answers: no engine runs
+# (PF_ORACLE_START start=kept why=unchanged engine=none), the kept answer goes through the checks and the
+# confirmation as a new answer does, and the second answer is the first, to the digit: optimal, proven,
+# 2573.7879925660686, in one round.
+row       f4_d3_c44_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       x_lp_clean.env
+expect status optimal
+expect proofStatus proven
+expect objective 2573.7879925660686
+expect rounds 1
+expect verdict at-oracle
+revision  x_lp_same.update.json 1 same
+expect root_record PF_ORACLE_START service=1038 campaign=root revision=2 start=kept why=unchanged col_bounds=0 row_sides=0 costs=0 .*engine=none engine_start=none engine_start_why=unchanged kept_engine=clp
+expect revision_status optimal
+expect revision_proofStatus proven
+expect revision_objective 2573.7879925660686
+expect revision_bound @first
+expect revision_envelope_rounds 1
+# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0

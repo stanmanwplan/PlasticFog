@@ -1,0 +1,14 @@
+# twelve.txt -- THE TWELVE: four integer instances (three seeds at depth 3, one at depth 4), each under the canonical block
+# order and two seeded ones. Twelve of twelve are certified by the root's MIP at round 0, at these objectives.
+twelve_s1_c
+twelve_s1_o1
+twelve_s1_o2
+twelve_s2_c
+twelve_s2_o1
+twelve_s2_o2
+twelve_s3_c
+twelve_s3_o1
+twelve_s3_o2
+twelve_d4_c
+twelve_d4_o1
+twelve_d4_o2

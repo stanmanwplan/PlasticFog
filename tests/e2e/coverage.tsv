@@ -1,0 +1,66 @@
+# coverage.tsv -- THE PROVEN COMBINATIONS.
+#
+# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0
+#
+# One row per document combination a lane has actually RUN end to end. It is what
+# `coverage.unproven_shape` is derived from, and it is the thing that makes that
+# advisory shrink: a proven row removes the advisory for everyone.
+#
+# THIS FILE IS THE TOOL-READABLE COPY. The binary reads an identical set of rows
+# compiled into pf_DeepCheck.cpp (pf_DeepCheck::coverageTable), because a shipped
+# pf_App must not depend on a path inside a source tree. pf_DeepCheck_Tests
+# compares the two field for field and in order, so a row added here needs its
+# twin in pf_DeepCheck.cpp, and the other way round.
+#
+# COLUMNS, tab-separated:
+#
+#   depth      how many LEVELS the topology has. A root alone is 1; a root over
+#              leaves is 2; a root over a mid over leaves is 3.
+#   shape      the per-boundary <paradigm>:<binding> sequence, walked ROOT-DOWN
+#              and deduplicated in first-seen order, joined with '>'. Root-down
+#              because a price root over a resource mid is a different shape from
+#              a resource root over a price mid, and an unordered set could not
+#              tell them apart.
+#   engines    <engine>@<serviceRole>@<level> triples, comma-separated, sorted.
+#              The engine is the EFFECTIVE one: a document that omits `solver`
+#              gets the codec's role default (pf_ProblemInput.cpp:5827-5836), so
+#              omitting it and stating it are the same row.
+#   placement  the placement form -- explicit, query, spawn or auto. Several are
+#              joined with '+'.
+#   lane       what proved it. A row with no lane is not a row.
+#
+# HOW A ROW GETS HERE. Run the document through the document lane:
+#
+#   tests/e2e/run_document.sh --problem <doc> --source-root <root> --expect <n>
+#
+# On a clean end-to-end run it PRINTS the row the document proved and how to add
+# it; `--record-coverage` appends the row itself. It never rewrites this file on
+# its own, because a row is a claim that something RAN and only a passing run may
+# make it.
+#
+# WHAT SEEDS NO ROW, and it is not an omission. Lanes L1, L2 and Z1
+# (run_scenario.sh and its PF_ZIMPL_BACKEND=cli repeat) drive the LEGACY demo
+# path: pf_App is launched bare and App.cpp's hardcoded graph solves, so no
+# document is submitted and no document combination is proved. L4 (run_reuse.sh)
+# reuses a published graph rather than projecting one.
+#
+# ONE CONSERVATIVE ROW, RECORDED RATHER THAN QUIETLY ADDED. clp at a
+# priceSubproblem IS exercised, by tests/fixtures/pfe001/Pf_eclp_relaxed.problem.json
+# -- but that document is COMPOSED AT RUNTIME inside the GATED cuopt-smoke lane
+# (run_engines.sh:1518-1543), which is not a lanes.txt lane (close2a, review1 Q5) and needs a GPU
+# machine to reach. A reader on a CPU-only machine has not proven it, so the row
+# is deliberately absent and `clp@priceSubproblem@1` advises. See
+# docs/design/reviewer_conformance.md.
+#
+# depth	shape	engines	placement	lane
+2	price_directed:dantzig_wolfe	dip@priceMaster@0,symphony@priceSubproblem@1	query	L3 tests/e2e/run_generalized.sh (examples/Pf_002.problem.json)
+2	price_directed:dantzig_wolfe	dip@priceMaster@0,symphony@priceSubproblem@1	spawn	W2 tests/e2e/run_workbench.sh --scenario wb-spawn (wb002/Wb_002_spawn)
+2	price_directed:dantzig_wolfe	dip@priceMaster@0,symphony@priceSubproblem@1	auto	W4 tests/e2e/run_workbench.sh --scenario wb-auto (wb002/Wb_002_auto)
+2	price_directed:dantzig_wolfe	dip@priceMaster@0,highs@priceSubproblem@1	explicit	I1 tests/e2e/run_inline.sh (pfi001), E1 pfe001, K1/F1/D1/S1/X1 pfe006, T1/T2/T3/T4/T5 pfe006 (TI-F)
+2	resource_directed:benders	cbc@resourceMaster@0,clp@resourceSubproblem@1	explicit	L8 tests/e2e/run_resource.sh (pf004b/Pf_004b.problem.json)
+2	resource_directed:benders	highs@resourceMaster@0,highs@resourceSubproblem@1	explicit	E1 tests/e2e/run_engines.sh --lane pfe004h
+3	price_directed:dantzig_wolfe	dip@priceMaster@0,dip@priceMaster@1,symphony@priceSubproblem@1,symphony@priceSubproblem@2	explicit	L7 tests/e2e/run_nested.sh (pf003m), W1/W5/W6/W7/W8 wb001+wb003
+3	price_directed:dantzig_wolfe>resource_directed:benders	cbc@resourceMaster@1,clp@resourceSubproblem@2,dip@priceMaster@0,symphony@priceSubproblem@1	explicit	V4 tests/e2e/run_nested.sh --mixed-lane (pf005x/Pf_005x.problem.json)
+2	price_directed:dantzig_wolfe	dip@priceMaster@0,symphony@priceSubproblem@1	explicit	tests/e2e/run_document.sh promptpack/examples/natural_language/flat_dw (AG2b, objective 11.0)
+2	resource_directed:benders	cbc@resourceMaster@0,clp@resourceSubproblem@1,highs@resourceSubproblem@1	explicit	tests/e2e/run_document.sh promptpack/examples/foreign_aml/flat_benders (AG2b2, objective 18.0)
+2	price_directed:dantzig_wolfe	cbc@priceSubproblem@1,dip@priceMaster@0	explicit	run_document.sh:d2-dw-leaf-cbc/definition.problem.json

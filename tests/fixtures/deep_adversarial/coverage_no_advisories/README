@@ -1,0 +1,17 @@
+THE SAME DOCUMENT AS coverage_unproven_engine_level, run with
+--no-advisories.
+
+What it pins: the flag SUPPRESSES the coverage.* items and changes nothing else.
+rc is 0 with the flag exactly as it is 0 without it, because an advisory never
+contributed to an exit status in the first place -- so this flag is about what is
+PRINTED and about nothing else.
+
+ERRORS ARE NEVER SUPPRESSIBLE. --no-advisories reaches only the advisory half of
+pf_DeepCheck::run and is tested nowhere above it, which is why no error case in
+this directory has a --no-advisories twin: there would be nothing to show.
+
+There is NO environment variable that turns advisories off globally, and there is
+no prompt and no gate: an advisory never appears without --deep, and `pf spec
+import` and `pf run` never read one. There is nothing to agree to.
+
+The document is byte-identical to the sibling case's; only case.flags differs.

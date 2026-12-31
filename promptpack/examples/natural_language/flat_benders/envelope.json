@@ -1,0 +1,267 @@
+{
+  "response_type": "problem_spec_candidate",
+  "request_id": "nl_lease_plan_001",
+  "assumptions": [
+    {
+      "what": "The decomposition is resource_directed / benders, with the lease plan as resourceMaster and each region as a resourceSubproblem.",
+      "why": "The prose describes a decision taken FIRST and a decision taken after, in response to it -- lease the capacity, then live with what you leased. That is the two-stage shape: first-stage variables at the master, recourse blocks below.",
+      "pointer": "/topology/boundaries"
+    },
+    {
+      "what": "The lease decisions are binary and the haulage is continuous.",
+      "why": "A capacity block is leased or it is not, which the prose says outright. Haulage is bought by the unit, and nothing in the prose counts discrete loads -- and a resource subproblem's model must be continuous in any case, because its cuts are LP duals.",
+      "pointer": "/resources/models/north_haulage/source"
+    },
+    {
+      "what": "coupling.mode is side_declaration with one declaration per lease block, plus one keyed epigraph.",
+      "why": "A resource boundary's interface must be declared: the master publishes an allocation in its own names, the child fixes columns in its own, and the service translates. There is nothing in the model text for a discovery convention to find.",
+      "pointer": "/topology/boundaries/lease_to_north/coupling"
+    },
+    {
+      "what": "ownerNodeId is the lease plan on every declaration.",
+      "why": "The master allocates the capacity and the region takes the allocation as fixed. Ownership is who DECIDES the symbol, not who mentions it more often, and it must name the parent or the child of the boundary the declaration sits in.",
+      "pointer": "/topology/boundaries/lease_to_north/coupling/declarations/0/ownerNodeId"
+    },
+    {
+      "what": "pf_theta carries a non-zero objective coefficient.",
+      "why": "This is a resource-directed root, so the haulage the regions buy is a cost the plan really pays and the optimality cuts are what bound it. Under a price-directed parent the coefficient would have to be zero.",
+      "pointer": "/resources/models/lease_master/source"
+    }
+  ],
+  "warnings": [
+    {
+      "message": "The prose mentions that next year's lease terms may differ. Nothing in this document expresses a second period or a scenario tree; what is carried is the single-period problem as stated.",
+      "pointer": "/problem/description"
+    }
+  ],
+  "payload": {
+    "document": {
+      "schemaVersion": "pf.problem_definition.v1",
+      "problem": {
+        "id": "pp_lease_plan",
+        "version": "1.0.0",
+        "revision": 0,
+        "description": "Two-stage capacity: lease capacity blocks at two depots first, then absorb whatever demand the leased capacity cannot cover with bought-in haulage. A flat resource-directed decomposition -- resource_directed / benders, the lease plan as resourceMaster, each region's haulage model as a continuous resourceSubproblem.",
+        "metadata": {
+          "expectedObjective": "17.0",
+          "oracle": "Hand-derived by enumerating the twelve first-stage lease combinations the coupling row permits, and solving each region's recourse LP in closed form. Twelve combinations wide, so the enumeration is complete rather than a sample.",
+          "handEnumeration": "Recourse in closed form. North: haul >= max(3 - 3*base, 3 - 3*extra, 0), cost 4 per unit, so N(1,1) = 0 and N = 12 for every other pair. South: haul >= max(2 - 2*base, 3 - 3*extra, 0), cost 5 per unit, so S(1,1) = 0, S(0,1) = 10 and S = 15 for the other two. Lease cost is 2*north_base + 3*north_extra + 2*south_base + 3*south_extra, and the coupling row forbids north_extra = south_extra = 1. The twelve permitted totals are 27, 29, 29, 31, 30, 20, 32, 22, 25, 27, 17, 19. Minimum 17.0 at (north_base, north_extra, south_base, south_extra) = (0, 0, 1, 1): equip the south fully, run the north entirely on haulage. UNIQUE -- the next best is 19.",
+          "whyCoordinationIsRequired": "Without the single-extension row both regions would take both blocks, at a lease cost of 10 and no haulage at all -- a total of 10, strictly BETTER than the true optimum of 17.0 and unreachable. The row is what makes this two-stage problem a decomposition rather than two independent leases, and a run that ignored it could not land on 17.0 by accident.",
+          "whyTheEpigraphIsCosted": "pf_theta carries a non-zero objective coefficient because this is a resource-directed ROOT: the haulage the regions buy is a cost this plan really pays, and the optimality cuts the regions return are what bound it. Under a PRICE-directed parent the same variable must carry a ZERO coefficient -- the recourse becomes a pure feasibility test -- and boundary.recourse_cost_not_supported refuses anything else.",
+          "whyThereIsNoData": "Every number is small enough to enumerate by hand, so the models carry literals and the document declares no data resources at all. A resource master also runs no block generator, so it needs no service-id collection."
+        }
+      },
+      "resources": {
+        "models": {
+          "lease_master": {
+            "language": "zimpl",
+            "source": {
+              "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE LEASE PLAN -- the first stage, and the resource-directed MASTER half.\n# Oracle 17.0.\n#\n# Four binary lease decisions (two capacity blocks at each of two depots) and one\n# epigraph variable.  The master holds NO copy of either region's haulage model:\n# its whole picture of the second stage is pf_theta plus the cuts the regions\n# send back.\n#\n# pf_theta IS DECLARED HERE, in the model, which is the preferred of the two\n# routes the Benders master supports.  The boundary also carries a\n# side_declaration entry keyed \"epigraph\"; the model declaration wins.  It is\n# bounded below at zero and NOT above -- a finite upper bound would cap the\n# recourse the master is willing to see, and the loop would converge to a bound\n# the cuts never justified.\n#\n# INLINE, so this compile unit is named Pf.zpl.\n\n# THE FIRST-STAGE DECISIONS.  Block 1 is the base lease at each depot; block 2 is\n# the extension.  Binary here, and their integrality lives HERE: the regions see\n# them as continuous columns fixed by equal bounds.\nvar north_base binary;\nvar north_extra binary;\nvar south_base binary;\nvar south_extra binary;\n\n# THE EPIGRAPH.  It carries a NON-ZERO objective coefficient, which is right for\n# a resource-directed ROOT: the haulage the regions buy is a real cost this plan\n# pays.  (Under a PRICE-directed parent the recourse must be pure feasibility and\n# the coefficient must be zero -- a different shape, and a different golden.)\nvar pf_theta real >= 0;\n\nminimize lease_cost:\n  2 * north_base + 3 * north_extra + 2 * south_base + 3 * south_extra + pf_theta;\n\n#@begin_constraints\n# THE ONE COUPLING ROW.  There is a single extension slot left on this year's\n# lease, so at most one of the two depots may take its second block.  Without\n# this row the two regions are independent and each takes both of its blocks;\n# with it, one region must run on base capacity and buy haulage instead.\nsubto rmp_001: north_extra + south_extra <= 1;\n\n# Keeps pf_theta in a row as well as in the objective, so the compiled MPS\n# carries it as a column under every Zimpl emission path rather than only when\n# the objective happens to place it there.\nsubto rmp_002: pf_theta >= 0;\n#@end_constraints\n"
+            },
+            "metadata": {
+              "note": "INLINE, so this compile unit is named Pf.zpl. pf_theta is declared in the model, which is the preferred route; the boundary's epigraph declaration agrees with it."
+            }
+          },
+          "north_haulage": {
+            "language": "zimpl",
+            "source": {
+              "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE NORTHERN REGION'S HAULAGE MODEL -- the second stage, a resource-directed\n# SUBPROBLEM.\n#\n# CONTINUOUS BY RULE, NOT BY HABIT.  Every cut this model produces is derived\n# from LP duality.  An integer column here would make the reported multipliers\n# certify nothing about the value function, so the cuts would be INVALID rather\n# than weak -- and an invalid cut is adopted by the master as a constraint and\n# the answer reported as optimal.  problem.integer_resource_recourse refuses that\n# at validation and again against the compiled model at setup.\n#\n# cap_base AND cap_extra ARE THE LINKING COLUMNS.  They are the lease blocks seen\n# from this side, named in this region's own vocabulary rather than the master's,\n# and the boundary's side_declaration entries pair them by name:\n#\n#     north_base  <-> cap_base        north_extra <-> cap_extra\n#\n# The subproblem service translates in both directions, so both spellings must be\n# real columns of their respective compiled models.  The two vocabularies are\n# deliberately DIFFERENT here so that the translation is exercised rather than\n# accidentally correct.\n#\n# THE FRONTIER:  each block covers three units of the day's demand, and either\n# demand row alone forces haulage when its block is missing.\n#\n#     (base, extra) = (1,1)  ->  haul 0,  recourse cost  0\n#     any other pair         ->  haul 3,  recourse cost 12\n#\n# INLINE, so this compile unit is named north_haulage.zpl -- an inline model's id\n# plus .zpl.  A resource child is compiled on its own and is NOT prefaced with\n# its master's declarations, because it is not a block of the master's model.\n\n# Emergency haulage bought on the spot market.\nvar haul_north real >= 0;\n\n# The linking columns.  Declared continuous even though the master will only ever\n# send 0 or 1: an allocation fixes them by equal bounds.\nvar cap_base real >= 0;\nvar cap_extra real >= 0;\n\nminimize north_haulage_cost: 4 * haul_north;\n\nsubto n_day:   haul_north + 3 * cap_base  >= 3;\nsubto n_peak:  haul_north + 3 * cap_extra >= 3;\nsubto n_fleet: haul_north <= 5;\n"
+            },
+            "metadata": {
+              "note": "INLINE, so this compile unit is named north_haulage.zpl. A resource child is compiled on its own and is never prefaced with its master's declarations."
+            }
+          },
+          "south_haulage": {
+            "language": "zimpl",
+            "source": {
+              "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE SOUTHERN REGION'S HAULAGE MODEL -- the second stage, a resource-directed\n# SUBPROBLEM.  Continuous for the same reason the northern model is: its cuts are\n# LP duals, and an integer column would make them certify nothing.\n#\n# The linking columns are spelled cap_base and cap_extra here as well, and they\n# pair with DIFFERENT master columns:\n#\n#     south_base  <-> cap_base        south_extra <-> cap_extra\n#\n# A shared child-side spelling across two boundaries is not a special case: each\n# boundary carries its own declarations and each child is fixed by its own\n# allocation.\n#\n# THE FRONTIER, and it is dearer than the north's:\n#\n#     (base, extra) = (1,1)  ->  haul 0,  recourse cost  0\n#     (0,1) or (1,1)         ->  see the enumeration; haulage is 5 per unit here\n#\n# INLINE, so this compile unit is named south_haulage.zpl.\n\nvar haul_south real >= 0;\n\nvar cap_base real >= 0;\nvar cap_extra real >= 0;\n\nminimize south_haulage_cost: 5 * haul_south;\n\nsubto s_day:   haul_south + 2 * cap_base  >= 2;\nsubto s_peak:  haul_south + 3 * cap_extra >= 3;\nsubto s_fleet: haul_south <= 4;\n"
+            },
+            "metadata": {
+              "note": "INLINE, named south_haulage.zpl."
+            }
+          }
+        },
+        "data": {}
+      },
+      "topology": {
+        "rootNodeId": "lease_plan",
+        "nodes": {
+          "lease_plan": {
+            "role": "master",
+            "level": 0,
+            "services": {
+              "resourceMaster": {
+                "modelRef": "lease_master",
+                "solver": {
+                  "kind": "cpu",
+                  "engine": "cbc",
+                  "options": {}
+                },
+                "placement": {
+                  "explicit": {
+                    "serviceIds": [
+                      1038
+                    ]
+                  }
+                },
+                "dataRefs": [],
+                "metadata": {
+                  "note": "cbc because the lease variables are binary. The snapshot lists cbc, clp and highs for resourceMaster; clp alone could not hold the integrality."
+                }
+              }
+            },
+            "metadata": {}
+          },
+          "region_north": {
+            "role": "subproblem",
+            "level": 1,
+            "services": {
+              "resourceSubproblem": {
+                "modelRef": "north_haulage",
+                "solver": {
+                  "kind": "cpu",
+                  "engine": "clp",
+                  "options": {}
+                },
+                "placement": {
+                  "explicit": {
+                    "serviceIds": [
+                      10058
+                    ]
+                  }
+                },
+                "dataRefs": [],
+                "metadata": {
+                  "note": "clp: the recourse is a continuous LP and its duals are what the cuts are made of. An integer-capable engine here would be the document declaring an integer recourse, which problem.integer_resource_recourse refuses."
+                }
+              }
+            },
+            "metadata": {}
+          },
+          "region_south": {
+            "role": "subproblem",
+            "level": 1,
+            "services": {
+              "resourceSubproblem": {
+                "modelRef": "south_haulage",
+                "solver": {
+                  "kind": "cpu",
+                  "engine": "clp",
+                  "options": {}
+                },
+                "placement": {
+                  "explicit": {
+                    "serviceIds": [
+                      10048
+                    ]
+                  }
+                },
+                "dataRefs": [],
+                "metadata": {}
+              }
+            },
+            "metadata": {}
+          }
+        },
+        "boundaries": {
+          "lease_to_north": {
+            "parentNodeId": "lease_plan",
+            "childNodeId": "region_north",
+            "paradigm": "resource_directed",
+            "binding": "benders",
+            "coupling": {
+              "mode": "side_declaration",
+              "declarations": [
+                {
+                  "couplingKey": "lease_base",
+                  "kind": "variable",
+                  "parentSymbol": "north_base",
+                  "childSymbol": "cap_base",
+                  "ownerNodeId": "lease_plan",
+                  "valueType": "binary",
+                  "metadata": {
+                    "note": "The master decides the lease and the region takes it as fixed, so the master is the owner. Owner is not 'who mentions the symbol more often'."
+                  }
+                },
+                {
+                  "couplingKey": "lease_extra",
+                  "kind": "variable",
+                  "parentSymbol": "north_extra",
+                  "childSymbol": "cap_extra",
+                  "ownerNodeId": "lease_plan",
+                  "valueType": "binary",
+                  "metadata": {}
+                },
+                {
+                  "couplingKey": "epigraph",
+                  "kind": "variable",
+                  "parentSymbol": "pf_theta",
+                  "childSymbol": "pf_theta",
+                  "ownerNodeId": "lease_plan",
+                  "valueType": "continuous",
+                  "metadata": {
+                    "note": "The epigraph BINDING, not a shared column: no child fixes pf_theta. It is separated from the coupling proper so it can never be published inside an allocation, which would fix the master's own recourse variable. The master model declares pf_theta itself and that declaration wins."
+                  }
+                }
+              ]
+            },
+            "options": {},
+            "metadata": {
+              "note": "The missing-subproblem policy is NOT set in this document: no path carries such a key from the definition to the runtime. It is resolved from PF_SUBPROB_POLICY_<serviceId>, then PF_MISSING_SUBPROB_POLICY, then the resource-child default -- see docs/design/DESIGN_FAILURE_POLICY.md. A document that asked for substitute on a resource child would still be refused at the codec as boundary.substitute_invalid_for_resource; there is no surrogate for a cut."
+            }
+          },
+          "lease_to_south": {
+            "parentNodeId": "lease_plan",
+            "childNodeId": "region_south",
+            "paradigm": "resource_directed",
+            "binding": "benders",
+            "coupling": {
+              "mode": "side_declaration",
+              "declarations": [
+                {
+                  "couplingKey": "lease_base",
+                  "kind": "variable",
+                  "parentSymbol": "south_base",
+                  "childSymbol": "cap_base",
+                  "ownerNodeId": "lease_plan",
+                  "valueType": "binary",
+                  "metadata": {}
+                },
+                {
+                  "couplingKey": "lease_extra",
+                  "kind": "variable",
+                  "parentSymbol": "south_extra",
+                  "childSymbol": "cap_extra",
+                  "ownerNodeId": "lease_plan",
+                  "valueType": "binary",
+                  "metadata": {}
+                }
+              ]
+            },
+            "options": {},
+            "metadata": {
+              "note": "Deliberately carries NO epigraph declaration. The epigraph is the master's own variable and one binding is enough; a second would be a second place to disagree."
+            }
+          }
+        }
+      },
+      "execution": {
+        "maxIterations": 0,
+        "timeLimitSeconds": 0.0,
+        "convergenceTolerance": 1e-06,
+        "innerSolvePolicy": "converged",
+        "results": {
+          "return": "overall",
+          "output": "results.json",
+          "waitSeconds": 900,
+          "variableFilter": [],
+          "interimProgress": false,
+          "returnScopes": [
+            "overall"
+          ]
+        },
+        "metadata": {}
+      }
+    }
+  }
+}

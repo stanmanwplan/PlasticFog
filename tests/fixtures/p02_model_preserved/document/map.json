@@ -1,0 +1,15 @@
+{
+  "why": "The author-to-product map of the P02 document, from its declared ownership: each original column is the variable the node that owns it declares (the root's rp, z, held, unused; a leaf's entry of x and p under its service id), each original row the row its node authors. What Zimpl cannot carry is reconstructed here, named, and nowhere else.",
+  "columns": {"rp": "root_p", "x$20048": "north_x", "x$20038": "south_x", "p$20048": "north_p", "p$20038": "south_p", "z": "z", "held": "held"},
+  "rows": {"rmp_demand": "DEMAND", "rmp_z_balance": "Z_BALANCE", "rmp_total_load": "TOTAL_LOAD", "sub000_north_eq": "NORTH_EQ", "sub000_north_range": "NORTH_RANGE", "sub000_south_floor": "SOUTH_FLOOR"},
+  "objective_offset": "@@ObjOffset",
+  "reconstructed": {
+    "columns": {
+      "unused": {"lower": null, "upper": null, "integer": false, "cost": "0", "why": "authored free (var unused real >= -infinity <= infinity) and in no row Zimpl can carry -- its only row is the free row -- so Zimpl writes no column for it"}
+    },
+    "rows": {
+      "EMPTY_OK": {"lower": "0", "upper": "0", "terms": {}, "why": "the original's 0 = 0; Zimpl writes no row without a term"},
+      "FREE_ROW": {"lower": null, "upper": null, "terms": {"unused": "1", "z": "-2"}, "why": "the original's free row unused - 2 z; Zimpl writes no row without a sense"}
+    }
+  }
+}

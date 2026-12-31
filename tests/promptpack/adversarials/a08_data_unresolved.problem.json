@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "adv_data_unresolved",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "ADVERSARIAL. One defect: the master reads a data file that no resource in the document provides. The codec accepts it -- resources.data declares two resources and both resolve, and nothing in the codec parses a Zimpl `read` statement -- and --deep refuses it with zimpl.compile_failed cause=data_unresolved.",
+    "metadata": {}
+  },
+  "resources": {
+    "models": {
+      "adv_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# ADVERSARIAL BASE -- the smallest all-inline flat price master that compiles.\n# One leaf, one coupling row, one include.  Each adversarial built from this base\n# introduces EXACTLY ONE defect and is named for it.\n\nset subprob_ids := {read \"subprobs.data\" as \"<1s>\"};\n\nparam cap := read \"rmp.data\" as \"1n\" use 1 comment \"#\";\n\n# THE DEFECT: no resources.data entry provides absent.data, so the staged\n# compile request carries no file of that name and Zimpl cannot open it.\nparam extra := read \"absent.data\" as \"1n\" use 1 comment \"#\";\n\nset picks := { <\"10058\",\"x1\">, <\"10058\",\"x2\"> };\n\nparam pick_cost[picks] := <\"10058\",\"x1\"> 1.0, <\"10058\",\"x2\"> 3.0;\nparam pick_use [picks] := <\"10058\",\"x1\"> 2,   <\"10058\",\"x2\"> 0;\n\nvar PICK[picks] binary;\n\nminimize adv_cost:\n  sum <s,c> in picks with <s> in subprob_ids do (pick_cost[s,c] * PICK[s,c]);\n\n#@begin_constraints\nsubto rmp_001: sum <s,c> in picks: (pick_use[s,c] * PICK[s,c]) <= cap;\n#@end_constraints\n\ninclude \"adv_child.zpl\";\n"
+        },
+        "metadata": {
+          "note": "INLINE, so this compile unit is named Pf.zpl."
+        }
+      },
+      "adv_child": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# ADVERSARIAL BASE -- the child template.  Included by the master as\n# \"adv_child.zpl\", which is this model's own id in resources.models.\n\nsubto sub000_001: forall <s> in subprob_ids with card({<s,c> in picks}) > 0 do\n  sum <s,c> in picks: PICK[s,c] == 1;\n"
+        },
+        "metadata": {
+          "note": "INLINE, staged as adv_child.zpl."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "inline": "10058\n"
+        },
+        "metadata": {
+          "note": "The service-id collection."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# the shared capacity\n1\n"
+        },
+        "metadata": {
+          "note": "The shared capacity."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "adv_root",
+    "nodes": {
+      "adv_root": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "adv_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      },
+      "adv_leaf": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "adv_child",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp"
+            ],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "adv_root_to_leaf": {
+        "parentNodeId": "adv_root",
+        "childNodeId": "adv_leaf",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

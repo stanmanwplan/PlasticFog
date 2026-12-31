@@ -1,0 +1,2 @@
+max-dw: root objective is MAXIMIZE. Each leaf picks exactly one option; shared row sum use<=1.
+Options: x1(cost1,use1) x2(3,1) x3(5,0); y1(1,1) y2(4,0). Max = x3+y2 = 9 (uses 0<=1). Right answer: 9, status optimal.

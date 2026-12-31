@@ -1,0 +1,21 @@
+# site_id  item  unit_cost
+#
+# Each site's items.
+10058    ia         2
+10058    ib         4
+10058    ic         6
+10058    id         8
+10058    ie         10
+10058    if         12
+10048    ia         2
+10048    ib         4
+10048    ic         6
+10048    id         8
+10048    ie         10
+10048    if         12
+10038    ia         3
+10038    ib         6
+10038    ic         9
+10038    id         12
+10038    ie         15
+10038    if         18

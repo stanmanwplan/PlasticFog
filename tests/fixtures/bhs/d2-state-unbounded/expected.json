@@ -1,0 +1,16 @@
+{
+  "bottom": "benders",
+  "configId": "d2-state-unbounded",
+  "depth": 2,
+  "engines": [
+    "clp@resourceMaster@0",
+    "clp@resourceSubproblem@1"
+  ],
+  "exit": 7,
+  "kind": "state",
+  "noteFragment": "the cut master was unbounded before its cuts bounded it",
+  "placement": "explicit",
+  "seed": 20260906,
+  "status": "unknown",
+  "why": "the resource master carries a free continuous column with a negative objective coefficient and no upper bound, so its first cut master is unbounded; the resource path ends `unknown`, exit 7, with the note that the cut master was unbounded before its cuts bounded it -- the release does not tell an unbounded resource-directed model from this case"
+}

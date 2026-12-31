@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "pf.problem_command.v1",
+  "command": {
+    "id": "limits_engine_pause_root",
+    "problemId": "limits_engine_highs",
+    "verb": "pause",
+    "targets": {
+      "nodeIds": ["n0_root"]
+    },
+    "applyToChildren": false
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "execution": {
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "maxIterations": 0,
+    "metadata": {},
+    "results": {
+      "interimProgress": false,
+      "output": "results.json",
+      "return": "overall",
+      "returnScopes": [
+        "overall"
+      ],
+      "variableFilter": [],
+      "waitSeconds": 3600
+    },
+    "timeLimitSeconds": 0.0
+  },
+  "problem": {
+    "description": "A flat price-directed root over four LP-relaxed choose-one children whose root master binding declares solver.limits.pricingCallCeiling 1: the root admits its first pricing round and refuses the second, so the campaign ends at the pricing-call ceiling as a LIMIT (status iteration_limit, solver.pricing_ceiling).",
+    "id": "known_limit_pricing_ceiling",
+    "metadata": {
+      "knownLimit": "the root master's declared pricing-call ceiling ends the campaign as a limit",
+      "origin": "tests/fixtures/perf/f1_exemplar, its root master binding declaring the ceiling"
+    },
+    "revision": 0,
+    "version": "1.0.0"
+  },
+  "resources": {
+    "data": {
+      "choices": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "choices.data"
+        }
+      },
+      "rmp": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "rmp.data"
+        }
+      },
+      "subprobs": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "subprobs.data"
+        }
+      }
+    },
+    "models": {
+      "rmp_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Pf.zpl"
+        }
+      },
+      "subproblem_model": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Sub_01.zpl"
+        }
+      }
+    }
+  },
+  "schemaVersion": "pf.problem_definition.v1",
+  "topology": {
+    "boundaries": {
+      "root_to_child_10028": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "child_10028",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "root"
+      },
+      "root_to_child_10038": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "child_10038",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "root"
+      },
+      "root_to_child_10048": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "child_10048",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "root"
+      },
+      "root_to_child_10058": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "child_10058",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "root"
+      }
+    },
+    "nodes": {
+      "child_10028": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {},
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10028
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "child_10038": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {},
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10038
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "child_10048": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {},
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "child_10058": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {},
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "root": {
+        "level": 0,
+        "metadata": {},
+        "role": "master",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip, the only engine legal at a price master."
+            },
+            "modelRef": "rmp_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "limits": {
+                "pricingCallCeiling": 1
+              },
+              "options": {}
+            }
+          }
+        }
+      }
+    },
+    "rootNodeId": "root"
+  }
+}

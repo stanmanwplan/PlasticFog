@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "adv_guarantee_fallback_role",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "ADVERSARIAL: a guarantee fallback onto an engine the role cannot run.",
+    "metadata": {
+      "promptpack.mode": "mathematical_form",
+      "promptpack.provenance": "written formulation, request mf_two_stage_001"
+    }
+  },
+  "resources": {
+    "models": {
+      "first_stage": {
+        "language": "zimpl",
+        "source": {
+          "inline": "var z real >= 0 <= 12;\nminimize first_stage_cost: 4 * z;\n"
+        }
+      },
+      "recourse": {
+        "language": "zimpl",
+        "source": {
+          "inline": "param d := 9;\nvar z real >= 0;\nvar w real >= 0;\nminimize recourse_cost: 7 * w;\nsubto shortfall: w >= d - z;\n"
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "stage_one",
+    "nodes": {
+      "stage_one": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "resourceMaster": {
+            "modelRef": "first_stage",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1001
+                ]
+              }
+            }
+          }
+        }
+      },
+      "stage_two": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "recourse",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  2001
+                ]
+              }
+            },
+            "solver": {
+              "engine": "clp",
+              "guarantee": {
+                "requirement": "exact_required",
+                "onUncertified": {
+                  "action": "fallback",
+                  "engine": "dip"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "boundaries": {
+      "stage_one_to_stage_two": {
+        "parentNodeId": "stage_one",
+        "childNodeId": "stage_two",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "z",
+              "kind": "variable",
+              "parentSymbol": "z",
+              "childSymbol": "z",
+              "ownerNodeId": "stage_one",
+              "valueType": "continuous"
+            }
+          ]
+        },
+        "options": {
+          "cutPolicy": "multi_cut"
+        }
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 100,
+    "results": {
+      "return": "overall"
+    }
+  }
+}

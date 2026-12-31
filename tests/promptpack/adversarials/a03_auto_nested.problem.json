@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "adv_auto_nested",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "ADVERSARIAL: an auto alternative that is itself an auto list.",
+    "metadata": {
+      "promptpack.mode": "foreign_aml",
+      "promptpack.source_language": "ampl",
+      "promptpack.dropped_constructs": "smoothness (quadratic in decision variables)"
+    }
+  },
+  "resources": {
+    "models": {
+      "blend_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "param target := 100;\nvar allocated real >= 0;\nminimize blend_budget: allocated;\nsubto meet_target: allocated >= target;\n"
+        }
+      },
+      "feed_group": {
+        "language": "zimpl",
+        "source": {
+          "inline": "set FEED := { \"corn\", \"soy\" };\nparam cost[FEED] := <\"corn\"> 3, <\"soy\"> 5;\nparam avail[FEED] := <\"corn\"> 60, <\"soy\"> 70;\nvar use[<f> in FEED] real >= 0 <= avail[f];\nvar allocated real >= 0;\nminimize total_cost: sum <f> in FEED: cost[f] * use[f];\nsubto group_supply: sum <f> in FEED: use[f] >= allocated;\n"
+        }
+      }
+    },
+    "data": {
+      "feed_table": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# translated from the AMPL data section\nparam target := 100;\n"
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "blend",
+    "nodes": {
+      "blend": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "blend_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1001
+                ]
+              }
+            },
+            "dataRefs": [
+              "feed_table"
+            ]
+          }
+        }
+      },
+      "group_north": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "feed_group",
+            "placement": {
+              "auto": [
+                {
+                  "explicit": {
+                    "serviceIds": [
+                      2001
+                    ]
+                  }
+                },
+                {
+                  "auto": [
+                    {
+                      "explicit": {
+                        "serviceIds": [
+                          2002
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "dataRefs": [
+              "feed_table"
+            ]
+          }
+        }
+      }
+    },
+    "boundaries": {
+      "blend_to_group_north": {
+        "parentNodeId": "blend",
+        "childNodeId": "group_north",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "allocated",
+              "kind": "resource",
+              "parentSymbol": "allocated",
+              "childSymbol": "allocated",
+              "ownerNodeId": "blend",
+              "valueType": "continuous"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 50,
+    "results": {
+      "return": "overall"
+    }
+  }
+}

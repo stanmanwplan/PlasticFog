@@ -1,0 +1,92 @@
+limits-engine: ONE price leaf (nb_leaf_a, service 20048) under a root price
+master (1038) whose rmp_ row never binds, so the leaf's pricing problem IS its block, every round. Four
+definitions, one per engine family, each with ONE limit, solver.limits.engineTimeLimitSeconds 2 on the leaf's
+binding, and the window execution.results.waitSeconds 120:
+
+  highs.problem.json     highs     Pf_ms430.zpl + L0_ms.zpl   market split 4 x 30, optimum 1
+  symphony.problem.json  symphony  Pf_ms430.zpl + L0_ms.zpl   market split 4 x 30, optimum 1
+  cbc.problem.json       cbc       Pf_ms534.zpl + L0_ms.zpl   market split 5 x 34, optimum 2
+  clp.problem.json       clp       Pf_lp.zpl + L0_lp.zpl      a dense 800 x 1600 equality LP (clp prices LPs only)
+
+The market splits are in minimum-deviation form with integer deviations (x = 0 is always feasible, so a MIP
+engine stopped at any time holds an incumbent; the LP bound is 0, so proving the optimum is slow). Their data
+were generated once (Python random.Random(7) for 4 x 30, (3) for 5 x 34; right-hand sides floor(row sum / 2))
+and are literal in the .zpl files. The LP's coefficients are a quadratic hash of the row and column numbers.
+
+highs_reply10.problem.json: highs.problem.json with replyTimeoutSeconds 10 beside the engine limit -- a
+declared reply limit beats the derived one.
+
+THE CONTROLS (the four documents without the key, measured): every
+campaign optimal with its oracle -- highs 1.0 (monolith 1, cbc, agree=yes), symphony 1.0 (monolith 1, agree=yes),
+cbc 2.0 (oracle 2: the cbc binary's own proof of the same model; the monolith protocol was not run, its highs
+leg ran past 600 s), clp -52734.785628590245 (monolith -52734.786, agree=yes). The leaf's unlimited phase-II
+solve: highs 22.8 s, symphony 35.1 s, cbc 218.2 s, clp 22.5 s (its phase-I solve 5.4 s).
+
+WITH THE LIMIT (the lanes pf_e2e_limits-engine-highs, -cbc, -symphony, -clp):
+- highs, cbc, symphony: the leaf's phase-II solves stop at the declared 2 s (highs 2000.37 / 2000.23 ms, cbc
+  2020.54 / 2022.68 ms, symphony 2000.16 / 2000.13 ms) holding an incumbent the leaf finds feasible on its
+  block's own rows. Round 2's answer improves (at_alpha=0): it is filed as a TRUNCATED column (the mid's word,
+  so the round is inexact and DIP moves no bound on it). Round 3's claims nothing improves (at_alpha=1): it is
+  best_effort, the census's exemption, and the campaign settles feasible, proofStatus unproven, no bound or gap,
+  exit 10, the diagnostics ending `unsettled=20048@3: best_effort` (highs 4.0, cbc 14.0, symphony 4.0). The
+  leaf's record: `solver.pricing_round ... termination=time_limit ... limit_seconds=2; limit_source=binding`.
+  (Measured with every time-limited answer best_effort: round 2's improving column entered an "exact" round, DIP
+  moved its bound on the heuristic's reduced cost and declared `optimal 4.0` against the true 1.)
+- clp: the solve stops at 2272.6 ms on a dual-simplex point that is not primal feasible, so the round fails as a
+  failed solve does (`solver=clp; termination=time_limit; limit_seconds=2; limit_source=binding`, "The clp engine
+  stopped at this leaf's declared time limit ... without a feasible point."), and the default policy substitutes
+  the block: DIP prices it locally, optimal -52734.786, pricing mixed, about 63 s.
+- no reply limit is declared, so the root's waits for the leaf are derived from its engine limit, 2 + 12
+  (one margin of the 120 s window): `bound_seconds=14 ... limit_seconds=14; limit_source=derived`. Under
+  highs_reply10.problem.json the declared 10 wins: `limit_seconds=10; limit_source=binding`.
+
+update_engine_3.json, update_engine_3_reply10.json: a limits-only update, the leaf's engine limit 2 -> 3,
+`pf_App --update ... --dry-run --deep` against a run's snapshot. The leaf reads the limit itself, so it is
+republished, reason limits_changed. Over highs.problem.json's snapshot the root is named too (its derived bound,
+the mirrored pf.limits.20048.childTimeLimitSeconds, moved): PF_REPUBLISH_DRY_COUNT 2. Over highs_reply10's, whose
+declared reply limit is unchanged, the leaf alone: PF_REPUBLISH_DRY_COUNT 1.
+
+highs_lp.problem.json (lane pf_e2e_limits-engine-highs-lp): clp.problem.json with the
+leaf's engine highs -- clp's dense 800 x 1600 LP priced by HiGHS's LP verb (role price_subproblem_lp) -- and the same
+key, engineTimeLimitSeconds 2. The control without the key: optimal -52734.8 (5144 ms and 19725 ms). With the
+limit set on the LP verb: `engine=highs; role=price_subproblem_lp; ms=2041.49; status=unknown`, the round fails
+`solver=highs; termination=time_limit; limit_seconds=2; limit_source=binding` (HiGHS's dual simplex holds no primal
+feasible point at its limit), and the default policy substitutes the block: `DEGRADED: block 0 was priced locally
+(degraded) ...`, optimal -52734.8, pricing mixed, about 68 s.
+
+Two command documents for the patch verb's lanes, both over highs.problem.json
+(the leaf's binding engineTimeLimitSeconds 2, the root's waits derived 2 + 12 = 14; its rounds land at about 0.1 s,
+2.1 s and 4.1 s after the submission, and a root reads a patch only at a pricing round's head, so a patch issued
+during the LAST round reaches it after the campaign and is refused, between_campaigns=1):
+  patch_reply_1.json          pf.problem_command.v1 verb patch, targets {nodeIds: [nb_leaf_a]}, limits
+                              {replyTimeoutSeconds: 1}: the leaf's reply limit, read by the ROOT (its parent), never
+                              relayed. Issued 1 s after the submission (run_document.sh --command-after 1), inside
+                              round 2's wait: that wait keeps its deadline (14, derived) and completes on the leaf's
+                              answer; round 3's wait takes 1 s, limit_source=patch, and times out on the leaf's 2 s
+                              solve, transport.timeout ... limit_source=patch (pf_e2e_patch-reply-nextwait).
+  patch_engine_1.json         verb patch, targets {modelRefs: [tmpl_l0]} (the template, resolved by the client to its
+                              one instance, 20048), limits {engineTimeLimitSeconds: 1}, issued 1 s after the
+                              submission: the root relays it to the leaf; the solve in flight keeps its 2 s, the next
+                              solve takes 1 s, limit_source=patch, and the root's derived bound follows (1 + 12 = 13
+                              where it was 14) (pf_e2e_patch-template-engine).
+
+Four documents for the client's own expiries, all over this directory's models:
+  highs_control.problem.json  highs.problem.json without the key (problemId limits_engine_highs_control): no limit
+                              declared, so the leaf's unlimited phase-II solve takes about 22.8 s and the campaign
+                              has two rounds, round 2 that solve. The control of
+                              pf_e2e_command-not-acknowledged.
+  patch_reply_5.json          verb patch, targets {nodeIds: [nb_leaf_a]}, limits {replyTimeoutSeconds: 5}, over
+                              highs_control.problem.json, issued 3 s after the submission with --command-wait 5: the
+                              root is inside round 2's wait and reads its commands only at a round's head, so the
+                              command's wait ends unanswered (command.not_acknowledged, exit 3) and the root refuses
+                              the patch after the campaign (reply.foreign_submission ... kind=patch;
+                              between_campaigns=1).
+  pause_root.json             verb pause, targets {nodeIds: [n0_root]}, over highs.problem.json, issued at 0 s with a
+                              window shorter than the hold: the root reads it at a round's head and holds, the
+                              application's window runs out (client.results_timeout, exit 3)
+                              (pf_e2e_client-results-timeout).
+  stop_root.json              verb stop (cmd_HALT on the wire), targets {nodeIds: [n0_root]}, over highs.problem.json:
+                              the root ends its campaign with a final `halted` envelope, exit 12. Issued
+                              at 0 s (--command-after 0), the root reads the stop at a round's head and publishes
+                              ONE final envelope, status halted, no objective, its diagnostics naming the stop and
+                              the round; the application exits 12 within seconds (pf_e2e_stop-root-halted).

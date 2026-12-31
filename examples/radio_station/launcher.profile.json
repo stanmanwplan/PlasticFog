@@ -1,0 +1,4 @@
+{ "schemaVersion": "pf.deploy_profile.v1", "name": "launcher", "conductorHost": "here",
+  "hosts": { "here": { "address": "127.0.0.1", "provider": "launch" } },
+  "placements": { },
+  "defaultHost": "here", "infoRepo": { "host": "here" }, "onChannelLoss": "keep" }

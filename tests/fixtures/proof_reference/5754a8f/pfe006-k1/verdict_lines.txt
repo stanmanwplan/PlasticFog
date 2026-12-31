@@ -1,0 +1,2 @@
+ASSERT PASS  (pfe006-k1) -- 11 check(s)
+RESULT: PASS (pfe006-k1, Ns)

@@ -1,0 +1,71 @@
+{
+  "format": "pf-nested-integer-v1",
+  "id": "ic13_leaf_hull_gap",
+  "meta": {
+    "argument": "The plain leaf LP allows x=3/2. Its enumerated integer set is {0,1}, so every hull-based construction and the IP optimize at x=1. Values are -3/2,-1,-1,-1.",
+    "depth": 2,
+    "hand_values": {
+      "z_DW_int": "-1",
+      "z_DW_rel": "-1",
+      "z_IP": "-1",
+      "z_LP": "-3/2"
+    },
+    "inner_iteration_caps": "none on every mid",
+    "intent": "A leaf has a strict LP-versus-integer-hull gap, while the root and all hull-based values are integral. This confirms that the oracle actually enumerates leaf integer points and that a MIP-capable leaf engine is selected. A leaf LP engine mislabeled as an integer pricing oracle could publish x=3/2, which point verification must reject.",
+    "tags": [
+      "leaf_hull_gap",
+      "leaf_integrality"
+    ]
+  },
+  "nodes": [
+    {
+      "children": [
+        "L"
+      ],
+      "id": "R",
+      "interface": [],
+      "rows": [
+        {
+          "coeffs": {
+            "L.x": 1
+          },
+          "name": "root_cap",
+          "rhs": 2,
+          "sense": "<="
+        }
+      ],
+      "variables": {}
+    },
+    {
+      "children": [],
+      "id": "L",
+      "interface": [
+        "x"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "L.x": 2
+          },
+          "name": "rounding",
+          "rhs": 3,
+          "sense": "<="
+        }
+      ],
+      "variables": {
+        "x": {
+          "lb": 0,
+          "ub": 2
+        }
+      }
+    }
+  ],
+  "objective": {
+    "coeffs": {
+      "L.x": -1
+    },
+    "constant": 0
+  },
+  "root": "R",
+  "seed": 1601
+}

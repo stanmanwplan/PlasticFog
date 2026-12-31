@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "pf.problem_command.v1",
+  "command": {
+    "id": "client_alone_pause_root",
+    "problemId": "d2_dw_leaf_highs",
+    "verb": "pause",
+    "targets": {
+      "nodeIds": ["n0_root"]
+    },
+    "applyToChildren": false
+  }
+}

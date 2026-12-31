@@ -1,0 +1,9 @@
+# child_id  device_id
+#
+# Each batt device with the child whose subtree holds it (the child itself when it is the device).
+10018      200017
+10018      200019
+10008      200023
+9998       200027
+9988       200030
+9988       200031

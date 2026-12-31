@@ -1,0 +1,21 @@
+xxr2-clp-eq (the Clp arm of xxr2_highs_eq_ray): xxr2_highs_eq_ray with a_r1 made an
+EQUALITY and the child bound to clp (engine clp at resourceSubproblem, cbc at the
+master; maxIterations 5 to bound the spin, as xxr2's).
+
+HAND DERIVATION:
+ leaf  min x1  s.t.  a_r1: x1 - g == -8 ;  a_e2: 0.1 x1 + 0.1 x2 == 0.1 ;  x1, x2 >= 0.
+       x1 = g - 8 and x1 <= 1 (a_e2 with x2 >= 0), so the leaf is feasible iff 8 <= g <= 9,
+       with recourse z(g) = g - 8.
+ round 1  master min -y + theta, y in [0,10], theta >= 0 -> y = 10, theta = 0, LB -10.
+          child at g = 10: x1 = 2 > 1: INFEASIBLE. Certificate (both rows '=', both
+          multipliers free in sign): r = (r1, r2) with r1 + 0.1 r2 <= 0 (col x1),
+          0.1 r2 <= 0 (col x2), r'(b - B g) = 2 r1 + 0.1 r2 > 0 at g = 10
+          => r2 < 0 and -0.05 r2 < r1 <= -0.1 r2. r = (1, -10) is one.
+          Cut (r'B) g >= r'b: -g >= -8 - 1 = -9, i.e. y <= 9 (violated at 10 by 1).
+ RIGHT ANSWER  every y in [8, 9] costs -y + (y - 8) = -8: optimal -8.
+ Monolith: -8.
+WHY IT EXISTS: pf_FarkasRayFromSolver's sign vote counted only 'G'/'L' rows, so a
+certificate supported ONLY on '=' rows kept Clp's sign as it came -- and Clp's raw ray
+here is (-1, 10), the negated certificate (measured). The cut came out
+y >= 9, not violated at 10, never installed: iteration_limit, objective 0.0, exit 10.
+The ray is now oriented by what it certifies: optimal -8, agree=yes.

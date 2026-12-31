@@ -1,0 +1,26 @@
+XX-R1  the leaf's "cut already satisfied" test compares ITS OWN recourse with the
+master's TOTAL epigraph (pf_SubprobService_Solver_Manager.cpp:4308-4313), so with
+two or more children each can skip while the sum exceeds theta; the master then
+sees no cut, declares a STALL (pf_BendersMaster.cpp:1314-1321), publishes status
+feasible with a suboptimal incumbent, and pf_App exits 0 (pf_Submit_Flow.cpp:861-863).
+
+Document: pf004b's shape (definition.problem.json here), clp at the master (LP),
+clp at both leaves, coupling ya<->ga, yb<->gb, epigraph pf_theta declared in Pf.zpl.
+
+HAND DERIVATION (the loop's own rules, tolerance 1e-6, c_theta = 1):
+ round 1  master (0,0), theta 0, LB 0. A: z=10 (row a_r1 dual 1) cut theta+ga>=10;
+          B: z=6 cut theta+gb>=6; aggregate theta+ya+yb>=16 installed (viol 16). UB 16.
+ round 2  master: cost 0.6ya+2yb+max(0,16-ya-yb) -> ya=16, yb=0, theta 0, LB 9.6.
+          A: z(16)=0 <= theta 0 -> no_cut.  B: z=6 > 0 -> cut theta+gb>=6;
+          aggregate (B alone) theta+yb>=6 installed (viol 6). UB 15.6.
+ round 3  master: cost 0.6ya+2yb+max(16-ya-yb, 6-yb, 0) -> ya=10, yb=0, theta 6, LB 12.
+          A: z(10)=1.5 <= 6 -> no_cut.  B: z=6 <= 6 -> no_cut.
+          recourseTotal 7.5, candidate 12-6+7.5 = 13.5 -> UB 13.5, gap 1.5, installed 0
+          -> STALL: status feasible, objective 13.5, bestBound 12.0, gap 0.1111,
+             primal ya=10 yb=0, diagnostic "The resource loop stalled ...", exit 0.
+ RIGHT ANSWER  min_ya [0.6ya + max(10-ya, 4-0.25ya, 0)] + min_yb [2yb + 6 - yb]
+             = 6.8 (ya=8) + 6 (yb=0) = 12.8, optimal.  Monolith: 12.8 -> agree=no.
+ Had A sent its round-3 cut (theta + 0.25 ga >= 4) the aggregate theta+0.25ya>=10
+ would drive round 4 to ya=8, theta=8, LB 12.8 = UB -> optimal 12.8.
+Emulated with the loop's rules in ../../sim/sim.py (same trace).
+Expected wrong: status=feasible objective=13.5 bound=12 exit 0.  Expected right: optimal 12.8.

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:plasticfog:schema:service-query:v1",
+  "title": "PlasticFog Structured Service Query",
+  "description": "Contract for the JSON document carried by the 'Q' option of the cmd_REQUEST command to the Registration Service. It replaces the deprecated 'S' option, whose value was a raw SQL statement composed by the client. The registry parses this document, validates every field, and composes a parameterized SQLite statement; no value from this document is ever concatenated into SQL text. Five of the fields correspond one-for-one with pf_PlacementQuery in pf_problem_input.schema.json, so a placement selector in a problem definition maps directly onto a registry query. Enforcement lives in pf_RegistryQueryHandler::parseQuery(); this file and that function must agree, and a test asserts that the handler accepts the example embedded below verbatim.",
+  "$comment": "Reply semantics are part of this contract. The registry returns UP TO 'count' services, possibly fewer, and a short or empty result is success rather than an error - the requester decides whether a shortfall matters. This deliberately matches the legacy 'S' path, so a client migrating from 'S' to 'Q' sees no change in how partial matches behave. The reply itself travels on the existing cmd_UTILIZE path as a name-to-service-ID multimap, keyed by the 'name' field (or by the paired 'N' option when one is sent). The reply also names what a query LEFT OUT for a heartbeat older than the liveness window: LX=<type>=<n> per service type (the count) and, per excluded row, the additive option LXR=<id>@<host>:<age_ms> - the same ids and hosts the Register's registry.liveness_excluded record lists (its hosts= field); schemaVersion is unchanged by these additive reply options.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "type",
+    "count"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "description": "Contract version. 'pf.service_query.v1' is canonical. 'rf.service_query.v1' is the pre-naming-reversion spelling, accepted as a deprecated alias and logged as such; new clients must not emit it.",
+      "enum": [
+        "pf.service_query.v1",
+        "rf.service_query.v1"
+      ]
+    },
+    "type": {
+      "description": "Service type code to match, as registered by the service's own 'T' option. The framework currently registers 'O' (OverallProblem), 'R' (RMP), and 'S' (Subproblem). A syntactically valid code that no service registers is accepted and simply matches nothing - the registry does not hold a closed whitelist, so new service types need no change to this contract.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16,
+      "pattern": "^[A-Za-z0-9_]+$"
+    },
+    "count": {
+      "description": "Maximum number of services to return. Fewer may be returned; see the reply semantics note above.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024
+    },
+    "availableOnly": {
+      "description": "When true, restrict the result to services whose AVAILABLE flag is set and whose lifecycle STATUS is not 'deactivated'.",
+      "type": "boolean",
+      "default": true
+    },
+    "requireCapabilities": {
+      "description": "Every listed capability token must be present on a service for it to match. Tokens are compared exactly against the service's registered capability list, which it supplies through the 'u_capabilities' registration option.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z0-9_.-]+$"
+      },
+      "default": []
+    },
+    "serviceIds": {
+      "description": "The services the query may return, by id: only a named service can match, and 'count' must equal the number of ids. A submission asks this way for the services its problem definition places by id (explicit placements, including the ones a deployment writes for its own members), so the liveness window applies to exactly those services: a named service whose heartbeat is older than the window is left out, counted by LX and named by LXR and by the registry.liveness_excluded record, and no other service of the type can take its place. Absent: any service of the type may match.",
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9223372036854775807
+      },
+      "minItems": 1,
+      "maxItems": 1024,
+      "uniqueItems": true
+    },
+    "selection": {
+      "description": "Ordering policy for the returned services. 'any' promises no particular order. 'newest' orders by registration time, most recent first, with service ID descending as a tiebreaker; registration times are recorded to millisecond resolution, so services that register within the same millisecond - which is normal when a constellation starts up together - tie on time and are ordered by ID, meaning 'newest' degrades toward 'highest ID' under burst registration. These are exactly the two policies the registry implements. pf_PlacementQuery also defines 'least_loaded', which this contract deliberately does NOT accept: the framework collects no load telemetry, so there is nothing to rank on, and silently serving a different policy would misrepresent the placement the caller asked for.",
+      "enum": [
+        "any",
+        "newest"
+      ],
+      "default": "any"
+    },
+    "name": {
+      "description": "Grouping label under which the matching service IDs are returned in the cmd_UTILIZE reply. This is NOT a service name - it is chosen by the requester to key its own reply lookup, the same role the legacy 'N' option plays.",
+      "type": "string",
+      "maxLength": 4096
+    }
+  },
+  "examples": [
+    {
+      "schemaVersion": "pf.service_query.v1",
+      "name": "My Subprob Services",
+      "type": "S",
+      "count": 3,
+      "availableOnly": true,
+      "requireCapabilities": [
+        "zimpl",
+        "symphony"
+      ],
+      "selection": "any"
+    }
+  ]
+}

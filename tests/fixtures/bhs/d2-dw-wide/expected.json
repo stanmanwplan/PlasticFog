@@ -1,0 +1,22 @@
+{
+  "assignment": [
+    "x1",
+    "y2",
+    "z2"
+  ],
+  "bottom": "dw",
+  "configId": "d2-dw-wide",
+  "depth": 2,
+  "engines": [
+    "dip@priceMaster@0",
+    "symphony@priceSubproblem@1"
+  ],
+  "kind": "solve",
+  "objective": 10.0,
+  "placement": "explicit",
+  "proofStatus": "proven",
+  "seed": 20260906,
+  "status": "optimal",
+  "tolerance": 0.005,
+  "why": "flat price: one option per leaf under the shared row; optimum at ['x1', 'y2', 'z2']"
+}

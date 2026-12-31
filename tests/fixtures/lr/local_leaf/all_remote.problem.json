@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "lr_local_leaf_remote",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "THE ALL-REMOTE CONTROL of the same-answer quartet. Both children are placed explicitly, which is byte for byte the pfi001 arrangement; it lives here rather than being borrowed from tests/fixtures/pfi001 so that all four arms of the quartet -- all-remote, all-local, mixed and the monolith oracle -- run over ONE directory, ONE set of data files and ONE instance, and an equality between them cannot be an accident of two fixtures that merely look alike.",
+    "metadata": {
+      "expectedObjective": "8.0",
+      "oracle": "pfi001's hand enumeration, unchanged and recorded in tests/fixtures/pfi001/README.md: four combinations against a capacity of 3, minimum 8.0 at (a2,b1), unique. It is quoted here rather than re-derived because the instance IS pfi001's -- same models, same data, same numbers.",
+      "whatIsBeingProved": "The control value: what this instance's objective is when every block is priced by a remote subproblem service, which is what the local and mixed arms must equal.",
+      "sourceRoot": "Run with --source-root pointing at this directory, which holds subprobs.data, rmp.data and choices.data. No .zpl file is needed and none ships: the models travel in the document, exactly as in pfi001.",
+      "whyThisProblemId": "MEASURED, and recorded because it looks arbitrary and is not. DIP's BLOCK NUMBERING for this topology follows the order the graph's child module ids come out in, and a module id is derived from the problem id -- so the document's NAME, and nothing about its placements, decides whether 10048 or 10058 is block 0. Probed on five candidate ids: 'lr_local_leaf_all_remote' and 'lr_local_leaf_control' give 10058->0, while 'lr_local_leaf_remote', 'lr_all_remote' and 'lr_local_leaf_allremote' give 10048->0, which is what pfi001, definition.problem.json and all_local.problem.json all give. This id is one of the latter, so all four arms of the same-answer quartet run over ONE block numbering and their objectives can be compared EXACTLY instead of within a tolerance. Under the other numbering this same document answers 7.999999999999999 -- one ulp from 8.0, the same answer, reached with the master's columns summed in a different order. Nothing here is locality: the all-remote arm is the arm with no local block in it."
+    }
+  },
+  "resources": {
+    "models": {
+      "pfi001_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "#============================================\n#\n#                DESCRIPTION\n#\n#============================================\n\n# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# The ROOT master of the INLINE lane pfi001. Oracle 8.0.\n#\n# THIS MODEL IS NOT A FILE. It is carried INLINE in Pfi_001.problem.json, which\n# is what this fixture exists to prove: a document that names no model file at\n# all still stages, compiles and solves. The graph builder defaults an inline\n# master's source-code file name to Pf.zpl, which is the name the\n# RMP service already hardcodes for its Pf.tbl/Pf.mps outputs and the name every\n# file-sourced fixture installs its root model under.\n#\n#     app --> ovr --> root (RMP service 1038, priceMaster, dip)\n#                       |                    |\n#                       v                    v\n#               A (Sub 10058)         B (Sub 10048)\n#\n# WHY THE COUPLING BINDS, AND WHY THAT IS THE WHOLE POINT.\n#\n# Each child's own cheapest option consumes more shared capacity than the pair\n# can afford: A would take a1 (cost 2, use 3) and B would take b1 (cost 3,\n# use 2), for a total use of 5 against a capacity of 3. Independent parallel\n# solves therefore produce an INFEASIBLE pair, and the uncoordinated sum of the\n# per-child minima is 2 + 3 = 5, which is STRICTLY BETTER than the true optimum\n# of 8.0 and is unreachable. A run that failed to coordinate could not land on\n# 8.0 by accident.\n#\n# THE ENUMERATION IS IN THE README, by hand, over all four combinations.\n\n#============================================\n#\n#                SERVICE ID's\n#\n#============================================\n\n# The root's two direct children, both leaves.\nset subprob_ids := {read \"subprobs.data\" as \"<1s>\"};\n\n#============================================\n#\n#                 STATE DATA\n#\n#============================================\n\n# The shared resource the two children contend for.\nparam cap := read \"rmp.data\" as \"1n\" use 1 comment \"#\";\n\n# Each child's options, with the cost the ROOT pays and the shared resource the\n# option consumes. The original-cost arithmetic lives here, on the parent side,\n# and is never sent down: a child receives folded reduced costs and nothing\n# else.\nset choices := {read \"choices.data\" as \"<1s,2s>\" comment \"#\"};\n\nparam choice_cost[choices] := read \"choices.data\" as \"<1s,2s> 3n\" comment \"#\";\nparam choice_use [choices] := read \"choices.data\" as \"<1s,2s> 4n\" comment \"#\";\n\n#============================================\n#\n#             DECISION VARIABLES\n#\n#============================================\n\n# The interface columns. These full names -- PICK$<child>$<option> -- are the\n# contract between the root and each child.\nvar PICK[choices] binary;\n\n#============================================\n#\n#                 OBJECTIVE\n#\n#============================================\n\n# The `with <s> in subprob_ids` guard is a DISTRIBUTION REQUIREMENT, not a\n# filter: the objective travels into every child's model as part of the stub,\n# and without the guard a child's compiled model would carry the OTHER child's\n# interface columns as free binaries at zero cost. It is a no-op at the master\n# itself.\nminimize total_cost:\n  sum <s,c> in choices with <s> in subprob_ids do (choice_cost[s,c] * PICK[s,c]);\n\n#============================================\n#\n#                 CONSTRAINTS\n#\n#============================================\n#@begin_constraints\n# The one coupling row. Rows named rmp_* are assigned to block 0 by\n# genBlockFile(); everything else is assigned to its child's block by the\n# service id embedded in the row name. Z13: everything between these markers is\n# the master's alone and is stripped out of what each child is prefaced with.\nsubto rmp_001: sum <s,c> in choices: (choice_use[s,c] * PICK[s,c]) <= cap;\n#@end_constraints\n\n#============================================\n#\n#                 SUBPROBLEMS\n#\n#============================================\n# THE INCLUDE NAMES THE CHILD MODEL'S ID, not a file: an inline child model is\n# staged into this master's compile under \"<modelId>.zpl\", so the\n# document's own resources.models key IS the name to include. Z11: the file name\n# is the quoted text and nothing else is on the line. Z10: it is not line 1.\ninclude \"pfi001_child.zpl\";\n"
+        },
+        "metadata": {
+          "note": "INLINE. The graph builder gives an inline master the source-code file name Pf.zpl, which is the name the RMP service hardcodes for its Pf.tbl/Pf.mps outputs. Coupling constraints live between #@begin_constraints and #@end_constraints and are named rmp_*."
+        }
+      },
+      "pfi001_child": {
+        "language": "zimpl",
+        "source": {
+          "inline": "#============================================\n#\n#                DESCRIPTION\n#\n#============================================\n\n# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# The root's per-child block rows for the INLINE lane pfi001, carried INLINE in\n# Pfi_001.problem.json.\n#\n# Included by the master as \"pfi001_child.zpl\" -- the model's own id in\n# resources.models, which is the name the graph builder's default gives an inline child\n# when it is staged into the master's compile. Nothing here is named rmp_*, so\n# nothing here lands in block 0; every row is indexed by the child service id,\n# so genBlockFile() reads that id out of the row name and assigns the row to\n# that child's block.\n#\n# The `with card(...) > 0` guard is carried for the same reason every other\n# price fixture carries it: subprobs.data is a per-service-id collection filled\n# with every subproblem service id in the DOCUMENT, and an id with no choices\n# would compile to `sum over an empty set == 1`, which Zimpl refuses with\n#\n#   *** Error 106: Empty LHS, constraint trivially violated\n#\n# It is a no-op on this flat topology, where both ids do have choices.\n\n#============================================\n#\n#                 CONSTRAINTS\n#\n#============================================\n\nsubto sub000_001: forall <s> in subprob_ids with card({<s,c> in choices}) > 0 do\n  sum <s,c> in choices: PICK[s,c] == 1;\n"
+        },
+        "metadata": {
+          "note": "INLINE. The graph builder gives an inline child the source-code file name <modelId>.zpl, so this model is staged into the master's compile as pfi001_child.zpl and that is the name the master's include line carries."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "file": "subprobs.data"
+        },
+        "metadata": {
+          "note": "The service-IDs collection. Generated from the resolved placements rather than from the file, and narrowed to the recipient's own id when published to each subproblem service."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "rmp.data"
+        },
+        "metadata": {
+          "note": "The shared capacity, 3."
+        }
+      },
+      "choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "choices.data"
+        },
+        "metadata": {
+          "note": "The root's original-cost data. DATA may be files even in an all-inline document: this fixture is about MODEL sources, and keeping the instance data in files is what lets a reader diff the numbers against the README's enumeration."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "root",
+    "nodes": {
+      "root": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "pfi001_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip, and dip is the ONLY engine legal at a price master. Stated explicitly rather than defaulted, so the document says what the runtime will do."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "child_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "pfi001_child",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {
+              "note": "REMOTE, on subproblem service 10058. This is the CONTROL arm of the same-answer quartet: byte for byte the pfi001 arrangement, in this directory so the four runs are over one instance and one set of data files."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "child_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "pfi001_child",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {
+              "note": "REMOTE, on subproblem service 10048, and unchanged from pfi001."
+            }
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "root_to_child_a": {
+        "parentNodeId": "root",
+        "childNodeId": "child_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {
+          "note": "authoring_convention: the interface is the PICK$<child>$<option> full-name contract the model already encodes."
+        }
+      },
+      "root_to_child_b": {
+        "parentNodeId": "root",
+        "childNodeId": "child_b",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

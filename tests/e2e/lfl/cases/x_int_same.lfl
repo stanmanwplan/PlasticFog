@@ -1,0 +1,31 @@
+# x_int_same.lfl -- THE SAME DOCUMENT AGAIN, THE INTEGER CELL. The clean integer cell (x_int_clean.lfl: certified by
+# the root's MIP at round 0), then its first document submitted again, whole, by the application that submitted it, 1 s
+# after its answer (updates/x_int_same.update.json: no operation). The root's fused LP and its costs are, bit for bit,
+# the ones its kept answer answers: no engine runs, neither the LP's (PF_ORACLE_START start=kept why=unchanged
+# engine=none) nor the fused MIP's, whose kept result stands (PF_ORACLE_INTEGER event=mip ... kept=1); the plans go
+# through the confirmation as a new answer's do, and the second answer is the first: certified by the root's MIP at
+# round 0, proven_under_contract, contract shipped_models, 117645.99999999987.
+row       f4_d3_c44_plan_p16_n100_int_s3_ub_xp
+instance  generate
+engine    cbc
+columns   1
+timeout   1800
+discovery repository
+env       x_int_clean.env
+expect status optimal
+expect proofStatus proven_under_contract
+expect contract shipped_models
+expect objective 117645.99999999987
+expect proof certified_mip
+expect rounds 0
+expect verdict at-oracle
+revision  x_int_same.update.json 1 same
+expect root_record PF_ORACLE_START service=[0-9]+ campaign=root revision=2 start=kept why=unchanged col_bounds=0 row_sides=0 costs=0 .*engine=none engine_start=none engine_start_why=unchanged kept_engine=clp
+expect root_record PF_ORACLE_INTEGER event=mip service=[0-9]+ campaign=[^ ]+ .* kept=1
+expect revision_status optimal
+expect revision_proofStatus proven_under_contract
+expect revision_contract shipped_models
+expect revision_objective 117645.99999999987
+expect revision_bound @first
+expect revision_diagnostic proof=certified_mip
+# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0

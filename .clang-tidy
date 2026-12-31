@@ -1,0 +1,51 @@
+# .clang-tidy -- the CURATED, defect-oriented check set for Column 0 of the BH
+# campaign.
+#
+# WHAT THIS FILE IS FOR. clang-tidy's default posture is a style opinion with a
+# few real defect checks mixed in. Column 0 wants only the defect checks: a warning
+# here has to name a concrete defect class -- a use after move, a narrowing
+# conversion that loses data, a comparison that cannot do what it looks like it
+# does, an unchecked return the code then depends on, a concurrency misuse --
+# and nothing that is a matter of taste. The whole-family disables below are as
+# much a part of the configuration as the enables: without them the signal is
+# buried under thousands of naming, braces and "use auto" opinions.
+#
+# WHY bugprone-easily-swappable-parameters IS OFF even though it is bugprone-*.
+# It fires on every function with two adjacent same-typed parameters, which in
+# this codebase means most of them, and it names no defect -- only a shape that
+# COULD hide one. It is the single loudest check in the family.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  concurrency-*,
+  cert-err*,
+  cert-msc*,
+  misc-unused-using-decls,
+  misc-misplaced-const,
+  misc-redundant-expression,
+  misc-static-assert,
+  performance-move-const-arg,
+  performance-unnecessary-copy-initialization,
+  -modernize-*,
+  -readability-*,
+  -cppcoreguidelines-*,
+  -google-*,
+  -hicpp-*
+
+# Warnings from vendor headers are not this pass's business; the header filter
+# keeps a report anchored in a header the repository owns. It is written as a
+# plain alternation rather than the obvious "repo root but not build*" negative
+# lookahead, because clang-tidy compiles this with LLVM's POSIX-ERE engine,
+# which has no lookahead: a '(?!...)' pattern is not rejected, it silently
+# matches nothing, and every header warning disappears without a word. Measured:
+# with the lookahead form, pf_ResponseTable.cpp reported 0 bugprone warnings;
+# with the alternation below it reports 5.
+#
+# The pattern is relative: it names the repository's own headers wherever the
+# repository is checked out -- the pf_ headers and every header of the pf_zimpl
+# subdirectory. The third-party headers at the repo root (ngraph.hpp,
+# set_ops.hpp) do not match it.
+HeaderFilterRegex: '(^|/)(pf_[^/]+\.(h|hpp)|pf_zimpl/[^/]+\.(h|hpp))$'
+WarningsAsErrors: ''
+FormatStyle: none

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plasticfog.com/schemas/pf_coupling_manifest.schema.json",
+  "title": "pf.coupling_manifest.v1",
+  "description": "What ONE compile unit's model is made of, and how its symbols correspond to the decomposition around it. Written by `pf_App --dry-run --deep --dump-staging <dir>` as <dir>/<serviceId>_<role>/manifest.json, beside that unit's request.txt and never into it. IT IS EMIT-ONLY: nothing in this build reads a manifest, no refusal consults one, and no exit status depends on one. It exists because every hard defect this campaign has found was a NAME question -- a row assigned to the wrong child, a sibling's column folded into the wrong block's proposal, a coupling symbol that resolves on one side of a boundary and not the other -- and the answers live in four different places (the .tbl, the .mps column order, pf_BlockPlan::generate's map, and the boundary's declarations) in four different formats, none of them written down after a run.",
+  "type": "object",
+  "required": ["schemaVersion", "problemId", "unit", "symbols", "blocks", "couplingCorrespondence"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "pf.coupling_manifest.v1"
+    },
+    "problemId": {
+      "type": "string",
+      "description": "The document's problem.id, as the compile request carried it."
+    },
+    "unit": {
+      "type": "object",
+      "description": "Which compile unit this manifest is about. One unit is one (module, service) pair, because that pair is what becomes a compile unit and what takes a block.",
+      "required": ["serviceId", "moduleId", "role", "entryFileName", "level"],
+      "additionalProperties": false,
+      "properties": {
+        "serviceId": { "type": "integer", "minimum": 0 },
+        "moduleId": { "type": "integer", "minimum": 0 },
+        "role": {
+          "enum": ["rmp", "subprob"],
+          "description": "What request.txt holds, and what decides whether a blocks.txt is written."
+        },
+        "nodeId": {
+          "type": "string",
+          "description": "The document node this service hosts. Empty when the plan's service id matches no explicit placement in the document."
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Depth from the root."
+        },
+        "entryFileName": { "type": "string" },
+        "local": {
+          "type": "boolean",
+          "description": "Present and true only on a unit whose block is designated placement.local: it is priced in its master's own process, its compiled unit travels to that master on the RMP_MODULE's pf.local.<id>.* attributes, and no subproblem module is published for it. Absent otherwise, so a manifest for a document that designates no local block is unchanged."
+        }
+      }
+    },
+    "symbols": {
+      "type": "array",
+      "description": "Every symbol the COMPILED model declares, in the .tbl's own order -- which is the model's column order and then its row order (Z27: every `v` row precedes every `c` row). Columns and rows are indexed SEPARATELY, each from 0, because that is how the .mps and the .block file index them.",
+      "items": {
+        "type": "object",
+        "required": ["fullName", "emittedName", "index", "kind", "isCoupling", "ownerServiceId"],
+        "additionalProperties": false,
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "description": "The name the AUTHOR wrote, expanded over its indices -- PICK$1048$m1. This is the name the runtime maps pricing replies by, and it is the contract between two levels."
+          },
+          "emittedName": {
+            "type": "string",
+            "description": "The ABBREVIATED name Zimpl put in the .mps -- PICK$1@0. Nine characters at most, which is why the abbreviation exists and why a manifest that carried only one of the two names would be useless to a reader holding the other file."
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Position among symbols of this kind."
+          },
+          "kind": { "enum": ["column", "row", "objective"] },
+          "isCoupling": {
+            "type": "boolean",
+            "description": "Whether this symbol's BASE name (everything before the first '$') is named by a coupling declaration on a boundary this unit is on, from this unit's side."
+          },
+          "couplingKey": {
+            "type": "string",
+            "description": "The first key in couplingKeys, in boundary order. Present only when isCoupling is true; retained for readers of earlier v1 manifests."
+          },
+          "couplingKeys": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string" },
+            "description": "Every distinct coupling key carried by this symbol on this node's side, in boundary order. Emitted when isCoupling is true; optional so earlier v1 manifests remain valid."
+          },
+          "ownerServiceId": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The service the symbol belongs to, by Z22's own rule -- the first id in subprobs.data's FILE ORDER that appears as a substring of the full name -- falling back to this unit's own service. The rule is REPRODUCED rather than tightened: its first-in-file hazard is exactly what zimpl.row_spans_two_children refuses, so this field says what the runtime would do and not what it ought to do."
+          },
+          "ownerNodeId": {
+            "type": "string",
+            "description": "That service's document node, when the document names one."
+          },
+          "block": {
+            "type": ["integer", "null"],
+            "description": "The block this symbol was assigned by pf_BlockPlan::generate -- the runtime's OWN generator, called rather than restated. null means no block: at a root that is a global (Z28's master-owned set), and at a mid it is the interface columns."
+          },
+          "unblocked": {
+            "type": "boolean",
+            "description": "Columns only, and only when block is null: whether the generator listed this column in its unblocked set."
+          }
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "description": "Masters only, and empty for a leaf. Block k is the k-th associated subproblem service, which is what the wire listener's own numbering is (pf_RmpService_Rmp_Listener.cpp:179-193).",
+      "items": {
+        "type": "object",
+        "required": ["block", "serviceId", "columnIndices", "rowIndices", "reducedCostOrder"],
+        "additionalProperties": false,
+        "properties": {
+          "block": { "type": "integer", "minimum": 0 },
+          "serviceId": { "type": "integer", "minimum": 0 },
+          "nodeId": { "type": "string" },
+          "columnIndices": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0 }
+          },
+          "rowIndices": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0 },
+            "description": "The rows the .block file lists for this block, in the file's own order."
+          },
+          "reducedCostOrder": {
+            "type": "array",
+            "description": "THE ONE WIRE FACT IN THIS FILE. The order the parent packs a block's reduced costs in and the order the child unpacks them in. Everything else here describes a model; this describes a message.",
+            "items": {
+              "type": "object",
+              "required": ["position", "column", "fullName"],
+              "additionalProperties": false,
+              "properties": {
+                "position": { "type": "integer", "minimum": 0 },
+                "column": { "type": "integer", "minimum": 0 },
+                "fullName": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "couplingCorrespondence": {
+      "type": "array",
+      "description": "Every coupling declaration on a boundary this unit's node is on, with the SIDE this unit is. A price boundary written with coupling.mode authoring_convention carries no declarations and this array is then empty for it, which is not an omission: the interface on that path is the full-name contract the models already encode.",
+      "items": {
+        "type": "object",
+        "required": ["boundaryId", "couplingKey", "kind", "parentSymbol", "childSymbol", "side"],
+        "additionalProperties": false,
+        "properties": {
+          "boundaryId": { "type": "string" },
+          "couplingKey": { "type": "string" },
+          "kind": { "enum": ["variable", "constraint", "resource"] },
+          "parentSymbol": { "type": "string" },
+          "childSymbol": { "type": "string" },
+          "ownerNodeId": { "type": "string" },
+          "valueType": { "type": "string" },
+          "side": {
+            "enum": ["parent", "child"],
+            "description": "Which end of the boundary this unit is."
+          }
+        }
+      }
+    }
+  }
+}

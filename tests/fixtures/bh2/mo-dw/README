@@ -1,0 +1,1 @@
+mo-dw: a master-only binary `extra` with cost -1 and a master row extra<=1. Optimum = 5 - 1 = 4 (x1,y2,extra=1).

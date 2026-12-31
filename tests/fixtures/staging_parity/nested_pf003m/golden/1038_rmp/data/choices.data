@@ -1,0 +1,6 @@
+# child_id  option  root_cost  resource_use
+1048        m1      3.0        1
+1048        m2      2.0        1
+1048        m3      5.0        0
+10058       l1      1.0        1
+10058       l2      3.0        0

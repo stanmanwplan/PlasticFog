@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "lr_local_fail_remote",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "The INFEASIBLE REMOTE block, and the CONTROL for local_infeasible.problem.json. Identical to it in every field but one: child_a is placed explicitly on subproblem service 10058 instead of being designated local. Block 10058's own compiled unit has no feasible point either way; what this document measures is what the framework does about it when the block IS a remote service.",
+    "metadata": {
+      "oracle": "The oracle here is the OTHER DOCUMENT in this directory. local_infeasible and remote_infeasible differ in exactly one field -- child_a's placement -- so whatever the policy does to one it must do to the other. That equality IS the assertion; neither run's outcome is derived independently.",
+      "whatIsBeingProved": "The control half of the pair. Whatever outcome the policy produces here under a given PF_SUBPROB_POLICY_10058 is the outcome the LOCAL document must produce under the same policy -- that equality is the claim.",
+      "sourceRoot": "Run with --source-root pointing at this directory, which holds subprobs.data, rmp.data and choices.data -- lr/local_leaf's own three files, unchanged.",
+      "whyThisProblemId": "MEASURED, and recorded because it looks arbitrary and is not. DIP's BLOCK NUMBERING for this topology follows the order the graph's child module ids come out in, and a module id is derived from the problem id -- so the document's NAME, and nothing about its placements, decides whether 10048 or 10058 is block 0. Probed on five candidate ids: 'lr_local_leaf_all_remote' and 'lr_local_leaf_control' give 10058->0, while 'lr_local_leaf_remote', 'lr_all_remote' and 'lr_local_leaf_allremote' give 10048->0, which is what pfi001, definition.problem.json and all_local.problem.json all give. This id is one of the latter, so all four arms of the same-answer quartet run over ONE block numbering and their objectives can be compared EXACTLY instead of within a tolerance. Under the other numbering this same document answers 7.999999999999999 -- one ulp from 8.0, the same answer, reached with the master's columns summed in a different order. Nothing here is locality: the all-remote arm is the arm with no local block in it.",
+      "expectedOutcome": "NOT an objective. Block 10058's own model is infeasible, so this document exists to exercise the MISSING-SUBPROBLEM POLICY, not to reach a number. Under PF_SUBPROB_POLICY_10058=abort the campaign ends with status=error and a serviceErrors entry scoped subproblem:10058; under the default substitute it converges on DIP's own copy of the block and reports provenance.pricing=mixed with substitutedBlocks[0].cause=reported_failure.",
+      "scopeLanded": "A local block that is infeasible reaches the SAME converged pf_NoSolutionOutcome (cause reported_failure) through the SAME recordNoSolution() entry point a remote block of the same id reaches, and is governed by the same PF_SUBPROB_POLICY_10058. There is no local failure path of its own, and a local block has no timeout, watermark or stale-reply path to reach."
+    }
+  },
+  "resources": {
+    "models": {
+      "pfi001_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "#============================================\n#\n#                DESCRIPTION\n#\n#============================================\n\n# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# The ROOT master of the INLINE lane pfi001. Oracle 8.0.\n#\n# THIS MODEL IS NOT A FILE. It is carried INLINE in Pfi_001.problem.json, which\n# is what this fixture exists to prove: a document that names no model file at\n# all still stages, compiles and solves. The graph builder defaults an inline\n# master's source-code file name to Pf.zpl, which is the name the\n# RMP service already hardcodes for its Pf.tbl/Pf.mps outputs and the name every\n# file-sourced fixture installs its root model under.\n#\n#     app --> ovr --> root (RMP service 1038, priceMaster, dip)\n#                       |                    |\n#                       v                    v\n#               A (Sub 10058)         B (Sub 10048)\n#\n# WHY THE COUPLING BINDS, AND WHY THAT IS THE WHOLE POINT.\n#\n# Each child's own cheapest option consumes more shared capacity than the pair\n# can afford: A would take a1 (cost 2, use 3) and B would take b1 (cost 3,\n# use 2), for a total use of 5 against a capacity of 3. Independent parallel\n# solves therefore produce an INFEASIBLE pair, and the uncoordinated sum of the\n# per-child minima is 2 + 3 = 5, which is STRICTLY BETTER than the true optimum\n# of 8.0 and is unreachable. A run that failed to coordinate could not land on\n# 8.0 by accident.\n#\n# THE ENUMERATION IS IN THE README, by hand, over all four combinations.\n\n#============================================\n#\n#                SERVICE ID's\n#\n#============================================\n\n# The root's two direct children, both leaves.\nset subprob_ids := {read \"subprobs.data\" as \"<1s>\"};\n\n#============================================\n#\n#                 STATE DATA\n#\n#============================================\n\n# The shared resource the two children contend for.\nparam cap := read \"rmp.data\" as \"1n\" use 1 comment \"#\";\n\n# Each child's options, with the cost the ROOT pays and the shared resource the\n# option consumes. The original-cost arithmetic lives here, on the parent side,\n# and is never sent down: a child receives folded reduced costs and nothing\n# else.\nset choices := {read \"choices.data\" as \"<1s,2s>\" comment \"#\"};\n\nparam choice_cost[choices] := read \"choices.data\" as \"<1s,2s> 3n\" comment \"#\";\nparam choice_use [choices] := read \"choices.data\" as \"<1s,2s> 4n\" comment \"#\";\n\n#============================================\n#\n#             DECISION VARIABLES\n#\n#============================================\n\n# The interface columns. These full names -- PICK$<child>$<option> -- are the\n# contract between the root and each child.\nvar PICK[choices] binary;\n\n#============================================\n#\n#                 OBJECTIVE\n#\n#============================================\n\n# The `with <s> in subprob_ids` guard is a DISTRIBUTION REQUIREMENT, not a\n# filter: the objective travels into every child's model as part of the stub,\n# and without the guard a child's compiled model would carry the OTHER child's\n# interface columns as free binaries at zero cost. It is a no-op at the master\n# itself.\nminimize total_cost:\n  sum <s,c> in choices with <s> in subprob_ids do (choice_cost[s,c] * PICK[s,c]);\n\n#============================================\n#\n#                 CONSTRAINTS\n#\n#============================================\n#@begin_constraints\n# The one coupling row. Rows named rmp_* are assigned to block 0 by\n# genBlockFile(); everything else is assigned to its child's block by the\n# service id embedded in the row name. Z13: everything between these markers is\n# the master's alone and is stripped out of what each child is prefaced with.\nsubto rmp_001: sum <s,c> in choices: (choice_use[s,c] * PICK[s,c]) <= cap;\n#@end_constraints\n\n#============================================\n#\n#                 SUBPROBLEMS\n#\n#============================================\n# THE INCLUDE NAMES THE CHILD MODEL'S ID, not a file: an inline child model is\n# staged into this master's compile under \"<modelId>.zpl\", so the\n# document's own resources.models key IS the name to include. Z11: the file name\n# is the quoted text and nothing else is on the line. Z10: it is not line 1.\ninclude \"pfi001_child.zpl\";\n"
+        },
+        "metadata": {
+          "note": "INLINE. The graph builder gives an inline master the source-code file name Pf.zpl, which is the name the RMP service hardcodes for its Pf.tbl/Pf.mps outputs. Coupling constraints live between #@begin_constraints and #@end_constraints and are named rmp_*."
+        }
+      },
+      "pfi001_child": {
+        "language": "zimpl",
+        "source": {
+          "inline": "#============================================\n#\n#                DESCRIPTION\n#\n#============================================\n\n# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# The root's per-child block rows for the INLINE lane pfi001, carried INLINE in\n# Pfi_001.problem.json.\n#\n# Included by the master as \"pfi001_child.zpl\" -- the model's own id in\n# resources.models, which is the name the graph builder's default gives an inline child\n# when it is staged into the master's compile. Nothing here is named rmp_*, so\n# nothing here lands in block 0; every row is indexed by the child service id,\n# so genBlockFile() reads that id out of the row name and assigns the row to\n# that child's block.\n#\n# The `with card(...) > 0` guard is carried for the same reason every other\n# price fixture carries it: subprobs.data is a per-service-id collection filled\n# with every subproblem service id in the DOCUMENT, and an id with no choices\n# would compile to `sum over an empty set == 1`, which Zimpl refuses with\n#\n#   *** Error 106: Empty LHS, constraint trivially violated\n#\n# It is a no-op on this flat topology, where both ids do have choices.\n\n#============================================\n#\n#                 CONSTRAINTS\n#\n#============================================\n\n# THE ONE-LINE INFEASIBILITY, AND WHY IT IS SPELLED THIS WAY.\n#\n# This fixture needs a block whose OWN model has no feasible point while the\n# PARENT's copy of that block stays exactly as it is. That asymmetry has one\n# honest source in this system: the child's staged unit is the parent's stub\n# with subprobs.data NARROWED to the child's own id, so card(subprob_ids) is 2\n# in the master's compile and 1 in each child's.\n#\n# So the right-hand side below reads:\n#\n#   at the MASTER      card(subprob_ids) = 2  ->  == 1, byte for byte the row\n#                                                 lr/local_leaf compiles today\n#   at CHILD 10058     card(subprob_ids) = 1  ->  == 3, which two binaries\n#                                                 cannot satisfy: INFEASIBLE\n#   at CHILD 10048     s is not 10058         ->  == 1, feasible and untouched\n#\n# The consequences are the ones the comparison needs. DIP's local copy of block\n# 10058 is the master's copy, so Substitute still HAS a surrogate to price from\n# and the substitute arm is a real arm rather than a second failure. Block\n# 10048 answers normally, so the run fails for one reason in one place. And the\n# infeasibility is a property of the CHILD's model alone -- which is exactly\n# the fault a local block and a remote block must report identically.\n\nsubto sub000_001: forall <s> in subprob_ids with card({<s,c> in choices}) > 0 do\n  sum <s,c> in choices: PICK[s,c] ==\n    if card(subprob_ids) == 1 and s == \"10058\" then 3 else 1 end;\n"
+        },
+        "metadata": {
+          "note": "INLINE. The graph builder gives an inline child the source-code file name <modelId>.zpl, so this model is staged into the master's compile as pfi001_child.zpl and that is the name the master's include line carries."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "file": "subprobs.data"
+        },
+        "metadata": {
+          "note": "The service-IDs collection. Generated from the resolved placements rather than from the file, and narrowed to the recipient's own id when published to each subproblem service."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "rmp.data"
+        },
+        "metadata": {
+          "note": "The shared capacity, 3."
+        }
+      },
+      "choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "choices.data"
+        },
+        "metadata": {
+          "note": "The root's original-cost data. DATA may be files even in an all-inline document: this fixture is about MODEL sources, and keeping the instance data in files is what lets a reader diff the numbers against the README's enumeration."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "root",
+    "nodes": {
+      "root": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "pfi001_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip, and dip is the ONLY engine legal at a price master. Stated explicitly rather than defaulted, so the document says what the runtime will do."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "child_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "pfi001_child",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {
+              "note": "The control half of the pair. Whatever outcome the policy produces here under a given PF_SUBPROB_POLICY_10058 is the outcome the LOCAL document must produce under the same policy -- that equality is the claim."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "child_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "pfi001_child",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {
+              "note": "REMOTE, on subproblem service 10048, and unchanged from lr/local_leaf. It is the CONSTANT of this pair: it is the same remote leaf in both documents, so a difference between the two runs cannot come from here."
+            }
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "root_to_child_a": {
+        "parentNodeId": "root",
+        "childNodeId": "child_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {
+          "note": "authoring_convention: the interface is the PICK$<child>$<option> full-name contract the model already encodes."
+        }
+      },
+      "root_to_child_b": {
+        "parentNodeId": "root",
+        "childNodeId": "child_b",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

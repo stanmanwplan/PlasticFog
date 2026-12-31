@@ -1,0 +1,12 @@
+# site_id  plan  fixed_cost  budget_use
+#
+# Each site's candidate plans.
+10058    oa       0        0
+10058    ob       2        3
+10058    oc       6        6
+10048    oa       0        0
+10048    ob       0        1
+10048    oc       0        2
+10038    oa       0        0
+10038    ob       3        2
+10038    oc       0        4

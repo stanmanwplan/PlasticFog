@@ -1,0 +1,17 @@
+THE ONE DEFECT: the child symbol is "g1,g2" -- it contains a COMMA.
+
+Z39. pf_GraphMap serializes the distributed graph as a CSV whose entries split on
+','and whose two tokens split on whitespace, and the builder joins coupling
+symbols with '|' (pf_ProblemGraph_Builder.cpp:1298). A symbol carrying a comma,
+a pipe or whitespace terminates the entry and the graph LOADER fails mid-module
+-- which reports nothing about the document at all. That was measured, not
+anticipated: the first pf004b run aborted the OverallProblem service with
+"The state is st_MOD_SUB, but firstToken = y2".
+
+The schema constrains parentSymbol and childSymbol only to minLength 1, so the
+symbol is spellable and the document is otherwise valid.
+
+THE POINTER IS THE DECLARATION AND THE SIDE, because only the side tells the
+author which of the two strings to fix.
+
+Enforced in the CODEC: zero violations across every fixture and golden.

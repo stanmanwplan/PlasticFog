@@ -1,0 +1,8 @@
+# device_id  power_per_slot  soc_min  soc_max
+#
+# Each battery: charge/discharge energy per slot (kWh) and the state-of-charge bounds (kWh).
+200242     0.957338        0.786233  7.86233
+200244     0.861889        0.73766   7.3766
+200246     1.20592         0.983786  9.83786
+200250     0.957205        1.08008   10.8008
+200252     0.896577        0.791352  7.91352

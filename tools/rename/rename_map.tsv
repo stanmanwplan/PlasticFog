@@ -1,0 +1,1093 @@
+kind	old	new	meaning
+file	pf_ExpAssoc.h	pf_Association.h	the transport's association helpers: match timelines, child restart requests, the reduced-cost counters
+guard	PF_EXP_ASSOC_H	PF_ASSOCIATION_H	the include guard of pf_Association.h
+file	pf_ExpBlockOrderSeed.h	pf_BlockOrderSeed.h	the block-order test hook and its seeded shuffle
+guard	PF_EXP_BLOCK_ORDER_SEED_H	PF_BLOCK_ORDER_SEED_H	the include guard of pf_BlockOrderSeed.h
+file	pf_ExpBranchInMaster.h	pf_BranchInMaster.h	branching enforced in the master, the branch trace hook and DIP's InitVarsLimit hook
+guard	PF_EXP_BRANCH_IN_MASTER_H	PF_BRANCH_IN_MASTER_H	the include guard of pf_BranchInMaster.h
+file	pf_ExpCanonicalOrder.h	pf_CanonicalBlockOrder.h	a master numbers its blocks by ascending service id, and its announcement
+guard	PF_EXP_CANONICAL_ORDER_H	PF_CANONICAL_BLOCK_ORDER_H	the include guard of pf_CanonicalBlockOrder.h
+file	pf_ExpCapture.h	pf_WorkloadCapture.h	the captured workload: a master's requests and rounds written to a directory
+guard	PF_EXP_CAPTURE_H	PF_WORKLOAD_CAPTURE_H	the include guard of pf_WorkloadCapture.h
+file	pf_ExpChildFarm.h	pf_ChildFarm.h	the child-side speculative farm and its wire options
+guard	PF_EXP_CHILD_FARM_H	PF_CHILD_FARM_H	the include guard of pf_ChildFarm.h
+file	pf_ExpContract.h	pf_ContractSettings.h	the correctness contract's settings readers (the mid budget, warm top-k, compression) and its adaptive budget
+guard	PF_EXP_CONTRACT_H	PF_CONTRACT_SETTINGS_H	the include guard of pf_ContractSettings.h
+file	pf_ExpDebts.h	pf_CandidateLedger.h	the candidate check's and the mid ledger's types and wire words
+guard	PF_EXP_DEBTS_H	PF_CANDIDATE_LEDGER_H	the include guard of pf_CandidateLedger.h
+file	pf_ExpDecompAlgoPC.h	pf_DecompAlgoPC.h	DIP's price-and-cut algorithm as a placed master runs it: the bound clamp, the refuted incumbent, node 0's integer close
+guard	PF_EXP_DECOMP_ALGO_PC_H	PF_DECOMP_ALGO_PC_H	the include guard of pf_DecompAlgoPC.h
+file	pf_ExpDualTrace.h	pf_DualTrace.h	the dual trace, the directed farm's policies and DIP's dual stabilization hook
+guard	PF_EXP_DUAL_TRACE_H	PF_DUAL_TRACE_H	the include guard of pf_DualTrace.h
+file	pf_ExpEmptyReply.h	pf_EmptyReplyOrigin.h	a proven reply with no column read as the origin column
+guard	PF_EXP_EMPTY_REPLY_H	PF_EMPTY_REPLY_ORIGIN_H	the include guard of pf_EmptyReplyOrigin.h
+file	pf_ExpExactness.h	pf_RoundExactness.h	a round is exact only when every reply is proven; the unproven fault and the bound trace
+guard	PF_EXP_EXACTNESS_H	PF_ROUND_EXACTNESS_H	the include guard of pf_RoundExactness.h
+file	pf_ExpFarmOnPool.h	pf_FarmOnPool.h	the farm on top of the pool: alignment, threads, supplier campaigns, the dry-pool condition
+guard	PF_EXP_FARM_ON_POOL_H	PF_FARM_ON_POOL_H	the include guard of pf_FarmOnPool.h
+file	pf_ExpGapTrace.h	pf_GapTrace.h	the gap trace, the exact gap's scope and ALPS's tolerances
+guard	PF_EXP_GAP_TRACE_H	PF_GAP_TRACE_H	the include guard of pf_GapTrace.h
+file	pf_ExpHonest.h	pf_HonestMids.h	honest mids and the guard over inexact rounds: the re-ask limit, the root's round budget, the bound rider
+guard	PF_EXP_HONEST_H	PF_HONEST_MIDS_H	the include guard of pf_HonestMids.h
+file	pf_ExpLeafGates.h	pf_LeafGates.h	the leaf's line of its test hooks' states
+guard	PF_EXP_LEAF_GATES_H	PF_LEAF_GATES_H	the include guard of pf_LeafGates.h
+file	pf_ExpM30.h	pf_ConfirmRoute.h	the confirm route (pf.oracle.confirm_route) and the integer oracle's mode word
+guard	PF_EXP_M30_H	PF_CONFIRM_ROUTE_H	the include guard of pf_ConfirmRoute.h
+file	pf_ExpM32.h	pf_WindowBound.h	the window's bound: its choice, the shipped-model condition and its cold LP solve
+guard	PF_EXP_M32_H	PF_WINDOW_BOUND_H	the include guard of pf_WindowBound.h
+file	pf_ExpM32.cpp	pf_WindowBound.cpp	the window bound's cold LP solve by CLP under a time limit
+file	pf_ExpM34.h	pf_MipNoPoint.h	what the fused MIP does when it finds no point (pf.oracle.mip_no_point)
+guard	PF_EXP_M34_H	PF_MIP_NO_POINT_H	the include guard of pf_MipNoPoint.h
+file	pf_ExpM35.h	pf_OracleEngine.h	the oracle engine's choice and time limits, the GPU lock and the engine's records
+guard	PF_EXP_M35_H	PF_ORACLE_ENGINE_H	the include guard of pf_OracleEngine.h
+file	pf_ExpM35.cpp	pf_OracleEngine.cpp	the fused LP solved by HiGHS or cuOpt under the GPU lock, its answer checks and the CLP cross-check
+file	pf_ExpM37.h	pf_RootExact.h	the root's exact close, the mid's MIP seconds, the root's budget guard and the ledger trace hook
+guard	PF_EXP_M37_H	PF_ROOT_EXACT_H	the include guard of pf_RootExact.h
+file	pf_ExpM38.h	pf_EngineContract.h	the application contract over an engine's point: its state, proof word, per-constraint tolerance and TolZero rule
+guard	PF_EXP_M38_H	PF_ENGINE_CONTRACT_H	the include guard of pf_EngineContract.h
+file	pf_ExpM38.cpp	pf_EngineContract.cpp	the dry run of the stages an inexact engine's point would go through (the engine trace hook)
+file	pf_ExpM39.h	pf_ExactFallback.h	the exact engine's fallback, the prices at u* asked together, node 0's state and the budget-stop hook
+guard	PF_EXP_M39_H	PF_EXACT_FALLBACK_H	the include guard of pf_ExactFallback.h
+file	pf_ExpMatchAudit.h	pf_MatchProbes.h	the writer's match walk and its probe, recreate and repair hooks
+guard	PF_EXP_MATCH_AUDIT_H	PF_MATCH_PROBES_H	the include guard of pf_MatchProbes.h
+file	pf_ExpMidLevers.h	pf_MidPool.h	the mid's column pool (512 per block, 8 offered per round) and the parent-trace and alpha hooks
+guard	PF_EXP_MID_LEVERS_H	PF_MID_POOL_H	the include guard of pf_MidPool.h
+file	pf_ExpNoBranch.h	pf_NoBranch.h	the no-branching test hook
+guard	PF_EXP_NO_BRANCH_H	PF_NO_BRANCH_H	the include guard of pf_NoBranch.h
+file	pf_ExpNodeLimit.h	pf_NodeLimit.h	a capped campaign's ALPS node limit hook
+guard	PF_EXP_NODE_LIMIT_H	PF_NODE_LIMIT_H	the include guard of pf_NodeLimit.h
+file	pf_ExpOracle.h	pf_OraclePlacement.h	the oracle's placement, the mid's full point, the per-campaign statistics and the fused LP's cache
+guard	PF_EXP_ORACLE_H	PF_ORACLE_PLACEMENT_H	the include guard of pf_OraclePlacement.h
+file	pf_ExpOracle2.h	pf_OracleConfirm.h	the oracle's dual step, confirm level and wait, the re-solve and the re-ask loop's stop, and the warm basis hook
+guard	PF_EXP_ORACLE2_H	PF_ORACLE_CONFIRM_H	the include guard of pf_OracleConfirm.h
+file	pf_ExpOracleMip.h	pf_OracleMip.h	the fused MIP: its mode, seconds and gap, its result and statistics
+guard	PF_EXP_ORACLE_MIP_H	PF_ORACLE_MIP_H	the include guard of pf_OracleMip.h
+file	pf_ExpOracleMip.cpp	pf_OracleMip.cpp	the fused MIP solved by CBC under its cap and gap, then the integer polish
+file	pf_ExpPointAccept.h	pf_PointAccept.h	the point check at acceptance, the constraint-set view and the worst row's diagnosis
+guard	PF_EXP_POINT_ACCEPT_H	PF_POINT_ACCEPT_H	the include guard of pf_PointAccept.h
+file	pf_ExpPointCheck.h	pf_DensePointCheck.h	the dense point check against a sender's own rows, and the infeasible-point fault
+guard	PF_EXP_POINT_CHECK_H	PF_DENSE_POINT_CHECK_H	the include guard of pf_DensePointCheck.h
+file	pf_ExpPoolPersist.h	pf_PoolPersist.h	the pool-persistence test hook
+guard	PF_EXP_POOL_PERSIST_H	PF_POOL_PERSIST_H	the include guard of pf_PoolPersist.h
+file	pf_ExpPoolSelect.h	pf_PoolSelect.h	the pool's perturbed selection hook and the farm pool trace
+guard	PF_EXP_POOL_SELECT_H	PF_POOL_SELECT_H	the include guard of pf_PoolSelect.h
+file	pf_ExpReplyDelay.h	pf_ReplyDelay.h	the reply-delay fault: a leaf sleeps before each request's first reply
+guard	PF_EXP_REPLY_DELAY_H	PF_REPLY_DELAY_H	the include guard of pf_ReplyDelay.h
+file	pf_ExpSubtree.h	pf_RequestDump.h	the request-dump hook's target
+guard	PF_EXP_SUBTREE_H	PF_REQUEST_DUMP_H	the include guard of pf_RequestDump.h
+file	pf_ExpSubtreeModel.h	pf_SubtreeModel.h	model gathering: the subtree's model text, its chunks and the per-node store
+guard	PF_EXP_SUBTREE_MODEL_H	PF_SUBTREE_MODEL_H	the include guard of pf_SubtreeModel.h
+file	pf_ExpWarmMids.h	pf_WarmMids.h	warm mids (pf.oracle.mid_warm) and the warm campaign's counters
+guard	PF_EXP_WARM_MIDS_H	PF_WARM_MIDS_H	the include guard of pf_WarmMids.h
+file	pf_ExpWireTrace.h	pf_WireTrace.h	the wire trace's records and file, and the reply wait's slices hook
+guard	PF_EXP_WIRE_TRACE_H	PF_WIRE_TRACE_H	the include guard of pf_WireTrace.h
+file	pf_ExpZeroOptimum.h	pf_ZeroOptimum.h	a zero optimum is an optimum
+guard	PF_EXP_ZERO_OPTIMUM_H	PF_ZERO_OPTIMUM_H	the include guard of pf_ZeroOptimum.h
+switch	PF_EXP_ALPS_MSGLEVEL	PF_TEST_ALPS_MSG_LEVEL	a test hook and its record: ALPS's own message level at a root campaign (unset: DIP's own)
+switch	PF_EXP_BOUNDTRACE	PF_TEST_BOUND_TRACE	a test hook: the per-round census of each answering block's bound contribution
+switch	PF_EXP_BRANCH_TRACE	PF_TEST_BRANCH_TRACE	a test hook: the branching rows' contribution at each non-root node, recorded
+switch	PF_EXP_BT_RELTOL	PF_TEST_BRANCH_TRACE_RELTOL	a test hook's parameter: the branch trace reads its tolerance relative to the row's scale
+switch	PF_EXP_BUDGET_STOP_PRIMAL	PF_TEST_BUDGET_STOP_PRIMAL	a test hook and its record: a primal step where the root's budget stops it (node0: at node 0 only)
+switch	PF_EXP_CAPTURE	PF_TEST_CAPTURE_DIR	a test hook: the directory a master writes its captured requests and rounds to
+switch	PF_EXP_CHILD_FARM	PF_TEST_CHILD_FARM	a test hook: the child-side speculative farm (unset: no farm)
+switch	PF_EXP_CHILD_FARM_ALIGN	PF_TEST_CHILD_FARM_ALIGN	a test hook's parameter: the child farm solves its copies only on the master's trigger
+switch	PF_EXP_CHILD_FARM_THREADS	PF_TEST_CHILD_FARM_THREADS	a test hook's parameter: the child farm's worker threads (below 2: serial)
+switch	PF_EXP_DIP_DUALSTAB	PF_TEST_DIP_DUAL_STAB	a test hook and its record: DIP's dual stabilization at alpha in (0,1), refused where the dual step is on
+switch	PF_EXP_DIRECTED_FARM	PF_TEST_DIRECTED_FARM	a test hook: the master-driven farm perturbs along the dual history instead of at random
+switch	PF_EXP_DUALTRACE	PF_TEST_DUAL_TRACE	a test hook: the dual-trace records (1: one per round per master; 2: with the whole dual vector)
+switch	PF_EXP_DUMP_REQUEST	PF_TEST_DUMP_REQUEST	a test hook: the requests a master builds for one child over named rounds, written out
+switch	PF_EXP_EMPTY_REPLY	PF_TEST_EMPTY_REPLY_ORIGIN	a test hook and its record: a proven reply with no column taken as the origin column
+switch	PF_EXP_EVAL_FATHOM	PF_TEST_EVAL_FATHOM	a test hook: a node DIP's own evaluation fathoms is closed through the node's guard
+switch	PF_EXP_FARMPOOL_LOG	PF_TEST_FARM_POOL_TRACE	a test hook: whether the mid pool already held each farmed point, recorded
+switch	PF_EXP_FARM_SUPPLIER	PF_TEST_FARM_SUPPLIER	a test hook: the farm runs in a mid's first N inner campaigns of a submission
+switch	PF_EXP_FARM_WHEN_POOL_DRY	PF_TEST_FARM_WHEN_POOL_DRY	a test hook: a block is farmed only after a round its pool offered nothing
+retired	PF_EXP_FATHOM_ABS_TOL	the inexact guard's absolute tolerance (1e-6)	hard-wired (a switch retired into a rule): 1e-6: the absolute tolerance the inexact guard reads a closed node's gap by (the record kept)
+retired	PF_EXP_FATHOM_REL_PCT	ALPS's relative fathoming gap (0.01 per cent)	hard-wired (a switch retired into a rule): 0.01 per cent: the relative gap ALPS's fathoming takes where the gap is not exact (the record kept)
+switch	PF_EXP_GAP_TRACE	PF_TEST_GAP_TRACE	a test hook and its record: the gap trace (each node, each campaign's end)
+switch	PF_EXP_HIGHS_PERSIST	PF_TEST_HIGHS_PERSIST	a test hook: one HiGHS instance kept per process across solves of the same structure
+switch	PF_EXP_INIT_VARS_LIMIT	PF_TEST_INIT_VARS_LIMIT	a test hook and its record: DIP's InitVarsLimit filed at n
+switch	PF_EXP_INJECT_INFEASIBLE	PF_TEST_FAULT_INFEASIBLE_POINT	a fault: a leaf's point made infeasible (a multiple of x, or NaN) at a named round
+switch	PF_EXP_INJECT_UNPROVEN	PF_TEST_FAULT_UNPROVEN	a fault: a leaf's reply marked unproven at a named round
+switch	PF_EXP_LEAF_REFRESH	PF_TEST_LEAF_REFRESH	a test hook: a leaf with no request for n seconds recreates its reader
+switch	PF_EXP_LEDGER_DIAG	PF_TEST_LEDGER_TRACE	a test hook and its record: what a mid mixed for a block its ledger declined
+switch	PF_EXP_MATCHAUDIT	PF_TEST_MATCH_TRACE	a test hook: the master's writer walk of its children's matches, recorded
+switch	PF_EXP_MATCH_PROBE	PF_TEST_MATCH_PROBE	a test hook: a second walk of an unmatched child after n seconds
+switch	PF_EXP_MATCH_RECREATE	PF_TEST_MATCH_RECREATE	a test hook: the master's writer recreated when a walk finds a child unmatched
+switch	PF_EXP_MATCH_REPAIR	PF_TEST_MATCH_REPAIR	a test hook: one writer recreate and one more wait after the match gate leaves a child unmatched
+switch	PF_EXP_MID_ALPHA	PF_TEST_MID_ALPHA	a test hook: a truncated mid tests its column at the parent's alpha, not alpha's floor
+switch	PF_EXP_MID_MASTER_AS_MIP	PF_TEST_MID_MASTER_AS_MIP	a test hook: DIP's SolveMasterAsMip filed at a mid (0 or 1; unset: DIP's own)
+switch	PF_EXP_NO_BRANCH	PF_TEST_NO_BRANCH	a test hook and its record: ALPS's node limit 0 at every campaign, so that nothing branches
+switch	PF_EXP_NODE_LIMIT	PF_TEST_NODE_LIMIT	a test hook: a capped campaign's ALPS node limit (unset: 0)
+retired	PF_EXP_NODE_REL_TOL	a node's relative stop gap (1e-4)	hard-wired (a switch retired into a rule): 1e-4: the relative gap a node stops at where the gap is not exact (the record kept)
+switch	PF_EXP_ORACLE_DEEP	PF_TEST_ORACLE_DEEP	a test hook: the oracle placed over mids whose children are mids without its confirm or gather (unsound; reproduction only)
+retired	PF_EXP_ORACLE_ENGINE_CHECK_ROWS	the cross-check's 20000-row ceiling	hard-wired (a switch retired into a rule): 20000: the largest fused LP the engine's once-per-process CLP cross-check runs on (the record kept)
+switch	PF_EXP_PARENTTRACE	PF_TEST_PARENT_TRACE	a test hook: each round's master objective, columns and true reduced-cost slice, recorded
+switch	PF_EXP_POINT_DIAG	PF_TEST_POINT_TRACE	a test hook and its record: a DIP exception at a node, and the incumbent's worst row, diagnosed
+retired	PF_EXP_POOL_OFFER	the pool's 8 offers per block per round	hard-wired (a switch retired into a rule): 8: the pooled points offered per block per round, most negative first (the record kept)
+switch	PF_EXP_POOL_PERSIST	PF_TEST_POOL_PERSIST	a test hook: a mid keeps its pool across a new submission's campaign
+switch	PF_EXP_POOL_SELECT	PF_TEST_POOL_SELECT	a test hook: K perturbed selections from the pool per block (K[:seed], K at least 2)
+switch	PF_EXP_POOL_SELECT_EPS	PF_TEST_POOL_SELECT_EPS	a test hook's parameter: the pool selection's perturbation magnitude (unset: 0.2)
+switch	PF_EXP_REDCOST_EPS	PF_TEST_REDCOST_EPS	a test hook and its record: DIP's RedCostEpsilon filed at e at every campaign
+switch	PF_EXP_REPLY_DELAY_MS	PF_TEST_FAULT_REPLY_DELAY_MS	a fault: a leaf sleeps n ms before each request's first reply
+switch	PF_EXP_ROOT_STOP_FLOOR	PF_TEST_ROOT_STOP_FLOOR	a test hook: the root's absolute stop tolerance raised to 1e-10 of the incumbent's magnitude
+switch	PF_EXP_WARM_KEEP_BASIS	PF_TEST_WARM_KEEP_BASIS	a test hook and its record: a warm mid keeps the basis of its last solve (refused with pf.oracle.mid_warm=off)
+switch	PF_EXP_WEDGE_FIX	PF_TEST_REPLY_WAIT_SLICES	a test hook: the per-block reply wait taken in 5 s slices, the request re-sent after an empty one
+switch	PF_EXP_WIRETRACE	PF_TEST_WIRE_TRACE	a test hook: one line per pricing message per end, to the process's own trace file
+switch	PF_EXP_WIRETRACE_DIR	PF_TEST_WIRE_TRACE_DIR	a test hook's parameter: the directory of the wire trace's files (unset: the working directory)
+record	PF_EXP_BLOCK_ORDER	PF_BLOCK_ORDER	the record of the rule it is named for
+record	PF_EXP_BOUND_REFUTES	PF_BOUND_REFUTES	the record of the rule it is named for
+record	PF_EXP_BOUNDTRACE_TERMINAL	PF_TEST_BOUND_TRACE_TERMINAL	the bound trace hook's record at a campaign's end
+record	PF_EXP_BRANCH_IN_MASTER	PF_BRANCH_IN_MASTER	the record of the rule it is named for
+record	PF_EXP_BRANCH_TRACE_DIFF	PF_BRANCH_TRACE_DIFF	the record of the rule it is named for
+record	PF_EXP_BRANCH_TRACE_NODE	PF_BRANCH_TRACE_NODE	the record of the rule it is named for
+record	PF_EXP_BRANCH_TRACE_ROW	PF_BRANCH_TRACE_ROW	the record of the rule it is named for
+record	PF_EXP_BRANCH_TRACE_ROWS	PF_BRANCH_TRACE_ROWS	the record of the rule it is named for
+record	PF_EXP_BRANCH_TRACE_TERMINAL	PF_BRANCH_TRACE_TERMINAL	the record of the rule it is named for
+record	PF_EXP_BUDGET_ENDS_NODE	PF_BUDGET_ENDS_NODE	the record of the rule it is named for
+record	PF_EXP_CERT_GAP_CHECK	PF_CERT_GAP_CHECK	the record of the rule it is named for
+record	PF_EXP_CONTRACT	PF_CONTRACT_SETTINGS	a master's line, at its start, of the contract's rules in force
+record	PF_EXP_CONTRACT_PROOF_WORD	PF_PROOF_WORD_RULE	the record of the rule that a proof under the contract says proven_under_contract
+record	PF_EXP_COPY_ROW_RULE	PF_COPY_ROW_RULE	the record of the rule it is named for
+record	PF_EXP_DEBTS	PF_CANDIDATE_SETTINGS	a master's line, at its start, of the candidate check's and the round's rules
+record	PF_EXP_ENGINE_FALLBACK	PF_ENGINE_FALLBACK	the record of the rule it is named for
+record	PF_EXP_ENGINE_POINT	PF_ENGINE_POINT	the record of the rule it is named for
+record	PF_EXP_ENGINE_TRACE	PF_TEST_ENGINE_TRACE	the engine trace hook's record (the hook of the same name)
+record	PF_EXP_ERROR_BOUND	PF_ERROR_BOUND	the record of the rule it is named for
+record	PF_EXP_EVAL_FATHOM_RECORD	PF_EVAL_FATHOM	the record of the rule that DIP's eval-fathom is closed through the node's guard
+record	PF_EXP_EXACT_INCUMBENT	PF_EXACT_INCUMBENT	the record of the rule it is named for
+record	PF_EXP_EXACT_NODE	PF_EXACT_NODE	the record of the rule it is named for
+record	PF_EXP_FARM_SUPPLIER_CLOSED	PF_FARM_SUPPLIER_CLOSED	the record of the rule it is named for
+record	PF_EXP_GATES	PF_HOOK_SETTINGS	a service's line, at its start, of its test hooks' states and the pool's rule values
+record	PF_EXP_GATHER_MARKS	PF_GATHER_MARKS	the record of the rule it is named for
+record	PF_EXP_HELD_ROUND_STOP	PF_HELD_ROUND_STOP	the record of the rule it is named for
+record	PF_EXP_HONEST_MID	PF_HONEST_MID	the record of the rule it is named for
+record	PF_EXP_INEXACT_GUARD	PF_INEXACT_GUARD	the record of the rule it is named for
+record	PF_EXP_LEDGER_LEAST_DEVIATION	PF_LEDGER_LEAST_DEVIATION	the record of the rule it is named for
+record	PF_EXP_M30	PF_CONFIRM_SETTINGS	a master's line, at its start, of the confirm route and the rules beside it
+record	PF_EXP_M32	PF_WINDOW_SETTINGS	a master's line, at its start, of the window bound's settings
+record	PF_EXP_M34	PF_MODEL_SETTINGS	a master's line, at its start, of the model probe's and the copy rows' settings
+record	PF_EXP_M35	PF_ENGINE_SETTINGS	a master's line, at its start, of the oracle engine's settings
+record	PF_EXP_M37	PF_INTEGER_SETTINGS	a master's line, at its start, of the integer contract's settings
+record	PF_EXP_M38	PF_ENGINE_CONTRACT_SETTINGS	a master's line, at its start, of the application contract over an engine's point
+record	PF_EXP_M39	PF_EXACT_SETTINGS	a master's line, at its start, of the exact engine's fallback and the prices at u*
+record	PF_EXP_MATCHAUDIT_APP	PF_TEST_MATCH_TRACE_APP	the match trace hook's record at the application
+record	PF_EXP_MATCHAUDIT_LEAF	PF_TEST_MATCH_TRACE_LEAF	the match trace hook's record at a leaf
+record	PF_EXP_MATCHAUDIT_MID	PF_TEST_MATCH_TRACE_MID	the match trace hook's record at a mid
+record	PF_EXP_MID_ALPHA_EXACT	PF_MID_ALPHA_EXACT	the record of the rule it is named for
+record	PF_EXP_MID_ALPHA_TRUNC	PF_MID_ALPHA_TRUNC	the record of the rule it is named for
+record	PF_EXP_MID_BUDGET	PF_MID_BUDGET	the record of the rule it is named for
+record	PF_EXP_MID_DIP	PF_MID_DIP	the record of the rule it is named for
+record	PF_EXP_MID_POOL_CLEARED	PF_MID_POOL_CLEARED	the record of the rule it is named for
+record	PF_EXP_MID_POOL_KEPT	PF_MID_POOL_KEPT	the record of the rule it is named for
+record	PF_EXP_MID_REFUSED_TRUNCATES	PF_MID_REFUSED_TRUNCATES	the record of the rule it is named for
+record	PF_EXP_MIP_NO_POINT	PF_MIP_NO_POINT	the record of the rule it is named for
+record	PF_EXP_MODEL_PROBE	PF_MODEL_PROBE	the record of the rule it is named for
+record	PF_EXP_MODEL_REVISION	PF_MODEL_REVISION	the record of the rule it is named for
+record	PF_EXP_MODULE_MATCH_NAME	PF_MODULE_MATCH_NAME	the record of the rule it is named for
+record	PF_EXP_ORACLE	PF_ORACLE_STEP	the oracle's records: its placement gate, its seed, its campaign statistics
+record	PF_EXP_ORACLE2	PF_ORACLE_SETTINGS	a master's line, at its start, of the oracle's dual step, re-solve, confirm and warm settings
+record	PF_EXP_ORACLE_CONFIRM	PF_ORACLE_CONFIRM	the record of the rule it is named for
+record	PF_EXP_ORACLE_DUMP	PF_ORACLE_DUMP	the record of the rule it is named for
+record	PF_EXP_ORACLE_ENGINE	PF_ORACLE_ENGINE	the record of the rule it is named for
+record	PF_EXP_ORACLE_INTEGER	PF_ORACLE_INTEGER	the record of the rule it is named for
+record	PF_EXP_OVERRIDE_STOP_GUARD	PF_OVERRIDE_STOP_GUARD	the record of the rule it is named for
+record	PF_EXP_POINT_ACCEPT	PF_POINT_ACCEPT	the record of the rule it is named for
+record	PF_EXP_PROBE_FIRST	PF_PROBE_FIRST	the record of the rule it is named for
+record	PF_EXP_RC_COUNT	PF_RC_COUNT	the record of the rule it is named for
+record	PF_EXP_REASK_EXACT	PF_REASK_EXACT	the record of the rule it is named for
+record	PF_EXP_REASK_LOOP_STOP	PF_REASK_LOOP_STOP	the record of the rule it is named for
+record	PF_EXP_REFUSED_GAP_UNPROVEN	PF_REFUSED_GAP_UNPROVEN	the record of the rule it is named for
+record	PF_EXP_REMOTE_NO_FALLBACK	PF_REMOTE_NO_FALLBACK	the record of the rule it is named for
+record	PF_EXP_ROOT_BUDGET	PF_ROOT_BUDGET	the record of the rule it is named for
+record	PF_EXP_ROOT_EXACT	PF_ROOT_EXACT	the record of the rule it is named for
+record	PF_EXP_STATUS_OBEYS_GAP	PF_STATUS_OBEYS_GAP	the record of the rule it is named for
+record	PF_EXP_STOP_RESOLVABLE	PF_STOP_RESOLVABLE	the record of the rule it is named for
+record	PF_EXP_STOP_TOL	PF_STOP_TOL	the record of the rule it is named for
+record	PF_EXP_SUBTREE_MODEL	PF_SUBTREE_MODEL	the record of the rule it is named for
+record	PF_EXP_TERMINAL_CLAIM	PF_TERMINAL_CLAIM	the record of the rule it is named for
+record	PF_EXP_TRUE_BOUND	PF_TRUE_BOUND	the record of the rule it is named for
+record	PF_EXP_UNKNOWN_CARRIES_BOUND	PF_UNKNOWN_CARRIES_BOUND	the record of the rule it is named for
+record	PF_EXP_USTAR	PF_USTAR_PRICES	the record of the prices at u* asked of every child together
+record	PF_EXP_WARM_MIDS	PF_WARM_MIDS	the record of the rule it is named for
+record	PF_EXP_WARM_TOPK	PF_WARM_TOPK	the record of the rule it is named for
+record	PF_EXP_WINDOW_BOUND	PF_WINDOW_BOUND	the record of the rule it is named for
+record	PF_EXP_WINDOW_EXIT	PF_WINDOW_EXIT	the record of the rule it is named for
+record	PF_EXP_WINDOW_PROBE	PF_WINDOW_PROBE	the record of the rule it is named for
+retired	PF_EXP_ASSOC_RECORD	the association record	retired into a rule: nothing: the association record is always written
+switch	PF_EXP_BLOCK_ORDER_SEED	PF_TEST_BLOCK_ORDER_SEED	retired: PF_TEST_BLOCK_ORDER_SEED (a test hook)
+retired	PF_EXP_CANONICAL_ORDER	the canonical block order	retired into a rule: nothing: a master numbers its blocks by ascending service id
+switch	PF_EXP_CONFIRM_ROUTE	pf.oracle.confirm_route	retired: pf.oracle.confirm_route
+switch	PF_EXP_CONFIRM_WAIT_MS	pf.oracle.confirm_wait_ms	retired: pf.oracle.confirm_wait_ms
+retired	PF_EXP_COPY_ROW_TOL	the copy row's tolerance	retired into a rule: nothing: the copy row's tolerance is 1e-6 on the block's scale
+switch	PF_EXP_ENGINE_POINT_ACCEPT	pf.oracle.point_contract	retired: pf.oracle.point_contract (0 is strict)
+retired	PF_EXP_ENGINE_POINT_CLOSE	the close at the contract's scale	retired into a rule: nothing: under the contract the close reads its scale, by rule
+retired	PF_EXP_ENGINE_REFUSED_FALLBACK	the exact engine's fallback	retired into a rule: nothing: a refused or failed GPU solve is solved again by the exact engine (pf.oracle.engine_exact), by rule
+retired	PF_EXP_ENGINE_SEED_FIX	the TolZero rule	retired into a rule: nothing: DIP's TolZero is filed at 1e-12 where a GPU engine is named, by rule
+retired	PF_EXP_EXACT_GAP	the exact gap rule	retired into a rule: nothing: the two gap rules are absolute-only at the root and at mids, by rule
+retired	PF_EXP_EXACT_ROUND	the exact-round rule	retired into a rule: nothing: a round is exact only when every reply is proven, by rule
+switch	PF_EXP_FAULT_AMOUNT	PF_TEST_FAULT_AMOUNT	retired: PF_TEST_FAULT_AMOUNT (a test hook's parameter)
+switch	PF_EXP_FAULT_CONFIRM	PF_TEST_FAULT_CONFIRM	retired: PF_TEST_FAULT_CONFIRM (a test hook)
+switch	PF_EXP_FAULT_DELAY_READER_MS	PF_TEST_FAULT_DELAY_READER_MS	retired: PF_TEST_FAULT_DELAY_READER_MS (a test hook)
+switch	PF_EXP_FAULT_MODEL	PF_TEST_FAULT_MODEL	retired: PF_TEST_FAULT_MODEL (a test hook)
+switch	PF_EXP_FAULT_PICK	PF_TEST_FAULT_PICK	retired: PF_TEST_FAULT_PICK (a test hook's parameter)
+switch	PF_EXP_FAULT_PLAN	PF_TEST_FAULT_PLAN	retired: PF_TEST_FAULT_PLAN (a test hook)
+switch	PF_EXP_FAULT_STALE_SHIP	PF_TEST_FAULT_STALE_SHIP	retired: PF_TEST_FAULT_STALE_SHIP (a test hook's parameter)
+switch	PF_EXP_GATHER_CHUNK_BYTES	pf.hosting.gather_chunk_bytes	retired: pf.hosting.gather_chunk_bytes
+switch	PF_EXP_GPU_LOCK	pf.oracle.gpu_lock	retired: pf.oracle.gpu_lock
+switch	PF_EXP_LAUNCH_PARALLEL	PF_E2E_LAUNCH_PARALLEL	retired: PF_E2E_LAUNCH_PARALLEL (a harness option)
+switch	PF_EXP_MATCH_GATE	pf.hosting.match_gate_s	retired: pf.hosting.match_gate_s (0 is no gate)
+switch	PF_EXP_MATCH_GATE_SECONDS	pf.hosting.match_gate_s	retired: pf.hosting.match_gate_s
+retired	PF_EXP_MID_BUDGET_CALLS	a named call budget	retired into a rule: nothing: a named call budget is not a setting (pf.oracle.mid_budget=adaptive derives one)
+switch	PF_EXP_MID_BUDGET_CALLS_AUTO	pf.oracle.mid_budget	retired: pf.oracle.mid_budget
+switch	PF_EXP_MID_BUDGET_S	pf.oracle.mid_budget	retired: pf.oracle.mid_budget (window: the campaign's window is the mid's seconds budget)
+switch	PF_EXP_MID_BUDGET_S_AUTO	pf.oracle.mid_budget	retired: pf.oracle.mid_budget
+switch	PF_EXP_MID_COMPRESS	pf.oracle.mid_compress	retired: pf.oracle.mid_compress
+switch	PF_EXP_MID_FULL_POINT	pf.oracle.mid_full_point	retired: pf.oracle.mid_full_point
+retired	PF_EXP_MID_POOL	the mid pool rule	retired into a rule: nothing: a mid keeps the pool of its children's points, by rule
+retired	PF_EXP_MIP_TRUST	the trust record rule	retired into a rule: nothing: a certificate names what it trusts and L(u*) is filed beside it, by rule
+switch	PF_EXP_MODEL_PROBE_CAP_S	pf.contract.model_probe_cap_s	retired: pf.contract.model_probe_cap_s
+retired	PF_EXP_MODEL_PROBE_PARALLEL	the probe's comparisons run together	retired into a rule: nothing: the probe's comparisons run together, by rule
+switch	PF_EXP_MODEL_PROBE_TOL	pf.contract.model_probe_tol	retired: pf.contract.model_probe_tol
+switch	PF_EXP_MODEL_WAIT_S	pf.hosting.model_wait_s	retired: pf.hosting.model_wait_s
+switch	PF_EXP_MODULE_MATCH_WAIT_S	pf.hosting.module_match_wait_s	retired: pf.hosting.module_match_wait_s
+retired	PF_EXP_ONESHOT_WAIT	the one-shot sample's wait	retired into a rule: nothing: a one-shot sample always waits for its own reader
+switch	PF_EXP_ORACLE_DUALS	pf.oracle.dual_step	retired: pf.oracle.dual_step
+switch	PF_EXP_ORACLE_ENGINE_AUTO	pf.oracle.engine_gpu	retired: pf.oracle.engine_gpu
+switch	PF_EXP_ORACLE_ENGINE_MIN_ROWS	pf.oracle.engine_gpu_min_rows	retired: pf.oracle.engine_gpu_min_rows
+switch	PF_EXP_ORACLE_ENGINE_PCR	pf.oracle.engine_pcr	retired: pf.oracle.engine_pcr
+switch	PF_EXP_ORACLE_ENGINE_S	pf.oracle.engine_s	retired: pf.oracle.engine_s (0 is the rule)
+switch	PF_EXP_ORACLE_ENGINE_TOL	pf.oracle.engine_tol	retired: pf.oracle.engine_tol
+switch	PF_EXP_ORACLE_MIP_GAP	pf.oracle.mip_gap	retired: pf.oracle.mip_gap
+switch	PF_EXP_ORACLE_MIP_S	pf.oracle.mip_s	retired: pf.oracle.mip_s
+switch	PF_EXP_ORACLE_MIP_S_MID	pf.oracle.mip_s_mid	retired: pf.oracle.mip_s_mid (0 is pf.oracle.mip_s)
+retired	PF_EXP_ORACLE_RESOLVE	the primal re-solve rule	retired into a rule: nothing: the fused LP is re-solved by the primal simplex, by rule
+switch	PF_EXP_PAIR_REPAIR	pf.hosting.pair_repair	retired: pf.hosting.pair_repair
+switch	PF_EXP_PAIR_REPAIR_TEST	PF_TEST_FAULT_PAIR	retired: PF_TEST_FAULT_PAIR (a test hook)
+switch	PF_EXP_PAIR_WAIT_S	pf.hosting.pair_wait_s	retired: pf.hosting.pair_wait_s
+retired	PF_EXP_REASK_LIMIT	the re-ask limit	retired into a rule: nothing: a parent re-asks at most 3 times inside one pricing call
+switch	PF_EXP_RESTART_DIR	pf.hosting.restart_dir	retired: pf.hosting.restart_dir
+switch	PF_EXP_RESUBMIT	PF_E2E_RESUBMIT	retired: PF_E2E_RESUBMIT (a harness option)
+switch	PF_EXP_RESULTS_MATCH_WAIT_S	pf.gate.results_match_wait_s	retired: pf.gate.results_match_wait_s
+switch	PF_EXP_RESULTS_REPAIR_TEST	PF_TEST_FAULT_RESULTS	retired: PF_TEST_FAULT_RESULTS (a test hook)
+switch	PF_EXP_ROOT_BUDGET_GUARD_S	pf.oracle.root_budget_guard_s	retired: pf.oracle.root_budget_guard_s
+retired	PF_EXP_ROOT_BUDGET_S	the root's budget rule	retired into a rule: nothing: the root's budget is the campaign's window less pf.oracle.root_margin_s
+switch	PF_EXP_ROOT_ROUND_BUDGET	pf.oracle.root_round_budget	retired: pf.oracle.root_round_budget
+switch	PF_EXP_RTPS	pf.transport.discovery	retired: pf.transport.discovery
+switch	PF_EXP_RTPS_DEBUG	PF_E2E_RTPS_DEBUG	retired: PF_E2E_RTPS_DEBUG (a harness option)
+switch	PF_EXP_RTPS_SETTLE	PF_E2E_RTPS_SETTLE	retired: PF_E2E_RTPS_SETTLE (a harness option)
+retired	PF_EXP_RTPS_UDP_MMS	RTPS/UDP data	retired into a rule: nothing: RTPS/UDP data is not built (pf.transport.data=tcp)
+switch	PF_EXP_SUBMIT_SETTLE	PF_E2E_SUBMIT_SETTLE	retired: PF_E2E_SUBMIT_SETTLE (a harness option)
+switch	PF_EXP_SUBMIT_TWICE	PF_E2E_SUBMIT_TWICE	retired: PF_E2E_SUBMIT_TWICE (a harness option of the application)
+retired	PF_EXP_TRANSPORT_PRIORITY	transport priority 0	retired into a rule: nothing: transport priority 0 is hard-wired
+retired	PF_EXP_USTAR_PARALLEL	the prices at u* asked together	retired into a rule: nothing: the prices at the fused duals are asked together, by rule
+retired	PF_EXP_VERIFY_POINT	the outgoing point check	retired into a rule: nothing: every outgoing point is checked against its sender's own rows, by rule
+switch	PF_EXP_WINDOW_BOUND_RELAX	pf.contract.copies_are_relaxations	retired: pf.contract.copies_are_relaxations (the document's declaration)
+switch	PF_EXP_WINDOW_BOUND_SOURCE	pf.contract.window_bound_source	retired: pf.contract.window_bound_source
+retired	PF_EXP_WINDOW_BOUND_WORDING	the window bound's wording rule	retired into a rule: nothing: an unprobed gathered relaxation is valid_if=shipped_models, by rule
+retired	PF_EXP_ZERO_OPTIMUM	the zero-optimum rule	retired into a rule: nothing: a zero optimum is an optimum, by rule
+identifier	expAlphaText	alphaText	the mid alpha record's text (a local)
+identifier	expAppAdmitted	appAdmitted	a value in pf_DecompApp.cpp: app admitted
+identifier	expAppClose	appClose	a value in pf_DecompApp.cpp: app close
+identifier	expArmErrorBound	armErrorBound	a function in pf_RmpService_Solver_Manager.cpp: arm error bound
+identifier	expAskAt	askAt	a value in pf_DecompApp.cpp: ask at
+identifier	expAskBlocks	askBlocks	a value in pf_DecompApp.cpp: ask blocks
+identifier	expAssembleSubtreeModel	assembleSubtreeModel	tHIS NODE'S SUBTREE MODEL (see the block comment above)
+identifier	expBandCols	bandCols	a value in pf_DecompApp.cpp: band cols
+identifier	expBandRepaired	bandRepaired	a value in pf_DecompApp.cpp: band repaired
+identifier	expBandRepairedMax	bandRepairedMax	a value in pf_DecompApp.cpp: band repaired max
+identifier	expBetween	betweenTask	the side task a round runs between its slots (a local)
+identifier	expBetweenMs	betweenMs	a value in pf_DecompApp.cpp: between ms
+identifier	expBlendedAlpha	blendedAlpha	a value in pf_DecompApp.cpp: blended alpha
+identifier	expBoundAlpha	boundAlpha	a value in pf_DecompApp.cpp: bound alpha
+identifier	expBoundAlphaIndex	boundAlphaIndex	a value in pf_DecompApp.cpp: bound alpha index
+identifier	expBoundBaseRows	boundBaseRows	a value in pf_DecompApp.cpp: bound base rows
+identifier	expBoundBlockMin	boundBlockMin	a value in pf_DecompApp.cpp: bound block min
+identifier	expBoundCoreModel	boundCoreModel	a value in pf_DecompApp.cpp: bound core model
+identifier	expBoundMostNegRC	boundMostNegRC	a value in pf_DecompApp.cpp: bound most neg rc
+identifier	expBoundTokensOther	boundTokensOther	a value in pf_DecompApp.cpp: bound tokens other
+identifier	expBoundTokensProven	boundTokensProven	a value in pf_DecompApp.cpp: bound tokens proven
+identifier	expBoundTrace	boundTrace	a value in pf_DecompApp.cpp: bound trace
+identifier	expBudgetCallsAuto	budgetCallsAuto	a function in pf_DecompApp.h: budget calls auto
+identifier	expBudgetGuardS	budgetGuardS	tHE SLACK the stop rule leaves before the budget
+identifier	expBudgetRounds	budgetRounds	a function in pf_DecompApp.h: budget rounds
+identifier	expBudgetScale	budgetScale	a function in pf_DecompApp.h: budget scale
+identifier	expBudgetSecondsAuto	budgetSecondsAuto	a function in pf_DecompApp.h: budget seconds auto
+identifier	expBudgetSlackS	budgetSlackS	a value in pf_DecompApp.cpp: budget slack s
+identifier	expCampaignModelHasInteger	campaignModelHasInteger	tHE NODE'S ARM (pf_Oracle.h)
+identifier	expCampaignStatsOn	campaignStatsOn	a function in pf_DecompApp.h: campaign stats on
+identifier	expCandidateCheck	checkCandidate	the candidate check a master's guard calls at every incumbent door
+identifier	expCandidateConfirmCheck	candidateConfirmCheck	a function in pf_DecompApp.cpp: candidate confirm check
+identifier	expCandidatesAccepted	candidatesAccepted	a function in pf_DecompApp.h: candidates accepted
+identifier	expCandidatesRefused	candidatesRefused	a function in pf_DecompApp.h: candidates refused
+identifier	expCaptureRound	captureWorkloadRound	one round of the captured workload, written while the capture window is open
+identifier	expCentreFromBound	centreFromNodeBound	whether the directed farm's centre is the slice at the best finite node bound (a local)
+identifier	expChildFarmExtraReplies	childFarmExtraReplies	a function in pf_SubprobService_Solver_Manager.cpp: child farm extra replies
+identifier	expChildFarmSolveOne	childFarmSolveOne	a function in pf_SubprobService_Solver_Manager.cpp: child farm solve one
+identifier	expChildFarmThreadModelsReady	childFarmThreadModelsReady	a function in pf_SubprobService_Solver_Manager.cpp: child farm thread models ready
+identifier	expChildIsMid	childIsMid	a function in pf_RmpService_Solver_Manager.h: child is mid
+identifier	expChoice	engineChoice	the oracle engine chosen for this fused LP (a local)
+identifier	expClp	engineIsClp	whether the fused LP is solved by CLP (a local)
+identifier	expCmax	bandCmax	the band repair's largest coefficient (a local)
+identifier	expColumnFullNames	columnFullNames	the full names of this app's compiled columns, by column index (the inverse of the .tbl map), quotes stripped
+identifier	expColumnScan	checkColumnInvariant	the column invariant's scan of the master's columns, at a named point
+identifier	expColumnScans	columnScans	a function in pf_DecompApp.h: column scans
+identifier	expColumnViolations	columnViolations	a function in pf_DecompApp.h: column violations
+identifier	expCopyRowBlock	copyRowBlock	the document's copy of one MID child's block and its arming
+identifier	expCopyRowFirst	copyRowFirst	a function in pf_DecompApp.h: copy row first
+identifier	expCopyRowRefused	copyRowRefused	a function in pf_DecompApp.h: copy row refused
+identifier	expCopyRowViolation	copyRowViolation	the worst armed row of this mid child's copy that the point violates beyond the row's tolerance
+identifier	expDenseSize	denseVectorSize	the size of the dense reduced-cost vector
+identifier	expDepositFarmReply	depositFarmReply	a function in pf_ReplyTable.cpp: deposit farm reply
+identifier	expDerivedMidBudgetSeconds	derivedMidBudgetSeconds	a function in pf_RmpService_Solver_Manager.cpp: derived mid budget seconds
+identifier	expDirected	directedFarm	whether the farm's exchange is directed (a local)
+identifier	expDirectedTag	directedTag	a value in pf_DecompApp.cpp: directed tag
+identifier	expDrainColumns	drainColumns	tHE DRAIN READS EXACTLY WHAT WAS ASKED FOR
+identifier	expDryThisRound	dryThisRound	a value in pf_DecompApp.cpp: dry this round
+identifier	expDualArmedBeforeCert	dualArmedBeforeCert	a value in pf_DecompApp.cpp: dual armed before cert
+identifier	expDualStabAlpha	dualStabAlpha	a value in pf_RmpService_Solver_Manager.cpp: dual stab alpha
+identifier	expDualStepClamp	dualStepClamp	a function in pf_DecompApp.cpp: dual step clamp
+identifier	expDualStepForceNext	dualStepForceNext	a function in pf_DecompApp.cpp: dual step force next
+identifier	expDualStepPrepare	dualStepPrepare	a function in pf_DecompApp.cpp: dual step prepare
+identifier	expEffectiveFarmColumns	effectiveFarmColumns	tHE BLOCK'S EFFECTIVE K THIS ROUND -- the one place either -side gate can change what the farm costs
+identifier	expEngineFallbackNote	engineFallbackNote	a function in pf_DecompApp.h: engine fallback note
+identifier	expEngineLogCount	engineLogCount	every GPU solve writes the library's own log to a file of its own, named on the solve's record
+identifier	expEngineTrace	engineTrace	a function in pf_DecompApp.cpp: engine trace
+identifier	expEngineY	engineY	a value in pf_DecompApp.cpp: engine y
+identifier	expErrorBound	errorBound	a function in pf_DecompApp.h: error bound
+identifier	expExactClosure	exactClosure	whether a node's close was exact
+identifier	expExactIncumbent	checkExactIncumbent	the exact recomputation of a candidate incumbent's value from its column selection
+identifier	expFallbackEligible	fallbackEligible	a function in pf_DecompApp.h: fallback eligible
+identifier	expFarmInboxSize	farmInboxSize	a function in pf_ReplyTable.cpp: farm inbox size
+identifier	expFarmKRecord	farmKRecord	oNE RECORD PER DIRECTED EXCHANGE REPLY, so the report can say which policy earns its columns
+identifier	expFarm_it	farm_it	a value in pf_DecompApp.cpp: farm it
+identifier	expFaultApplyStale	faultApplyStale	stale@ | stale_loose@
+identifier	expFaultPickOwnRow	faultPickOwnRow	the own (core) row a model fault acts on
+identifier	expFaultShippedModel	faultShippedModel	relax@ | tighten@
+identifier	expFaultStaleHere	faultStaleHere	stale@ | stale_loose@
+identifier	expFusedFromGathered	fusedFromGathered	the fused LP from the subtree model
+identifier	expGatesAnnounced	gatesAnnounced	tHE GATES, ANNOUNCED ONCE PER MASTER PROCESS, so a run's own stream says which it is
+identifier	expGatherEnsureChildren	gatherEnsureChildren	every mid child's model gathered (once per submission
+identifier	expGatherModelOfBlock	gatherModelOfBlock	oNE GATHER ROUND TRIP for one mid child's model
+identifier	expGatheredRelaxationBound	gatheredRelaxationBound	tHE GATHERED RELAXATION
+identifier	expGuardState	guardState	a function in pf_DecompApp.h: guard state
+identifier	expGuardStatePtr	guardStatePtr	the per-round guard state, for the ALPS subclass
+identifier	expHonestResult	honestResult	a function in pf_DecompApp.h: honest result
+identifier	expIncumbentCheck	incumbentCheck	a function in pf_DecompApp.h: incumbent check
+identifier	expIncumbentChecks	incumbentChecks	a function in pf_DecompApp.h: incumbent checks
+identifier	expIncumbentViolations	incumbentViolations	a function in pf_DecompApp.h: incumbent violations
+identifier	expInexactRounds	inexactRounds	a function in pf_DecompApp.h: inexact rounds
+identifier	expInexactTerminalClaims	inexactTerminalClaims	a function in pf_DecompApp.h: inexact terminal claims
+identifier	expInitAtEntry	initAtEntry	what a re-gather takes back is what this pass adds
+identifier	expInject	inject	a value in pf_SubprobService_Solver_Manager.cpp: inject
+identifier	expIntegerArmHere	integerArmHere	a function in pf_RmpService_Solver_Manager.h: integer arm here
+identifier	expIntegerBlockHere	integerBlockHere	a value in pf_DecompApp.cpp: integer block here
+identifier	expIntegerCampaignRecord	integerCampaignRecord	the campaign's own line
+identifier	expIntegerRoundZero	integerRoundZero	a function in pf_DecompApp.cpp: integer round zero
+identifier	expIntegerRoundZeroArmed	integerRoundZeroArmed	a function in pf_DecompApp.h: integer round zero armed
+identifier	expIntegerSubtreeSeen	integerSubtreeSeen	a function in pf_RmpService_Solver_Manager.h: integer subtree seen
+identifier	expKeepAlive	keepAlive	a function in pf_DecompApp.h: keep alive
+identifier	expKeepAliveColumn	keepAliveColumn	a function in pf_DecompApp.cpp: keep alive column
+identifier	expKeepTiny	keepTinyEntries	whether the engine's tiny entries are kept (a local)
+identifier	expKept	keptReply	the probe's kept reply for a block (a local)
+identifier	expLastRoundExactAt	lastRoundExactAt	a function in pf_DecompApp.h: last round exact at
+identifier	expLeafModuleAdopted	leafModuleAdopted	a value in App_Subprob_Service.cpp: leaf module adopted
+identifier	expLeafQuietSinceMs	leafQuietSinceMs	a value in App_Subprob_Service.cpp: leaf quiet since ms
+identifier	expLeafRefreshes	leafRefreshes	a value in App_Subprob_Service.cpp: leaf refreshes
+identifier	expLeafRequestSeen	leafRequestSeen	a value in App_Subprob_Service.cpp: leaf request seen
+identifier	expLedgerDiagRoot	ledgerDiagRoot	the parent's side
+identifier	expLostBlockRounds	lostBlockRounds	the campaign's own counts, for its end record
+identifier	expLostNoKeepAlive	lostNoKeepAlive	a function in pf_DecompApp.h: lost no keep alive
+identifier	expMarkedInts	markedInts	a value in pf_RmpService_Solver_Manager.cpp: marked ints
+identifier	expMarks	shipMarks	whether the integer marks ride the gathered model (a local)
+identifier	expMasterCols	masterCols	a value in pf_DecompApp.cpp: master cols
+identifier	expMatchAudit	matchAudit	tHE MATCH, AUDITED AND GATED
+identifier	expMaxColumns	farmMaxColumns	the columns a farmed request may carry (a local)
+identifier	expMidBlocks	blocksWithMidChildren	the blocks whose child is a mid
+identifier	expMipHavePoint	mipHavePoint	a value in pf_DecompApp.cpp: mip have point
+identifier	expMipHere	mipHere	this node solves the fused MIP (always under `mip`
+identifier	expMipNoPointLast	mipNoPointLast	a function in pf_RmpService_Solver_Manager.h: mip no point last
+identifier	expMipRowAct	mipRowAct	a value in pf_DecompApp.cpp: mip row act
+identifier	expModelOfRelaxCopy	modelOfRelaxCopy	the document's LOCAL copy of one block as a named model (for gather_vs_copy, and for a leaf block's part)
+identifier	expModelRevisionStamp	modelRevisionStamp	a function in pf_RmpService_Solver_Manager.h: model revision stamp
+identifier	expNoKeepAlive	noKeepAlive	a function in pf_DecompApp.h: no keep alive
+identifier	expNode0	node0	a value in pf_AlpsDecompModel.h: node0
+identifier	expNoteIncumbentsTakenBack	noteIncumbentsTakenBack	a function in pf_DecompApp.cpp: note incumbents taken back
+identifier	expNoteIntegerSubtree	noteIntegerSubtree	tHE NODE'S ARM (pf_Oracle.h)
+identifier	expNoteMipNoPoint	noteMipNoPoint	a function in pf_RmpService_Solver_Manager.h: note mip no point
+identifier	expNoteMipNode	noteMipNode	a function in pf_RmpService_Solver_Manager.h: note mip node
+identifier	expNoteNodeValidBound	noteNodeValidBound	a function in pf_DecompApp.cpp: note node valid bound
+identifier	expNoteRefutingBound	noteRefutingBound	a function in pf_DecompApp.cpp: note refuting bound
+identifier	expNoteSeededMaster	noteSeededMaster	the seeded master's first solve
+identifier	expOracleAttempt	oracleAttempt	a function in pf_DecompApp.h: oracle attempt
+identifier	expOracleCampaign	oracleCampaign	a function in pf_DecompApp.h: oracle campaign
+identifier	expOracleChildIsMid	oracleChildIsMid	a function in pf_DecompApp.cpp: oracle child is mid
+identifier	expOracleColdSolve	oracleColdSolve	a3 (confirm)
+identifier	expOracleConfirmCheck	oracleConfirmCheck	a4, THE CHILD'S SIDE
+identifier	expOracleConfirmCheckDense	oracleConfirmCheckDense	the check itself, on a point in this app's column space ()
+identifier	expOracleConfirmCheckSkipping	oracleConfirmCheckSkipping	a function in pf_DecompApp.cpp: oracle confirm check skipping
+identifier	expOracleConfirmExact	oracleConfirmExact	a function in pf_DecompApp.cpp: oracle confirm exact
+identifier	expOracleConfirmRecursive	oracleConfirmRecursive	a function in pf_DecompApp.cpp: oracle confirm recursive
+identifier	expOracleConfirmSlice	oracleConfirmSlice	a4, THE PARENT'S SIDE
+identifier	expOracleDump	oracleDump	a function in pf_DecompApp.cpp: oracle dump
+identifier	expOracleIsMid	oracleIsMid	a function in pf_DecompApp.h: oracle is mid
+identifier	expOracleMipCapHere	oracleMipCapHere	a function in pf_DecompApp.h: oracle mip cap here
+identifier	expOracleParentIter	oracleParentIter	a function in pf_DecompApp.h: oracle parent iter
+identifier	expOracleParentService	oracleParentService	a function in pf_DecompApp.h: oracle parent service
+identifier	expOraclePlacedHere	oraclePlacedHere	a function in pf_DecompApp.cpp: oracle placed here
+identifier	expOraclePriceAtUstar	oraclePriceAtUstar	a function in pf_DecompApp.cpp: oracle price at ustar
+identifier	expOraclePricesAtUstarTogether	oraclePricesAtUstarTogether	a function in pf_DecompApp.cpp: oracle prices at ustar together
+identifier	expOracleRestrictedHere	oracleRestrictedHere	true where the placement names this node and the restriction alone skips it
+identifier	expOracleSeed	oracleSeed	a function in pf_DecompApp.cpp: oracle seed
+identifier	expOracleStats	oracleStats	a function in pf_DecompApp.h: oracle stats
+identifier	expOracleStatsMutable	oracleStatsMutable	a function in pf_DecompApp.h: oracle stats mutable
+identifier	expOverrideContinued	overrideContinued	a function in pf_DecompApp.h: override continued
+identifier	expOverrideRoundEnds	overrideRoundEnds	a function in pf_DecompApp.cpp: override round ends
+identifier	expOverrideRounds	overrideRounds	a function in pf_DecompApp.h: override rounds
+identifier	expParam	decompParam	DIP's mutable parameters (a local)
+identifier	expParentTrace	parentTrace	a value in pf_DecompApp.cpp: parent trace
+identifier	expParentTraceRecord	parentTraceRecord	one parenttrace record
+identifier	expPlanPath	planPath	a value in pf_DecompApp.cpp: plan path
+identifier	expPlansForAll	plansForAll	a value in pf_DecompApp.cpp: plans for all
+identifier	expPolicy	farmPolicy	the farm's perturbation policy for an exchange (a local)
+identifier	expPoolK1Costs	poolK1Costs	a value in pf_DecompApp.cpp: pool k1 costs
+identifier	expPoolK1Key	poolK1Key	a value in pf_DecompApp.cpp: pool k1 key
+identifier	expProbeCampaignRecord	probeCampaignRecord	the campaign's own line
+identifier	expProbeCap	probeCap	a value in pf_DecompApp.cpp: probe cap
+identifier	expProbeCompare	probeCompare	oNE COMPARISON for one mid child, once per campaign
+identifier	expProbeCompared	probeCompared	a function in pf_DecompApp.h: probe compared
+identifier	expProbeFirst	probeFirst	a function in pf_DecompApp.h: probe first
+identifier	expProbeMaxRelGap	probeMaxRelGap	a function in pf_DecompApp.h: probe max rel gap
+identifier	expProbeMismatchHere	probeMismatchHere	a value in pf_DecompApp.cpp: probe mismatch here
+identifier	expProbeMismatches	probeMismatches	a function in pf_DecompApp.h: probe mismatches
+identifier	expProbeNoteLost	probeNoteLost	a price at u* that never arrived
+identifier	expProbePrices	probePrices	a value in pf_DecompApp.cpp: probe prices
+identifier	expProbeRoundMismatch	probeRoundMismatch	a value in pf_DecompApp.cpp: probe round mismatch
+identifier	expProbeShippedMin	probeShippedMin	a function in pf_DecompApp.cpp: probe shipped min
+identifier	expProbeShippedTake	probeShippedTake	a result solved together, taken once
+identifier	expProbeShippedTogether	probeShippedTogether	a function in pf_DecompApp.cpp: probe shipped together
+identifier	expProbeUnformed	probeUnformed	a function in pf_DecompApp.h: probe unformed
+identifier	expProbeUnformedHere	probeUnformedHere	a value in the tree: probe unformed here
+identifier	expPublishFarmReply	publishFarmReply	a function in pf_SubprobService_Solver_Manager.cpp: publish farm reply
+identifier	expReaskAttempts	reaskAttempts	a value in pf_DecompApp.cpp: reask attempts
+identifier	expReaskBoundsTaken	reaskBoundsTaken	a function in pf_DecompApp.h: reask bounds taken
+identifier	expReaskExactProven	reaskExactProven	a function in pf_DecompApp.h: reask exact proven
+identifier	expReaskExactSent	reaskExactSent	a function in pf_DecompApp.h: reask exact sent
+identifier	expReaskProven	reaskProven	a function in pf_DecompApp.h: reask proven
+identifier	expReaskThirdSuppressed	reaskThirdSuppressed	a function in pf_DecompApp.h: reask third suppressed
+identifier	expReasks	reasks	a function in pf_DecompApp.h: reasks
+identifier	expRecordBasis	recordBasis	a function in pf_DecompApp.cpp: record basis
+identifier	expRefuteBound	refuteBound	the valid bound a candidate is refuted against, and its source
+identifier	expRefuteFirst	refuteFirst	a function in pf_DecompApp.h: refute first
+identifier	expRefuteGap	refuteGap	a value in pf_DecompApp.cpp: refute gap
+identifier	expRefuteTol	refuteTol	a value in the tree: refute tol
+identifier	expRefuted	refuted	whether the candidate is refuted (a local)
+identifier	expRefutedCandidates	refutedCandidates	a function in pf_DecompApp.h: refuted candidates
+identifier	expRefutedIncumbents	refutedIncumbents	a function in pf_DecompApp.h: refuted incumbents
+identifier	expRefutes	refutes	a function in pf_DecompApp.h: refutes
+identifier	expRelaxationBound	relaxationBound	a4's LAST RESORT
+identifier	expRepairAll	repairAll	a value in pf_DecompApp.cpp: repair all
+identifier	expRequestFingerprint	requestFingerprint	the request's fingerprint, bit for bit ('s)
+identifier	expRequestScale	requestTolScale	the request's tolerance scale (a local)
+identifier	expRootBudgetS	rootBudgetS	a value in pf_DecompApp.cpp: root budget s
+identifier	expRootBudgetSeconds	rootBudgetSeconds	a function in pf_RmpService_Solver_Manager.cpp: root budget seconds
+identifier	expRoundChild	roundChild	a value in pf_DecompApp.cpp: round child
+identifier	expRoundCut	roundCut	blocks whose child its window cut (the reply's `;cut=window`)
+identifier	expRoundLb	roundLb	a value in pf_DecompApp.cpp: round lb
+identifier	expRoundResolvability	roundResolvability	a function in pf_DecompApp.cpp: round resolvability
+identifier	expRoundRmpObj	roundRmpObj	a value in pf_DecompApp.cpp: round rmp obj
+identifier	expRoundStart	roundStart	a value in pf_DecompApp.cpp: round start
+identifier	expRoundToken	roundToken	this round's latest reply token per answered block (the bare word), the bound an honest mid sent beside it, and the child that answered -- the re-ask, the valid bound and the reply record read them
+identifier	expRoundZeroPoint	roundZeroPoint	a function in pf_DecompApp.h: round zero point
+identifier	expRowOrdered	rowOrdered	a function in pf_DecompApp.cpp: row ordered
+identifier	expRunPlanConfirm	runPlanConfirm	tHE LEAF'S OWN CONFIRMATION OF A PLAN
+identifier	expSeedVarsOfBlock	seedVarsOfBlock	what each block's seed put in initVars
+identifier	expSeedsWithheld	seedsWithheld	a value in pf_DecompApp.cpp: seeds withheld
+identifier	expStaleBlocks	staleBlocks	a value in pf_DecompApp.cpp: stale blocks
+identifier	expStopTolCheck	stopTolCheck	a function in pf_DecompApp.cpp: stop tol check
+identifier	expStrictPoint	strictPoint	a function in pf_DecompApp.cpp: strict point
+identifier	expSupportNames	supportNames	a reply's non-zero entries by NAME, up to six, as `name:value` separated by commas -- or `-` when the reply has none and `+<n>more` when it has more than six
+identifier	expTakeFarmReply	takeFarmReply	a function in pf_ReplyTable.cpp: take farm reply
+identifier	expTerminalClaimsAtNodeClose	terminalClaimsAtNodeClose	the node's best valid bound (reset when the node changes)
+identifier	expTerminalClaimsNodeSettled	terminalClaimsNodeSettled	a function in pf_DecompApp.h: terminal claims node settled
+identifier	expTerminalClaimsRetracted	terminalClaimsRetracted	a function in pf_DecompApp.h: terminal claims retracted
+identifier	expThrowDiag	diagnoseThrow	the diagnosis of a DIP exception at a node
+identifier	expTraceAlphaEpsilon	traceAlphaEpsilon	a value in pf_DecompApp.cpp: trace alpha epsilon
+identifier	expTraceBaseRows	traceModelBaseRows	the engine trace's base rows of the core model (a local)
+identifier	expTraceCoreModel	traceModelCore	the engine trace's core model (a local)
+identifier	expTraceDense	traceDense	a value in pf_DecompApp.cpp: trace dense
+identifier	expTraceDenseSize	traceDenseSize	a value in pf_DecompApp.cpp: trace dense size
+identifier	expUstarTogether	ustarTogether	a value in pf_DecompApp.cpp: ustar together
+identifier	expValidFeeds	validFeeds	a function in pf_DecompApp.h: valid feeds
+identifier	expVerifyOutgoingPoint	verifyOutgoingPoint	a function in pf_SubprobService_Solver_Manager.cpp: verify outgoing point
+identifier	expWarmStats	warmStats	the warm campaign's counters, for the manager's campaign record
+identifier	expWindowBest	windowBest	the best valid bound kept (false when none), its round, and the round the window regime cut
+identifier	expWindowBoundChoose	windowBoundChoose	's CHOICE OF BOUND, one function for both ends of a window (DecompAuto()'s publish site, where the search returned, and dipSolver()'s catch of pf.window_cut, where it did not)
+identifier	expWindowBoundNote	windowBoundNote	a function in pf_DecompApp.cpp: window bound note
+identifier	expWindowBoundNoteText	windowBoundNoteText	a function in pf_DecompApp.h: window bound note text
+identifier	expWindowCutRound	windowCutRound	a function in pf_DecompApp.h: window cut round
+identifier	expWindowGatherForBound	windowGatherForBound	tHE MODELS FOR THE WINDOW'S BOUND
+identifier	expWindowLost	windowLost	how many published blocks the window left unanswered
+identifier	expWindowProbe	windowProbe	the gathered relaxation is solved with its duals kept, and every child is asked to price at them
+identifier	expZeroBand	zeroBand	a value in pf_DecompApp.cpp: zero band
+identifier	m_ExpAdaptiveHistory	m_AdaptiveHistory	a value in pf_RmpService_Solver_Manager.h: adaptive history
+identifier	m_ExpAutoCampaigns	m_AutoCampaigns	a value in pf_RmpService_Solver_Manager.h: auto campaigns
+identifier	m_ExpBranchTraceExercised	m_BranchTraceExercised	whether a NONZERO branch contribution has yet been seen at this node, so the record can carry the FIRST request that exercised the branch as well as the first request at the node
+identifier	m_ExpBranchTraceLastNode	m_BranchTraceLastNode	a value in pf_DecompApp.h: branch trace last node
+identifier	m_ExpBranchTraceVisits	m_BranchTraceVisits	the VISIT ORDINAL per DIP node index, so a node processed twice is not read as two nodes (the owner's amendment 2, section 4)
+identifier	m_ExpBudgetCallsAuto	m_BudgetCallsAuto	a value in pf_DecompApp.h: budget calls auto
+identifier	m_ExpBudgetRounds	m_BudgetRounds	rounds answered from held columns after a budget
+identifier	m_ExpBudgetScale	m_BudgetScale	a value in pf_DecompApp.h: budget scale
+identifier	m_ExpBudgetSecondsAuto	m_BudgetSecondsAuto	a value in pf_DecompApp.h: budget seconds auto
+identifier	m_ExpCampaignStart	m_CampaignStart	a value in pf_DecompApp.h: campaign start
+identifier	m_ExpCampaignStartSet	m_CampaignStartSet	a value in pf_DecompApp.h: campaign start set
+identifier	m_ExpCandidateConfirms	m_CandidateConfirms	a value in pf_DecompApp.h: candidate confirms
+identifier	m_ExpCandidateMemo	m_CandidateMemo	a value in pf_DecompApp.h: candidate memo
+identifier	m_ExpCandidateNotBetter	m_CandidateNotBetter	a value in pf_DecompApp.h: candidate not better
+identifier	m_ExpCandidatesAccepted	m_CandidatesAccepted	a value in pf_DecompApp.h: candidates accepted
+identifier	m_ExpCandidatesNotBetter	m_CandidatesNotBetter	a value in pf_DecompApp.h: candidates not better
+identifier	m_ExpCandidatesRefused	m_CandidatesRefused	a value in pf_DecompApp.h: candidates refused
+identifier	m_ExpClaimsCounted	m_ClaimsCounted	a value in pf_DecompApp.h: claims counted
+identifier	m_ExpColumnScans	m_ColumnScans	a value in pf_DecompApp.h: column scans
+identifier	m_ExpColumnViolations	m_ColumnViolations	a value in pf_DecompApp.h: column violations
+identifier	m_ExpConfirmReplies	m_ConfirmReplies	a value in pf_RmpService_Solver_Manager.h: confirm replies
+identifier	m_ExpConfirmReplyToken	m_ConfirmReplyToken	a value in pf_RmpService_Solver_Manager.h: confirm reply token
+identifier	m_ExpCopyRowBlocks	m_CopyRowBlocks	a value in pf_DecompApp.h: copy row blocks
+identifier	m_ExpCopyRowFirst	m_CopyRowFirst	a value in pf_DecompApp.h: copy row first
+identifier	m_ExpCopyRowRefused	m_CopyRowRefused	a value in pf_DecompApp.h: copy row refused
+identifier	m_ExpDenseSize	m_DenseSize	a value in pf_DecompApp.cpp: dense size
+identifier	m_ExpDenseSizeKnown	m_DenseSizeKnown	a value in pf_DecompApp.h: dense size known
+identifier	m_ExpDirectedAlpha	m_DirectedAlpha	a value in pf_DecompApp.h: directed alpha
+identifier	m_ExpDirectedAlphaSet	m_DirectedAlphaSet	tHE ALPHA OVERRIDE buildReducedCostsForBlock() consults when set
+identifier	m_ExpDirectedHistory	m_DirectedHistory	a value in pf_DecompApp.h: directed history
+identifier	m_ExpDualAfterPending	m_DualAfterPending	a value in pf_DecompApp.h: dual after pending
+identifier	m_ExpDualArmed	m_DualArmed	a value in pf_DecompApp.h: dual armed
+identifier	m_ExpDualClamp	m_DualClamp	a value in pf_DecompApp.cpp: dual clamp
+identifier	m_ExpDualClampNode	m_DualClampNode	a value in pf_DecompApp.h: dual clamp node
+identifier	m_ExpDualClampOn	m_DualClampOn	a value in pf_DecompApp.h: dual clamp on
+identifier	m_ExpDualColsAtRound	m_DualColsAtRound	a value in pf_DecompApp.h: dual cols at round
+identifier	m_ExpDualConst	m_DualConst	a value in pf_DecompApp.h: dual const
+identifier	m_ExpDualForceNextRound	m_DualForceNextRound	a value in pf_DecompApp.h: dual force next round
+identifier	m_ExpDualIntegerBlocks	m_DualIntegerBlocks	a value in pf_DecompApp.h: dual integer blocks
+identifier	m_ExpDualMasterU	m_DualMasterU	a value in pf_DecompApp.h: dual master u
+identifier	m_ExpDualPlanMargin	m_DualPlanMargin	a value in pf_DecompApp.h: dual plan margin
+identifier	m_ExpDualRc	m_DualRc	a value in pf_DecompApp.h: dual rc
+identifier	m_ExpDualRoundActive	m_DualRoundActive	a value in pf_DecompApp.h: dual round active
+identifier	m_ExpDualU	m_DualU	a value in pf_DecompApp.h: dual u
+identifier	m_ExpEngineAct	m_EngineAct	a value in pf_DecompApp.h: engine act
+identifier	m_ExpEngineDeclinesKept	m_EngineDeclinesKept	a value in pf_DecompApp.h: engine declines kept
+identifier	m_ExpEngineFallbackNote	m_EngineFallbackNote	a value in pf_DecompApp.h: engine fallback note
+identifier	m_ExpEngineInexact	m_EngineInexact	a value in pf_DecompApp.h: engine inexact
+identifier	m_ExpEngineLast	m_EngineLast	a value in pf_DecompApp.h: engine last
+identifier	m_ExpErrorBound	m_ErrorBound	a value in pf_DecompApp.h: error bound
+identifier	m_ExpErrorBoundArm	m_ErrorBoundArm	a value in pf_RmpService_Solver_Manager.h: error bound arm
+identifier	m_ExpErrorBoundNote	m_ErrorBoundNote	a value in pf_RmpService_Solver_Manager.h: error bound note
+identifier	m_ExpErrorBoundRefreshes	m_ErrorBoundRefreshes	a value in pf_DecompApp.h: error bound refreshes
+identifier	m_ExpErrorBoundSource	m_ErrorBoundSource	a value in the tree: error bound source
+identifier	m_ExpExactClosure	m_ExactClosure	a value in pf_DecompApp.h: exact closure
+identifier	m_ExpExactClosureCampaigns	m_ExactClosureCampaigns	a value in pf_RmpService_Solver_Manager.h: exact closure campaigns
+identifier	m_ExpExactClosureOutgoing	m_ExactClosureOutgoing	a value in pf_DecompApp.h: exact closure outgoing
+identifier	m_ExpExactClosureThis	m_ExactClosureThis	a value in pf_RmpService_Solver_Manager.h: exact closure this
+identifier	m_ExpFallbackEligible	m_FallbackEligible	a value in pf_DecompApp.h: fallback eligible
+identifier	m_ExpFarmCampaignOrdinal	m_FarmCampaignOrdinal	a value in pf_DecompApp.h: farm campaign ordinal
+identifier	m_ExpFarmCampaignToken	m_FarmCampaignToken	a value in pf_RmpService_Solver_Manager.h: farm campaign token
+identifier	m_ExpFarmEffectiveK	m_FarmEffectiveK	tHE ROUND'S EFFECTIVE K, per child service
+identifier	m_ExpFarmInbox	m_FarmInbox	a value in pf_ReplyTable.h: farm inbox
+identifier	m_ExpFarmMutex	m_FarmMutex	the 's inbox and its own lock
+identifier	m_ExpFarmOptionsForRequest	m_FarmOptionsForRequest	a value in pf_DecompApp.h: farm options for request
+identifier	m_ExpFarmPoolDryLast	m_FarmPoolDryLast	a value in pf_DecompApp.h: farm pool dry last
+identifier	m_ExpFarmRequestIsK1	m_FarmRequestIsK1	a value in pf_DecompApp.h: farm request is k1
+identifier	m_ExpFarmSignal	m_FarmSignal	a value in pf_ReplyTable.h: farm signal
+identifier	m_ExpFarmThreadModels	m_FarmThreadModels	a value in pf_SubprobService_Solver_Manager.h: farm thread models
+identifier	m_ExpFarmThreadRecords	m_FarmThreadRecords	a value in pf_SubprobService_Solver_Manager.h: farm thread records
+identifier	m_ExpFarmThreadState	m_FarmThreadState	0 untried, 1 ready, -1 refused
+identifier	m_ExpFaultSeedCorrupted	m_FaultSeedCorrupted	a value in pf_DecompApp.h: fault seed corrupted
+identifier	m_ExpFaultShips	m_FaultShips	's test hook
+identifier	m_ExpFaultStaleApplied	m_FaultStaleApplied	a value in pf_DecompApp.h: fault stale applied
+identifier	m_ExpGathered	m_Gathered	a value in pf_RmpService_Solver_Manager.h: gathered
+identifier	m_ExpGathered_ptr	m_Gathered_ptr	the manager's gathered models of this node's subtree
+identifier	m_ExpGuard	m_Guard	the guard over inexact rounds a master hands DIP
+identifier	m_ExpHeldAtNode	m_HeldAtNode	a value in pf_DecompApp.h: held at node
+identifier	m_ExpHeldNode	m_HeldNode	a value in pf_DecompApp.h: held node
+identifier	m_ExpHeldPriceFiled	m_HeldPriceFiled	a value in pf_DecompApp.h: held price filed
+identifier	m_ExpHeldStopMessage	m_HeldStopMessage	a value in pf_DecompApp.h: held stop message
+identifier	m_ExpHeldStopPending	m_HeldStopPending	a value in pf_DecompApp.h: held stop pending
+identifier	m_ExpHeldTimeFiled	m_HeldTimeFiled	a value in pf_DecompApp.h: held time filed
+identifier	m_ExpHonest	m_Honest	a value in pf_DecompApp.h: honest
+identifier	m_ExpHonestNoIncumbent	m_HonestNoIncumbent	a value in pf_RmpService_Solver_Manager.h: honest no incumbent
+identifier	m_ExpIncumbentCheck	m_IncumbentCheck	a value in pf_DecompApp.h: incumbent check
+identifier	m_ExpIncumbentChecks	m_IncumbentChecks	a value in pf_DecompApp.h: incumbent checks
+identifier	m_ExpIncumbentViolations	m_IncumbentViolations	a value in pf_DecompApp.h: incumbent violations
+identifier	m_ExpInexactRounds	m_InexactRounds	rounds still inexact after every re-ask
+identifier	m_ExpInexactTerminalClaims	m_InexactTerminalClaims	a value in pf_DecompApp.h: inexact terminal claims
+identifier	m_ExpInfeasibleDone	m_InfeasibleDone	a value in pf_SubprobService_Solver_Manager.h: infeasible done
+identifier	m_ExpInjectDone	m_InjectDone	a value in pf_SubprobService_Solver_Manager.h: inject done
+identifier	m_ExpInjectedThisRound	m_InjectedThisRound	a value in pf_SubprobService_Solver_Manager.h: injected this round
+identifier	m_ExpIntegerRoundZeroArmed	m_IntegerRoundZeroArmed	a value in pf_DecompApp.h: integer round zero armed
+identifier	m_ExpKeepAlive	m_KeepAlive	keep-alive columns handed to DIP
+identifier	m_ExpKeepAliveSource	m_KeepAliveSource	a value in pf_DecompApp.h: keep alive source
+identifier	m_ExpLastBuilt	m_LastBuilt	a value in pf_DecompApp.h: last built
+identifier	m_ExpLastPriceParent	m_LastPriceParent	a value in pf_RmpService_Solver_Manager.h: last price parent
+identifier	m_ExpLastPriceVector	m_LastPriceVector	a value in pf_RmpService_Solver_Manager.h: last price vector
+identifier	m_ExpLastRoundOverride	m_LastRoundOverride	a value in pf_DecompApp.h: last round override
+identifier	m_ExpLedger	m_Ledger	a value in pf_RmpService_Solver_Manager.h: ledger
+identifier	m_ExpLedgerCampaign	m_LedgerCampaign	a value in pf_RmpService_Solver_Manager.h: ledger campaign
+identifier	m_ExpLedgerEvicted	m_LedgerEvicted	a value in pf_RmpService_Solver_Manager.h: ledger evicted
+identifier	m_ExpLedgerKeys	m_LedgerKeys	a value in pf_RmpService_Solver_Manager.h: ledger keys
+identifier	m_ExpLedgerSeedEntries	m_LedgerSeedEntries	confirmed slices entered as whole points
+identifier	m_ExpLongestRootRoundS	m_LongestRootRoundS	a value in pf_DecompApp.h: longest root round s
+identifier	m_ExpLostBlockRounds	m_LostBlockRounds	a value in pf_DecompApp.h: lost block rounds
+identifier	m_ExpLostNoKeepAlive	m_LostNoKeepAlive	a value in pf_DecompApp.h: lost no keep alive
+identifier	m_ExpLostRoundsLogged	m_LostRoundsLogged	a value in pf_DecompApp.h: lost rounds logged
+identifier	m_ExpMidChildrenStamp	m_MidChildrenStamp	a value in pf_RmpService_Solver_Manager.h: mid children stamp
+identifier	m_ExpMidPool	m_MidPool	a value in pf_RmpService_Solver_Manager.h: mid pool
+identifier	m_ExpMidPool_ptr	m_MidPool_ptr	a value in pf_DecompApp.h: mid pool ptr
+identifier	m_ExpMipBoundWithheld	m_MipBoundWithheld	a value in pf_DecompApp.h: mip bound withheld
+identifier	m_ExpMipCertifiable	m_MipCertifiable	a value in pf_DecompApp.h: mip certifiable
+identifier	m_ExpMipNoPointLast	m_MipNoPointLast	a value in pf_RmpService_Solver_Manager.h: mip no point last
+identifier	m_ExpMipNodeHere	m_MipNodeHere	a value in pf_RmpService_Solver_Manager.h: mip node here
+identifier	m_ExpMipPoint	m_MipPoint	a value in pf_DecompApp.h: mip point
+identifier	m_ExpMipProbe	m_MipProbe	a value in pf_DecompApp.h: mip probe
+identifier	m_ExpNoKeepAlive	m_NoKeepAlive	empty truncated replies with no keep-alive
+identifier	m_ExpNodeValidBest	m_NodeValidBest	a value in pf_DecompApp.h: node valid best
+identifier	m_ExpNodeValidNode	m_NodeValidNode	a value in pf_DecompApp.h: node valid node
+identifier	m_ExpNoiseBandColumns	m_NoiseBandColumns	a value in pf_DecompApp.h: noise band columns
+identifier	m_ExpNoiseBandRounds	m_NoiseBandRounds	a value in pf_DecompApp.h: noise band rounds
+identifier	m_ExpOracle	m_Oracle	a value in pf_RmpService_Solver_Manager.h: oracle
+identifier	m_ExpOracleAttempt	m_OracleAttempt	a value in pf_DecompApp.h: oracle attempt
+identifier	m_ExpOracleCampaign	m_OracleCampaign	the campaign's identity for the record
+identifier	m_ExpOracleChildrenAreMids	m_OracleChildrenAreMids	a value in pf_DecompApp.h: oracle children are mids
+identifier	m_ExpOracleIsMid	m_OracleIsMid	a value in pf_DecompApp.h: oracle is mid
+identifier	m_ExpOracleParentIter	m_OracleParentIter	a value in pf_DecompApp.h: oracle parent iter
+identifier	m_ExpOracleParentService	m_OracleParentService	a value in pf_DecompApp.h: oracle parent service
+identifier	m_ExpOracleSeededHash	m_OracleSeededHash	dIP's content hash of every column the oracle seeded
+identifier	m_ExpOracleStats	m_OracleStats	a value in pf_DecompApp.h: oracle stats
+identifier	m_ExpOracle_ptr	m_Oracle_ptr	a value in pf_DecompApp.h: oracle ptr
+identifier	m_ExpOverrideContinued	m_OverrideContinued	a value in the tree: override continued
+identifier	m_ExpOverrideEnded	m_OverrideEnded	a value in the tree: override ended
+identifier	m_ExpOverrideGap	m_OverrideGap	a value in pf_DecompApp.h: override gap
+identifier	m_ExpOverrideGapRel	m_OverrideGapRel	a value in pf_DecompApp.h: override gap rel
+identifier	m_ExpOverrideNode	m_OverrideNode	a value in pf_DecompApp.h: override node
+identifier	m_ExpOverridePending	m_OverridePending	a value in pf_DecompApp.h: override pending
+identifier	m_ExpOverrideRounds	m_OverrideRounds	a value in pf_DecompApp.h: override rounds
+identifier	m_ExpOverrideSource	m_OverrideSource	a value in pf_DecompApp.h: override source
+identifier	m_ExpOwnedHash	m_OwnedHash	a value in pf_DecompApp.h: owned hash
+identifier	m_ExpPointOfHash	m_PointOfHash	dIP's content hash -> the point (key and reply) the column was built from
+identifier	m_ExpPoolOffered	m_PoolOffered	tHE PER-CAMPAIGN OFFER LEDGER, per block
+identifier	m_ExpProbeCompared	m_ProbeCompared	a value in pf_DecompApp.h: probe compared
+identifier	m_ExpProbeDone	m_ProbeDone	a value in pf_DecompApp.h: probe done
+identifier	m_ExpProbeFirst	m_ProbeFirst	a value in pf_DecompApp.h: probe first
+identifier	m_ExpProbeFirstReplies	m_ProbeFirstReplies	a value in pf_DecompApp.h: probe first replies
+identifier	m_ExpProbeMaxRelGap	m_ProbeMaxRelGap	a value in pf_DecompApp.h: probe max rel gap
+identifier	m_ExpProbeMismatchBlocks	m_ProbeMismatchBlocks	a value in pf_DecompApp.h: probe mismatch blocks
+identifier	m_ExpProbeMismatches	m_ProbeMismatches	a value in the tree: probe mismatches
+identifier	m_ExpProbePriceMs	m_ProbePriceMs	a value in the tree: probe price ms
+identifier	m_ExpProbeShippedMs	m_ProbeShippedMs	a value in the tree: probe shipped ms
+identifier	m_ExpProbeShippedReady	m_ProbeShippedReady	a value in pf_DecompApp.h: probe shipped ready
+identifier	m_ExpProbeStepWallMs	m_ProbeStepWallMs	a value in pf_DecompApp.h: probe step wall ms
+identifier	m_ExpProbeSteps	m_ProbeSteps	a value in pf_DecompApp.h: probe steps
+identifier	m_ExpProbeUnformed	m_ProbeUnformed	a value in the tree: probe unformed
+identifier	m_ExpReaskBoundTaken	m_ReaskBoundTaken	a value in pf_DecompApp.h: reask bound taken
+identifier	m_ExpReaskBoundsTaken	m_ReaskBoundsTaken	a value in pf_DecompApp.h: reask bounds taken
+identifier	m_ExpReaskExactProven	m_ReaskExactProven	a value in pf_DecompApp.h: reask exact proven
+identifier	m_ExpReaskExactSent	m_ReaskExactSent	a value in pf_DecompApp.h: reask exact sent
+identifier	m_ExpReaskExhausted	m_ReaskExhausted	a value in pf_DecompApp.h: reask exhausted
+identifier	m_ExpReaskLoop	m_ReaskLoop	a value in pf_DecompApp.h: reask loop
+identifier	m_ExpReaskLoopMessage	m_ReaskLoopMessage	a value in pf_DecompApp.h: reask loop message
+identifier	m_ExpReaskLoopStopPending	m_ReaskLoopStopPending	a value in pf_DecompApp.h: reask loop stop pending
+identifier	m_ExpReaskProven	m_ReaskProven	that came back `proven`
+identifier	m_ExpReaskStreak	m_ReaskStreak	a value in pf_RmpService_Solver_Manager.h: reask streak
+identifier	m_ExpReaskThirdSuppressed	m_ReaskThirdSuppressed	a value in pf_DecompApp.h: reask third suppressed
+identifier	m_ExpReasks	m_Reasks	re-asks sent
+identifier	m_ExpRefuteBound	m_RefuteBound	a value in pf_DecompApp.h: refute bound
+identifier	m_ExpRefuteFirst	m_RefuteFirst	a value in pf_DecompApp.h: refute first
+identifier	m_ExpRefuteHave	m_RefuteHave	a value in pf_DecompApp.h: refute have
+identifier	m_ExpRefuteSource	m_RefuteSource	a value in pf_DecompApp.h: refute source
+identifier	m_ExpRefutedCandidates	m_RefutedCandidates	a value in pf_DecompApp.h: refuted candidates
+identifier	m_ExpRefutedIncumbents	m_RefutedIncumbents	a value in the tree: refuted incumbents
+identifier	m_ExpRevisionRegathered	m_RevisionRegathered	a value in the tree: revision regathered
+identifier	m_ExpRevisionRetried	m_RevisionRetried	a value in pf_DecompApp.h: revision retried
+identifier	m_ExpRevisionStaleDeclines	m_RevisionStaleDeclines	a value in pf_DecompApp.h: revision stale declines
+identifier	m_ExpRowOrdered	m_RowOrdered	a value in pf_DecompApp.h: row ordered
+identifier	m_ExpSeedKeepTiny	m_SeedKeepTiny	an engine's interior point is seeded with its small entries kept (buildVarForBlock)
+identifier	m_ExpSeededSlice	m_SeededSlice	a value in pf_DecompApp.h: seeded slice
+identifier	m_ExpTerminalClaimsNodeSettled	m_TerminalClaimsNodeSettled	a value in pf_DecompApp.h: terminal claims node settled
+identifier	m_ExpTerminalClaimsRetracted	m_TerminalClaimsRetracted	a value in pf_DecompApp.h: terminal claims retracted
+identifier	m_ExpTraceDumpPath	m_TraceDumpPath	the level-2 dump's file, opened at the first round that needs it and named in that round's record
+identifier	m_ExpTraceHavePrev	m_TraceHavePrev	a value in pf_DecompApp.h: trace have prev
+identifier	m_ExpTracePrevDuals	m_TracePrevDuals	a value in pf_DecompApp.h: trace prev duals
+identifier	m_ExpTraceSeen	m_TraceSeen	a value in pf_DecompApp.h: trace seen
+identifier	m_ExpUnprovenRepliesFiled	m_UnprovenRepliesFiled	a value in pf_DecompApp.h: unproven replies filed
+identifier	m_ExpValidFeeds	m_ValidFeeds	valid bounds fed through setObjBound()
+identifier	m_ExpWarm	m_Warm	a value in pf_DecompApp.h: warm
+identifier	m_ExpWarmBasis	m_WarmBasis	a value in pf_RmpService_Solver_Manager.h: warm basis
+identifier	m_ExpWarmBasis_ptr	m_WarmBasis_ptr	a value in pf_DecompApp.h: warm basis ptr
+identifier	m_ExpWarmTopKDropped	m_WarmTopKDropped	a value in pf_DecompApp.h: warm top kdropped
+identifier	m_ExpWindowBest	m_WindowBest	a value in pf_DecompApp.h: window best
+identifier	m_ExpWindowBestRound	m_WindowBestRound	a value in pf_DecompApp.h: window best round
+identifier	m_ExpWindowBestValid	m_WindowBestValid	a value in pf_DecompApp.h: window best valid
+identifier	m_ExpWindowBoundNoteText	m_WindowBoundNoteText	a value in pf_DecompApp.h: window bound note text
+identifier	m_ExpWindowCutRound	m_WindowCutRound	a value in pf_DecompApp.h: window cut round
+identifier	m_ExpWindowGatherTried	m_WindowGatherTried	a value in pf_DecompApp.h: window gather tried
+identifier	m_ExpWindowProbing	m_WindowProbing	a value in pf_DecompApp.h: window probing
+identifier	pfExpCopyRow	pfCopyRow	a type in pf_DecompApp.h: pf copy row
+identifier	pfExpCopyRowBlock	pfCopyRowBlock	a type in pf_DecompApp.h: pf copy row block
+identifier	pfExpCopyRowsImplied	pfCopyRowsImplied	which rows of `copy` (the document's copy of one block, over the PARENT's columns, named) the child's gathered model `gm` implies
+identifier	pfExpCountedClaim	pfCountedClaim	a type in pf_DecompApp.h: pf counted claim
+identifier	pfExpEmptyReplyOn	pfEmptyReplyOn	the subproblem service replied, but with no variable values at all
+identifier	pfExpEngineFields	pfEngineFields	a function in pf_DecompApp.cpp: pf engine fields
+identifier	pfExpFull	pfFull	full-precision text for the terminal snapshot below
+identifier	pfExpLedgerDiagDecline	pfLedgerDiagDecline	the mid's side of a decline, in numbers
+identifier	pfExpLedgerMinDeviation	pfLedgerMinDeviation	a function in pf_DecompApp.cpp: pf ledger min deviation
+identifier	pfExpNoBoundSourceWhy	pfNoBoundSourceWhy	tHE END WITH NO BOUND SOURCE (pf_Contract.h)
+identifier	pfExpWindowChoiceNote	pfWindowChoiceNote	a function in pf_RmpService_Solver_Manager.cpp: pf window choice note
+identifier	pfExpWindowChoiceTail	pfWindowChoiceTail	a function in pf_RmpService_Solver_Manager.cpp: pf window choice tail
+identifier	pf_ExpAdaptiveBudget	pf_AdaptiveBudget	a function in pf_ExpContract.h: adaptive budget
+identifier	pf_ExpAdaptiveCeiling	pf_AdaptiveCeiling	a function in pf_ExpContract.h: adaptive ceiling
+identifier	pf_ExpAdaptiveDefault	pf_AdaptiveDefault	a function in pf_ExpContract.h: adaptive default
+identifier	pf_ExpAdaptiveFloor	pf_AdaptiveFloor	a function in pf_ExpContract.h: adaptive floor
+identifier	pf_ExpAdaptiveHistory	pf_AdaptiveHistory	b2's constants
+identifier	pf_ExpAlgoPeek	pf_AlgoPeek	a type in pf_DecompApp.cpp: algo peek
+identifier	pf_ExpAlpsMsgLevelRoot	pf_AlpsMsgLevelRoot	aLPS's own msgLevel at the ROOT campaign only
+identifier	pf_ExpAlpsSubclassWanted	pf_AlpsSubclassWanted	true iff any 's own ALPS/DIP subclasses
+identifier	pf_ExpAnnounceBlockOrderSeedGate	pf_AnnounceBlockOrderSeedGate	a function in pf_ExpBlockOrderSeed.h: announce block order seed gate
+identifier	pf_ExpAnnounceCanonicalOrderGate	pf_AnnounceCanonicalOrderGate	tHE ANNOUNCEMENT, in the process that READS the gate
+identifier	pf_ExpAnnounceLeafGates	pf_AnnounceLeafGates	announce every LEAF-SIDE switch, once per process, on stdout
+identifier	pf_ExpAppContract	pf_AppContract	a type in pf_ExpM38.h: app contract
+identifier	pf_ExpAppContractProofWord	pf_AppContractProofWord	the proof word of a campaign closed under the contract
+identifier	pf_ExpAppContractState	pf_AppContractState	a function in pf_ExpM38.h: app contract state
+identifier	pf_ExpAppContractText	pf_AppContractText	`point_contract=app:<tol> ...`
+identifier	pf_ExpBlockHistory	pf_BlockHistory	a type in pf_DecompApp.h: block history
+identifier	pf_ExpBlockOrderBelow	pf_BlockOrderBelow	a DRAW IN [0, bound), by rejection so the result is UNBIASED -- a modulo of a 64-bit draw is not, and a biased shuffle would make a "random order" a slightly preferred order, which is exactly the kind
+identifier	pf_ExpBlockOrderSeedDeclared	pf_BlockOrderSeedDeclared	tHE TEST HOOK PF_TEST_BLOCK_ORDER_SEED=<s>
+identifier	pf_ExpBlockOrderSeedValue	pf_BlockOrderSeedValue	tHE GATE, the seed itself
+identifier	pf_ExpBlockOrderState	pf_BlockOrderState	tHE STARTING STATE for ONE master's shuffle
+identifier	pf_ExpBoundTraceEnabled	pf_BoundTraceEnabled	tHE BOUND TRACE GATE
+identifier	pf_ExpBranchInMasterEnabled	pf_BranchInMasterEnabled	dIP'S BRANCHING IS ENFORCED IN THE MASTER
+identifier	pf_ExpBranchTraceEnabled	pf_BranchTraceEnabled	tHE INSTRUMENT'S GATE
+identifier	pf_ExpBtRelTolEnabled	pf_BtRelTolEnabled	a function in pf_ExpGapTrace.h: bt rel tol enabled
+identifier	pf_ExpBudgetStopPrimal	pf_BudgetStopPrimal	a function in pf_ExpM39.h: budget stop primal
+identifier	pf_ExpBudgetStopPrimalNode0	pf_BudgetStopPrimalNode0	a function in pf_ExpM39.h: budget stop primal node0
+identifier	pf_ExpBudgetStopPrimalState	pf_BudgetStopPrimalState	whether this process's campaign is a ROOT's (set by DecompAuto() at every campaign), and how often A6's step ran in it
+identifier	pf_ExpBudgetStopPrimalStateRef	pf_BudgetStopPrimalStateRef	a function in pf_ExpM39.h: budget stop primal state ref
+identifier	pf_ExpCandidateInfo	pf_CandidateInfo	a1's verdict on one candidate point (memoised per campaign)
+identifier	pf_ExpCanonicalOrderEnabled	pf_CanonicalOrderEnabled	tHE BLOCK ORDER IS A RULE (pf_Config.h, pf_HostingBlockOrderByServiceId())
+identifier	pf_ExpCaptureDir	pf_CaptureDir	a function in pf_ExpCapture.h: capture dir
+identifier	pf_ExpCaptureEnabled	pf_CaptureEnabled	a function in pf_ExpCapture.h: capture enabled
+identifier	pf_ExpCaptureMasterRound	pf_CaptureMasterRound	true at the rounds whose master LP is written
+identifier	pf_ExpCaptureRounds	pf_CaptureRounds	the capture window
+identifier	pf_ExpCaptureWrite	pf_CaptureWrite	append one record to <dir>/<name>, in ONE ::write(2)
+identifier	pf_ExpCenterDecay	pf_CenterDecay	the centre's exponential-moving-average decay
+identifier	pf_ExpChildFarmAlignEnabled	pf_ChildFarmAlignEnabled	tHE ALIGN GATE
+identifier	pf_ExpChildFarmEnabled	pf_ChildFarmEnabled	a function in pf_ExpChildFarm.h: child farm enabled
+identifier	pf_ExpChildFarmThreads	pf_ChildFarmThreads	tHE THREADS GATE
+identifier	pf_ExpColumnPool	pf_ColumnPool	tHE POOL, per block, owned by pf_RmpService_Solver_Manager because it has to OUTLIVE the pf_DecompApp a mid builds and destroys at every pricing event
+identifier	pf_ExpCompareModels	pf_CompareModels	a function in pf_ExpSubtreeModel.h: compare models
+identifier	pf_ExpConfirmRoute	pf_ConfirmRoute	a type in pf_ExpM30.h: confirm route
+identifier	pf_ExpConfirmRouteBeyondHull	pf_ConfirmRouteBeyondHull	true under recursive|auto
+identifier	pf_ExpConfirmRouteName	pf_ConfirmRouteName	a function in pf_ExpM30.h: confirm route name
+identifier	pf_ExpConfirmRouteRaw	pf_ConfirmRouteRaw	the key pf.oracle.confirm_route (pf_Oracle.h), default auto
+identifier	pf_ExpConfirmRouteValue	pf_ConfirmRouteValue	a function in pf_ExpM30.h: confirm route value
+identifier	pf_ExpConfirmVerdict	pf_ConfirmVerdict	a type in pf_ExpOracle2.h: confirm verdict
+identifier	pf_ExpConfirmWaitMs	pf_ConfirmWaitMs	the key pf.oracle.confirm_wait_ms (pf_Oracle.h), default 5000
+identifier	pf_ExpConstraintSetView	pf_ConstraintSetView	a type in pf_ExpPointAccept.h: constraint set view
+identifier	pf_ExpContractDetail	pf_ContractDetail	a value in the tree: contract detail
+identifier	pf_ExpContractKeepsTiny	pf_ContractKeepsTiny	part A, corrected after the strict lane
+identifier	pf_ExpContractProofStatusWord	pf_ContractProofStatusWord	the third value of the results document's proofStatus
+identifier	pf_ExpContractProofWord	pf_ContractProofWord	a campaign closed under the application contract says so in its envelope's own field, by rule (pf_Oracle.h)
+identifier	pf_ExpContractTriState	pf_ContractTriState	a 0/1 switch whose ABSENCE is distinct from 0
+identifier	pf_ExpDebtsAny	pf_DebtsAny	true iff any (the gate line)
+identifier	pf_ExpDebtsDetail	pf_DebtsDetail	a value in the tree: debts detail
+identifier	pf_ExpDecompAlgoPC	pf_DecompAlgoPC	a type in pf_ExpDecompAlgoPC.h: decomp algo pc
+identifier	pf_ExpDipDualStabAlpha	pf_DipDualStabAlpha	tHE DIP-SMOOTHING ARM
+identifier	pf_ExpDirectedFarmEnabled	pf_DirectedFarmEnabled	tHE DIRECTED-FARM GATE
+identifier	pf_ExpDirectedPolicyFor	pf_DirectedPolicyFor	tHE DIRECTED POLICY FOR EXCHANGE k, the table of section 5 of the k = 2 SMOOTHED, k = 3 CENTER-HEAVY, k = 4 MOMENTUM
+identifier	pf_ExpDirectedTag	pf_DirectedTag	tHE EXCHANGE TAG, per block, overwritten at each exchange's publish and read by the farm_k record when that exchange's reply is absorbed
+identifier	pf_ExpDirectedWeight	pf_DirectedWeight	tHE BLEND WEIGHT ON THE CENTER for a directed policy
+identifier	pf_ExpDualTraceLevel	pf_DualTraceLevel	tHE TRACE GATE
+identifier	pf_ExpDumpRequestTarget	pf_DumpRequestTarget	tHE DUMP GATE
+identifier	pf_ExpDumpTarget	pf_DumpTarget	a type in pf_ExpSubtree.h: dump target
+identifier	pf_ExpEmptyReplyEnabled	pf_EmptyReplyEnabled	a function in pf_ExpGapTrace.h: empty reply enabled
+identifier	pf_ExpEngineChoice	pf_EngineChoice	the engine of one fused solve
+identifier	pf_ExpEnginePointAccept	pf_EnginePointAccept	tHE APPLICATION CONTRACT
+identifier	pf_ExpEnginePointAcceptRaw	pf_EnginePointAcceptRaw	the contract's tolerance as the key spelled it
+identifier	pf_ExpEnginePointCloseApp	pf_EnginePointCloseApp	tHE CLOSE UNDER THE CONTRACT, by rule (pf_Oracle.h)
+identifier	pf_ExpEngineRefusedFallback	pf_EngineRefusedFallback	tHE WAY BACK's engine for a fused LP of \p rows rows
+identifier	pf_ExpEngineRefusedFallbackSet	pf_EngineRefusedFallbackSet	the way back is always there, by rule
+identifier	pf_ExpEngineSeedFix	pf_EngineSeedFix	dIP's TolZero is filed at 1e-12 where a GPU engine is named, by rule (pf_Oracle.h)
+identifier	pf_ExpEngineSeedFixTolZeroText	pf_EngineSeedFixTolZeroText	a function in pf_ExpM38.h: engine seed fix tol zero text
+identifier	pf_ExpEngineSolve	pf_EngineSolve	what one engine solve of a fused LP produced and what was checked about it (A1's records)
+identifier	pf_ExpEngineSolveFused	pf_EngineSolveFused	a function in pf_ExpM35.cpp: engine solve fused
+identifier	pf_ExpEngineTrace	pf_EngineTrace	tHE TEST HOOK PF_TEST_ENGINE_TRACE=1 (pf_Oracle.h)
+identifier	pf_ExpEngineTraceRun	pf_EngineTraceRun	a function in pf_ExpM38.cpp: engine trace run
+identifier	pf_ExpErrorBoundEnabled	pf_ErrorBoundEnabled	aN `error` CARRIES ITS BOUND
+identifier	pf_ExpErrorBoundState	pf_ErrorBoundState	a type in pf_ExpHonest.h: error bound state
+identifier	pf_ExpEvalFathomEnabled	pf_EvalFathomEnabled	tHE GATE (part B, the second half)
+identifier	pf_ExpEvalFathomRecordEnabled	pf_EvalFathomRecordEnabled	tHE EVAL-FATHOM WITH ITS RECORD
+identifier	pf_ExpExactAbsTolerance	pf_ExactAbsTolerance	tHE EXACT ARM'S ABSOLUTE TOLERANCE, by role
+identifier	pf_ExpExactGapScope	pf_ExactGapScope	tHE EXACT GAP RULES
+identifier	pf_ExpExactIncumbentEnabled	pf_ExactIncumbentEnabled	c3's recomputation, in either mode ('s switch, 's value 2)
+identifier	pf_ExpExactIncumbentMode	pf_ExactIncumbentMode	tHE EXACT INCUMBENT
+identifier	pf_ExpExactIncumbentNoise	pf_ExactIncumbentNoise	mode 2's noise threshold
+identifier	pf_ExpExactNodeScope	pf_ExactNodeScope	the exact-node scope
+identifier	pf_ExpExactRoundEnabled	pf_ExactRoundEnabled	tHE EXACT ROUND
+identifier	pf_ExpFarmEffectiveKGated	pf_FarmEffectiveKGated	whether ANY 's effective K is set
+identifier	pf_ExpFarmPolicy	pf_FarmPolicy	tHE POLICY of a farmed exchange, for the farm_k record
+identifier	pf_ExpFarmPolicyName	pf_FarmPolicyName	a function in pf_ExpDualTrace.h: farm policy name
+identifier	pf_ExpFarmPoolLogEnabled	pf_FarmPoolLogEnabled	tHE OFFLINE MEASUREMENT'S GATE
+identifier	pf_ExpFarmReply	pf_FarmReply	one extra (k >= 2) reply of a child-side farm, as it arrived
+identifier	pf_ExpFarmRequest	pf_FarmRequest	what a child knows of the farm the master wants of it this round
+identifier	pf_ExpFarmSupplierCampaigns	pf_FarmSupplierCampaigns	tHE SUPPLIER GATE
+identifier	pf_ExpFarmWhenPoolDryEnabled	pf_FarmWhenPoolDryEnabled	tHE POOL-DRY GATE
+identifier	pf_ExpFathomAbsTolerance	pf_FathomAbsTolerance	dIP's `optimalAbsGap_`, as a setting
+identifier	pf_ExpFathomRelPercent	pf_FathomRelPercent	dIP's `optimalRelGap_`, in PERCENT, as a setting
+identifier	pf_ExpGapScope	pf_GapScope	the scope a tolerance switch names
+identifier	pf_ExpGapScopeCovers	pf_GapScopeCovers	a function in pf_AlpsDecompModel.h: gap scope covers
+identifier	pf_ExpGapTraceDetail	pf_GapTraceDetail	a value in the tree: gap trace detail
+identifier	pf_ExpGapTraceEnabled	pf_GapTraceEnabled	a function in pf_ExpGapTrace.h: gap trace enabled
+identifier	pf_ExpGatheredModel	pf_GatheredModel	a gathered (or locally assembled) model
+identifier	pf_ExpGatheredModels	pf_GatheredModels	a type in pf_ExpSubtreeModel.h: gathered models
+identifier	pf_ExpGpuLockPath	pf_GpuLockPath	the key pf.oracle.gpu_lock (pf_Oracle.h)
+identifier	pf_ExpGuardState	pf_GuardState	tHE PER-ROUND STATE a parent's app keeps for its ALPS subclass
+identifier	pf_ExpHashBytes	pf_HashBytes	a function in pf_Engine_Highs.cpp: hash bytes
+identifier	pf_ExpHexKey	pf_HexKey	a function in pf_ExpMatchAudit.h: hex key
+identifier	pf_ExpHighsKept	pf_HighsKept	the kept model, or null the first time
+identifier	pf_ExpHighsKeptDigest	pf_HighsKeptDigest	a function in pf_Engine_Highs.cpp: highs kept digest
+identifier	pf_ExpHighsKeptMutex	pf_HighsKeptMutex	a function in pf_Engine_Highs.cpp: highs kept mutex
+identifier	pf_ExpHighsPersistEnabled	pf_HighsPersistEnabled	a function in pf_Engine_Highs.cpp: highs persist enabled
+identifier	pf_ExpHighsRebuildCount	pf_HighsRebuildCount	a function in pf_Engine_Highs.cpp: highs rebuild count
+identifier	pf_ExpHighsReuseCount	pf_HighsReuseCount	a function in pf_Engine_Highs.cpp: highs reuse count
+identifier	pf_ExpHighsStructureDigest	pf_HighsStructureDigest	the structural digest of an LP
+identifier	pf_ExpHonestAny	pf_HonestAny	true iff any part C switch is set (the reply token may carry a bound)
+identifier	pf_ExpHonestBoundTag	pf_HonestBoundTag	the suffix that carries a mid's bound beside its token
+identifier	pf_ExpHonestDetail	pf_HonestDetail	a value in the tree: honest detail
+identifier	pf_ExpHonestMidEnabled	pf_HonestMidEnabled	a function in pf_ExpHonest.h: honest mid enabled
+identifier	pf_ExpHonestResult	pf_HonestResult	what a campaign's own records concluded, filed on the app by DecompAuto() once ALPS has returned, and read by the mid's reply and the root's envelope
+identifier	pf_ExpHonestSplitToken	pf_HonestSplitToken	splits `token;lb=<v>` in place
+identifier	pf_ExpHonestTokenWithBound	pf_HonestTokenWithBound	`token;lb=<v>` -- or the bare token when the bound is not finite
+identifier	pf_ExpHonestTolerance	pf_HonestTolerance	the one tolerance an honest mid certifies itself to
+identifier	pf_ExpIdText	pf_IdText	a function in pf_ExpAssoc.h: id text
+identifier	pf_ExpImprovingThreshold	pf_ImprovingThreshold	the parent's improving threshold, named once
+identifier	pf_ExpInexactGuardEnabled	pf_InexactGuardEnabled	tHE GUARD over inexact rounds
+identifier	pf_ExpInfeasibleTarget	pf_InfeasibleTarget	a type in pf_ExpPointCheck.h: infeasible target
+identifier	pf_ExpInitVarsLimit	pf_InitVarsLimit	's SECOND HALF
+identifier	pf_ExpInjectInfeasibleTarget	pf_InjectInfeasibleTarget	tHE INJECTION GATE
+identifier	pf_ExpInjectTarget	pf_InjectTarget	a type in pf_ExpExactness.h: inject target
+identifier	pf_ExpInjectUnprovenTarget	pf_InjectUnprovenTarget	tHE INJECTION GATE
+identifier	pf_ExpLeafRefreshMax	pf_LeafRefreshMax	the most recreates of one leaf's reader in one run
+identifier	pf_ExpLeafRefreshSeconds	pf_LeafRefreshSeconds	a function in pf_ExpMatchAudit.h: leaf refresh seconds
+identifier	pf_ExpLedgerCap	pf_LedgerCap	the ledger's cap, per mid per submission
+identifier	pf_ExpLedgerDiag	pf_LedgerDiag	a function in pf_ExpM37.h: ledger diag
+identifier	pf_ExpLedgerEntry	pf_LedgerEntry	a1's child side
+identifier	pf_ExpM30Any	pf_ConfirmSettingsWritten	whether a master writes its confirm settings line (true under the rules)
+identifier	pf_ExpM30Detail	pf_ConfirmRouteDetail	the confirm route header's helpers
+identifier	pf_ExpM32Any	pf_WindowSettingsWritten	whether a master writes its window settings line (true under the rules)
+identifier	pf_ExpM32LpSolve	pf_WindowBoundColdLp	the window bound's cold LP solve by CLP under a time limit
+identifier	pf_ExpM34Any	pf_ModelSettingsWritten	whether a master writes its model settings line (true under the rules)
+identifier	pf_ExpM34GateText	pf_ModelSettingsText	the model settings line's text
+identifier	pf_ExpM35Any	pf_EngineSettingsWritten	whether a master writes its engine settings line: an engine enabled or a GPU lock named
+identifier	pf_ExpM35Detail	pf_OracleEngineDetail	the oracle engine header's helpers
+identifier	pf_ExpM35GateText	pf_EngineSettingsText	the engine settings line's text
+identifier	pf_ExpM37Any	pf_IntegerSettingsWritten	whether a master writes its integer settings line (true under the rules)
+identifier	pf_ExpM37GateText	pf_IntegerSettingsText	the integer settings line's text
+identifier	pf_ExpM38Any	pf_EngineContractSettingsWritten	whether a master writes its engine contract settings line (true under the rules)
+identifier	pf_ExpM38GateText	pf_EngineContractSettingsText	the engine contract settings line's text
+identifier	pf_ExpM39Any	pf_ExactSettingsWritten	whether a master writes its exact settings line (true under the rules)
+identifier	pf_ExpM39Detail	pf_ExactFallbackDetail	the exact fallback header's helpers
+identifier	pf_ExpM39GateText	pf_ExactSettingsText	the exact settings line's text
+identifier	pf_ExpMatchAnyEnabled	pf_MatchAnyEnabled	true iff ANY of part A's switches is set -- the gates line's condition
+identifier	pf_ExpMatchAuditEnabled	pf_MatchAuditEnabled	tHE AUDIT'S GATE
+identifier	pf_ExpMatchProbeSeconds	pf_MatchProbeSeconds	a2's extra poll, in seconds
+identifier	pf_ExpMatchRecreateEnabled	pf_MatchRecreateEnabled	a2's writer recreate, as a PROBE
+identifier	pf_ExpMatchRepairEnabled	pf_MatchRepairEnabled	tHE FAIL-FAST GATE
+identifier	pf_ExpMidAlphaEnabled	pf_MidAlphaEnabled	tHE ALPHA-LEVER GATE
+identifier	pf_ExpMidBudgetAutoAny	pf_MidBudgetAutoAny	either derived budget
+identifier	pf_ExpMidBudgetCalls	pf_MidBudgetCalls	a named call budget is not a setting
+identifier	pf_ExpMidBudgetCallsAutoFixed	pf_MidBudgetCallsAutoFixed	the fixed mode's count
+identifier	pf_ExpMidBudgetCallsAutoMode	pf_MidBudgetCallsAutoMode	a mid's CALL budget
+identifier	pf_ExpMidBudgetSAutoEnabled	pf_MidBudgetSAutoEnabled	a mid's SECONDS budget is always derived, by rule
+identifier	pf_ExpMidBudgetSeconds	pf_MidBudgetSeconds	a named seconds budget is not a setting
+identifier	pf_ExpMidCompress	pf_MidCompress	the key pf.oracle.mid_compress (pf_Oracle.h)
+identifier	pf_ExpMidFullPointEnabled	pf_MidFullPointEnabled	the key pf.oracle.mid_full_point (pf_Oracle.h), default off
+identifier	pf_ExpMidMasterAsMip	pf_MidMasterAsMip	a function in pf_ExpContract.h: mid master as mip
+identifier	pf_ExpMidPoolEnabled	pf_MidPoolEnabled	tHE POOL of a mid's children's points
+identifier	pf_ExpMipNoPointKnown	pf_MipNoPointKnown	the key's own parser refuses any other word
+identifier	pf_ExpMipNoPointRaw	pf_MipNoPointRaw	the key pf.oracle.mip_no_point (pf_Oracle.h), default warm
+identifier	pf_ExpMipNoPointWarm	pf_MipNoPointWarm	a function in pf_ExpM34.h: mip no point warm
+identifier	pf_ExpModelCompare	pf_ModelCompare	gather_vs_copy
+identifier	pf_ExpModelFromChunks	pf_ModelFromChunks	the chunks back into the text
+identifier	pf_ExpModelToChunks	pf_ModelToChunks	the model's text into reply variables (one chunk each
+identifier	pf_ExpModelWaitS	pf_ModelWaitS	how long a parent waits for a child's model before its first campaign
+identifier	pf_ExpModuleNamingEnabled	pf_ModuleNamingEnabled	a leaf names its SUBPROB_MODULE reader (USER_DATA) under A1 or A3
+identifier	pf_ExpNamedWalk	pf_NamedWalk	one walk of \p writer's matched subscriptions
+identifier	pf_ExpNoBranchEnabled	pf_NoBranchEnabled	a function in pf_ExpNoBranch.h: no branch enabled
+identifier	pf_ExpNodeLimitDeclared	pf_NodeLimitDeclared	a function in pf_ExpNodeLimit.h: node limit declared
+identifier	pf_ExpNodeLimitValue	pf_NodeLimitValue	the value to file for a CAPPED campaign, when declared
+identifier	pf_ExpNodeRelTolerance	pf_NodeRelTolerance	dIP's node-level relative tolerance, as a setting
+identifier	pf_ExpOctetsText	pf_OctetsText	a function in pf_ExpAssoc.h: octets text
+identifier	pf_ExpOracle2Any	pf_Oracle2Any	any version-2 switch set (the service's gate line)
+identifier	pf_ExpOracleCampaignStats	pf_OracleCampaignStats	tHE PER-CAMPAIGN RECORD of the oracle's work at one node, kept on the campaign's app (default-constructed on every inherited run and never touched)
+identifier	pf_ExpOracleConfirmEnabled	pf_OracleConfirmEnabled	a function in pf_ExpOracle2.h: oracle confirm enabled
+identifier	pf_ExpOracleConfirmLevel	pf_OracleConfirmLevel	the confirm level (the forwarder removed: the product's reader)
+identifier	pf_ExpOracleDeepEnabled	pf_OracleDeepEnabled	a function in pf_ExpOracle.h: oracle deep enabled
+identifier	pf_ExpOracleDualsEnabled	pf_OracleDualsEnabled	tHE DUAL STEP
+identifier	pf_ExpOracleDumpDir	pf_OracleDumpDir	the oracle's dump directory (the forwarder removed)
+identifier	pf_ExpOracleEnabled	pf_OracleEnabled	a function in pf_ExpOracle.h: oracle enabled
+identifier	pf_ExpOracleEngine	pf_OracleEngine	a type in pf_ExpM35.h: oracle engine
+identifier	pf_ExpOracleEngineAutoPick	pf_OracleEngineAutoPick	the GPU engine auto takes
+identifier	pf_ExpOracleEngineCheckRows	pf_OracleEngineCheckRows	a function in pf_ExpM35.h: oracle engine check rows
+identifier	pf_ExpOracleEngineChoose	pf_EngineChoiceFor	the engine chosen for a fused LP of n rows at a root or a mid
+identifier	pf_ExpOracleEngineEnabled	pf_OracleEngineEnabled	any engine but clp is named (records are written
+identifier	pf_ExpOracleEngineMinRows	pf_OracleEngineMinRows	the key pf.oracle.engine_gpu_min_rows (pf_Oracle.h), default 250000
+identifier	pf_ExpOracleEngineName	pf_EngineNameOf	an engine value's name
+identifier	pf_ExpOracleEnginePerConstraint	pf_OracleEnginePerConstraint	the per-constraint tolerance rule (the forwarder removed)
+identifier	pf_ExpOracleEngineRaw	pf_OracleEngineRaw	a function in pf_ExpM35.h: oracle engine raw
+identifier	pf_ExpOracleEngineSecondsFor	pf_OracleEngineSecondsFor	tHE EXACT ENGINE'S (HiGHS's) time limit for one fused solve of \p rows rows, seconds
+identifier	pf_ExpOracleEngineSecondsNamed	pf_OracleEngineSecondsNamed	the engine's named seconds (the forwarder removed)
+identifier	pf_ExpOracleEngineTol	pf_OracleEngineTol	the engine's tolerance (the forwarder removed)
+identifier	pf_ExpOracleEngineValue	pf_OracleEngineValue	the key pf.oracle.engine (pf_Oracle.h)
+identifier	pf_ExpOracleGpuEngineSeconds	pf_OracleGpuEngineSeconds	a GPU ENGINE'S (cuOpt PDLP's or barrier's) time limit for one fused solve, seconds
+identifier	pf_ExpOracleIntegerDualOnly	pf_OracleIntegerDualOnly	`dual_only` is not a mode of pf.oracle.integer
+identifier	pf_ExpOracleIntegerKnown	pf_OracleIntegerKnown	the key's own parser refuses any other word
+identifier	pf_ExpOracleIntegerMip	pf_OracleIntegerMip	the fused MIP's family on (the forwarder removed)
+identifier	pf_ExpOracleIntegerMipNodes	pf_OracleIntegerMipNodes	the fused MIP at every node (the forwarder removed)
+identifier	pf_ExpOracleIntegerPlan	pf_OracleIntegerPlan	`plan` is not a mode of pf.oracle.integer
+identifier	pf_ExpOracleIntegerRaw	pf_OracleIntegerRaw	the integer mode in force, for a record
+identifier	pf_ExpOracleIntegerSeeded	pf_OracleIntegerSeeded	a function in pf_DecompApp.cpp: oracle integer seeded
+identifier	pf_ExpOracleIntegerSkip	pf_OracleIntegerSkip	`skip` is not a mode of pf.oracle.integer
+identifier	pf_ExpOracleIntegerStats	pf_OracleIntegerStats	a type in pf_ExpOracleMip.h: oracle integer stats
+identifier	pf_ExpOracleLP	pf_OracleLP	tHE FUSED LP, owned by the solver manager because it has to OUTLIVE the pf_DecompApp a node builds per campaign
+identifier	pf_ExpOracleMaxNnz	pf_OracleMaxNnz	a fused LP above this many nonzeros seeds nothing (recorded)
+identifier	pf_ExpOracleMipDetail	pf_OracleMipDetail	a value in the tree: oracle mip detail
+identifier	pf_ExpOracleMipGap	pf_OracleMipGap	the fused MIP's gap (the forwarder removed)
+identifier	pf_ExpOracleMipResult	pf_OracleMipResult	what the fused MIP did (one solve)
+identifier	pf_ExpOracleMipSeconds	pf_OracleMipSeconds	the fused MIP's seconds (the forwarder removed)
+identifier	pf_ExpOracleMipSecondsMid	pf_OracleMipSecondsMid	the fused MIP's seconds at a mid (the forwarder removed)
+identifier	pf_ExpOracleMipSecondsMidSet	pf_OracleMipSecondsMidSet	whether the mid's MIP seconds are set (the forwarder removed)
+identifier	pf_ExpOracleMipSolve	pf_OracleMipSolve	a function in pf_ExpOracleMip.cpp: oracle mip solve
+identifier	pf_ExpOracleModelChunk	pf_OracleModelChunk	the chunk size of the model's text on the wire (one `variable` per chunk)
+identifier	pf_ExpOraclePlacement	pf_OraclePlacement	a type in pf_ExpOracle.h: oracle placement
+identifier	pf_ExpOraclePlacementValue	pf_OraclePlacementValue	the placement
+identifier	pf_ExpOracleResolve	pf_OracleResolve	a type in pf_ExpOracle2.h: oracle resolve
+identifier	pf_ExpOracleResolveMode	pf_OracleResolveMode	tHE RE-SOLVE of the fused LP under a changed objective
+identifier	pf_ExpOracleResolveName	pf_OracleResolveName	a function in pf_ExpOracle2.h: oracle resolve name
+identifier	pf_ExpOracleResolveRaw	pf_OracleResolveRaw	the re-solve's name, for a record
+identifier	pf_ExpOracleSeeds	pf_OracleSeeds	true iff some node seeds (mids, frontier or all)
+identifier	pf_ExpOracleSliceTol	pf_OracleSliceTol	's slice tolerance
+identifier	pf_ExpOracleStopTolEnabled	pf_OracleStopTolEnabled	a function in pf_ExpOracleMip.h: oracle stop tol enabled
+identifier	pf_ExpOracleStopTolValue	pf_OracleStopTolValue	an early stop of a node's pricing inside a tolerance is not a setting
+identifier	pf_ExpOracleValue	pf_OracleValue	the value as the environment spelled it, for records and refusals
+identifier	pf_ExpOriginImproves	pf_OriginImproves	a function in pf_ExpEmptyReply.h: origin improves
+identifier	pf_ExpOriginReducedCost	pf_OriginReducedCost	a function in pf_ExpEmptyReply.h: origin reduced cost
+identifier	pf_ExpOwnParticipant	pf_OwnParticipant	the participant \p writer was created in (nil when it cannot be read)
+identifier	pf_ExpPairRepairTestChild	pf_PairRepairTestChild	the test hook's child (0 = off)
+identifier	pf_ExpParentTraceEnabled	pf_ParentTraceEnabled	tHE PARENT-TRACE GATE
+identifier	pf_ExpPayReplyDelay	pf_PayReplyDelay	a function in pf_ExpReplyDelay.h: pay reply delay
+identifier	pf_ExpPointAcceptEnabled	pf_PointAcceptEnabled	a function in pf_ExpPointAccept.h: point accept enabled
+identifier	pf_ExpPointDiagEnabled	pf_PointDiagEnabled	a function in pf_ExpPointAccept.h: point diag enabled
+identifier	pf_ExpPointDiagOn	pf_PointDiagOn	a function in pf_ExpContract.h: point diag on
+identifier	pf_ExpPointSlack	pf_PointSlack	the tolerance the detector allows at a bound of this magnitude
+identifier	pf_ExpPointVerdict	pf_PointVerdict	what the check found
+identifier	pf_ExpPoolCapPerBlock	pf_PoolCapPerBlock	tHE POOL'S CAP, per block, over the whole submission
+identifier	pf_ExpPoolOfferPerRound	pf_PoolOfferPerRound	tHE OFFER'S CAP, per block per round
+identifier	pf_ExpPoolPersistEnabled	pf_PoolPersistEnabled	a function in pf_ExpPoolPersist.h: pool persist enabled
+identifier	pf_ExpPoolSelect	pf_PoolSelect	tHE SELECTOR'S GATE
+identifier	pf_ExpPoolSelectEpsilon	pf_PoolSelectEpsilon	tHE SELECTOR'S PERTURBATION MAGNITUDE
+identifier	pf_ExpPoolSelectSpec	pf_PoolSelectSpec	a type in pf_ExpPoolSelect.h: pool select spec
+identifier	pf_ExpPooledPoint	pf_PooledPoint	one pooled point
+identifier	pf_ExpProbeShipped	pf_ProbeShipped	a type in pf_DecompApp.h: probe shipped
+identifier	pf_ExpRcCount	pf_RcCount	what a REDUCED_COSTS reader DELIVERED to this process, by the id each sample is addressed to
+identifier	pf_ExpReadFarmReplyK	pf_ReadFarmReplyK	the k an extra reply names, off ONE command's options (the reply's cmd_UTILIZE), or 0 when it names none -- which is what every k = 1 reply and every reply of a run with the gate off does
+identifier	pf_ExpReadFarmRequest	pf_ReadFarmRequest	reads the farm request off ONE command's options (the request's cmd_SOLVE)
+identifier	pf_ExpReaskLimit	pf_ReaskLimit	the re-ask limit
+identifier	pf_ExpReaskLoopState	pf_ReaskLoopState	a type in pf_ExpOracle2.h: reask loop state
+identifier	pf_ExpReaskLoopStop	pf_ReaskLoopStop	tHE RE-ASK LOOP'S STOP
+identifier	pf_ExpRecipientFromText	pf_RecipientFromText	the id in "recipient=<id>" (the leaf's SUBPROB_MODULE filter text), else 0
+identifier	pf_ExpRedCostEps	pf_RedCostEps	a function in pf_ExpContract.h: red cost eps
+identifier	pf_ExpRemoteNoFallbackAudit	pf_RemoteNoFallbackAudit	the invariant's checks and counts
+identifier	pf_ExpRemoteNoFallbackEnabled	pf_RemoteNoFallbackEnabled	the rule itself
+identifier	pf_ExpRemoteNoFallbackMode	pf_RemoteNoFallbackMode	nO LOCAL FALLBACK FOR A REMOTE BLOCK
+identifier	pf_ExpReplyDelayMs	pf_ReplyDelayMs	a function in pf_ExpReplyDelay.h: reply delay ms
+identifier	pf_ExpReplyDelayPaid	pf_ReplyDelayPaid	pay the delay for ONE received pricing request, and record that it was paid
+identifier	pf_ExpReplyIsOriginColumn	pf_ReplyIsOriginColumn	a function in pf_ExpEmptyReply.h: reply is origin column
+identifier	pf_ExpReplyTokenKeepsRoundExact	pf_ReplyTokenKeepsRoundExact	tHE FIX'S RULE, as one pure function so the unit can pin it
+identifier	pf_ExpRestartClaim	pf_RestartClaim	true the first time this process claims a restart for \p child IN THIS SUBMISSION
+identifier	pf_ExpRestartClaims	pf_RestartClaims	tHE REPAIR-THEN-SUBMIT FIX
+identifier	pf_ExpRestartClaimsRef	pf_RestartClaimsRef	a function in pf_ExpAssoc.h: restart claims ref
+identifier	pf_ExpRestartFile	pf_RestartFile	the children whose restart the harness has acknowledged (done.<id>)
+identifier	pf_ExpRestartNewSubmission	pf_RestartNewSubmission	a new submission begins
+identifier	pf_ExpRestartSubmission	pf_RestartSubmission	a function in pf_ExpAssoc.h: restart submission
+identifier	pf_ExpResultsMasterTag	pf_ResultsMasterTag	a function in pf_ExpDebts.h: results master tag
+identifier	pf_ExpResultsRepairTest	pf_ResultsRepairTest	a5's test hook
+identifier	pf_ExpRootBudgetGuardSeconds	pf_RootBudgetGuardSeconds	the key pf.oracle.root_budget_guard_s (pf_Oracle.h), default 60
+identifier	pf_ExpRootExact	pf_RootExact	tHE ROOT PRICED TO ITS END
+identifier	pf_ExpRootExactNode0	pf_RootExactNode0	pf.oracle.root_exact=node0
+identifier	pf_ExpRootExactNode0State	pf_RootExactNode0State	what the two knobs held before A3's filing (DecompAuto()), and whether node 0's end has returned them (per campaign)
+identifier	pf_ExpRootExactNode0StateRef	pf_RootExactNode0StateRef	a function in pf_ExpM39.h: root exact node0 state ref
+identifier	pf_ExpRootRoundBudget	pf_RootRoundBudget	the key pf.oracle.root_round_budget (pf_Oracle.h)
+identifier	pf_ExpRootStopFloorEnabled	pf_RootStopFloorEnabled	a function in pf_ExpContract.h: root stop floor enabled
+identifier	pf_ExpSetUserData	pf_SetUserData	uSER_DATA set to \p text (the reader's own filter text) on \p qos
+identifier	pf_ExpSplitMix64	pf_SplitMix64	splitMix64, Vigna's reference form
+identifier	pf_ExpStopResolvableEnabled	pf_StopResolvableEnabled	a rule (pf_Oracle.h)
+identifier	pf_ExpSubprobFromText	pf_SubprobFromText	the id in "subprobServiceId=<id>" (a REDUCED_COSTS reader's filter text), else 0
+identifier	pf_ExpSubprobIdFromFilter	pf_SubprobIdFromFilter	the subproblem service id a leaf's content filter names, or 0
+identifier	pf_ExpSubtreeGatherEnabled	pf_SubtreeGatherEnabled	a function in pf_ExpSubtreeModel.h: subtree gather enabled
+identifier	pf_ExpSubtreeModel	pf_SubtreeModel	a value in the tree: subtree model
+identifier	pf_ExpSubtreeModelMode	pf_SubtreeModelMode	a type in pf_ExpSubtreeModel.h: subtree model mode
+identifier	pf_ExpSubtreeModelModeValue	pf_SubtreeModelModeValue	the key pf.oracle.subtree_model (pf_Oracle.h), default gather -- where something reads the gathered models (a placed master, or the window's gathered bound)
+identifier	pf_ExpSubtreeModelName	pf_SubtreeModelName	a function in pf_ExpSubtreeModel.h: subtree model name
+identifier	pf_ExpSubtreeModelRaw	pf_SubtreeModelRaw	a function in pf_ExpSubtreeModel.h: subtree model raw
+identifier	pf_ExpTimelineLive	pf_TimelineLive	a function in pf_ExpAssoc.h: timeline live
+identifier	pf_ExpTimelineReplace	pf_TimelineReplace	a2's recreate hands the poller the fresh writer
+identifier	pf_ExpTimelineStart	pf_TimelineStart	a function in pf_ExpAssoc.h: timeline start
+identifier	pf_ExpTimelineState	pf_TimelineState	one watched writer's timeline
+identifier	pf_ExpTimelineStopAll	pf_TimelineStopAll	stops every timeline poller and waits (up to \p boundMs) until none is inside its loop
+identifier	pf_ExpTimelineStopFlag	pf_TimelineStopFlag	tHE TEARDOWN
+identifier	pf_ExpTimelines	pf_Timelines	a function in pf_ExpAssoc.h: timelines
+identifier	pf_ExpTimelinesLock	pf_TimelinesLock	a function in pf_ExpAssoc.h: timelines lock
+identifier	pf_ExpTraceBlock	pf_TraceBlock	one block of the fused LP, as the trace reads it
+identifier	pf_ExpTraceInput	pf_TraceInput	what the trace reads
+identifier	pf_ExpTrueBoundEnabled	pf_TrueBoundEnabled	tHE TRUE BOUND PUBLISHED
+identifier	pf_ExpUstarParallel	pf_UstarParallel	tHE PRICES AT u* ASKED TOGETHER
+identifier	pf_ExpUstarReply	pf_UstarReply	a type in pf_DecompApp.h: ustar reply
+identifier	pf_ExpVerifyDensePoint	pf_VerifyDensePoint	a function in pf_ExpPointCheck.h: verify dense point
+identifier	pf_ExpVerifyPointEnabled	pf_VerifyPointEnabled	eVERY OUTGOING POINT IS CHECKED, and refused by name
+identifier	pf_ExpWalkNamed	pf_WalkNamed	a function in pf_ExpAssoc.h: walk named
+identifier	pf_ExpWarmBasis	pf_WarmBasis	a type in pf_ExpOracle2.h: warm basis
+identifier	pf_ExpWarmCampaignStats	pf_WarmCampaignStats	a type in pf_ExpWarmMids.h: warm campaign stats
+identifier	pf_ExpWarmKeepBasisEnabled	pf_WarmKeepBasisEnabled	a function in pf_ExpOracle2.h: warm keep basis enabled
+identifier	pf_ExpWarmMidsEnabled	pf_WarmMidsEnabled	tHE WARM SEED
+identifier	pf_ExpWarmTopK	pf_WarmTopK	the key pf.oracle.mid_warm_topk (pf_Oracle.h), default 4
+identifier	pf_ExpWedgeFixEnabled	pf_WedgeFixEnabled	tHE WEDGE FIX'S GATE
+identifier	pf_ExpWedgeFixMaxRepublishes	pf_WedgeFixMaxRepublishes	the most republishes of ONE block in ONE round
+identifier	pf_ExpWedgeFixSliceSeconds	pf_WedgeFixSliceSeconds	the fix's wait slice, in seconds
+identifier	pf_ExpWindowChoice	pf_WindowChoice	what A4's publish site decided
+identifier	pf_ExpWindowExitEnabled	pf_WindowExitEnabled	tHE WINDOW EXIT
+identifier	pf_ExpWireFd	pf_WireFd	tHIS PROCESS'S WIRE-TRACE DESCRIPTOR, opened once, O_APPEND, never closed
+identifier	pf_ExpWireLine	pf_WireLine	oNE WIRE LINE, built and written in ONE ::write(2)
+identifier	pf_ExpWireNextSeq	pf_WireNextSeq	this process's own message counter
+identifier	pf_ExpWireTraceEnabled	pf_WireTraceEnabled	tHE WIRE-TRACE GATE
+identifier	pf_ExpWorstRow	pf_WorstRow	the most-violated row of a block or core model for x (dense, original space
+identifier	pf_ExpWriteRestartRequest	pf_WriteRestartRequest	writes the request atomically (write a temporary name, then rename)
+identifier	pf_ExpZeroOptimumEnabled	pf_ZeroOptimumEnabled	a ZERO OPTIMUM IS AN OPTIMUM
+identifier	PF_EXP_CUT_WINDOW_TAG	PF_WORD_CUT_WINDOW_TAG	the window cut's tag (the vocabulary's word; the alias removed)
+identifier	PF_EXP_FARM_K_OPTION	PF_FARM_K_OPTION	the child farm's wire option: the columns it farms (the option's text unchanged)
+identifier	PF_EXP_FARM_SEED_OPTION	PF_FARM_SEED_OPTION	the child farm's wire option: the perturbation seed (the option's text unchanged)
+identifier	PF_EXP_FARM_ROUND_OPTION	PF_FARM_ROUND_OPTION	the child farm's wire option: the master's round (the option's text unchanged)
+identifier	PF_EXP_FARM_EPSILON_OPTION	PF_FARM_EPSILON_OPTION	the child farm's wire option: the perturbation magnitude (the option's text unchanged)
+identifier	PF_EXP_FARM_COLUMNS_OPTION	PF_FARM_COLUMNS_OPTION	the child farm's wire option: the columns a reply may carry (the option's text unchanged)
+record	PF_EXP_LAUNCH	PF_APP_LAUNCH	an earlier harness's record of the application's launch time, read by the performance tools
+retired	PF_EXP_LEDGER_RECURSES	a recursing ledger	a name the prose gave a recursion that does not exist
+identifier	pf_ExpVerifyPoint	pf_VerifyPoint	the label a leaf records as the failed engine when its outgoing point check refuses the point
+identifier	setExpGathered	setGathered	hands a master's app its subtree's gathered models
+identifier	setExpWindowBoundNoteText	setWindowBoundNoteText	hands the app the window bound's note for its answer
+identifier	setExpOracleCampaign	setOracleCampaign	names the campaign, its parent and its round to the app's oracle
+identifier	setExpExactClosure	setExactClosure	turns the exact-closure re-ask on for the app
+identifier	setExpErrorBoundSource	setErrorBoundSource	hands the app the source of a root's running valid bound
+identifier	setExpBudgetScale	setBudgetScale	scales a mid's call budget (at least 1)
+identifier	setExpWarmBasis	setWarmBasis	hands the app the warm basis it keeps between campaigns
+identifier	setExpOracle	setOracle	hands the app its oracle and whether it and its children are mids
+identifier	setExpMidPool	setMidPool	hands a mid's app the pool of its children's points
+identifier	setExpIncumbentCheck	setIncumbentCheck	records the incumbent check's verdict on the app
+identifier	setExpHonestResult	setHonestResult	hands the app a mid's honest result
+identifier	setExpFarmCampaignOrdinal	setFarmCampaignOrdinal	stamps the farm's campaign ordinal on the app
+identifier	setExpBudgetAuto	setBudgetAuto	files a mid's adaptive call and seconds budget on the app

@@ -1,0 +1,40 @@
+limits-innertime (lane pf_e2e_limits-innertime): a root price master (1038) over ONE
+Dantzig-Wolfe mid (1048) over ONE price leaf (nb_leaf_a, 20048). The root pays for the mid's one interface
+column, D[1048], the deviation the mid's subtree achieves; the mid's rmp_001 ties D to its leaf's deviations; the
+leaf's block is a market split in minimum-deviation form (4 x 26, Python random.Random(7), integer deviations;
+optimum 3), so the deviation reaches the leaf as a cost through the dual of rmp_001 and every inner round prices
+the market split itself. Undeclared: the leaf's solves take about 5 s each, the mid's inner
+campaigns run uncapped (innerTruncated=0, iter 1 and 2), the campaign ends optimal 3 (2.99999999999997).
+
+  binding.problem.json   solver.limits.innerTimeLimitSeconds 2 on the MID's priceMaster binding and
+                         engineTimeLimitSeconds 2 on the leaf's, window 120 (the lane)
+  document.problem.json  execution.timeLimitSeconds 2 and no binding limit, window 120
+  budget.problem.json    innerTimeLimitSeconds 60 on the mid's binding and engineTimeLimitSeconds 5 on the
+                         leaf's, under a window of 20: the mid's share of the budget at its campaign's start
+                         (20 s less two margins of 5 s, less its elapsed time) is the smaller cap
+
+Measured:
+- binding: the mid files DIP's TimeLimit 2 at its first inner campaign's start; DIP ends that campaign
+  TimeLimit after 2.01 s of wall clock (its check is between pricing rounds), before its first incumbent, so the
+  mid publishes no column: PF_MID_FAILURE_PUBLISHED ... termination=time_limit inner_time_limit_seconds=2
+  inner_time_limit_source=binding inner_status=time_limit, the envelope's detail mid.no_incumbent
+  (inner_status=time_limit), and the root's mid-child policy aborts: error, exit 9. With the leaf at 1 s per
+  solve (tried first) the cap did not bite: each inner campaign closed its gap in the round that reached 2 s
+  and DIP reported Optimal.
+- budget: the cap is the budget, not the declared 60: inner_time_limit_seconds=9.991
+  inner_time_limit_source=budget; DIP stops at the first round boundary past it (13.82 s with 5 s rounds), with
+  no incumbent; error, exit 9. (With the leaf at 3 s per solve the budget caps, 9.991 and 6.979, were filed but
+  the campaigns converged first: optimal 3.)
+
+The document's limit reaches the mid: the builder stamps
+execution.timeLimitSeconds on every Dantzig-Wolfe mid's master as on the root, and the mid's cap is the smallest of
+its declared limit, the document's limit less its campaign's elapsed time (source document) and its budget.
+- document.problem.json (lane pf_e2e_limits-innertime-document): `PF_MID_FAILURE_PUBLISHED iter=1
+  scope=subproblem:1048 termination=time_limit inner_time_limit_seconds=1.991 inner_time_limit_source=document
+  inner_status=time_limit` -- the inner campaign ends TimeLimit before an incumbent and the root aborts on the mid's
+  failure (solver.invalid_result, mid.no_incumbent), exit 9, 3 of 3.
+- document_budget.problem.json: execution.timeLimitSeconds 60, no binding limit, window 20 in the document.
+  Under a 20 s window (run_document.sh --timeout 20): `inner_time_limit_seconds=9.991 inner_time_limit_source=budget`
+  (both ceilings present, the budget the smaller), exit 9. Under the runner's 120 s window the document's ceiling is
+  the smaller: `inner_time_limit_seconds=59.991 ... source=document`, then 49.888, optimal 3.
+- binding.problem.json and budget.problem.json: as above (`source=binding` 2; `source=budget` 9.991).

@@ -1,0 +1,11 @@
+midres-cap: a price root over ONE resource mid (1048, a Benders master) over ONE resource leaf (20048). Derived from tests/fixtures/bhs/d3-dwben-clp-highs, the tree's DW-over-Benders shape (the same roles, bindings, engines and coupling declarations), with the root's leaf 20058 and the mid's leaf B removed and the options reduced to ONE interface column y. execution.innerSolvePolicy bounded_iterations, innerIterationBound 1.
+
+The models: the root pays +1 for y (P0[1048,y], 0 <= y <= 1) and buys exactly one column from the mid (its stub row `sum P0[1048,*] == 1`, as every d3 stub is written); the mid's Benders master keeps y = 0 in its OWN block (`sum P0 <= 1`, `g1 == y`, pf_theta costless: pure feasibility); the leaf is d3-dwben's Leaf_A unchanged (`xa + 2 g1 >= 3`, `xa <= 1`), infeasible below g1 = 1.
+
+Hand optimum 1.0 at y = 1: the leaf rules out every y < 1, the root pays 1 for y = 1. The monolith says 1.
+
+Why this shape: under the root's first (Phase I, zero) prices the mid's master picks y = 0, the leaf is infeasible and returns a feasibility cut at round 1, and a cap of 1 counted from round 1 ends the campaign there with NO incumbent (no round had every child feasible). A mid that read y as 0.0 here would hand it up as a usable column (measured at 36c44fd).
+
+Measured at 36c44fd: the mid printed `PF_BENDERS_BOUND round=1 lb=0 ub=inf` and `PF_MID_INNER_END columns=1 innerObjective=0 innerTruncated=1` on EVERY campaign -- 10001 of them -- the root received `P0$1048$y 0` each time and never finished: app exit 3 after 246 s, no envelope. (A first draft of this fixture wrote the stub `<= 1`; it measured `optimal 0.0 agree=no` at 36c44fd, but DIP there accepted the ORIGIN as the root's incumbent before any column existed -- `gUB = 0.000` at p=0, "stopping on bound. This LB= 1 Global UB= 0" -- the root trusting its own stub, which no mid answer can move. The stub was made `== 1` so the lane measures the mid alone; that root-side behaviour is a separate defect.)
+
+Now round 1 takes the feasibility cut, round 2 (y = 1) is the first round every child answers feasible and forms the incumbent, the cap of 1 counts from it, and the mid answers y = 1 with innerTruncated=1: `optimal 1.0`, `monolith=1 agree=yes`. Run it with `--agree --expect 1`.

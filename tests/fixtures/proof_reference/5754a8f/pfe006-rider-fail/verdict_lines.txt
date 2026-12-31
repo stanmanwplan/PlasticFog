@@ -1,0 +1,2 @@
+ASSERT PASS  (pfe006-rider-fail) -- 29 check(s)
+RESULT: PASS (pfe006-rider-fail, Ns)

@@ -1,0 +1,19 @@
+{
+  "assignment": [
+    "z"
+  ],
+  "bottom": "dw",
+  "configId": "d2-dw-leaf-highs",
+  "depth": 2,
+  "engines": [
+    "dip@priceMaster@0",
+    "highs@priceSubproblem@1"
+  ],
+  "kind": "solve",
+  "objective": 3.0,
+  "placement": "explicit",
+  "seed": 20260906,
+  "status": "optimal",
+  "tolerance": 0.005,
+  "why": "z (cost 3) satisfies both leaves' rows at once; the monolith optimum is 3.0 at z = 1 with no option bought (x1 + y2 = 5.0 without z)"
+}

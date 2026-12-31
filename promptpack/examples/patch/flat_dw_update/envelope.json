@@ -1,0 +1,75 @@
+{
+  "response_type": "patch_candidate",
+  "request_id": "pt_press_shop_reprice_001",
+  "assumptions": [
+    {
+      "what": "'the west lean pattern is 7 now' means shop_cost 7.0 for line 10048 pattern w2.",
+      "why": "The user gave one number and one pattern. Press hours were not mentioned and are left at 1.",
+      "pointer": "/resources/data/patterns/source/inline"
+    },
+    {
+      "what": "The recorded oracle fields are revised in the SAME update as the data.",
+      "why": "problem.metadata.expectedObjective, handEnumeration and whyCoordinationIsRequired are a RECORD OF THE INSTANCE, not prose about it: they state what the numbers in this document evaluate to. Changing the data and leaving them behind would ship a document that contradicts itself. That is not the same as tidying a description, which is prose and is left alone.",
+      "pointer": "/problem/metadata"
+    },
+    {
+      "what": "mode is json_patch rather than merge_patch.",
+      "why": "Four values are being replaced at four known pointers and nothing is being added or removed. An operation array names each pointer explicitly, which is what a reviewer needs here; a merge object would have to restate the surrounding structure of /problem/metadata to reach three of its keys.",
+      "pointer": "/update/mode"
+    },
+    {
+      "what": "interrupt is auto.",
+      "why": "A data change is one of the five things auto recommends interruption for, and the user did not say to disturb or to spare a running solve. always would waive three runtime rules the user did not ask to waive; never would state that the caller has taken responsibility for deciding, which the user did not say either.",
+      "pointer": "/update/interrupt"
+    }
+  ],
+  "warnings": [
+    {
+      "message": "The optimal pair MOVES as a result of this change, from (e2,w1) at 11.0 to (e1,w2) at 10.0. The user asked for a reprice, not for a different plan, and they get both.",
+      "pointer": "/problem/metadata/handEnumeration"
+    },
+    {
+      "message": "No sha256 is supplied for the revised data source. The manager discards the inherited digest, resolves the new bytes and writes the new one. A digest supplied explicitly would be authoritative and a mismatch would reject the whole transaction, so it is supplied only when it has been computed over the exact bytes being written.",
+      "pointer": "/payload/0"
+    },
+    {
+      "message": "problem.description is left exactly as it was. It describes the SHAPE of the problem, which did not change; revising it would be a second change wearing one update id and the reviewer could not approve the reprice without it.",
+      "pointer": "/problem/description"
+    }
+  ],
+  "payload": {
+    "document": {
+      "schemaVersion": "pf.problem_update.v1",
+      "update": {
+        "id": "pp_press_shop_update_0001",
+        "problemId": "pp_press_shop",
+        "baseRevision": 1,
+        "mode": "json_patch",
+        "interrupt": "auto",
+        "description": "Reprice the west line's lean pattern from 9.0 to 7.0 after the subcontract was renegotiated, and bring the recorded oracle in step with the data it records. Nothing else is touched."
+      },
+      "payload": [
+        {
+          "op": "replace",
+          "path": "/resources/data/patterns/source/inline",
+          "value": "# line_id  pattern  shop_cost  press_hours\n#\n# Each line runs EXACTLY ONE pattern.  The cheap pattern of each line uses more\n# press hours than the two lines can have together, so the two cheap patterns\n# cannot both be run -- which is what forces coordination rather than two\n# independent solves.\n#\n# REVISED: the west line's lean pattern came down from 9.0 to 7.0 when the\n# subcontract was renegotiated.  Nothing else moved.\n10058      e1       3.0        3\n10058      e2       7.0        1\n10048      w1       4.0        3\n10048      w2       7.0        1\n"
+        },
+        {
+          "op": "replace",
+          "path": "/problem/metadata/expectedObjective",
+          "value": "10.0"
+        },
+        {
+          "op": "replace",
+          "path": "/problem/metadata/handEnumeration",
+          "value": "(e1,w1): cost 7 but press hours 3+3=6 > 4, INFEASIBLE. (e1,w2): cost 10, hours 4. (e2,w1): cost 11, hours 4. (e2,w2): cost 14, hours 2. Minimum 10.0 at (e1,w2), and it is UNIQUE -- 10 < 11 < 14 with no tie. The optimal pair MOVED when the west lean pattern was repriced: at 9.0 it was (e2,w1) at 11.0."
+        },
+        {
+          "op": "replace",
+          "path": "/problem/metadata/whyCoordinationIsRequired",
+          "value": "Each line's own cheapest pattern consumes more of the single press budget than the pair can afford, so independent solves produce an INFEASIBLE pair. The uncoordinated sum of the per-line minima is 3+4=7, strictly BETTER than the true optimum of 10.0 and unreachable. A run that failed to coordinate could not land on 10.0 by accident."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+# The CPU end-to-end ENGINE lanes, one per line, in order.
+#
+# This list MIRRORS the PF_E2E_ENGINE_LANES list in CMakeLists.txt. It is not
+# a second source of truth: tests/tools/proof/lanes_parity.sh, registered as
+# ctest pf_ProofLanesParity, fails if the two ever differ in content or in
+# order, so a lane added to the suite and not to this file (or the reverse) is
+# caught by the fast suite rather than by a byte-stability proof that silently
+# covered one lane fewer.
+#
+# Deliberately absent, for the reasons CMakeLists.txt states beside
+# PF_E2E_ENGINE_LANES: the four cuOpt lanes (they need a GPU and a cuOpt
+# install) and the ladder of tests/fixtures/bhs/ (a matrix of configurations
+# with its own driver -- tests/tools/proof/ladder_check.sh runs that).
+#
+# The two run_scenario.sh scenarios pf001 and pf002 are lanes too, but they
+# take a different runner and a different extraction, so capture_all.sh names
+# them itself rather than reading them from here.
+#
+# Blank lines and lines beginning with '#' are ignored by every reader.
+pfe001
+pfe004h
+pfe-mixed
+pfe-cuopt-refusal
+pfe-cuopt-stub
+pfe-certify
+pfe-fallback
+pfe006-debt
+pfe006-k1
+pfe006-sampled
+pfe006-farm
+pfe006-escalate
+pfe006-rider-fail
+pfe006-rider-recover
+pfe006-rider-departed
+pfe006-rider-unsettled
+pfe006-rider-unsettled-false
+pfe006-stale-caught
+pfe006-mixed-policy
+pfe006-inline-unsettled
+lr-remote-abort
+lr-remote-substitute

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pp_station_night_schedule",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "The station's flat Zimpl night-schedule model (one file, one solver), converted into a price-directed decomposition so the two studios can be planned on their own machines. The station's engineer row is the only row spanning both studios, so it becomes the coupling row at the priceMaster, and the per-studio one_format row becomes the child template.",
+    "metadata": {
+      "expectedObjective": "7.0",
+      "oracle": "Hand-derived by enumerating the four format pairs against a budget of five engineer hours. The numbers are the station's, unchanged, so this oracle is a property of the legacy model rather than of the conversion.",
+      "handEnumeration": "(live,live): cost 2+3 = 5 but hours 4+4 = 8 > 5, INFEASIBLE. (live,taped): cost 2+5 = 7, hours 4+1 = 5. (taped,live): cost 6+3 = 9 but hours 2+4 = 6 > 5, INFEASIBLE. (taped,taped): cost 6+5 = 11, hours 2+1 = 3. Minimum 7.0 at (studio_a live, studio_b taped), UNIQUE.",
+      "whyTheSplitIsLegitimate": "The station's `engineer` row is the only row of the legacy model that spans both studios; `one_format` is indexed by studio alone. The matrix is block-angular, so the split is a reading of the model the station already has, not a partition invented for it.",
+      "whyCoordinationIsRequired": "Each studio's own cheapest format is live (2 against 6 at studio_a, 3 against 5 at studio_b), and two live slots need 8 engineer hours against a budget of 5. Independent solves produce an INFEASIBLE pair whose cost, 5, is strictly better than the true optimum of 7.0 and cannot be reached.",
+      "studioServiceIds": "studio_a -> 10058, studio_b -> 10048; the station master is 1038. Columns are named air$<service id>$<format>.",
+      "whatWasKeptAndWhatChanged": "Kept: FORMATS, format_cost, format_hours, engineer_hours, air, night_cost, the body of one_format, and every number. Changed, each recorded as an assumption: STUDIOS is read from subprobs.data rather than declared literally; the studio keys are written as service ids (studio_a 10058, studio_b 10048); STUDIOS * FORMATS is spelled out as the literal set SF; `engineer` became rmp_001 and moved inside the constraint markers; `one_format` became sub000_001 and moved to the child template. Added: the constraint markers, the objective's STUDIOS guard and the child row's card() guard. The guards change neither the feasible region nor the objective.",
+      "legacySource": "set STUDIOS := { \"studio_a\", \"studio_b\" };\nset FORMATS := { \"live\", \"taped\" };\n\nparam format_cost[STUDIOS * FORMATS] :=\n  <\"studio_a\",\"live\">  2,\n  <\"studio_a\",\"taped\"> 6,\n  <\"studio_b\",\"live\">  3,\n  <\"studio_b\",\"taped\"> 5;\n\nparam format_hours[STUDIOS * FORMATS] :=\n  <\"studio_a\",\"live\">  4,\n  <\"studio_a\",\"taped\"> 2,\n  <\"studio_b\",\"live\">  4,\n  <\"studio_b\",\"taped\"> 1;\n\nparam engineer_hours := 5;\n\nvar air[STUDIOS * FORMATS] binary;\n\nminimize night_cost:\n  sum <s,f> in STUDIOS * FORMATS: format_cost[s,f] * air[s,f];\n\nsubto engineer:\n  sum <s,f> in STUDIOS * FORMATS: format_hours[s,f] * air[s,f] <= engineer_hours;\n\nsubto one_format:\n  forall <s> in STUDIOS: sum <f> in FORMATS: air[s,f] == 1;\n"
+    }
+  },
+  "resources": {
+    "models": {
+      "station_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# THE STATION MASTER -- the master half of the station's existing flat\n# night-schedule model.  Oracle 7.0.\n#\n# WHAT WAS KEPT.  Every parameter, the variable and the objective are the\n# station's, spelled as the station spelled them: FORMATS, format_cost,\n# format_hours, engineer_hours, air, night_cost.  Every number is untouched.\n#\n# WHAT CHANGED, five things, each recorded in the response's assumptions:\n#\n#   1. STUDIOS is read from subprobs.data instead of being a literal set.  The\n#      per_service_id collection is what narrows to one studio at each\n#      studio's own service, and the objective's guard needs that narrowing.\n#   2. The studio keys are the studios' service ids: studio_a is \"10058\" and\n#      studio_b is \"10048\".  STUDIOS holds service ids, so the table keys are\n#      spelled the same way.\n#   3. The legacy STUDIOS * FORMATS cross product is spelled out as the literal\n#      set SF.  STUDIOS narrows per recipient, so a table indexed over\n#      STUDIOS * FORMATS would carry values outside its own index set at a\n#      child.  SF is the same at every level.\n#   4. `subto engineer` became `subto rmp_001` and moved inside the constraint\n#      markers.  It is the linking row and it is the master's alone.\n#   5. `subto one_format` became `subto sub000_001` and moved to the child\n#      template studio_rows.\n#\n# INLINE, so this compile unit is named Pf.zpl.\n\n# CHANGE 1.  The studios, as service ids, narrowed to the recipient at each child.\nset STUDIOS := {read \"subprobs.data\" as \"<1s>\"};\n\n# The station's own set, unchanged.\nset FORMATS := { \"live\", \"taped\" };\n\n# CHANGES 2 AND 3.  The legacy STUDIOS * FORMATS, spelled out over service ids.\nset SF := { <\"10058\",\"live\">, <\"10058\",\"taped\">,\n            <\"10048\",\"live\">, <\"10048\",\"taped\"> };\n\n# The station's tables.  Values unchanged; only the studio key is respelled.\nparam format_cost[SF] :=\n  <\"10058\",\"live\">  2,\n  <\"10058\",\"taped\"> 6,\n  <\"10048\",\"live\">  3,\n  <\"10048\",\"taped\"> 5;\n\nparam format_hours[SF] :=\n  <\"10058\",\"live\">  4,\n  <\"10058\",\"taped\"> 2,\n  <\"10048\",\"live\">  4,\n  <\"10048\",\"taped\"> 1;\n\n# The station's engineer budget, unchanged and still a literal.\nparam engineer_hours := 5;\n\n# The station's decision variable, unchanged.\nvar air[SF] binary;\n\n# The station's objective, with one addition: the `with <s> in STUDIOS` guard.\n# It is a distribution requirement of this runtime, not a change to the\n# mathematics.  The objective is prefaced into each studio's model, and without\n# the guard it would keep the other studio's columns alive there.\nminimize night_cost:\n  sum <s,f> in SF with <s> in STUDIOS do (format_cost[s,f] * air[s,f]);\n\n#@begin_constraints\n# CHANGE 4.  The station's `subto engineer`, renamed and moved inside the\n# markers.  It is the only row that spans both studios, which is what makes it\n# the linking row and what makes this split a reading of the model.\nsubto rmp_001: sum <s,f> in SF: (format_hours[s,f] * air[s,f]) <= engineer_hours;\n#@end_constraints\n\ninclude \"studio_rows.zpl\";\n"
+        },
+        "metadata": {
+          "note": "INLINE, named Pf.zpl. The station's model text, with the linking row renamed and moved inside the constraint markers."
+        }
+      },
+      "studio_rows": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# THE STUDIO ROWS -- the station's `subto one_format`, moved to a child\n# template and renamed.  Included by the master as \"studio_rows.zpl\".\n#\n# The rename is not cosmetic.  A constraint's full name must either begin `rmp`\n# or carry the owning service id as a substring, because the block generator\n# reads the owning id out of the compiled name; `one_format` carries neither and\n# the row would fail the setup.  Indexing over STUDIOS is what puts the id there.\n#\n# The row body is the station's own, unchanged: for each studio, the sum over\n# FORMATS of air[s,f] is exactly 1.\n#\n# The card() guard is an addition.  subprobs.data is a per_service_id resource\n# carrying every subproblem service id in the document, so a level can receive\n# an id that has no SF pairs and therefore no air columns; the guard skips such\n# an id instead of generating a row Zimpl refuses.  It is a no-op on this flat\n# topology, where both ids do have pairs.\n\nsubto sub000_001: forall <s> in STUDIOS with card({<s,f> in SF}) > 0 do\n  sum <f> in FORMATS: air[s,f] == 1;\n"
+        },
+        "metadata": {
+          "note": "INLINE, staged into the master's compile as studio_rows.zpl."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "inline": "10058\n10048\n"
+        },
+        "metadata": {
+          "note": "The service-id collection, and the one resource the conversion added. The legacy model had a literal STUDIOS set; a per_service_id resource is what narrows to one studio at each studio's own service. 10058 is studio_a, 10048 is studio_b."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "station",
+    "nodes": {
+      "station": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "station_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip: the only engine legal at a priceMaster. The master's compile receives subprobs.data through its children's dataRefs."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "studio_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "studio_rows",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs"
+            ],
+            "metadata": {
+              "note": "studio_a, service id 10058. symphony: the default priceSubproblem engine, a MIP solver for this studio's binary block."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "studio_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "studio_rows",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs"
+            ],
+            "metadata": {
+              "note": "studio_b, service id 10048."
+            }
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "station_to_studio_a": {
+        "parentNodeId": "station",
+        "childNodeId": "studio_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {
+          "note": "authoring_convention, NOT side_declaration. The interface is the air$<studio>$<format> full-name contract the model text already encodes, and nothing in the runtime reads coupling declarations on a price boundary."
+        }
+      },
+      "station_to_studio_b": {
+        "parentNodeId": "station",
+        "childNodeId": "studio_b",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

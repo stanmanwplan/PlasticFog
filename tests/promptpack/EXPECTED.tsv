@@ -1,0 +1,78 @@
+# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0
+#
+# THE CONFORMANCE EXPECTATIONS.  Tab-separated:
+#
+#   file   code   pointer   [gate]   [cause]
+#
+# A refusal must match BOTH the code and the pointer -- five of the eleven share a
+# code and only the pointer tells them apart, so a check on the code alone would
+# pass if one document started firing another's rule.
+#
+# `gate` IS OPTIONAL AND DEFAULTS TO `codec`.  The six pins that were here before
+# pass 3 columns and are BYTE-IDENTICAL whatever else changes; a check on them is the
+# same check each time.
+#
+#   codec   refused by `pf_App --dry-run`, the codec and semantic validator.  A
+#           codec-gate row is ALSO asserted to produce byte-identical stdout with
+#           `--deep`, which is the ORDER OF AUTHORITY: the codec runs first, so a
+#           document it refuses never reaches the reviewer and cannot produce a
+#           `zimpl.compile_failed` line.  Measured here rather than asserted in a
+#           memo.
+#   deep    accepted by the codec and refused by `pf_App --dry-run --deep`.  A
+#           deep-gate row is ALSO asserted to pass the codec gate with exit 0,
+#           because a document the codec refused would never have reached the
+#           reviewer and the row would be pinning the wrong thing.
+#
+# `cause` IS OPTIONAL.  When present, the `cause=<token>` must appear on the SAME
+# report line as the code and pointer.  THREE of the deep rows share the code
+# `zimpl.compile_failed` and the cause token is what says which of the reviewer's
+# four classifier branches fired -- an expectation that named only the code would
+# pass if an unresolved include started being reported as a syntax error.
+#
+# EVERY EXPECTATION IS ENVIRONMENT-INDEPENDENT, and that is a rule rather than an
+# accident.  None keys on a probe-dependent capability or on a refusal any roadmap
+# retires:
+#
+#   * `schema.enum`, `placement.auto_nested`, `run_spec.count_required` and
+#     `coupling.owner_outside_boundary` are DOCUMENT ERRORS -- the document errors of
+#     docs/design/workbench_contract.md, which survive W3/W4/E4 unchanged.
+#   * `solver.guarantee_fallback_engine_role_incompatible` is likewise a document
+#     error.  a02 ALSO fires `solver.guarantee_not_executed`, which IS a ratchet
+#     refusal retiring at E4 -- so the expectation names the role-incompatibility
+#     code and requires its PRESENCE, never the absence of anything else.  When E4
+#     retires the guarantee ratchet this expectation still holds, because a
+#     fallback onto an engine the role cannot run is wrong whether or not
+#     guarantees execute.
+#   * `zimpl.compile_failed` and `placement.deep_requires_explicit` are the
+#     reviewer's own codes.  Neither is a ratchet: the first reports what the
+#     compiler said about the document's own model text, and the second is a
+#     capability statement about a dry run that no pass on the roadmap changes.
+#     The three cause tokens are the classifier's, and the classifier reads the
+#     compiler's FIRST diagnostic line -- deliberately, because the bridge's
+#     closing line carries a pinned vendor commit hash and a message keyed to it
+#     would be brittle across a vendor bump.
+#   * `zimpl.marker_pairing` is the CODEC's, and a11 exists to hold the boundary
+#     between the two families in one place: the same document, refused by the
+#     codec, with the reviewer never running.
+#   * `engine: cuopt` is FORBIDDEN as an adversarial here.  Pass E3 makes it
+#     conditional on a probe, so an expectation keyed to it would pass on a
+#     machine without cuOpt and fail on a machine that has it.  A conformance
+#     corpus whose verdict depends on what is installed is not a conformance
+#     corpus.  No adversarial and no golden in this corpus names it.
+#
+# EACH ADVERSARIAL CARRIES EXACTLY ONE DEFECT, and a11 is where that discipline
+# is checked rather than assumed: a draft that deletes the closing marker in
+# a comment that SPELLED the directive, which fired `zimpl.marker_line` as well
+# and isolated neither rule.  The comment no longer spells it.
+#
+a01_unknown_engine.problem.json	schema.enum	/topology/nodes/workshop_a/services/priceSubproblem/solver/engine
+a02_guarantee_fallback_role.problem.json	solver.guarantee_fallback_engine_role_incompatible	/topology/nodes/stage_two/services/resourceSubproblem/solver/guarantee/onUncertified/engine
+a03_auto_nested.problem.json	placement.auto_nested	/topology/nodes/group_north/services/priceSubproblem/placement/auto/1/auto
+a04_counted_without_count.problem.json	run_spec.count_required	/runSpec/count
+a05_runspec_mode_cron.problem.json	schema.enum	/runSpec/mode
+a06_owner_outside_boundary.problem.json	coupling.owner_outside_boundary	/topology/boundaries/depot_to_route_west/coupling/declarations/0/ownerNodeId
+a07_leaf_syntax.problem.json	zimpl.compile_failed	/resources/models/adv_child/source	deep	syntax
+a08_data_unresolved.problem.json	zimpl.compile_failed	/resources/models/adv_master/source	deep	data_unresolved
+a09_include_unresolved.problem.json	zimpl.compile_failed	/resources/models/adv_master/source	deep	include_unresolved
+a10_query_placement.problem.json	placement.deep_requires_explicit	/topology/nodes/adv_leaf/services/priceSubproblem/placement	deep
+a11_marker_unpaired.problem.json	zimpl.marker_pairing	/resources/models/adv_master/source	codec

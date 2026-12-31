@@ -1,0 +1,65 @@
+KNOWN LIMIT -- a master's pricing-call ceiling, declared by the document, ends
+the campaign as a LIMIT.
+
+The document is the four-child performance exemplar's
+(tests/fixtures/perf/f1_exemplar): a flat price-directed root, service 1038,
+over four LP-relaxed choose-one children, 10058, 10048, 10038 and 10028,
+contending for one shared capacity row. One thing is added -- its root master
+binding declares
+
+    "solver": { ..., "limits": { "pricingCallCeiling": 1 } }
+
+-- and its problem id, description and metadata are its own. Its models and
+data are the exemplar's bytes, the root model installed here under the name
+the document gives it, Pf.zpl, so this directory resolves every file the
+document names. Without the declaration the campaign runs to the exemplar's
+oracle, 50.666667 (tests/fixtures/perf/MANIFEST.tsv, row f1_exemplar), over
+several pricing rounds.
+
+THE LIMIT. A master counts its pricing calls on its module, one per block per
+round, and admits a round while the count is at most its ceiling
+(pf_Rmp_Module::admitPricingRound()). The module is built with a ceiling of
+10000; a master binding's solver.limits.pricingCallCeiling -- or the
+binding's perServiceId entry, or its model's limits -- replaces it: the
+builder stamps the resolved value on the master's module as
+pf.limits.pricingCallCeiling, with its source word, and the RMP service
+applies it when it adopts the module, before any solve.
+
+WHY 1. It is the smallest value the key accepts, and here it ends the
+campaign after exactly one full pricing round: round 1 is admitted at a
+count of 0, its four pricing calls bring the count to 4, and round 2 is
+refused at 4 > 1. The terminal therefore reads ceiling=1; iteration=4.
+
+THE LANE'S KEY. The registered lane runs this document with
+pf.oracle.placement=none (CMakeLists.txt, pf_lane_names_key(pricing_ceiling)):
+the rounds counted above are the pricing campaign's own, without the subtree
+oracle's seed, and the count holds for that setting.
+
+WHAT THE RUNTIME DOES. The root master names the declared ceiling and its
+source when it adopts the module (rmp.err):
+
+    phase=readiness; outcome=pricing_ceiling_set; service_id=1038;
+    module_id=<id>; ceiling=1; ceiling_source=binding; role=root
+
+and at the ceiling ends the campaign as a LIMIT, never as a failure: the
+envelope's status is unknown (the ceiling ends the campaign before a bound or
+a checked incumbent is formed; with either, the word is iteration_limit), the
+application exits 7, and the envelope's diagnostics carry
+
+    solver.pricing_ceiling: ceiling=1; iteration=4; the RMP reached its
+    pricing-call ceiling and stopped as a limit
+
+with no objective. The state machine's own record of the refused round,
+`machine=pf_RmpSolverStateMachine; iteration=4; max_iterations=1`, stands
+beside it in rmp.err; the envelope is the campaign's one terminal.
+execution.maxIterations is 0 on the document, so no other iteration cap is
+set: only the ceiling carries solver.pricing_ceiling.
+
+EXPECTED VERDICT: tests/e2e/assert_pricing_ceiling.sh runs the document
+through tests/e2e/run_document.sh in its expected-status mode
+(--expect-status unknown --expect-app-exit 7, and the two records
+above on rmp's streams) and passes on the envelope, the exit and the master's
+records, the ceiling read from this document.
+
+NOT A MATRIX LANE. tests/tools/lanes.txt does not list it; CMakeLists.txt
+registers it.

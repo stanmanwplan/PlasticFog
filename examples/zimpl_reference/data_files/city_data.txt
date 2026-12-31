@@ -1,0 +1,4 @@
+City,Num,X,Y,Value
+"San Diego",12,x,y,7
+Chicago,4,x,y,5
+Berlin,2,x,y,8

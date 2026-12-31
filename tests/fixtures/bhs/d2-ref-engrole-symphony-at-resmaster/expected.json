@@ -1,0 +1,16 @@
+{
+  "bottom": "benders",
+  "code": "solver.engine_role_incompatible",
+  "configId": "d2-ref-engrole-symphony-at-resmaster",
+  "depth": 2,
+  "engines": [
+    "clp@resourceSubproblem@1",
+    "symphony@resourceMaster@0"
+  ],
+  "gate": "codec",
+  "kind": "refuse",
+  "noteFragment": null,
+  "placement": "explicit",
+  "seed": 20260906,
+  "source": "pf_problem_input.schema.json $defs/solver: 'cbc or clp on resourceMaster'"
+}

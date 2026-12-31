@@ -1,0 +1,1 @@
+twoobj-dw: the included child template L0_sub.zpl carries its own `minimize leaf_obj: 100*x3` after the root's objective. Zimpl keeps the LAST objective silently. The authored root objective (5.0 at x1,y2) is replaced by 100*x3 -> the tree reports 0.0. Right answer by the root's authored objective: 5.0; or a refusal.

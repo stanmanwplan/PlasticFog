@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "deep_rule_engine_mip_capability_cuopt",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "Conformance adversarial case. See this case's README for its one fact."
+  },
+  "resources": {
+    "models": {
+      "adv_master": {
+        "language": "zimpl",
+        "source": {
+          "file": "Pf.zpl"
+        }
+      },
+      "adv_child": {
+        "language": "zimpl",
+        "source": {
+          "file": "Child.zpl"
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "file": "subprobs.data"
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "rmp.data"
+        }
+      },
+      "choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "choices.data"
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "root",
+    "nodes": {
+      "root": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "adv_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip"
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": []
+          }
+        }
+      },
+      "child_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "adv_child",
+            "solver": {
+              "kind": "cpu",
+              "engine": "cuopt",
+              "guarantee": {
+                "requirement": "exact_required",
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                }
+              }
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ]
+          }
+        }
+      },
+      "child_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "adv_child",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs"
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ]
+          }
+        }
+      }
+    },
+    "boundaries": {
+      "root_to_child_a": {
+        "parentNodeId": "root",
+        "childNodeId": "child_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        }
+      },
+      "root_to_child_b": {
+        "parentNodeId": "root",
+        "childNodeId": "child_b",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        }
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 10,
+    "results": {
+      "return": "overall"
+    }
+  }
+}

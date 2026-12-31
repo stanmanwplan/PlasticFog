@@ -1,0 +1,22 @@
+midbesteffort-d3: midguar-d3 (d3-dwdw-highs) with every solver.guarantee removed and the MID's leaf nb_leaf_a
+(service 20048, under the mid 1048) given `solver.guarantee.requirement: best_effort`. The root 1038
+prices its own leaf n1_leaf (20058) and the mid 1048; the mid prices nb_leaf_a (20048)
+and nb_leaf_b (20038). Models and data are midguar-d3's, byte for byte. Hand optimum 6.0 at (x2, y2).
+
+Run (bh2's wire), the leaf forced unproven:
+  PF_PRICING_FORCE_UNPROVEN=20048 PF_RUNS_KEEP=0 timeout 900 tests/e2e/run_document.sh \
+    --problem tests/fixtures/bh2/midbesteffort-d3/definition.problem.json \
+    --source-root tests/fixtures/bh2/midbesteffort-d3 --workdir <scratch> --domain 260 \
+    --inforepo-port 12360 --expect-status feasible --expect 6 --keep --timeout 240
+
+Right: 20048's closing claim is unproven and its binding is best_effort, so the leaf stamps
+`best_effort`; the mid's inner census is clean but for that claim, so the mid replies `best_effort` itself;
+the root settles the campaign `feasible` with the incumbent 6.0, `bestBound: null`, `gap: null`,
+`proofStatus: unproven`, exit 10, the mid named at the END of the diagnostics.
+
+Control: the same document without the knob -- every claim proven by highs -- `optimal 6.0`, proven,
+`monolith=6 agree=yes`, exit 0.
+
+Measured (lane `pf_e2e_midbesteffort-d3`): `feasible 6.0`, `bestBound: null`, `gap: null`,
+`proofStatus: unproven`, exit 10, `unsettled=1048@3: best_effort`; the mid's census counts 20048's
+`best_effort` claim and the root reads `token=best_effort` from 1048.

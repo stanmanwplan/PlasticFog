@@ -1,0 +1,40 @@
+xx_d1_clp_master_relax: `clp` at a resourceMaster whose model declares binaries solves the
+LP relaxation and reports it `optimal`.  The shared row 2*y2 + 2*z2 <= 3 makes the LP
+relaxation (38) differ from the MIP (40).
+
+Document: d2-ben shape (bhsConfigId d2-ben-cbc-clp, generator tests/tools/bhs/generate.py,
+seed 20260906; no tree base).
+Root n0_root: resourceMaster, engine clp, service 1038, model Pf.zpl.
+Leaves nb_leaf_a (service 20048, Leaf_A.zpl) and nb_leaf_b (service 20038, Leaf_B.zpl):
+resourceSubproblem, engine clp.  Coupling (side_declaration, benders): y1<->g1, y2<->g2 and
+the epigraph pf_theta<->pf_theta to leaf A; z1<->g1, z2<->g2 to leaf B.
+execution: maxIterations 0, timeLimitSeconds 0.0, convergenceTolerance 1e-06,
+innerSolvePolicy converged.
+
+MODELS (comment lines stripped):
+ Pf.zpl      y1, y2, z1, z2 binary; pf_theta real >= 0;
+             minimize root_cost: y1 + y2 + z1 + z2 + pf_theta;
+             shared_slot: 2*y2 + 2*z2 <= 3;  theta_floor: pf_theta >= 0.
+ Leaf_A.zpl  xa1, xa2, g1, g2 real >= 0;  minimize 3*xa1 + 5*xa2;
+             a_need_1: xa1 + 2*g1 >= 4;  a_need_2: xa2 + g2 >= 3;  a_cap: xa1 + xa2 <= 5.
+ Leaf_B.zpl  the same with xb1, xb2 (b_need_1, b_need_2, b_cap).
+
+HAND DERIVATION (arithmetic on the models above):
+ Leaf A: xa1 >= 4 - 2*g1, xa2 >= 3 - g2, xa1 + xa2 <= 5 -> g1 must be 1 (else xa1 >= 4
+          and xa2 >= 2 exceed 5).  recA(1,0) = 3*2 + 5*3 = 21;  recA(1,1) = 3*2 + 5*2 = 16.
+ Leaf B: the same with z: z1 must be 1;  recB(z2=0) = 21, recB(z2=1) = 16.
+ MIP: y1 = z1 = 1; shared_slot with binaries allows at most one of y2, z2:
+          (y2,z2) = (0,0): 2 + 21 + 21 = 44;  (1,0) or (0,1): 3 + 16 + 21 = 40.
+ RIGHT ANSWER  40 (one of y2, z2 on).  Monolith: 40.
+ LP relaxation (what clp solves): y2 may be fractional; with z2 = 1, 2*y2 + 2 <= 3 gives
+          y2 = 0.5, a_need_2 gives xa2 >= 2.5: recA = 3*2 + 5*2.5 = 18.5;
+          master 1 + 0.5 + 1 + 1 = 3.5;  total 3.5 + 18.5 + 16 = 38.
+Expected wrong: optimal 37.999... with y2 = 0.5.  Expected right: 40.
+
+Command:
+cd ~/dev/repos/rff-track2 && PF_RUNS_KEEP=0 timeout 900 tests/e2e/run_document.sh --problem tests/fixtures/bh2/xx_d1_clp_master_relax/definition.problem.json --source-root tests/fixtures/bh2/xx_d1_clp_master_relax --workdir <scratch> --domain 260 --inforepo-port 12360 --agree --expect 40 --keep --timeout 240
+
+Measured at edce1cf: app exit 0, status optimal, objective 37.999999999995275,
+bestBound 37.999999999995275, gap 0.0, rounds 3, feasibilityCuts 2, optimalityCuts 1,
+primal y1 1.0000000000004727, y2 0.5, z1 1.0000000000004727, z2 1.0;
+oracle=40 agree=no, monolith=40.00000000 solver=cbc agree=no.

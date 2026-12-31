@@ -1,0 +1,16 @@
+{
+  "bottom": "benders",
+  "code": "boundary.binding_mismatch",
+  "configId": "d2-ref-binding-mismatch",
+  "depth": 2,
+  "engines": [
+    "cbc@resourceMaster@0",
+    "clp@resourceSubproblem@1"
+  ],
+  "gate": "codec",
+  "kind": "refuse",
+  "noteFragment": null,
+  "placement": "explicit",
+  "seed": 20260906,
+  "source": "docs/authoring/codes.md boundary.*: 'resource_directed takes benders or primal_subgradient'"
+}

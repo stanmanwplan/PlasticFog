@@ -1,0 +1,1 @@
+event=terminal_settle; round=1; claims=1; certified_inline=0; skipped=1; certified_at_terminal=1; audit_failures=0; audit_settled=0; escalated=0; residual_debt=0; residual=none

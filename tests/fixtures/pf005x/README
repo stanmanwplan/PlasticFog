@@ -1,0 +1,23 @@
+WHY THIS FIXTURE STILL SETS onMissingSubproblem, WHEN ALMOST NOTHING ELSE DOES.
+
+B39 measured that the key is INERT at runtime: no path carries it from a
+definition to the missing-subproblem policy, which is resolved from
+PF_SUBPROB_POLICY_<serviceId>, then PF_MISSING_SUBPROB_POLICY, then the
+resource-child default (docs/design/DESIGN_FAILURE_POLICY.md). Since FP-1 the
+codec says so out loud: every boundary that sets the key draws a
+boundary.option_not_applied WARNING, and pass BHS-C dropped the key from 45
+tracked fixtures and promptpack exemplars for exactly that reason.
+
+THIS DOCUMENT KEEPS ALL FOUR OF ITS SETTINGS, and the reason is not the runtime.
+Pf_005x.problem.json:163 -- boundary plant_to_line_m, "substitute" on a PRICE
+boundary above a mid -- is the measured evidence that blocks SUBMID.
+DESIGN_FAILURE_POLICY.md s5 cites this line by number and quotes this
+boundary's own note verbatim as the case the owner has to rule on before the
+mid-child refusal can be wired. Dropping the key here would delete that
+evidence and decide SUBMID by deletion, which is not this pass's call. The
+other three settings stay with it: the document is the whole counter-example,
+and a half-swept version of it would no longer be the thing that is cited.
+
+So: the four boundary.option_not_applied warnings this document draws at
+validation are EXPECTED and are not a defect. They go away when SUBMID is
+decided, not before. The ledger entry to read is SUBMID; the warning is B39.

@@ -1,0 +1,445 @@
+//*****************************************
+//  Copyright (c) 2026 by Stan Stringfellow
+//  SPDX-License-Identifier: EPL-2.0
+//*****************************************
+
+module pfMessenger
+{
+
+	// A single option for a Pf command.
+	struct commandOption
+	{
+		string option;
+		string value;
+	};
+
+	// All options for a Pf command.
+	struct commandOptions
+	{
+		sequence<commandOption> commandOption_seq;
+	};
+
+	// Pf commands are included in the command messages, such as OVERALL_COMMAND.
+	struct pf_Command
+	{
+		long command;
+		commandOptions options;
+	};
+
+	// Pf commands are included in the command messages, such as OVERALL_COMMAND.
+	@topic
+	struct PF_COMMANDS
+	{
+		@key unsigned long long recipient;
+		sequence<pf_Command> pf_Command_seq;
+	};
+
+	// The return code from a Pf command.
+	struct retCode
+	{
+		unsigned long long id;
+		string value;
+	};
+
+	// The PF_GRAPH defines a (potentially multi-level) MILP hierarchy in IDL.
+	// An OVERALL_PROBLEM is published along with a PF_GRAPH. The content from the 
+	// OVERALL_PROBLEM is distributed according to the PF_GRAPH, so that modules are
+	// published to the proper subscribers.
+	struct pf_Graph
+	{
+		unsigned long long id;
+		string version;
+		string graphDefinition; // NGraph file format
+	};
+
+	// A single option for a PF_SERVICE. These are
+	// user-defined options which can be used to 
+	// characterize the properties of a service, such
+	// as the nature of the physical host where the
+	// service runs, etc.
+	struct serviceOption
+	{
+		string option;
+		string value;
+	};
+
+	// An encapsulated service descriptor. Service ID's are:
+	//   - "OverallProblem_Service"
+	//   - "Processor_Service"
+	//   - "Rmp_Service"
+	//   - "Subprob_Service"
+	@topic
+	struct PF_SERVICE
+	{
+		@key unsigned long long id;
+		string type;
+		string destInfo;
+		sequence<serviceOption> serviceOption_seq;
+	};
+
+	// It is likely faster to identify the type of a variable, and then
+	// just access it on the subscriber end via a union, rather than pass 
+	// all variables as strings and extract them on the subscriber end.
+	// So, this identifies the type of variable. This can identify the
+	// type for a decision variable, cost, or price.
+	enum varType
+	{
+		REAL, BINARY, INTEGER
+	};
+
+	// The union which can contain any type of variable value.
+	union varValue switch (varType)
+	{
+	case REAL:
+		long double realValue;
+	case BINARY:
+		boolean binaryValue;
+	case INTEGER:
+		long long integerValue;
+	};
+
+	struct var
+	{
+		unsigned long long id;
+		varType            type;
+		varValue           value;
+	};
+
+	struct vars
+	{
+		sequence<var> varValues;
+	};
+
+	struct varNoId
+	{
+		varType  type;
+		varValue value;
+	};
+
+	struct varsNoId
+	{
+		sequence<varNoId> varNoIdValues;
+	};
+
+	// A variable, such as a decision variable, price, or cost.
+	struct variable
+	{
+		unsigned long long id;
+		varType type;
+		string fullName;
+		double realValue;
+		boolean binaryValue;
+		long long integerValue;
+	};
+
+	// A set of variables, such as a decision variables, prices, or costs.
+	struct variables
+	{
+		sequence<variable> variable_seq;
+	};
+
+	struct file
+	{
+		string filePath;
+		string fileName;
+		string fileContent;
+	};
+
+	// An attribute for a module.
+	struct nodeAttribute
+	{
+		string attrName;
+		string attrValue;
+	};
+
+	// A set of attributes for a module.
+	struct nodeAttributes
+	{
+		sequence<nodeAttribute> nodeAttribute_seq;
+	};
+
+	struct dataContent
+	{
+		unsigned long long theId;
+		string theFilePath;
+		string theFileName;
+		string theFileContent;
+	};
+
+	@topic
+	// An encapsulated data file, which is versioned and published
+	// to the subscriber nodes that need the file, as per the pf_Graph.
+	struct NODE_MODULE
+	{
+		@key unsigned long long recipient;
+		unsigned long long id;
+		string version;
+		boolean processed;
+		PF_COMMANDS commands;
+		nodeAttributes dataAttributes;
+	};
+
+	@topic
+	// An encapsulated data file, which is versioned and published
+	// to the subscriber nodes that need the file, as per the pf_Graph.
+	struct DATA_MODULE
+	{
+		@key unsigned long long recipient;
+		unsigned long long id;
+		string version;
+		boolean isProcessed;
+		boolean containsServiceIds;
+		PF_COMMANDS commands;
+		nodeAttributes dataAttributes;
+		file dataFile;
+	};
+
+	/*
+	struct subprobId
+	{
+		unsigned long long theSubprobId;
+	};
+	*/
+
+	struct assocSubprob
+	{
+		unsigned long long assocSubprobId;
+		unsigned long long assocSubprobServiceId;
+	};
+
+	struct assocSubprobFile
+	{
+		unsigned long long subprobId;
+		string fileContent;
+		string fileName;
+	};
+
+	// An encapsulated and versioned specification of an RMP (a master problem).
+	@topic
+	struct RMP_MODULE
+	{
+		@key unsigned long long recipient;             // RMP Service ID
+		@key unsigned long long id;                    // RMP ID
+		
+		unsigned long long resultsDestination;
+		string version;
+		boolean isProcessed;
+		PF_COMMANDS commands;
+		sequence<dataContent> dataCollection_seq;
+		nodeAttributes rmpAttributes;
+		sequence<assocSubprob> assocSubprob_seq;
+		sequence<assocSubprobFile> subprobFiles_seq;
+		file rmpSourceCode;
+	};
+
+	// An encapsulated and versioned specification of an subproblem.
+	@topic
+	struct SUBPROB_MODULE
+	{
+		@key unsigned long long recipient;      // Subprob Service ID
+		@key unsigned long long id;             // Subprob ID
+		@key unsigned long long rmpServiceId;   // RMP Service ID (if none, default = -1)
+		@key unsigned long long rmpId;          // RMP ID (if none, default = -1)
+		//long iterCount;                         // Iteration during a solve
+
+		string version;
+		boolean isProcessed;
+		PF_COMMANDS commands;
+		sequence<dataContent> dataCollection_seq;
+		nodeAttributes subprobAttributes;
+		file subprobSourceCode;
+		variables prices; // TBD: Remove this
+		vars priceVars;
+	};
+
+	// The subproblem solution -- a column proposal -- returned from a subproblem
+	// to the RMP. Its origCost/redCost are computed RMP-side in solveRelaxed.
+	// The iterCount is parroted back to the RMP: it is the iterCount of the
+	// REDUCED_COSTS message the solution answers.
+	@topic
+	struct SUBPROB_SOLUTION
+	{
+		@key unsigned long long rmpId;
+		@key unsigned long long rmpServiceId;
+		@key unsigned long long subprobId;
+		@key unsigned long long subprobServiceId;
+		unsigned long iterCount;
+		unsigned long long searchNodeId;  // Reserved: ALPS search-tree node id
+		                                  // for future parallel branch-and-price.
+		                                  // Always 0 in this release; replies
+		                                  // must echo the request's value.
+		PF_COMMANDS commands;
+		variables costs;
+		retCode retCode;
+	};
+
+	// The reduced-cost vector that is sent from the RMP to the subproblems --
+	// DIP's folded redCostX mapped through the .tbl indices. The iterCount
+	// must be unique among all iterations of this rmpId/subId pair, across all
+	// solver operations, until it reaches the max value, at which point it
+	// is reset to 1. Reduced costs should be purged upon reading, but the iterVal
+	// continues to increment across solve operations because reduced-cost values
+	// from a previous solve operation might arrive much later, e.g. when nodes
+	// go offline before publishing reduced costs, and subsequently reconnect and
+	// publish a stale reduced-cost vector.
+	@topic
+	struct REDUCED_COSTS
+	{
+		@key unsigned long long rmpId;
+		@key unsigned long long rmpServiceId;
+		@key unsigned long long subprobId;
+		@key unsigned long long subprobServiceId;
+		unsigned long iterCount;
+		unsigned long long searchNodeId;  // Reserved: ALPS search-tree node id
+		                                  // for future parallel branch-and-price.
+		                                  // Always 0 in this release; replies
+		                                  // must echo the request's value.
+		PF_COMMANDS commands;
+		variables prices;
+		retCode retCode; // TBD: This is used to signal that there will be no more iterations,
+		                 // in which case the subprob should callback to the client app with 
+						 // its final results.
+	};
+
+	/**
+	* Initialize an overall problem, and possibly run additional
+	* operations depending on the command options. After initializing
+	* an overall problem, any further commands directed at that version
+	* of the overall problem are published individually as OVERALL_COMMAND's.
+	* The overallProblemId must be unique among all active overall problems.
+	* The overall problem version should be updated each time the overall 
+	* problem is initialized.
+	*/
+	@topic
+	struct OVERALL_PROBLEM
+	{
+		@key unsigned long long recipient;
+		unsigned long long id;
+		string version;
+		boolean processed;
+		PF_COMMANDS commands;
+		string graph;
+	};
+
+	// The final results after solving the overall problem.
+	//
+	// The wire type stays minimal and stable: routing lives in the typed
+	// fields, and everything semantic lives in the JSON payload defined by
+	// pf_Results_Types.h. The envelope can therefore grow without an IDL
+	// change and without regenerating type support.
+	//
+	// 'recipient' is the return-to service ID that the submitting app placed
+	// in the RT command option, and is keyed so the existing content-filter
+	// pattern ("recipient=<id>") applies unchanged, exactly as for
+	// OVERALL_PROBLEM.
+	//
+	// This replaces an earlier shape carrying decisionVariables/decisionVars/
+	// retCode. Those fields had no producer anywhere in the framework and only
+	// one consumer, which read overallProblemId alone, so nothing depended on
+	// them. The key also changes from string to unsigned long long, matching
+	// every other keyed topic here.
+	@topic
+	struct OVERALL_RESULTS
+	{
+		@key unsigned long long recipient;
+		unsigned long long overallProblemId;
+		string correlationId;   // campaign correlation ID (CID command option)
+		string scope;           // "overall" | "rmp" | "subproblem:<id>"
+		boolean isFinal;        // false for interim progress envelopes
+		string payload;         // JSON: pf_Results_Types.h envelope
+	};
+
+	// Structured status/error emitted by any service so that failures and
+	// degradations reach their coordinator and the submitting app as data
+	// rather than as silence. recipient follows the existing keyed
+	// content-filter pattern; 0 broadcasts to any subscribed collector.
+	//
+	// scope is a PATH, not a single origin (DESIGN_FAILURE_POLICY.md, P7):
+	//   scope   ::= "overall" | "rmp" | subpath
+	//   subpath ::= "subproblem:" id ( "/" "subproblem:" id )*
+	// A flat origin is "subproblem:10048"; a nested one is
+	// "subproblem:10048/subproblem:10077", read left to right from the root
+	// RMP. Keeping it a string is what lets nested decomposition express an
+	// origin later without an IDL break.
+	@topic
+	struct PF_SERVICE_STATUS
+	{
+		@key unsigned long long recipient;
+		unsigned long long originServiceId;
+		string correlationId;
+		string category;      // pf_Error category string
+		string code;          // pf_Error code string
+		string scope;         // "overall" | "rmp" | "subproblem:<id>"
+		unsigned long iterCount;
+		string detail;
+	};
+
+	// ------------------------------------------------------------------
+	// THE RESOURCE-DIRECTED (BENDERS) WIRE PAIR -- ruling D9.
+	//
+	// Price-directed decomposition sends PRICES down and COLUMNS up. Resource-
+	// directed decomposition sends an ALLOCATION down and a CUT up, and the two
+	// paradigms are not the same conversation: a column is a proposal the master
+	// may or may not use, while a cut is a constraint the master MUST adopt or
+	// abandon correctness. Overloading REDUCED_COSTS/SUBPROB_SOLUTION would have
+	// made "what does the payload mean" depend on an attribute stamped somewhere
+	// else, and would have put a Farkas ray in a field named 'costs'.
+	//
+	// These two structs are therefore ADDITIVE and no existing struct changes.
+	// The keys, iterCount and searchNodeId are spelled EXACTLY as REDUCED_COSTS
+	// and SUBPROB_SOLUTION spell them, so the reply-routing, correlation and
+	// stale-drop machinery those topics already have applies here without a
+	// second implementation.
+	//
+	// The semantic payload is JSON in payloadJson, defined by
+	// pf_ResourceEnvelope_Types.h, for the same reason OVERALL_RESULTS carries
+	// its envelope that way: the cut algebra can grow a field without an IDL
+	// change and without regenerating type support.
+	// ------------------------------------------------------------------
+
+	// The resource allocation sent from a resource master DOWN to one resource
+	// subproblem: the values of the linking variables the master has pinned for
+	// this round, restricted to the coupling names that subproblem owns.
+	@topic
+	struct RESOURCE_ALLOCATION
+	{
+		@key unsigned long long rmpId;
+		@key unsigned long long rmpServiceId;
+		@key unsigned long long subprobId;
+		@key unsigned long long subprobServiceId;
+		unsigned long iterCount;
+		unsigned long long searchNodeId;  // Reserved: ALPS search-tree node id,
+		                                  // as on REDUCED_COSTS. Always 0 in
+		                                  // this release; replies echo it.
+		PF_COMMANDS commands;
+		string payloadKind;               // "allocation"
+		string payloadJson;               // pf.allocation.v1
+		retCode retCode;
+	};
+
+	// The formal cut returned from a resource subproblem UP to its master.
+	//
+	// subproblemFeasible is a typed field rather than only a JSON key because it
+	// is the one bit the master's loop branches on before it parses anything:
+	// an infeasible answer produces a feasibility cut and no recourse cost, a
+	// feasible one produces an optimality cut and a finite recourse cost that
+	// enters the upper bound.
+	@topic
+	struct RESOURCE_RESPONSE
+	{
+		@key unsigned long long rmpId;
+		@key unsigned long long rmpServiceId;
+		@key unsigned long long subprobId;
+		@key unsigned long long subprobServiceId;
+		unsigned long iterCount;
+		unsigned long long searchNodeId;  // Echoed from the request.
+		string payloadKind;               // "feasibility_cut" | "optimality_cut"
+		                                  // | "no_cut"
+		string payloadJson;               // pf.cut.v1
+		boolean subproblemFeasible;
+		double qualityMetric;             // recourse cost when feasible; the
+		                                  // ray's infeasibility measure when not.
+		retCode retCode;
+	};
+
+};

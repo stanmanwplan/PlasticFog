@@ -1,0 +1,22 @@
+{
+  "assignment": [
+    "x3",
+    "y1"
+  ],
+  "bottom": "dw",
+  "configId": "midtrunc-d3",
+  "depth": 3,
+  "engines": [
+    "dip@priceMaster@0",
+    "dip@priceMaster@1",
+    "symphony@priceSubproblem@1",
+    "symphony@priceSubproblem@2"
+  ],
+  "kind": "solve",
+  "objective": 3.0,
+  "placement": "explicit",
+  "seed": 20260906,
+  "status": "optimal",
+  "tolerance": 0.005,
+  "why": "mid1 (XX-040): probe-d3-narrow-bottom with root costs x2 3 and x3 2. The mid forbids p1 (cap1 0), so x1 is unreachable and the mid offers x2 or x3 (both need p2). Root: x3(2)+y1(1)=3 (use 0+1<=1); x2(3)+y2(3)=6; x3+y2=5; x2+y1 violates cap0. Optimum 3 at ['x3','y1']."
+}

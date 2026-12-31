@@ -1,0 +1,169 @@
+{
+  "execution": {
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "maxIterations": 0,
+    "metadata": {},
+    "results": {
+      "interimProgress": false,
+      "output": "results.json",
+      "return": "overall",
+      "returnScopes": [
+        "overall"
+      ],
+      "variableFilter": [],
+      "waitSeconds": 900
+    },
+    "timeLimitSeconds": 0.0
+  },
+  "problem": {
+    "description": "Two isomorphic sibling blocks have identical domains, rows, objective coefficients and coupling coefficients. Their service identities remain distinct. Swapping the siblings preserves the mathematical problem and all four values, while still requiring one convexity equation and provenance record per sibling. The optimum has symmetric alternative integer witnesses.",
+    "id": "ic10_identical_siblings",
+    "metadata": {
+      "bhsConfigId": "ic10_identical_siblings",
+      "bhsDepth": "2",
+      "bhsKind": "solve",
+      "generator": "tests/tools/bhs/intcontract.py",
+      "generatorSeed": "1601",
+      "representedSet": "integer subtree; exact target declared in expected.json"
+    },
+    "revision": 0,
+    "version": "1.0.0"
+  },
+  "resources": {
+    "data": {
+      "l0_ids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "subprobs.data"
+        }
+      }
+    },
+    "models": {
+      "l0_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Pf.zpl"
+        }
+      },
+      "l0_sub": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L0_sub.zpl"
+        }
+      }
+    }
+  },
+  "schemaVersion": "pf.problem_definition.v1",
+  "topology": {
+    "boundaries": {
+      "b_R_A": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "A",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "R"
+      },
+      "b_R_B": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "B",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "R"
+      }
+    },
+    "nodes": {
+      "A": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "l0_ids"
+            ],
+            "metadata": {},
+            "modelRef": "l0_sub",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  11002
+                ]
+              }
+            },
+            "solver": {
+              "engine": "cbc",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "B": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "l0_ids"
+            ],
+            "metadata": {},
+            "modelRef": "l0_sub",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  11003
+                ]
+              }
+            },
+            "solver": {
+              "engine": "cbc",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "R": {
+        "level": 0,
+        "metadata": {},
+        "role": "master",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "l0_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  11001
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      }
+    },
+    "rootNodeId": "R"
+  }
+}

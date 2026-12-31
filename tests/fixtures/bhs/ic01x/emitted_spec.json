@@ -1,0 +1,139 @@
+{
+  "format": "pf-nested-integer-v1",
+  "id": "ic01x",
+  "meta": {
+    "argument": "The leaf points are (x,b)=(0,0),(2,1). Its hull permits b=1/2, x=1. The mid cap deletes the second integer point, leaving only y=0. Thus z_LP=z_DW_rel=-1, z_DW_int=z_IP=0. The correct integer-priced answer is zero.",
+    "depth": 3,
+    "exposure": {
+      "copies": [
+        {
+          "copy": "b_copy",
+          "how": "copy linked by expose_L_b",
+          "mid": "M",
+          "origin": "L.b"
+        }
+      ],
+      "cost": "copies carry no objective coefficient; only the root objective survives",
+      "definition": "Every integer decision below a mid is visible, as an integer column, to the master that mixes that mid's columns.",
+      "from": "ic01_x2b_mid"
+    },
+    "hand_values": {
+      "z_DW_int": "0",
+      "z_DW_rel": "-1",
+      "z_IP": "0",
+      "z_LP": "-1"
+    },
+    "inner_iteration_caps": "none on every mid",
+    "intent": "EXPOSED VARIANT of ic01_x2b_mid. A leaf has x=2b with b binary; the mid caps x at 1 and reports y=x. The root rewards that report. Both leaf coordinates are exposed to the mid, so its relaxation has a visibly fractional b. This independently constructs the leaf-hull mechanism and separates a true integer mid answer from its leaf-hull relaxation.",
+    "tags": [
+      "x_equals_kb",
+      "mid_fractional",
+      "integer_subtree_required"
+    ]
+  },
+  "nodes": [
+    {
+      "children": [
+        "M"
+      ],
+      "id": "R",
+      "interface": [],
+      "rows": [
+        {
+          "coeffs": {
+            "M.y": 1
+          },
+          "name": "root_cap",
+          "rhs": 2,
+          "sense": "<="
+        }
+      ],
+      "variables": {}
+    },
+    {
+      "children": [
+        "L"
+      ],
+      "id": "M",
+      "interface": [
+        "y",
+        "b_copy"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "L.x": -1,
+            "M.y": 1
+          },
+          "name": "report",
+          "rhs": 0,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "L.x": 1
+          },
+          "name": "mid_cap",
+          "rhs": 1,
+          "sense": "<="
+        },
+        {
+          "coeffs": {
+            "L.b": -1,
+            "M.b_copy": 1
+          },
+          "name": "expose_L_b",
+          "rhs": 0,
+          "sense": "="
+        }
+      ],
+      "variables": {
+        "b_copy": {
+          "lb": 0,
+          "ub": 1
+        },
+        "y": {
+          "lb": 0,
+          "ub": 2
+        }
+      }
+    },
+    {
+      "children": [],
+      "id": "L",
+      "interface": [
+        "x",
+        "b"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "L.b": -2,
+            "L.x": 1
+          },
+          "name": "parity",
+          "rhs": 0,
+          "sense": "="
+        }
+      ],
+      "variables": {
+        "b": {
+          "lb": 0,
+          "ub": 1
+        },
+        "x": {
+          "lb": 0,
+          "ub": 2
+        }
+      }
+    }
+  ],
+  "objective": {
+    "coeffs": {
+      "M.y": -1
+    },
+    "constant": 0
+  },
+  "root": "R",
+  "seed": 1601
+}

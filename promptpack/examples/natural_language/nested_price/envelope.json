@@ -1,0 +1,392 @@
+{
+  "response_type": "problem_spec_candidate",
+  "request_id": "nl_nested_sites_001",
+  "assumptions": [
+    {
+      "what": "The site becomes a MID: a priceSubproblem to headquarters and a priceMaster to its two lines.",
+      "why": "The prose describes two levels of the same kind of decision -- HQ hands out a shared budget to sites, and the site hands its own limited crew sign-off to its lines. A mid is exactly that: price up and price down. Flattening it into one level would put the lines' plans in HQ's model, which HQ has no data for.",
+      "pointer": "/topology/nodes/site_north"
+    },
+    {
+      "what": "The site advertises three modes upward rather than exposing its lines to headquarters.",
+      "why": "The prose says HQ 'buys a service level from the site'. The mode set is the interface; it is what keeps HQ's model free of any mention of lines.",
+      "pointer": "/resources/data/modes/source/inline"
+    },
+    {
+      "what": "Both of the site's child boundaries are price_directed / dantzig_wolfe.",
+      "why": "All of one node's child boundaries must carry the same paradigm. The two lines are the same kind of unit, so there was no reason to make them differ and no way to do it if there had been.",
+      "pointer": "/topology/boundaries"
+    },
+    {
+      "what": "The mid's own children's ids are carried as the file inner/subprobs.data with distribution all_nodes.",
+      "why": "A mid needs its own children's ids under the BARE name subprobs.data, because the block generator opens that exact name at every master. An inline data resource is named <dataId>.data, and the id subprobs is already the document-wide per_service_id collection -- so this one resource is a file at a distinct path, and it is the only file in the document.",
+      "pointer": "/resources/data/inner_subprobs/source/file"
+    },
+    {
+      "what": "Service ids: 1038 for headquarters, 1048 for both halves of the site, 10048 and 10038 for the lines.",
+      "why": "Explicit placement, because deep validation cannot resolve a query placement. The mid's two halves share one service id by the one-service rule.",
+      "pointer": "/topology/nodes"
+    }
+  ],
+  "warnings": [
+    {
+      "message": "The site's native plan cost of 7.0 on line 10048's plan p2 is deliberate and was not requested in the prose. It contributes to both deliverable modes a and c. An inner pricing campaign replaces the native objective with the parent's reduced costs on matched interface columns and zero on all other columns; retaining the native term increases that pricing objective by 7.0. The intended root objective still has its unique minimum 6.0 at mode c.",
+      "pointer": "/resources/data/line_plans/source/inline"
+    }
+  ],
+  "payload": {
+    "document": {
+      "schemaVersion": "pf.problem_definition.v1",
+      "problem": {
+        "id": "pp_nested_sites",
+        "version": "1.0.0",
+        "revision": 0,
+        "description": "A nested price-directed decomposition: headquarters prices one northern site, and the site is a MID that prices its own two production lines. Price up and price down, four nodes, three boundaries.",
+        "metadata": {
+          "expectedObjective": "6.0",
+          "oracle": "Hand-derived over the site's three advertised modes. Three modes wide, so the enumeration is complete rather than a sample.",
+          "handEnumeration": "Mode a: HQ cost 2.0, trucking 2 > 1 -- REFUSED by HQ's row rmp_001. Deliverable by the site: a is (p2,q2), and the site's inner row permits it. Mode b: HQ cost 4.0, trucking 0 -- accepted by HQ. NOT deliverable: b is (p1,q1), both lines on their preferred plan, and the site's inner row rmp_001 permits at most one of p1 and q1. Mode c: HQ cost 6.0, trucking 1 -- accepted by HQ; c is (p2,q1), which the site's inner row permits. Minimum 6.0 at mode c, and it is UNIQUE because it is the only mode both levels accept.",
+          "whyBothLevelsAreNeeded": "Each level rules out a DIFFERENT mode, and each mode it rules out is cheaper than the answer. With only HQ's trucking row the answer is mode b at 4.0. With only the site's crew row the answer is mode a at 2.0. With both it is mode c at 6.0. A run that dropped either level would report a number that is strictly better than the truth and unreachable, which is why this shape is a composition test rather than an arithmetic one.",
+          "whyEverythingIsInlineExceptOneFile": "Every model and every data resource is inline except inner/subprobs.data, which must reach the site's compile under the BARE name subprobs.data because the block generator opens that exact name. An inline data resource is named <dataId>.data, and the id subprobs is already taken by the document-wide per_service_id collection, so the mid's own children's ids are carried as a file at a distinct path with distribution all_nodes."
+        }
+      },
+      "resources": {
+        "models": {
+          "hq_master": {
+            "language": "zimpl",
+            "source": {
+              "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE HEADQUARTERS MASTER -- the outer level of a NESTED price-directed\n# decomposition.  Oracle 6.0.\n#\n# HQ prices ONE child, the northern site, which is a MID: a price subproblem to\n# HQ and a price master to its own two lines.  HQ does not know that and must\n# not: nothing in this model mentions lines, inner options or a second level.\n# HQ prices its child by decision-variable full name and receives a column; how\n# the child arrives at that column is the child's business.\n#\n# INLINE, so this compile unit is named Pf.zpl.\n\n# HQ's direct children.  One id here, the site's own service id.\nset subprob_ids := {read \"subprobs.data\" as \"<1s>\"};\n\n# THE SHARED RESOURCE: night-trucking slots HQ can pay for.\nparam slots := read \"rmp.data\" as \"1n\" use 1 comment \"#\";\n\n# The modes each child advertises upward, with the cost HQ pays and the trucking\n# slots the mode consumes.\nset modes := {read \"modes.data\" as \"<1s,2s>\" comment \"#\"};\n\nparam mode_cost [modes] := read \"modes.data\" as \"<1s,2s> 3n\" comment \"#\";\nparam mode_slots[modes] := read \"modes.data\" as \"<1s,2s> 4n\" comment \"#\";\n\n# THE INTERFACE COLUMNS.  The full names MODE$<site>$<mode> are the contract\n# between HQ and the site, and the site's own master model declares the same\n# names -- which is what the builder's interface-closure rule checks.\nvar MODE[modes] binary;\n\n# The `with <s> in subprob_ids` guard scopes the objective to this level's own\n# children: a distribution requirement, not a filter.\nminimize hq_cost:\n  sum <s,m> in modes with <s> in subprob_ids do (mode_cost[s,m] * MODE[s,m]);\n\n#@begin_constraints\n# HQ's one coupling row.  It is what rules out the site's CHEAPEST mode: mode a\n# is the least expensive thing the site advertises, it is one the site CAN\n# deliver, and it needs more trucking than HQ has.\nsubto rmp_001:\n  sum <s,m> in modes: (mode_slots[s,m] * MODE[s,m]) <= slots;\n#@end_constraints\n\ninclude \"site_block.zpl\";\n"
+            },
+            "metadata": {
+              "note": "INLINE, named Pf.zpl in its own compile unit."
+            }
+          },
+          "site_block": {
+            "language": "zimpl",
+            "source": {
+              "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# HQ's per-child block rows.  Included by the HQ master as \"site_block.zpl\".\n#\n# THE GUARD IS LOAD-BEARING HERE IN A WAY IT IS NOT ON A FLAT TOPOLOGY.\n# subprobs.data is a per_service_id resource, so at HQ it carries every\n# subproblem service id in the whole document -- the site's own id AND the two\n# line ids two levels down.  HQ has no modes for the lines, so without the guard\n# those two ids would each generate a sum over an empty set and Zimpl would\n# refuse the model with\n#\n#   *** Error 106: Empty LHS, constraint trivially violated\n#\n# The guard keeps a row only for an id that has modes in THIS level's data, which\n# is \"a child of this master\" expressed in the data the master already has.\n\nsubto sub000_001: forall <s> in subprob_ids with card({<s,m> in modes}) > 0 do\n  sum <s,m> in modes: MODE[s,m] == 1;\n"
+            },
+            "metadata": {
+              "note": "INLINE, staged into HQ's compile as site_block.zpl."
+            }
+          },
+          "site_master": {
+            "language": "zimpl",
+            "source": {
+              "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE NORTHERN SITE MASTER -- the MID's master half.  It is a price subproblem to\n# HQ and a price master to two production lines, and this model is the master\n# half.  Oracle contribution: the site cannot deliver mode b.\n#\n# INLINE, so this compile unit is named Pf.zpl too.  Each compile unit is staged\n# on its own, so a document may hold more than one inline master.\n#\n# THE SELF-CONTAINED MASTER-HALF CONVENTION.  This model DECLARES the interface\n# columns itself.  The site's runtime compiles exactly this source plus its\n# children's generated stubs; it never splices HQ's stub of the site into it.\n# Every variable HQ's stub of the site declares must also be declared here, and\n# the builder's interface-closure rule is what proves the two levels agree.\n#\n# DECLARATION ORDER IS LOAD-BEARING.  MODE is declared before PLAN so the\n# interface columns occupy the first MPS columns: the block generator treats a\n# variable whose full name carries none of this level's child ids as global, and\n# a global seen BEFORE any block variable is added to no child's reduced-cost\n# index -- which is right, because the interface columns are the site's own and\n# are never priced downward.\n\n# The site's OWN service id, spelled into the option set so the interface columns\n# come out under the full names HQ prices.\nset site_ids := {read \"site_id.data\" as \"<1s>\"};\n\n# The site's children.  A per_service_id collection under its OWN name: at the\n# site it reads as the whole document, and at each line the listener narrows it\n# to that line.  The `with` guard on the per-line row is what makes the wide\n# reading safe.\nset line_ids := {read \"line_ids.data\" as \"<1s>\"};\n\n# The modes the site advertises upward -- the same (site, mode) pairs HQ holds.\nset mode_options := {read \"mode_options.data\" as \"<1s,2s>\" comment \"#\"};\n\n# Each line's local plans, and the site's own cost for them.\nset line_plans := {read \"line_plans.data\" as \"<1s,2s>\" comment \"#\"};\n\nparam plan_cost[line_plans] := read \"line_plans.data\" as \"<1s,2s> 3n\" comment \"#\";\n\n# Which line plans a mode is made of.  One row per (mode, line, plan).\nset realize_rows := {read \"realizes.data\" as \"<1s,2s,3s,4s>\" comment \"#\"};\n\n# INTERFACE.  Priced by HQ, matched by full name.  Declared FIRST.\nvar MODE[mode_options] binary;\n\n# INNER.  Never priced by HQ.\nvar PLAN[line_plans] binary;\n\n# The site's own inner objective, scoped to its own children's ids for the same\n# distribution reason HQ's objective is scoped to its.\nminimize site_inner:\n  sum <s,p> in line_plans with <s> in line_ids do (plan_cost[s,p] * PLAN[s,p]);\n\n#@begin_constraints\n# THE SITE'S INNER COUPLING ROW, and it is what rules out mode b: the two lines\n# cannot both run their preferred plan, because one crew chief signs off both.\n# HQ's row rules out a DIFFERENT mode, which is why neither level alone is\n# enough.\nsubto rmp_001:\n  sum <s,p> in line_plans with p == \"p1\" or p == \"q1\": PLAN[s,p] <= 1;\n\n# Exactly one mode is reported upward per pricing reply.\nsubto rmp_002: sum <s,m> in mode_options: MODE[s,m] == 1;\n\n# THE LINKING ROWS.  Advertising a mode forces every line plan that mode is made\n# of.  These are rmp_ rows and NOT sub_ rows, and that is the decomposition: each\n# one relates a MASTER variable (MODE) to a CHILD variable (PLAN), which is the\n# definition of a coupling row.  Naming one sub* would push a master variable\n# into a line's block and -- because the name would then carry two ids -- assign\n# the row to whichever id the substring scan reached first.\nsubto rmp_003: forall <s,m,l,p> in realize_rows do\n  MODE[s,m] <= PLAN[l,p];\n#@end_constraints\n\ninclude \"line_block.zpl\";\n"
+            },
+            "metadata": {
+              "note": "INLINE, named Pf.zpl in ITS own compile unit. A document may hold more than one inline master; each is staged separately."
+            }
+          },
+          "line_block": {
+            "language": "zimpl",
+            "source": {
+              "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# The site's per-line block rows.  Included by the site master as\n# \"line_block.zpl\".  The inner-level counterpart of site_block.zpl: at the site\n# it expands to one row per line, and at each line to that line's row alone,\n# because line_ids.data is a per_service_id collection and the listener narrows\n# it to the recipient.\n#\n# The guard is here for the reason it is everywhere else: a per_service_id\n# collection carries every subproblem service id in the DOCUMENT, including the\n# site's own id, and an id with no plans at this level would generate a sum over\n# an empty set.\n\nsubto sub000_001: forall <s> in line_ids with card({<s,p> in line_plans}) > 0 do\n  sum <s,p> in line_plans: PLAN[s,p] == 1;\n"
+            },
+            "metadata": {
+              "note": "INLINE, staged into the site master's compile as line_block.zpl."
+            }
+          }
+        },
+        "data": {
+          "subprobs": {
+            "format": "zimpl_data",
+            "distribution": "per_service_id",
+            "source": {
+              "inline": "1048\n"
+            },
+            "metadata": {
+              "note": "The document-wide service-id collection. At HQ it arrives carrying every subproblem service id in the document -- the site's and both lines' -- which is why HQ's child template carries a card() guard."
+            }
+          },
+          "rmp": {
+            "format": "zimpl_data",
+            "distribution": "all_nodes",
+            "source": {
+              "inline": "# night-trucking slots HQ can pay for\n1\n"
+            },
+            "metadata": {
+              "note": "HQ's trucking budget, one slot."
+            }
+          },
+          "modes": {
+            "format": "zimpl_data",
+            "distribution": "all_nodes",
+            "source": {
+              "inline": "# site_id  mode  hq_cost  trucking_slots\n#\n# The three modes the northern site advertises upward.\n#\n#   a  cheapest for HQ, but needs two trucking slots -- HQ's OWN row refuses it\n#   b  needs no trucking, so HQ accepts it -- but the SITE cannot deliver it\n#   c  one slot and deliverable -- the only mode that survives both levels\n#\n# HQ's row alone would buy a at 2.0.  The site's row alone would leave a at 2.0\n# as well.  Applying only HQ's row and ignoring the site's structure buys b at\n# 4.0.  Both rows together leave c, at 6.0.\n1048       a     2.0      2\n1048       b     4.0      0\n1048       c     6.0      1\n"
+            },
+            "metadata": {
+              "note": "What the site advertises upward, in HQ's own cost vocabulary."
+            }
+          },
+          "site_id": {
+            "format": "zimpl_data",
+            "distribution": "all_nodes",
+            "source": {
+              "inline": "1048\n"
+            },
+            "metadata": {
+              "note": "The mid's own service id, so its interface columns come out under the full names HQ prices."
+            }
+          },
+          "line_ids": {
+            "format": "zimpl_data",
+            "distribution": "per_service_id",
+            "source": {
+              "inline": "10048\n10038\n"
+            },
+            "metadata": {
+              "note": "The mid's children as a per_service_id collection under its OWN name: wide at the site, narrowed to one line at each line."
+            }
+          },
+          "mode_options": {
+            "format": "zimpl_data",
+            "distribution": "all_nodes",
+            "source": {
+              "inline": "# site_id  mode\n1048       a\n1048       b\n1048       c\n"
+            },
+            "metadata": {
+              "note": "The (site, mode) interface pairs, as the mid holds them."
+            }
+          },
+          "line_plans": {
+            "format": "zimpl_data",
+            "distribution": "all_nodes",
+            "source": {
+              "inline": "# line_id  plan  site_cost\n#\n# The 7.0 on line 10048's plan p2 contributes at every deliverable site mode.\n# An inner campaign sets the matched interface coefficients to the parent's\n# reduced costs and all other coefficients to zero. Retaining this local term\n# increases the inner pricing objective by 7.0; the root objective stays 6.0\n# when the local term is correctly replaced.\n10048      p1    0.0\n10048      p2    7.0\n10038      q1    0.0\n10038      q2    0.0\n"
+            },
+            "metadata": {
+              "note": "Each line's local plans and the site's native cost for them."
+            }
+          },
+          "realizes": {
+            "format": "zimpl_data",
+            "distribution": "all_nodes",
+            "source": {
+              "inline": "# site_id  mode  line_id  plan\n#\n# Every mode is made of exactly one plan per line.  Mode b is the one that needs\n# BOTH lines on their preferred plan at the same time (p1 and q1), and the site's\n# inner coupling row -- one crew chief, one sign-off -- forbids exactly that.\n1048       a     10048    p2\n1048       a     10038    q2\n1048       b     10048    p1\n1048       b     10038    q1\n1048       c     10048    p2\n1048       c     10038    q1\n"
+            },
+            "metadata": {
+              "note": "Which line plans each advertised mode is made of."
+            }
+          },
+          "inner_subprobs": {
+            "format": "zimpl_data",
+            "distribution": "all_nodes",
+            "source": {
+              "file": "inner/subprobs.data"
+            },
+            "metadata": {
+              "note": "THE ONE FILE IN THIS DOCUMENT, and it is a file by necessity. The mid's own children's ids must reach the mid's compile under the BARE name subprobs.data, because the block generator opens that exact name; an inline data resource is named <dataId>.data and the id subprobs is already the document-wide collection. Declared on the LINES, so it is collected into the mid master's compile."
+            }
+          }
+        }
+      },
+      "topology": {
+        "rootNodeId": "hq",
+        "nodes": {
+          "hq": {
+            "role": "master",
+            "level": 0,
+            "services": {
+              "priceMaster": {
+                "modelRef": "hq_master",
+                "solver": {
+                  "kind": "cpu",
+                  "engine": "dip",
+                  "options": {}
+                },
+                "placement": {
+                  "explicit": {
+                    "serviceIds": [
+                      1038
+                    ]
+                  }
+                },
+                "dataRefs": [],
+                "metadata": {
+                  "note": "dip is the only engine the snapshot lists for priceMaster."
+                }
+              }
+            },
+            "metadata": {}
+          },
+          "site_north": {
+            "role": "mid",
+            "level": 1,
+            "services": {
+              "priceSubproblem": {
+                "modelRef": "site_block",
+                "solver": {
+                  "kind": "cpu",
+                  "engine": "symphony",
+                  "options": {}
+                },
+                "placement": {
+                  "explicit": {
+                    "serviceIds": [
+                      1048
+                    ]
+                  }
+                },
+                "dataRefs": [
+                  "subprobs",
+                  "rmp",
+                  "modes"
+                ],
+                "metadata": {
+                  "note": "The mid's SUB half: what HQ prices. Its model is HQ's child template, and its dataRefs are what put HQ's own data into HQ's compile."
+                }
+              },
+              "priceMaster": {
+                "modelRef": "site_master",
+                "solver": {
+                  "kind": "cpu",
+                  "engine": "dip",
+                  "options": {}
+                },
+                "placement": {
+                  "explicit": {
+                    "serviceIds": [
+                      1048
+                    ]
+                  }
+                },
+                "dataRefs": [],
+                "metadata": {
+                  "note": "The mid's MASTER half, co-located on the same service id by the one-service rule. dip again, because this half is a price master too."
+                }
+              }
+            },
+            "metadata": {
+              "note": "A MID: a price subproblem upward and a price master downward. Both halves carry the same service id."
+            }
+          },
+          "line_1": {
+            "role": "subproblem",
+            "level": 2,
+            "services": {
+              "priceSubproblem": {
+                "modelRef": "line_block",
+                "solver": {
+                  "kind": "cpu",
+                  "engine": "symphony",
+                  "options": {}
+                },
+                "placement": {
+                  "explicit": {
+                    "serviceIds": [
+                      10048
+                    ]
+                  }
+                },
+                "dataRefs": [
+                  "inner_subprobs",
+                  "line_ids",
+                  "site_id",
+                  "mode_options",
+                  "line_plans",
+                  "realizes"
+                ],
+                "metadata": {
+                  "note": "The inner data is declared on the LINES, which is what collects it into the site master's compile."
+                }
+              }
+            },
+            "metadata": {}
+          },
+          "line_2": {
+            "role": "subproblem",
+            "level": 2,
+            "services": {
+              "priceSubproblem": {
+                "modelRef": "line_block",
+                "solver": {
+                  "kind": "cpu",
+                  "engine": "symphony",
+                  "options": {}
+                },
+                "placement": {
+                  "explicit": {
+                    "serviceIds": [
+                      10038
+                    ]
+                  }
+                },
+                "dataRefs": [
+                  "inner_subprobs",
+                  "line_ids",
+                  "site_id",
+                  "mode_options",
+                  "line_plans",
+                  "realizes"
+                ],
+                "metadata": {}
+              }
+            },
+            "metadata": {}
+          }
+        },
+        "boundaries": {
+          "hq_to_site_north": {
+            "parentNodeId": "hq",
+            "childNodeId": "site_north",
+            "paradigm": "price_directed",
+            "binding": "dantzig_wolfe",
+            "coupling": {
+              "mode": "authoring_convention",
+              "declarations": []
+            },
+            "options": {},
+            "metadata": {
+              "note": "The outer boundary. authoring_convention: the interface is the MODE$<site>$<mode> full-name contract both levels declare."
+            }
+          },
+          "site_north_to_line_1": {
+            "parentNodeId": "site_north",
+            "childNodeId": "line_1",
+            "paradigm": "price_directed",
+            "binding": "dantzig_wolfe",
+            "coupling": {
+              "mode": "authoring_convention",
+              "declarations": []
+            },
+            "options": {},
+            "metadata": {
+              "note": "An inner boundary. All of the site's child boundaries carry the SAME paradigm, which the downward-uniformity rule requires."
+            }
+          },
+          "site_north_to_line_2": {
+            "parentNodeId": "site_north",
+            "childNodeId": "line_2",
+            "paradigm": "price_directed",
+            "binding": "dantzig_wolfe",
+            "coupling": {
+              "mode": "authoring_convention",
+              "declarations": []
+            },
+            "options": {},
+            "metadata": {}
+          }
+        }
+      },
+      "execution": {
+        "maxIterations": 0,
+        "timeLimitSeconds": 0.0,
+        "convergenceTolerance": 1e-06,
+        "innerSolvePolicy": "converged",
+        "results": {
+          "return": "overall",
+          "output": "results.json",
+          "waitSeconds": 900,
+          "variableFilter": [],
+          "interimProgress": false,
+          "returnScopes": [
+            "overall"
+          ]
+        },
+        "metadata": {}
+      }
+    }
+  }
+}

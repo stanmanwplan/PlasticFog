@@ -1,0 +1,197 @@
+path,origin,note
+App.cpp,App Code.zip/App Code,Promoted after content comparison on 2026-04-08; materially more evolved than the previously curated copy.
+App_OverallProblem_Service.cpp,Pf Source Linux,
+App_Register_Service.cpp,Pf Source Linux,
+App_Rmp_Service.cpp,Pf Source Linux,
+App_Subprob_Service.cpp,Rf_KB foundational_framework,Restored KB version because Linux copy had DDS/ACE includes commented out.
+CMakeLists.txt,Pf Source Linux,Patched to stop referencing missing sqlite3.c and rely on the sqlite3 library plus local sqlite3.h header.
+CMakePresets.json,Pf Source Linux,
+Messenger.idl,Pf Source Linux,Kept Linux version; required by CMake/OpenDDS code generation and newer than the Windows copy.
+build/Pf.block,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/Pf.mps,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/Pf.parm,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/Pf.tbl,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/Pf.zpl,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/app.sh,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/go.sh,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/intersections.data,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/kill.sh,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/ovr.sh,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/pf_App_Service_Id.ini,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/pf_Domain_Id.ini,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/pf_OverallProblem_Service_Config.ini,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/pf_OverallProblem_Service_Id.ini,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/pf_Processor_Service_Id.ini,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/pf_Register_Service_Id.ini,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/pf_Rmp_Service_Id.ini,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/pf_Subprob_Service_Id.ini,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/reg.sh,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/rmp.sh,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/road_segments.data,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/rtps.ini,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/rtps_uni.ini,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/sub.sh,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/subprob.tbl,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/subprob.zpl,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+build/subprobs.data,Pf Source Linux/build,Canonical runtime/test asset retained from the Linux bundle.
+ngraph.hpp,Pf Source Linux,
+pf_AppService_Commands_Listener.cpp,Pf Source Linux,
+pf_AppService_Commands_Listener.h,Pf Source Linux,
+pf_AppService_Commands_Reader.cpp,Pf Source Linux,
+pf_AppService_Commands_Reader.h,Pf Source Linux,
+pf_Command.cpp,Pf Source Linux,
+pf_Command.h,Pf Source Linux,
+pf_Commands.cpp,Pf Source Linux,
+pf_Commands.h,Pf Source Linux,
+pf_Commands_Writer.cpp,Pf Source Linux,
+pf_Commands_Writer.h,Pf Source Linux,
+pf_Constructs_Courier.cpp,Pf Source Linux,
+pf_Constructs_Courier.h,Pf Source Linux,
+pf_Costs.cpp,Pf Source Linux,
+pf_Costs.h,Pf Source Linux,
+pf_Costs_Listener.cpp,Pf Source Linux,
+pf_Costs_Listener.h,Pf Source Linux,
+pf_Costs_Reader.cpp,Pf Source Linux,
+pf_Costs_Reader.h,Pf Source Linux,
+pf_Costs_Writer.cpp,Pf Source Linux,
+pf_Costs_Writer.h,Pf Source Linux,
+pf_DataCollection_Module.cpp,Pf Source Linux,
+pf_DataCollection_Module.h,Pf Source Linux,
+pf_DataStream.cpp,Pf Source Linux,
+pf_DataStream.h,Pf Source Linux,
+pf_DataWriter.cpp,Pf Source Linux,
+pf_DataWriter.h,Pf Source Linux,
+pf_DecompApp.cpp,Pf Source Linux,
+pf_DecompApp.h,Pf Source Linux,
+pf_DipLib - Copy.cpp,Pf Source Linux,Retained as legacy reference artifact; not part of active CMake targets.
+pf_DipLib - Copy.h,Pf Source Linux,Retained as legacy reference artifact; not part of active CMake targets.
+pf_Domain.cpp,Pf Source Linux,
+pf_Domain.h,Pf Source Linux,
+pf_FilteredTopic.cpp,Pf Source Linux,
+pf_FilteredTopic.h,Pf Source Linux,
+pf_Globals.h,Pf Source Linux,
+pf_Graph.cpp,Pf Source Linux,
+pf_Graph.h,Pf Source Linux,
+pf_GraphMap.cpp,Pf Source Linux,Kept Linux version; it includes the later error-handling/logging changes absent from the KB snapshot.
+pf_GraphMap.h,Pf Source Linux,
+pf_H2I_KnowledgeAcquisition_Manager.cpp,Pf Source Linux,
+pf_H2I_KnowledgeAcquisition_Manager.h,Pf Source Linux,
+pf_H2I_Manager.cpp,Pf Source Linux,
+pf_H2I_Manager.h,Pf Source Linux,
+pf_H2I_Mobility_Manager.cpp,Pf Source Linux,
+pf_H2I_Mobility_Manager.h,Pf Source Linux,
+pf_Headlight_Manager.cpp,Pf Source Linux,
+pf_Headlight_Manager.h,Pf Source Linux,
+pf_Headlight_Module.cpp,Pf Source Linux,
+pf_Headlight_Module.h,Pf Source Linux,
+pf_Headlight_Xrce_Agent.cpp,Pf Source Linux,
+pf_Headlight_Xrce_Agent.h,Pf Source Linux,
+pf_Headlight_Xrce_Client.cpp,Pf Source Linux,
+pf_Headlight_Xrce_Client.h,Pf Source Linux,
+pf_Hyperpoll_Event.cpp,Pf Source Linux,
+pf_Hyperpoll_Event.h,Pf Source Linux,
+pf_InfoRepo.cpp,Pf Source Linux,
+pf_InfoRepo.h,Pf Source Linux,
+pf_LiFi_Mobility.cpp,Pf Source Linux,
+pf_LiFi_Mobility.h,Pf Source Linux,
+pf_LidarStream.cpp,Pf Source Linux,
+pf_LidarStream.h,Pf Source Linux,
+pf_Lidar_Tfmini.cpp,Pf Source Linux,
+pf_ML_Manager.cpp,Pf Source Linux,
+pf_ML_Manager.h,Pf Source Linux,
+pf_Module.h,Pf Source Linux,
+pf_Mps2English.cpp,Pf Source Linux,Kept Linux-only source; referenced by current CMake build.
+pf_Mps2English.h,Pf Source Linux,Kept Linux-only header; referenced by current CMake build.
+pf_OpService_OverallProblem_Listener.cpp,Pf Source Linux,
+pf_OpService_OverallProblem_Listener.h,Pf Source Linux,
+pf_OpService_OverallProblem_Reader.cpp,Pf Source Linux,
+pf_OpService_OverallProblem_Reader.h,Pf Source Linux,
+pf_OverallProblem.cpp,Pf Source Linux,
+pf_OverallProblem.h,Pf Source Linux,
+pf_OverallProblem_Writer.cpp,Pf Source Linux,
+pf_OverallProblem_Writer.h,Pf Source Linux,
+pf_Participant.cpp,Pf Source Linux,
+pf_Participant.h,Pf Source Linux,
+pf_PhysicalNode_Module.cpp,Pf Source Linux,
+pf_PhysicalNode_Module.h,Pf Source Linux,
+pf_PhysicalNodes_Module.cpp,Pf Source Linux,
+pf_PhysicalNodes_Module.h,Pf Source Linux,
+pf_Prices.cpp,Pf Source Linux,
+pf_Prices.h,Pf Source Linux,
+pf_Prices_Listener.cpp,Pf Source Linux,
+pf_Prices_Listener.h,Pf Source Linux,
+pf_Prices_Reader.cpp,Pf Source Linux,
+pf_Prices_Reader.h,Pf Source Linux,
+pf_Prices_Writer.cpp,Pf Source Linux,
+pf_Prices_Writer.h,Pf Source Linux,
+pf_Publisher.cpp,Pf Source Linux,
+pf_Publisher.h,Pf Source Linux,
+pf_Qos_DataReader.cpp,Pf Source Linux,
+pf_Qos_DataReader.h,Pf Source Linux,
+pf_Qos_DataWriter.cpp,Pf Source Linux,
+pf_Qos_DataWriter.h,Pf Source Linux,
+pf_Qos_Participant.cpp,Pf Source Linux,
+pf_Qos_Participant.h,Pf Source Linux,
+pf_Qos_Topic.cpp,Pf Source Linux,
+pf_Qos_Topic.h,Pf Source Linux,
+pf_RegService_Commands_Listener.cpp,Pf Source Linux,
+pf_RegService_Commands_Listener.h,Pf Source Linux,
+pf_RegService_Commands_Reader.cpp,Pf Source Linux,
+pf_RegService_Commands_Reader.h,Pf Source Linux,
+pf_Results_Listener.cpp,Pf Source Linux,
+pf_Results_Listener.h,Pf Source Linux,
+pf_Results_Reader.cpp,Pf Source Linux,
+pf_Results_Reader.h,Pf Source Linux,
+pf_Results_Writer.cpp,Pf Source Linux,
+pf_Results_Writer.h,Pf Source Linux,
+pf_RmpService_Rmp_Listener.cpp,Pf Source Linux,
+pf_RmpService_Rmp_Listener.h,Pf Source Linux,
+pf_RmpService_Rmp_Reader.cpp,Pf Source Linux,
+pf_RmpService_Rmp_Reader.h,Pf Source Linux,
+pf_RmpService_Solver_Manager.cpp,Pf Source Linux,
+pf_RmpService_Solver_Manager.h,Pf Source Linux,
+pf_RmpService_Subprob_Reader.cpp,Pf Source Linux,
+pf_Rmp_Module.cpp,Pf Source Linux,
+pf_Rmp_Module.h,Pf Source Linux,
+pf_Rmp_Writer.cpp,Pf Source Linux,
+pf_Rmp_Writer.h,Pf Source Linux,
+pf_Service.cpp,Pf Source Linux,
+pf_Service.h,Pf Source Linux,
+pf_ServiceId_Manager.cpp,Pf Source Linux,
+pf_ServiceId_Manager.h,Pf Source Linux,
+pf_ServicesRepo.cpp,Pf Source Linux,
+pf_ServicesRepo.h,Pf Source Linux,
+pf_SubprobService_Commands_Listener.cpp,Pf Source Linux,
+pf_SubprobService_Commands_Reader.cpp,Pf Source Linux,
+pf_SubprobService_Solver_Manager.cpp,Pf Source Linux,
+pf_SubprobService_Solver_Manager.h,Rf_KB foundational_framework,Restored KB version because Linux copy had required DIP includes commented out.
+pf_SubprobService_Solver_Symphony.cpp,Pf Source Linux,
+pf_SubprobService_Solver_Symphony.h,Pf Source Linux,
+pf_SubprobService_Subprob_Listener.cpp,Pf Source Linux,
+pf_SubprobService_Subprob_Listener.h,Rf_KB foundational_framework,Restored KB version because Linux copy had dependent includes commented out.
+pf_SubprobService_Subprob_Reader.cpp,Pf Source Linux,
+pf_SubprobService_Subprob_Reader.h,Pf Source Linux,
+pf_Subprob_Module.cpp,Pf Source Linux,
+pf_Subprob_Module.h,Pf Source Linux,
+pf_Subprob_Writer.cpp,Pf Source Linux,
+pf_Subprob_Writer.h,Pf Source Linux,
+pf_Subscriber.cpp,Pf Source Linux,
+pf_Subscriber.h,Pf Source Linux,
+pf_Topic.cpp,Pf Source Linux,
+pf_Topic.h,Pf Source Linux,
+pf_Utilize.cpp,Pf Source Linux,
+pf_Utilize.h,Pf Source Linux,
+pf_Utilize_Costs.cpp,Pf Source Linux,
+pf_Utilize_Costs.h,Pf Source Linux,
+pf_Utilize_Prices.cpp,Pf Source Linux,
+pf_Utilize_Prices.h,Pf Source Linux,
+pf_Utilize_Rmp.cpp,Pf Source Linux,
+pf_Utilize_Rmp.h,Pf Source Linux,
+pf_Utilize_Subprob.cpp,Pf Source Linux,
+pf_Utilize_Subprob.h,Pf Source Linux,
+pf_Xrce_Agent.cpp,Pf Source Linux,
+pf_Xrce_Agent.h,Pf Source Linux,
+pf_Xrce_Client.cpp,Pf Source Linux,
+pf_Xrce_Client.h,Pf Source Linux,
+set_ops.hpp,Pf Source Linux,
+sqlite3.h,Rf_KB foundational_framework,Added from KB snapshot because current sources include it locally and Linux source bundle omitted it.

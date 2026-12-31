@@ -1,0 +1,10 @@
+****************************************************
+* Zuse Institute Mathematical Programming Language *
+* Release 3.8.0 Copyright (C)2018 by Thorsten Koch *
+****************************************************
+*   This is free software and you are welcome to   *
+*     redistribute it under certain conditions     *
+*      ZIMPL comes with ABSOLUTELY NO WARRANTY     *
+****************************************************
+
+Reading bad.zpl

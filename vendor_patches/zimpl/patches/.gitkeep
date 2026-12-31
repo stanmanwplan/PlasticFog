@@ -1,0 +1,5 @@
+Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0
+
+Intentionally empty. PlasticFog carries no Zimpl vendor patches; see
+../README.md for why, and for how to add one. Git does not track empty
+directories, so this placeholder keeps the location fixed.

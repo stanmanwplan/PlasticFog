@@ -1,0 +1,20 @@
+PASS  hook: PF_PRICING_FORCE_FALSE_EMPTY=10048:from=5:stale -- child B re-offers its FIRST point from its 5th exchange on
+PASS  hook: PF_PRICING_FORCE_RIDER_STALL=10048 -- the same child withholds the rider that would catch it
+PASS  hook: PF_PRICING_FORCE_UNPROVEN=10058,10048 -- both children's claims are ledgerable at all
+PASS  the STALE lie fired: 2 record(s) with lie=stale on child B -- a NON-IMPROVING POINT, not an empty vector
+PASS  no manufactured-EMPTY record on this lane -- the grammar's :stale arm and its empty arm are exclusive
+PASS  the stall fired: 1 record(s) for child B
+PASS  child B is LEDGERED: terminal_skip at round(s) 5-- the stale point was adjudicated as an emptiness CLAIM
+PASS  rider_publish rounds for child B: 5-- R DERIVED as 5 (never pinned)
+PASS  rider_reply for child B at R=5: outcome=timeout -- the certifier never answered
+PASS  T3a envelope status: 'error' -- NOT optimal. A run that withheld a column does not claim to have solved the problem
+PASS  T3b document proofStatus: 'none' -- no proof is claimed
+PASS  T3c -59.75 is NOT presented as an optimum -- which is the whole point of the arm
+PASS  T1 app exit: 9 (ORACLE 9 = exit_ServiceFailure)
+PASS  T2a envelope: carries the NAMED error solver.terminal_claim_unsettled
+PASS  T2b the error NAMES the claim -- claim=10048@5
+PASS  T2c the error names the CAUSE -- cause=timeout
+PASS  a terminal_unsettled record exists -- the arm fired
+PASS  NO terminal_settle stamp -- no round of this run was a settled terminal
+PASS  state machines: zero state.command_rejected records on any stream -- every rider is an ORDINARY reduced-costs cycle
+ASSERT PASS  (pfe006-rider-unsettled-false) -- 19 check(s)

@@ -1,0 +1,65 @@
+build/
+build-*/
+cmake-build-*/
+out/
+bin/
+lib/
+
+*.o
+*.obj
+*.so
+*.a
+*.dll
+*.exe
+*.pdb
+*.log
+*.tmp
+
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.VC.db
+*.opendb
+*.db
+
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+Makefile
+
+.DS_Store
+Thumbs.db
+repo.ior
+*:Zone.Identifier
+*Zone.Identifier
+
+# Service binaries — built into build/, copied out by refresh.sh
+pf_App
+pf_RegService
+pf_OvrService
+pf_RmpService
+pf_SubService
+
+# Solver- and framework-generated runtime artifacts
+*.mps
+*.mps.sol
+*.tbl
+*.block
+*.g
+*.gmap
+Output_*
+
+# Stale binary copies inside service directories
+OLD/
+
+# Track A regression fixtures: harvested from verified e2e runs, tracked on
+# purpose despite the generated-artifact patterns above.
+!tests/fixtures/**
+*Zone.Identifier*
+
+# TOOLS-1: running the proof tools under tests/tools/proof leaves these.
+__pycache__/
+*.pyc

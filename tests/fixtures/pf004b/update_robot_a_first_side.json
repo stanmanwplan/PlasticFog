@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "pf.problem_update.v1",
+  "update": {
+    "id": "pf_004b_update_robot_a_first_side",
+    "problemId": "pf_004b_robot_cell",
+    "baseRevision": 2,
+    "mode": "json_patch",
+    "interrupt": "never",
+    "description": "After update_robot_a_no_sides.json: a_need_2's side from 0 to 3, a number of robot A's model text at a side. The first RHS line of a model that had none."
+  },
+  "payload": [
+    {
+      "op": "replace",
+      "path": "/resources/models/robot_a_model/source/inline",
+      "value": "var xa1 real >= 0;\nvar xa2 real >= 0;\nvar g1 real >= 0;\nvar g2 real >= 0;\nminimize robot_a_cost: 3 * xa1 + 5 * xa2;\nsubto a_need_1: xa1 + 2 * g1 >= 0;\nsubto a_need_2: xa2 + g2 >= 3;\nsubto a_cap: 0 <= xa1 + xa2 <= 5;\n"
+    }
+  ]
+}

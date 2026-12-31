@@ -1,0 +1,26 @@
+PASS  app exit: 0 -- the document that ratchet entry S1 refused is now ACCEPTED and EXECUTED
+PASS  results document: present at app/results.json
+PASS  envelope status: optimal
+PASS  envelope objective: -61.0 (ORACLE -61.0 +/-0.005, the SAME optimum the K = 1 lane reaches)
+PASS  pricing rounds: productive 6, repeats 0 (ORACLE productive 6, at most 1 repeat at unchanged duals -- tests/fixtures/pfe006/README.md section 11)
+PASS  round 1 child A (10058): farms and is INERT -- alpha 1 admits a phase-I cost of 0: 4 4 4 1 1 0 0 0
+PASS  round 1 child B (10048): farms and is INERT -- alpha 1 admits a phase-I cost of 0: 4 4 4 1 1 0 0 0
+PASS  round 2 child A (10058): the farm that gains nothing: 4 4 4 1 1 0 0 0
+PASS  round 2 child B (10048): farms and is INERT -- phase I, alpha 0.75 admits a cost of 0: 4 4 4 1 1 0 0 0
+PASS  round 4 child B (10048): farms, distinct 1: 4 4 4 1 1 0 0 0
+PASS  round 5 child B (10048): farms, distinct 1: 4 4 4 1 1 0 0 0
+PASS  round 3 child B (10048): the farm that PAYS -- b3 admitted beside b2: 4 4 4 2 2 0 0 0
+PASS  round 3 child A (10058): the farm that gains nothing: 4 4 4 1 1 0 0 0
+PASS  round 4 child A (10058): NO farm stamp -- exhausted, its k = 1 column does not pass the gate
+PASS  round 5 child A (10058): NO farm stamp -- exhausted, its k = 1 column does not pass the gate
+PASS  round 6 child A (10058): NO farm stamp -- exhausted, its k = 1 column does not pass the gate
+PASS  round 6 child B (10048): NO farm stamp -- the terminal round, where no k = 1 column passes the gate
+PASS  farm stamps: exactly 8 in the run (A and B at rounds 1, 2 and 3; B alone at rounds 4 and 5)
+PASS  rejected_cost: 0 on EVERY stamp -- no child's claim disagreed with the master's recomputation
+PASS  rejected_malformed: 0 on EVERY stamp -- no reply named a column the master does not hold
+PASS  counter identity: proposed >= distinct >= admitted + rejected_* and 1 <= K_effective <= K on every stamp
+PASS  stamp engine: every farm stamp names highs, the engine both children are bound to
+PASS  farmed exchanges: 24 published and 24 answered (8 farming block-rounds x 3 perturbed exchanges)
+PASS  envelope provenance: pricing = distributed
+PASS  state machines: zero state.command_rejected records on any stream -- K exchanges are ONE round, not K rounds
+ASSERT PASS  (pfe006-farm) -- 25 check(s)

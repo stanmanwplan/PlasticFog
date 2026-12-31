@@ -1,0 +1,17 @@
+PASS  hook: PF_PRICING_FORCE_UNPROVEN=10058 -- the policy-carrying child's claims are ledgerable at all
+PASS  hooks: neither FALSE_EMPTY nor RIDER_STALL is set -- every claim on this lane is the engine's own
+PASS  document: child A carries a guarantee and child B does NOT -- the asymmetry this lane exists for
+PASS  terminal_skip rounds for child A: 1-- R DERIVED as 1 (never pinned)
+PASS  T1 rider published for child A at R=1 -- the candidate-terminal interception RAN
+PASS  T2 certified_at_terminal for child A at R=1 -- the certifier confirmed the claim on the SAME true vector
+PASS  T3a settlement stamp present
+PASS  T3b the stamp is at R=1 -- the same round the claim was made and settled at
+PASS  T3c the stamp's residual ('none') does not carry @1 -- no terminal claim is left owing
+PASS  app exit: 10 -- the run completes; F4a was a missing PROOF, not a wrong answer
+PASS  T4a envelope status: feasible
+PASS  envelope bestBound: absent, and the envelope says so (absent=bestBound)
+PASS  T4b envelope objective: -61.0 (ORACLE -61.0 +/-0.005) -- the debt document's optimum, unmoved
+PASS  control child B: ZERO certification events -- a block with no guarantee owes no proof and is asked for none
+PASS  control child B: ZERO riders -- the predicate READS its point, it does not interrogate it
+PASS  state machines: zero state.command_rejected records on any stream
+ASSERT PASS  (pfe006-mixed-policy) -- 16 check(s)

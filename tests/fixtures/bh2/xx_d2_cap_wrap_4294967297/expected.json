@@ -1,0 +1,14 @@
+{
+  "bottom": "dw",
+  "configId": "d2-state-iterlimit",
+  "depth": 2,
+  "engines": [
+    "dip@priceMaster@0",
+    "symphony@priceSubproblem@1"
+  ],
+  "kind": "state",
+  "placement": "explicit",
+  "seed": 20260906,
+  "status": "iteration_limit",
+  "why": "execution.maxIterations = 1 on a document that needs more pricing rounds than that, so the campaign must stop and the envelope must say `iteration_limit`"
+}

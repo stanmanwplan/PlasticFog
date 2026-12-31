@@ -1,0 +1,7 @@
+# WHERE each service runs -- the product's map: pf.hosting.host_map=<this file> (for the lfl lanes,
+# PF_E2E_LFL_HOST_MAP=<this file>). `host local` is the host the map is read on and is required; a service no
+# `place` line names runs there. Put each host's own LAN address in place of the documentation addresses below.
+host local address=198.51.100.3
+host hostb address=198.51.100.4
+# a service by the id its document gives it, or by the name its launcher knows it by
+place id:10058 hostb

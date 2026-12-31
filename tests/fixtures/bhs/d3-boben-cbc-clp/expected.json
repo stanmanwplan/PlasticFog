@@ -1,0 +1,31 @@
+{
+  "assignment": {
+    "g1": 1.0
+  },
+  "bottom": "boben",
+  "configId": "d3-boben-cbc-clp",
+  "depth": 3,
+  "engines": [
+    "cbc@resourceMaster@0",
+    "clp@resourceMaster@1",
+    "clp@resourceSubproblem@1",
+    "clp@resourceSubproblem@2"
+  ],
+  "kind": "solve",
+  "monolith": {
+    "at": {
+      "g1": 1.0
+    },
+    "how": "cbc on the flattened instance with g1 binary at the ROOT, and independently by family.oracle_boben(True, False)",
+    "objective": 4.0,
+    "tolerance": 0.005,
+    "why": "INTEGRALITY AT THE PARENT IS NEVER THE PROBLEM. The root is a MIP and the child master is still continuous, so the certificate is still valid; only the CHILD master's integrality is refused. Its LP relaxation is 2.5, so a root that failed to branch would report the other config's answer"
+  },
+  "objective": 4.0,
+  "placement": "explicit",
+  "proofStatus": "proven",
+  "seed": 20260906,
+  "status": "optimal",
+  "tolerance": 0.005,
+  "why": "the three-level instance with g1 integral: z_mid(y) = y + max(0,2-3y) + max(0,1-2y) on [1/3,1] and g1 in {0, 1}; g1 = 0 is unserveable, so the optimum is 4.0 at the endpoint g1 = 1.0. Its LP relaxation is 2.5 at g1 = 1/2: a root that took the relaxation's multipliers as the mid's answer would report that 2.5."
+}

@@ -1,0 +1,11 @@
+# leaf_id  choice  inner_cost  mid_resource_use
+#
+# Each leaf's choices: no cost, and the mid's capacity each choice uses.
+10038    oa         0    0
+10038    ob         0    1
+10038    oc         0    2
+10038    od         0    3
+10028    oa         0    0
+10028    ob         0    2
+10028    oc         0    4
+10028    od         0    6

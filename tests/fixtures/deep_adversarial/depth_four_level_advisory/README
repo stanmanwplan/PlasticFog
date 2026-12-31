@@ -1,0 +1,37 @@
+A FOUR-LEVEL price topology, and it is here because it MEASURED something
+this campaign had written down as settled and had never run.
+
+WHAT WAS CLAIMED. docs/design/reviewer_conformance.md s5.7, pass AG2b, proof (ii):
+"A four-level topology is refused by the CODEC before --deep is entered, which is
+A18's other half: the depth bound lives in the codec's options
+(topology.depth_limit) and a document exceeding it never reaches the reviewer."
+AG2b recorded that it had NOT authored the document, as follow-up F-AG2b-4.
+
+WHAT THIS DOCUMENT MEASURES. It is not refused.
+
+    $ build/pf_App --problem case.problem.json --source-root <root> --dry-run
+    rc=0                                   <-- the codec accepts a fourth level
+
+    $ build/pf_App ... --dry-run --deep
+    rc=0
+    advisory [coverage.unproven_shape] /topology: depth=4 levels is EXECUTABLE and
+    UNPROVEN: no lane in tests/tools/lanes.txt and no golden run through
+    tests/e2e/run_document.sh has run a topology this deep. ...
+
+topology.depth_limit is bounded by pf_ProblemInput_Options::maxTopologyDepth,
+which is 64 (pf_ProblemInput.h:741) and which pf_App never lowers. So no document
+a person is likely to write exceeds it, and a fourth level is not a refusal in
+this build at all -- the ADVISORY is what speaks about depth 4, and it calls the
+depth EXECUTABLE and UNPROVEN, which is exactly ruling A18's other category.
+
+WHAT THIS CASE THEREFORE PINS. The advisory at /topology with rc=0 REQUIRED, and
+two ABSENCES: topology.depth_limit does not fire, and neither does
+zimpl.compile_failed -- the four levels really are compiled and really do pass.
+If a later pass gives this build a depth ratchet, this case is where the change
+becomes visible.
+
+THE DOCUMENT IS OTHERWISE CLEAN BY CONSTRUCTION, and that took two attempts. The
+first draft reused one master model at three levels; --deep refused it with
+zimpl.objective_leaks_sibling_columns, because a level's columns then carried a
+sibling's service id. Each level now has its own model, its own choice set and
+its own ids, so the only thing left unusual about this document is its depth.

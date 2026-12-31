@@ -1,0 +1,16 @@
+{
+  "bottom": "benders",
+  "code": "boundary.substitute_invalid_for_resource",
+  "configId": "d2-ref-substitute-on-resource",
+  "depth": 2,
+  "engines": [
+    "cbc@resourceMaster@0",
+    "clp@resourceSubproblem@1"
+  ],
+  "gate": "codec",
+  "kind": "refuse",
+  "noteFragment": null,
+  "placement": "explicit",
+  "seed": 20260906,
+  "source": "docs/authoring/codes.md boundary.*; refusal inventory entry 5"
+}

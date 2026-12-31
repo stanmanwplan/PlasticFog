@@ -1,0 +1,18 @@
+limits-readiness: d2-dw-leaf-highs (root 1038 over leaves 20048 and 20038; hand
+optimum 5.0) with ONE added key, solver.limits.readinessSeconds 5, on the root master's binding
+(n0_root, service 1038), and the window execution.results.waitSeconds 120 (was 900). Pf.zpl,
+L0_sub.zpl and subprobs.data are d2-dw-leaf-highs's, byte for byte.
+
+The lane runs it with --chaos sub1=delay_module_adoption_ms:8000: leaf 20048 adopts its module 8 s
+late, after the declared 5 s and inside the 1200 s knob. Measured (3 of 3): the builder stamps
+pf.limits.readinessSeconds=5 (readinessSource=binding) on the root's module; the root's
+state.children_ready record reads `outcome=not_ready ... missing=20048 ... waited_ms=5000;
+window_seconds=5 ... knob_seconds=1200 ... limit_seconds=5; limit_source=binding`, transport.children_not_ready
+names 20048 (policy abort, its children_not_ready default), and the application exits 9.
+
+Without the key the wait takes the knob, pf.hosting.ready_timeout_s (`knob_seconds=1200` by default), bounded by
+what remains of the campaign's window (pf_BoundReadinessWaitMs).
+
+The setupfail-mid shape is a setup REFUSAL, published at once, not a
+readiness wait; the readiness wait is reached by the chaos fault, as pf_e2e_pf003m_pause_before_
+submit_c1_chaos_timeout reaches it with the knob.

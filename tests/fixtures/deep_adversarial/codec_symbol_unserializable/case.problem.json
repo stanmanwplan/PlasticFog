@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "codec_symbol_unserializable",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "Codec adversarial case. See this case's README for its one defect."
+  },
+  "resources": {
+    "models": {
+      "cell_master": {
+        "language": "zimpl",
+        "source": {
+          "file": "Pf.zpl"
+        }
+      },
+      "robot_model": {
+        "language": "zimpl",
+        "source": {
+          "file": "Robot_A.zpl"
+        }
+      }
+    },
+    "data": {}
+  },
+  "topology": {
+    "rootNodeId": "cell",
+    "nodes": {
+      "cell": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "resourceMaster": {
+            "modelRef": "cell_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "cbc"
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": []
+          }
+        }
+      },
+      "robot_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "robot_model",
+            "solver": {
+              "kind": "cpu",
+              "engine": "clp"
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": []
+          }
+        }
+      }
+    },
+    "boundaries": {
+      "cell_to_robot_a": {
+        "parentNodeId": "cell",
+        "childNodeId": "robot_a",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "slot_1",
+              "kind": "variable",
+              "parentSymbol": "y1",
+              "childSymbol": "g1,g2",
+              "ownerNodeId": "cell",
+              "valueType": "binary"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 10,
+    "results": {
+      "return": "overall"
+    }
+  }
+}

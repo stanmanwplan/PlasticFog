@@ -1,0 +1,12 @@
+idprefix-mid: origin-d3 with leaf a of the mid moved from 20048 to 10480 -- the mid is 1048, a decimal PREFIX of 10480 -- and one row added to the mid's child template (L1_sub.zpl, sub000_009) for 10480 only, `sum P1 >= 2` against the template's `sum P1 == 1`, so that leaf cannot price. Nothing else differs from origin-d3 (the edits are exactly `s/20048/10480/` in the document, l1_ids.data, l1/subprobs.data and L1_master.zpl, plus that row).
+
+Right answer: `infeasible` (the mid's block has no feasible column; the monolith agrees: `monolith=infeasible`). Run it with `--expect infeasible`.
+
+What the fixture measures is not the status but the RECORD: the leaf's own `solver.invalid_result` ("the local subproblem solve failed; engine=highs; termination=primal_infeasible ...") must reach the document's serviceErrors RELAYED by the mid, scope `subproblem:1048/subproblem:10480`. At 5d9ad6b the mid's loop guard (relayChildStatus) found `subproblem:1048` inside `subproblem:10480` and dropped it as its own echo; only the mid's own `solver.subproblem_substituted` carried that scope. The control is the same document with the leaf at 20048 (no prefix), where the relayed record is present at 5d9ad6b.
+
+The lane runs it in run_document.sh's EXPECTED-STATUS mode (`--expect-status infeasible --expect infeasible
+--agree --expect-record solver.invalid_result@subproblem:1048/subproblem:10480`): it passes when the envelope is
+`infeasible`, the oracle and the monolith agree (`oracle=infeasible agree=yes`, `monolith=infeasible agree=yes`)
+and that record is among the serviceErrors the application received; the asserter's status-bound checks (app exit,
+envelope status, objective, provenance, participation) give way, and every other check still gates. By hand,
+`python3 -c "import json;d=json.load(open('<workdir>/app/results.json'));print([(e['code'],e['scope']) for e in d['serviceErrors']])"` lists `('solver.invalid_result', 'subproblem:1048/subproblem:10480')` (and did not at 5d9ad6b).

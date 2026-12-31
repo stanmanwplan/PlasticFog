@@ -1,0 +1,132 @@
+{
+  "format": "pf-nested-integer-v1",
+  "id": "ic09_mid_knapsack",
+  "meta": {
+    "argument": "The relaxed mid can set (A.x,B.x)=(1,1/2), y=3/2. Integer feasibility limits their sum to one. Thus the leaf-hull and plain LP values are -3/2, while the root-child integer hull restricts y to [0,1] and both integer-hull/root-IP values are -1.",
+    "depth": 3,
+    "hand_values": {
+      "z_DW_int": "-1",
+      "z_DW_rel": "-3/2",
+      "z_IP": "-1",
+      "z_LP": "-3/2"
+    },
+    "inner_iteration_caps": "none on every mid",
+    "intent": "Two identical binary leaves have a fractional packing relaxation at their mid. The mid reports the sum to a root whose own cap is slack. Correct integer pricing must solve the mid's coupled integer problem, although each separate leaf hull is already exact. This tests mid branching without a single leaf's parity equation.",
+    "tags": [
+      "mid_fractional",
+      "integer_subtree_required",
+      "symmetry_at_mid"
+    ]
+  },
+  "nodes": [
+    {
+      "children": [
+        "M"
+      ],
+      "id": "R",
+      "interface": [],
+      "rows": [
+        {
+          "coeffs": {
+            "M.y": 1
+          },
+          "name": "root_cap",
+          "rhs": 2,
+          "sense": "<="
+        }
+      ],
+      "variables": {}
+    },
+    {
+      "children": [
+        "A",
+        "B"
+      ],
+      "id": "M",
+      "interface": [
+        "y"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "A.x": -1,
+            "B.x": -1,
+            "M.y": 1
+          },
+          "name": "report",
+          "rhs": 0,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "A.x": 2,
+            "B.x": 2
+          },
+          "name": "mid_capacity",
+          "rhs": 3,
+          "sense": "<="
+        }
+      ],
+      "variables": {
+        "y": {
+          "lb": 0,
+          "ub": 2
+        }
+      }
+    },
+    {
+      "children": [],
+      "id": "A",
+      "interface": [
+        "x"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "A.x": 1
+          },
+          "name": "bit_cap",
+          "rhs": 1,
+          "sense": "<="
+        }
+      ],
+      "variables": {
+        "x": {
+          "lb": 0,
+          "ub": 1
+        }
+      }
+    },
+    {
+      "children": [],
+      "id": "B",
+      "interface": [
+        "x"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "B.x": 1
+          },
+          "name": "bit_cap",
+          "rhs": 1,
+          "sense": "<="
+        }
+      ],
+      "variables": {
+        "x": {
+          "lb": 0,
+          "ub": 1
+        }
+      }
+    }
+  ],
+  "objective": {
+    "coeffs": {
+      "M.y": -1
+    },
+    "constant": 0
+  },
+  "root": "R",
+  "seed": 1601
+}

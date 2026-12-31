@@ -1,0 +1,23 @@
+{
+  "assignment": [
+    1,
+    1,
+    1,
+    0
+  ],
+  "bottom": "benders",
+  "configId": "d2-ben-highs-highs",
+  "depth": 2,
+  "engines": [
+    "highs@resourceMaster@0",
+    "highs@resourceSubproblem@1"
+  ],
+  "kind": "solve",
+  "objective": 42.0,
+  "placement": "explicit",
+  "proofStatus": "proven",
+  "seed": 20260906,
+  "status": "optimal",
+  "tolerance": 0.005,
+  "why": "the resource ROOT pays for its recourse: master costs plus the two leaves' recourse at the optimal allocation (1, 1, 1, 0)"
+}

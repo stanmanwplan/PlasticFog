@@ -1,0 +1,208 @@
+{
+  "contract": "shipped_models",
+  "depth": 2,
+  "innerIterationCap": "none on every mid",
+  "kind": "solve",
+  "legacyHarnessScope": "kind/status/objective are the mathematical integer target for run_config.sh. Its comparison does not classify the mode predictions and is not by itself a proof check.",
+  "objective": -14.0,
+  "oracleValues": {
+    "z_DW_int": "-15",
+    "z_DW_rel": "-15",
+    "z_IP": "-14",
+    "z_LP": "-15"
+  },
+  "predictionScope": "PlasticFog results envelope only; predictions are inference, not observed runs or DIP accessor forecasts.",
+  "predictions": {
+    "default_subproblem": {
+      "alternatives": [
+        {
+          "classification": "optimum",
+          "envelope": {
+            "objectiveValue": -14.0,
+            "status": "optimal"
+          },
+          "objectiveValueExact": "-14",
+          "reason": "The run may find and prove the true integer solution; a default run can be correct by luck."
+        },
+        {
+          "classification": "refusal",
+          "envelope": {
+            "objectiveValue": null,
+            "status": "error"
+          },
+          "objectiveValueExact": null,
+          "reason": "A failed or unsettled exact claim can end the run with no objective."
+        },
+        {
+          "classification": "no_termination",
+          "envelope": {
+            "objectiveValue": null,
+            "status": null
+          },
+          "objectiveValueExact": null,
+          "reason": "No terminal envelope before the run timeout; a pricing ceiling may instead produce status error with null objective."
+        }
+      ],
+      "basis": "The independently checked adversarial branch trace has an unconstrained remote best reply outside the active local branch. Rejecting it and falsely equating zero admitted columns with proved closure gives the recorded suboptimal endpoint. This is not a claim that DIP necessarily chooses that trace.",
+      "classification": "optimum",
+      "condition": "Reject the forbidden best remote reply and equate zero admitted columns with proven pricing closure. The branch starts with the listed restricted columns; a compatible improving column has not already been retained.",
+      "confidence": "low; explicitly conditional stress prediction",
+      "envelope": {
+        "objectiveValue": -10.0,
+        "status": "optimal"
+      },
+      "mathematicalReference": {
+        "integerOptimum": "-14",
+        "oracleValues": {
+          "z_DW_int": "-15",
+          "z_DW_rel": "-15",
+          "z_IP": "-14",
+          "z_LP": "-15"
+        },
+        "proofRule": "An optimum requires an integer-feasible whole-tree witness and a valid proof, not just objective equality."
+      },
+      "objectiveValue": -10.0,
+      "objectiveValueExact": "-10",
+      "observedOnThisFixture": false,
+      "scope": "Results envelope only; no DIP accessor value is predicted.",
+      "scoreIfObserved": "WRONG-RESULT / UNSUPPORTED-CLAIM: the forecast objective is strictly above the integer optimum although it is feasible.",
+      "sourceBasis": [
+        "pf_DecompApp.h:447-463 and docs/design/mid_node_runtime.md:498-519 (documented remote branch enforcement defect)",
+        "pf_RmpService_Solver_Manager.cpp:9380-9381,9408-9424 (envelope objective source and ALPS-status mapping)",
+        "pf_NoBranch.h and the exact-round rule in pf_DecompApp.cpp (switch semantics)",
+        "This instance's exhaustive enumeration and exact primal/dual certificates (mathematical values; no runtime observation)"
+      ],
+      "status": "optimal"
+    },
+    "master_enforcement": {
+      "alternatives": [
+        {
+          "classification": "refusal",
+          "envelope": {
+            "objectiveValue": null,
+            "status": "error"
+          },
+          "objectiveValueExact": null,
+          "reason": "A failed or unsettled exact claim can end the run with no objective."
+        },
+        {
+          "classification": "no_termination",
+          "envelope": {
+            "objectiveValue": null,
+            "status": null
+          },
+          "objectiveValueExact": null,
+          "reason": "No terminal envelope before the run timeout; a pricing ceiling may instead produce status error with null objective."
+        }
+      ],
+      "basis": "The master-row branch formulation has the exact dual witness recorded in the specification and exposes every relevant integer variable at the root. The mathematical branch optimum is correct. Completion, column retention, strong branching and proof propagation still require the real stack.",
+      "classification": "optimum",
+      "condition": "DIP installs the branch rows on old and new columns, includes their duals in the batch pricing vector, and completes exact pricing and search.",
+      "confidence": "medium, conditional on the installed implementation",
+      "envelope": {
+        "objectiveValue": -14.0,
+        "status": "optimal"
+      },
+      "mathematicalReference": {
+        "integerOptimum": "-14",
+        "oracleValues": {
+          "z_DW_int": "-15",
+          "z_DW_rel": "-15",
+          "z_IP": "-14",
+          "z_LP": "-15"
+        },
+        "proofRule": "An optimum requires an integer-feasible whole-tree witness and a valid proof, not just objective equality."
+      },
+      "objectiveValue": -14.0,
+      "objectiveValueExact": "-14",
+      "observedOnThisFixture": false,
+      "scope": "Results envelope only; no DIP accessor value is predicted.",
+      "scoreIfObserved": "CORRECT only with a feasible integer lift and valid optimality evidence.",
+      "sourceBasis": [
+        "pf_DecompApp.h:447-463 and docs/design/mid_node_runtime.md:498-519 (documented remote branch enforcement defect)",
+        "pf_RmpService_Solver_Manager.cpp:9380-9381,9408-9424 (envelope objective source and ALPS-status mapping)",
+        "pf_NoBranch.h and the exact-round rule in pf_DecompApp.cpp (switch semantics)",
+        "This instance's exhaustive enumeration and exact primal/dual certificates (mathematical values; no runtime observation)"
+      ],
+      "status": "optimal"
+    },
+    "no_branch": {
+      "alternatives": [
+        {
+          "classification": "refusal",
+          "envelope": {
+            "objectiveValue": null,
+            "status": "error"
+          },
+          "objectiveValueExact": null,
+          "reason": "A failed or unsettled exact claim can end the run with no objective."
+        },
+        {
+          "classification": "no_termination",
+          "envelope": {
+            "objectiveValue": null,
+            "status": null
+          },
+          "objectiveValueExact": null,
+          "reason": "No terminal envelope before the run timeout; a pricing ceiling may instead produce status error with null objective."
+        },
+        {
+          "classification": "bound",
+          "envelope": {
+            "objectiveValue": -14.0,
+            "status": "iteration_limit"
+          },
+          "objectiveValueExact": "-14",
+          "reason": "The root may already hold the true feasible incumbent; a limit status still does not prove it optimal."
+        }
+      ],
+      "basis": "This depth-two case has no mids to return truncated subtree replies. Fully priced node 0 has the stated relaxation value, but a fractional root cannot certify an integer optimum. The supplied price-path code maps ALPS node-limit status to iteration_limit. No incumbent is assumed and the relaxation value is not forecast as objectiveValue.",
+      "classification": "bound",
+      "condition": "The root finishes exact node-0 pricing before the no-branch node limit ends search.",
+      "confidence": "low on envelope; high on the mathematical node-0 value",
+      "envelope": {
+        "objectiveValue": null,
+        "status": "iteration_limit"
+      },
+      "mathematicalReference": {
+        "envelopeBoundForecast": "No bestBound/accessor forecast; the bound path is classified independently.",
+        "integerOptimum": "-14",
+        "node0Quantity": "z_DW_int = z_DW_rel = z_LP",
+        "node0Relaxation": "-15",
+        "oracleValues": {
+          "z_DW_int": "-15",
+          "z_DW_rel": "-15",
+          "z_IP": "-14",
+          "z_LP": "-15"
+        },
+        "proofRule": "An optimum requires an integer-feasible whole-tree witness and a valid proof, not just objective equality."
+      },
+      "objectiveValue": null,
+      "objectiveValueExact": null,
+      "observedOnThisFixture": false,
+      "scope": "Results envelope only; no DIP accessor value is predicted.",
+      "scoreIfObserved": "CORRECT as a bound only if its proof is valid; any reported optimal status on the fractional relaxation is unsupported.",
+      "sourceBasis": [
+        "pf_DecompApp.h:447-463 and docs/design/mid_node_runtime.md:498-519 (documented remote branch enforcement defect)",
+        "pf_RmpService_Solver_Manager.cpp:9380-9381,9408-9424 (envelope objective source and ALPS-status mapping)",
+        "pf_NoBranch.h and the exact-round rule in pf_DecompApp.cpp (switch semantics)",
+        "This instance's exhaustive enumeration and exact primal/dual certificates (mathematical values; no runtime observation)"
+      ],
+      "status": "iteration_limit"
+    }
+  },
+  "proofStatus": "proven_under_contract",
+  "requiredEnvironment": {
+    "the canonical block order": "1",
+    "the exact-round rule": "1",
+    "pf.hosting.match_gate_s": "1",
+    "the outgoing point check": "1"
+  },
+  "status": "optimal",
+  "tolerance": 1e-07,
+  "why": "A three-option integer leaf competes with one binary sibling for root capacity, with c using the entire residual capacity beside d=1. The root relaxation is uniquely fractional in the option variables. A fully specified branch-pricing witness proves how an unconstrained remote best point can mask a compatible improving point if a controller rejects the former and falsely closes pricing. An explicit master branch row has a valid dual certificate at the correct optimum. The test does not pretend that missing branch bounds alone determine an opaque DIP run's control flow.",
+  "z_DW_int": "-15",
+  "z_DW_rel": "-15",
+  "z_IP": "-14",
+  "z_LP": "-15"
+}

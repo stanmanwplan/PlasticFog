@@ -1,0 +1,17 @@
+two-ids-ben: neg-ben-bounded with resource leaf A hosted by TWO explicit services,
+serviceIds [20048, 20058], and one per_service_id data collection, leafa_ids.data ("20048", "20058").
+The plan stages one unit per host and narrows the collection to each host's own id (Z16), so the two hosts
+compile DIFFERENT models from the same Leaf_A.zpl:
+ 20048: `mine` = {"20048"}; w is indexed over the empty set and the objective's sum is empty -- exactly
+        neg-ben-bounded's leaf A (xa1, xa2 in [0, 5], -3 xa1 - 6 xa2, a_need_1, a_need_2, a_cap).
+ 20058: `mine` = {"20058"}; w$20058 is an INTEGER column in [0, 1], costed 1 so it stays in the MPS (a
+        column in no row and no objective is dropped, and its INTORG pair would be empty).
+The right answer is a REFUSAL, whatever the ids' order: a resource subproblem's recourse must be continuous
+(Z44, zimpl.integer_recourse_column, naming w$20058), and the runtime refuses the 20058 host at setup.
+A reviewer that read explicitServiceIds[0] only (measured at 77fa503) ACCEPTED [20048, 20058] at
+--dry-run --deep (exit 0) and refused [20058, 20048] -- an order-dependent review. Both orders are now
+refused with the same line. Not run as a lane: it is a refusal.
+Were w removed, each host would be its own Benders child (pf_RmpService_Solver_Manager builds one child per
+id), so theta would stand for leaf A's recourse TWICE plus leaf B's; neg-ben-bounded's -5 (y=(1,0),
+z=(1,1)) is the answer only for the single-host document.
+Run: `pf_App --dry-run --deep` (the bh2 README's row); the [20058, 20048] order is a scratch copy.

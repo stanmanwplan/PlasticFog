@@ -1,0 +1,27 @@
+# x_int_clean_gpu_mip_refused.lfl -- CUOPT'S INTEGER POINT REFUSED UNDER THE STRICT CONTRACT, CBC ANSWERING. The
+# integer like-for-like row (mipa_s3's) with the root's fused MIP handed to cuOpt's primal heuristics alone
+# (pf.oracle.engine_gpu_mip=cuopt_heuristics), no application contract: the point they find leaves a row beyond the row
+# tolerance, the product's check refuses it, and CBC solves the same model under the same cap and gap. The answer is
+# the CBC row's own -- certified_mip at round 0, every mid's plan confirmed -- with the fallback named on the envelope
+# and in the root's records. Skipped where cuOpt cannot run.
+row       f4_d3_c44_plan_p16_n100_int_s3_ub_xp
+instance  generate
+engine    cbc
+columns   1
+timeout   1800
+discovery repository
+env       mipa_s3.env
+needs     cuopt
+key       pf.oracle.engine_gpu_mip=cuopt_heuristics
+expect status optimal
+expect proofStatus proven_under_contract
+expect contract shipped_models
+expect objective 117645.99999999987
+expect proof certified_mip
+expect rounds 0
+expect confirmed 4
+expect verdict at-oracle
+expect diagnostic mip_engine_fallback=cbc why=point_refused
+expect root_record PF_ORACLE_INTEGER event=engine service=[0-9]+ campaign=[^ ]+ engine=cuopt_heuristics .* check=row_beyond admitted=0 why=point_refused
+expect root_record PF_ENGINE_FALLBACK event=fired arm=mip .*engine=cuopt_heuristics .*why=point_refused
+expect root_record PF_CONTRACT_PROOF_WORD event=envelope service=[0-9]+ status=optimal proof_status=proven_under_contract contract=shipped_models trust_round=complete why=the_live_bound_does_not_close live_bound=open

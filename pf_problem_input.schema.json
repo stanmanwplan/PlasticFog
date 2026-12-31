@@ -1,0 +1,1623 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:plasticfog:schema:problem-input:v1",
+  "title": "PlasticFog Generalized Problem Input",
+  "description": "Transport-neutral input contract for complete nested-decomposition problem definitions, transactional spot updates, and control commands. Semantic tree, role, promotion-chain, downward-paradigm-uniformity, solver/role, results-scope, placement-alternative, run-spec, solver-guarantee, and catalog-identity invariants are additionally enforced by pf_ProblemInput, which also refuses at submit every capability that is spellable here and not executable by this build.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/problemDefinition"
+    },
+    {
+      "$ref": "#/$defs/problemUpdate"
+    },
+    {
+      "$ref": "#/$defs/problemCommand"
+    }
+  ],
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "sourceModel": {
+      "type": "object",
+      "oneOf": [
+        {
+          "required": [
+            "inline"
+          ]
+        },
+        {
+          "required": [
+            "file"
+          ]
+        }
+      ],
+      "properties": {
+        "inline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*[\\\\/]{2}).+$",
+          "description": "Relative resource path. Runtime validation also confines resolved/symlink targets to sourceRoot."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Optional SHA-256 pin for the resolved resource bytes. The C++ codec computes and emits it in canonical documents and rejects mismatches."
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceData": {
+      "type": "object",
+      "oneOf": [
+        {
+          "required": [
+            "inline"
+          ]
+        },
+        {
+          "required": [
+            "file"
+          ]
+        }
+      ],
+      "properties": {
+        "inline": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*[\\\\/]{2}).+$",
+          "description": "Relative resource path. Runtime validation also confines resolved/symlink targets to sourceRoot."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Optional SHA-256 pin for the resolved resource bytes. The C++ codec computes and emits it in canonical documents and rejects mismatches."
+        }
+      },
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "language": {
+          "const": "zimpl",
+          "default": "zimpl"
+        },
+        "source": {
+          "$ref": "#/$defs/sourceModel"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "limits": {
+          "$ref": "#/$defs/limitValues",
+          "description": "The TEMPLATE DEFAULT. Every binding whose modelRef names this model inherits each key it does not declare itself. No perServiceId here: a model is placed nowhere."
+        }
+      },
+      "additionalProperties": false
+    },
+    "limitValues": {
+      "type": "object",
+      "description": "Per-node limits, each optional. A key resolves per placed service id: the binding's solver.limits.perServiceId.<id>, else the binding's solver.limits, else its model's resources.models.<id>.limits, else the default of last resort -- the environment knob of the service that waits (PF_SUBPROB_REPLY_TIMEOUT_SECONDS, PF_SUBPROB_READY_TIMEOUT_SECONDS) or, for innerIterationBound, the document's execution.innerSolvePolicy. Every wait stays bounded by the campaign's remaining results window less its margin, whatever is declared. The two time limits, engineTimeLimitSeconds and innerTimeLimitSeconds, are keys too; a time limit has no default of last resort (absent, nothing is limited), and a limit at or above the document's execution.results.waitSeconds draws the deep review's WARNING limits.exceeds_window.",
+      "properties": {
+        "replyTimeoutSeconds": {
+          "type": "integer",
+          "description": "The PARENT master's wait for this binding's reply, per pricing round, in whole seconds; replaces PF_SUBPROB_REPLY_TIMEOUT_SECONDS for this child (it may be longer or shorter). Read on a price-directed child's binding; stamped on the parent's module per child service id.",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "readinessSeconds": {
+          "type": "integer",
+          "description": "This MASTER's wait for its children to adopt the campaign's module before its first publication; replaces the service's own pf.hosting.ready_timeout_s (default 1200). Read on a master binding.",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "innerIterationBound": {
+          "type": "integer",
+          "description": "This MID's inner pricing rounds: a mid whose master binding resolves a bound runs bounded_iterations with it, whatever the document's execution.innerSolvePolicy says for the other mids. Read on a mid's priceMaster binding.",
+          "minimum": 1
+        },
+        "engineTimeLimitSeconds": {
+          "type": "integer",
+          "description": "This LEAF's engine time limit per pricing solve, in whole seconds, handed to the engine (HiGHS time_limit on a MIP solve, Cbc setMaximumSeconds, SYMPHONY time_limit, Clp setMaximumSeconds). A leaf whose engine stops there answers its incumbent best_effort (never proven), or fails the solve when it holds none (termination=time_limit). A parent that declares no reply limit for this child waits this limit plus one margin (limit_source=derived). Read on a remote priceSubproblem binding of a leaf.",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "innerTimeLimitSeconds": {
+          "type": "integer",
+          "description": "This MID's inner campaign time limit, in whole seconds, filed as DIP's TimeLimit at every inner campaign's start and never more than the mid's remaining share of the results window (inner_time_limit_source=budget when that is the smaller). A capped campaign ends time_limit: its column is answered as truncated when it is proven to improve, else best_effort. A parent that declares no reply limit for this mid waits this limit plus one margin (limit_source=derived). Read on a Dantzig-Wolfe mid's priceMaster binding.",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "pricingCallCeiling": {
+          "type": "integer",
+          "description": "This MASTER's pricing-call ceiling: the pricing calls its module may make before the campaign ends at solver.pricing_ceiling -- a LIMIT at a root (status iteration_limit, exit 10), a named failure at a mid, whose count runs across its inner campaigns. Read on a master binding, the root's and every mid's; undeclared, the module keeps its default of 10000.",
+          "minimum": 1,
+          "maximum": 1000000000
+        }
+      },
+      "additionalProperties": false
+    },
+    "solverLimits": {
+      "type": "object",
+      "description": "A binding's limits (limitValues) and the per-instance overrides. perServiceId keys are service ids the binding is placed on, in their one decimal spelling; an id the binding is not placed on is refused when the graph is built (limits.service_id_not_placed).",
+      "properties": {
+        "replyTimeoutSeconds": {
+          "$ref": "#/$defs/limitValues/properties/replyTimeoutSeconds"
+        },
+        "readinessSeconds": {
+          "$ref": "#/$defs/limitValues/properties/readinessSeconds"
+        },
+        "innerIterationBound": {
+          "$ref": "#/$defs/limitValues/properties/innerIterationBound"
+        },
+        "engineTimeLimitSeconds": {
+          "$ref": "#/$defs/limitValues/properties/engineTimeLimitSeconds"
+        },
+        "innerTimeLimitSeconds": {
+          "$ref": "#/$defs/limitValues/properties/innerTimeLimitSeconds"
+        },
+        "pricingCallCeiling": {
+          "$ref": "#/$defs/limitValues/properties/pricingCallCeiling"
+        },
+        "perServiceId": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^([1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-6]|9223372036854775807)$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/limitValues"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "format": {
+          "enum": [
+            "zimpl_data",
+            "json",
+            "csv",
+            "text",
+            "opaque"
+          ],
+          "default": "zimpl_data"
+        },
+        "distribution": {
+          "enum": [
+            "all_nodes",
+            "per_service_id",
+            "local_only"
+          ],
+          "default": "all_nodes"
+        },
+        "source": {
+          "$ref": "#/$defs/sourceData"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        }
+      },
+      "additionalProperties": false
+    },
+    "explicitPlacement": {
+      "type": "object",
+      "required": [
+        "serviceIds"
+      ],
+      "properties": {
+        "serviceIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "placementQuery": {
+      "type": "object",
+      "required": [
+        "type",
+        "count"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "requireCapabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/stableId"
+          },
+          "default": []
+        },
+        "availableOnly": {
+          "type": "boolean",
+          "default": true
+        },
+        "selection": {
+          "enum": [
+            "any",
+            "least_loaded",
+            "newest"
+          ],
+          "default": "any"
+        }
+      },
+      "additionalProperties": false
+    },
+    "spawnPlacement": {
+      "type": "object",
+      "description": "The submitting side starts and owns local processes for this binding rather than binding to services that already exist. 'count' is how many, and 'options' is opaque: its shape belongs to the launcher, and this schema checks only that it is an object. The codec accepts a spawn placement. A conductor deployment (pf run) starts and owns the processes and submits its exported copy of the document with this placement resolved to the registry query the started services answer; a document that still says spawn when it reaches the submission path alone (pf_App --problem) fails placement resolution (exit_PlacementUnresolved).",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295,
+          "default": 1
+        },
+        "options": {
+          "type": "object",
+          "description": "Opaque launcher-specific options. The shape belongs to the launcher; this schema checks only that it is an object.",
+          "default": {}
+        }
+      },
+      "additionalProperties": false
+    },
+    "localPlacement": {
+      "type": "object",
+      "description": "This role's solve runs IN THE PARENT MASTER'S PROCESS, on the DIP thread, concurrently with the parent's remote subproblems. No service is bound and nothing is published to a subproblem service. 'blockId' is the integer that names this block in the models and in every report, exactly as a service id names a remote block: it must be unique across the document's explicit service ids and local block ids. v1: legal only on a LEAF subproblem node's priceSubproblem binding under a price_directed boundary; the binding's engine must be highs, cbc or clp (default highs); solver.guarantee and solver.speculation are refused on a local binding. The parent master solves a local block in its own process (pf_LocalPricing), and the submission path resolves the placement to its block id without asking the registry.",
+      "required": [
+        "blockId"
+      ],
+      "properties": {
+        "blockId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        }
+      },
+      "additionalProperties": false
+    },
+    "placementAlternative": {
+      "type": "object",
+      "description": "One entry of an 'auto' placement list: a placement that is itself explicit, query, or spawn. 'auto' is deliberately NOT a member -- an alternative list whose entries were themselves alternative lists would have no defined try order, so auto may not nest.",
+      "oneOf": [
+        {
+          "required": [
+            "explicit"
+          ]
+        },
+        {
+          "required": [
+            "query"
+          ]
+        },
+        {
+          "required": [
+            "spawn"
+          ]
+        }
+      ],
+      "properties": {
+        "explicit": {
+          "$ref": "#/$defs/explicitPlacement"
+        },
+        "query": {
+          "$ref": "#/$defs/placementQuery"
+        },
+        "spawn": {
+          "$ref": "#/$defs/spawnPlacement"
+        }
+      },
+      "additionalProperties": false
+    },
+    "placement": {
+      "type": "object",
+      "description": "Where one service role's solve runs. Exactly one of 'explicit', 'query', 'spawn', 'local', or 'auto' is present. 'local' places the solve IN THE PARENT MASTER'S PROCESS and binds no service; it carries the block's integer id rather than a service id, and it may not be an 'auto' alternative in v1 (placement.local_in_auto). 'auto' is an ordered, non-empty list of at most four alternatives tried in order, each itself explicit, query, or spawn; it may not contain another 'auto'. The codec accepts all five. A conductor deployment (pf run) starts what a spawn names and tries an auto list's alternatives in order, then submits its exported copy with each placement resolved; the submission path alone (pf_App --problem) resolves explicit, query and local placements and fails a spawn or auto placement as unresolved (exit_PlacementUnresolved).",
+      "oneOf": [
+        {
+          "required": [
+            "explicit"
+          ]
+        },
+        {
+          "required": [
+            "query"
+          ]
+        },
+        {
+          "required": [
+            "spawn"
+          ]
+        },
+        {
+          "required": [
+            "auto"
+          ]
+        },
+        {
+          "required": [
+            "local"
+          ]
+        }
+      ],
+      "properties": {
+        "explicit": {
+          "$ref": "#/$defs/explicitPlacement"
+        },
+        "query": {
+          "$ref": "#/$defs/placementQuery"
+        },
+        "spawn": {
+          "$ref": "#/$defs/spawnPlacement"
+        },
+        "local": {
+          "$ref": "#/$defs/localPlacement"
+        },
+        "auto": {
+          "type": "array",
+          "description": "Ordered placement alternatives, tried in order until one resolves. Non-empty and at most four: a list with no entries names no placement at all, and a list long enough to need a search strategy needs a strategy this version does not state.",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/placementAlternative"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "solver": {
+      "type": "object",
+      "description": "Solver selection for one service role. When absent, the engine defaults by role -- priceMaster: dip, resourceMaster: cbc, priceSubproblem: symphony, resourceSubproblem: clp -- and kind defaults to cpu. The C++ codec materializes those defaults in canonical documents, so omitting this object and stating the role default produce identical canonical bytes. Engine/role compatibility is enforced semantically by pf_ProblemInput: dip only on priceMaster; cbc or clp on resourceMaster; symphony, clp, or cbc on priceSubproblem; clp or cbc on resourceSubproblem; highs is also legal on every role but priceMaster, cuopt on priceSubproblem and resourceSubproblem only, and custom on any role. symphony, dip, clp, cbc and highs execute; cuopt and kind gpu execute where the cuOpt probe finds its library and a device, and are otherwise refused at submit with the probe's outcome named; custom names no adapter and is always refused at submit. The optional 'guarantee' object states what the selection must certify; a document carrying it is accepted, and pricing certification executes.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "cpu",
+            "gpu"
+          ],
+          "default": "cpu"
+        },
+        "engine": {
+          "description": "The engine that solves this role's model. An LP-only engine at a price leaf must have an LP block model: clp has no MIP solve, so clp on a priceSubproblem whose compiled block model declares integer columns is refused by the reviewer (pf_App --dry-run --deep) with solver.engine_mip_capability_required. Bind a MIP-capable engine there, or relax the block model.",
+          "enum": [
+            "symphony",
+            "dip",
+            "clp",
+            "cbc",
+            "highs",
+            "cuopt",
+            "custom"
+          ]
+        },
+        "options": {
+          "type": "object",
+          "description": "Engine-specific options: their names and meanings belong to the engine. Each value is a string, a number or a boolean, and neither a name nor a value holds a comma or whitespace: an option is stamped into the graph map as one attribute, and that map's tokenizer splits on both (the codec refuses the rest: solver.options_rejected).",
+          "propertyNames": {
+            "pattern": "^[^, \\t\\n\\r\\f\\v]*$"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ],
+            "pattern": "^[^, \\t\\n\\r\\f\\v]*$"
+          },
+          "default": {}
+        },
+        "guarantee": {
+          "$ref": "#/$defs/solverGuarantee"
+        },
+        "speculation": {
+          "$ref": "#/$defs/solverSpeculation"
+        },
+        "limits": {
+          "$ref": "#/$defs/solverLimits"
+        }
+      },
+      "additionalProperties": false
+    },
+    "solverSpeculation": {
+      "type": "object",
+      "description": "Speculative farming: how many candidate columns this binding's engine is asked to propose per pricing round, and how the reduced-cost vector is perturbed to produce them. Default: absent, which is one column per round -- what every engine in this build does today. Legality is enforced semantically by pf_ProblemInput and is narrow: the block is legal ONLY on a priceSubproblem binding whose engine reports the lp capability, because a farm perturbs a REDUCED-COST VECTOR (which exists at no other role) and solves the perturbed view as an LP (which an engine without lp cannot answer). Any other role is refused as solver.speculation_role_incompatible and an engine without lp as solver.speculation_lp_capability_required; both rules are semantic document errors and neither retires. A legal block is carried and farmed at runtime (lane pfe006-farm), never declined at submit as solver.speculation_not_executed. Every seed below is document-carried and no runId enters any PRNG, so two runs of one document farm identically. See docs/design/speculative_farming.md.",
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "description": "How many candidate columns to farm per block per round, the k = 1 exchange included. Exchange k = 1 carries the TRUE reduced-cost vector, is the only exchange that carries an emptiness claim, and is byte-identical to today's single exchange; exchanges k = 2..columns carry perturbations of it and go only to blocks that answered k = 1 with an improving column. Required when this object is present and there is no default: a farm size the author did not state is a cost the author did not choose. At least 2, because a farm of one is the absence of this block; at most 16, which is a refusal rather than a truncation.",
+          "minimum": 2,
+          "maximum": 16
+        },
+        "perturbation": {
+          "type": "object",
+          "description": "How the k = 2..columns views of the block's reduced-cost vector are produced. Required when this object is present.",
+          "properties": {
+            "epsilon": {
+              "type": "number",
+              "description": "The perturbation magnitude. Every coefficient of the block's reduced-cost vector is scaled by (1 + epsilon*u), with u drawn uniformly from [-1, 1]. Strictly between 0 and 1, and required, with no default: 0 perturbs nothing and would make every farmed exchange a repeat of k = 1, and 1 admits a sign flip, which is a different problem rather than a neighbouring view of this one.",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "seed": {
+              "type": "integer",
+              "description": "The document-carried seed of the SplitMix64 stream the perturbation draws from, mixed with the subproblem id, the round index and the exchange index k. Optional, default 0. No runId, wall-clock reading, process id or address enters the mix, so two runs of one document under one seed farm identically -- which is what makes a farmed run's defect reproducible.",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          "required": [
+            "epsilon"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "columns",
+        "perturbation"
+      ],
+      "additionalProperties": false
+    },
+    "solverGuarantee": {
+      "type": "object",
+      "description": "What this role's answer must certify. 'exact_required' says only a certified-exact result is acceptable; 'best_effort' accepts an uncertified one. 'onUncertified' says what to do when the engine cannot certify: 'refuse' declines the solve, 'fallback' re-solves on the named engine, which must itself be legal for this service role per the engine/role table pf_ProblemInput enforces. A guarantee is read at runtime and never declined at submit, except on a local binding, which cannot carry one (placement.local_guarantee_unsupported).",
+      "properties": {
+        "requirement": {
+          "enum": [
+            "exact_required",
+            "best_effort"
+          ],
+          "default": "exact_required"
+        },
+        "onUncertified": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "fallback",
+                "refuse"
+              ],
+              "default": "refuse"
+            },
+            "engine": {
+              "enum": [
+                "symphony",
+                "dip",
+                "clp",
+                "cbc",
+                "highs",
+                "cuopt",
+                "custom"
+              ]
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "action": {
+                    "const": "fallback"
+                  }
+                },
+                "required": [
+                  "action"
+                ]
+              },
+              "then": {
+                "required": [
+                  "engine"
+                ]
+              }
+            }
+          ],
+          "additionalProperties": false
+        },
+        "certification": {
+          "$ref": "#/$defs/solverCertification"
+        }
+      },
+      "additionalProperties": false
+    },
+    "solverCertification": {
+      "type": "object",
+      "description": "How this binding's EMPTINESS CLAIMS are certified when the engine that made them cannot prove them itself. It refines 'guarantee' rather than repeating it: the guarantee says an answer must be certified, and this says which certifications are performed INLINE and which become tracked PROOF DEBT. Default: absent, which means exactly what policy.mode 'always' means. The parent executes the policy (terminal_only and sampled). Whatever the policy says, no run ever converges on an unproven, uncertified claim: the master intercepts the candidate-terminal round and settles every outstanding claim before returning empty, which is structural and cannot be configured away. See docs/design/speculative_farming.md section 5.",
+      "properties": {
+        "policy": {
+          "type": "object",
+          "description": "The certification budget. Required when 'certification' is present: a certification object that stated no policy would be a block with nothing in it.",
+          "properties": {
+            "mode": {
+              "enum": [
+                "always",
+                "terminal_only",
+                "sampled"
+              ],
+              "description": "Which unproven emptiness claims are certified inline. Required, with no default, because each mode is a different cost and none of them is the obvious one. 'always' certifies every unproven claim inline and is ACCEPTED -- it is semantically identical to this whole block being absent and describes what this build already does, so accepting it changes nothing. 'terminal_only' skips every inline certification, stamps a debt event per skip and settles the debt at the candidate-terminal interception. 'sampled' certifies each unproven claim with probability sampleRate. Both are accepted and executed (lanes pfe006-debt and pfe006-sampled)."
+            },
+            "sampleRate": {
+              "type": "number",
+              "description": "The Bernoulli probability with which an unproven emptiness claim is certified inline. Greater than 0 and at most 1: a rate of 0 is 'terminal_only' spelled a second way, and a rate above 1 is not a probability. REQUIRED exactly when mode is 'sampled' and refused beside any other mode -- solver.certification_sample_rate_required and solver.certification_sample_rate_not_applicable, the same pairing rule run_spec.count_required and run_spec.count_not_applicable state for the field with the same shape. Both are semantic document errors and neither retires.",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "seed": {
+              "type": "integer",
+              "description": "The document-carried seed of the SplitMix64 stream the Bernoulli draw uses, mixed with the subproblem id and the round index. Optional, default 0. Never consulted under mode 'always', where nothing samples: a seed written there is reported as the warning solver.certification_seed_unused rather than silently discarded, on the same grounds as solver.guarantee_fallback_engine_unused.",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "sampled"
+                  }
+                },
+                "required": [
+                  "mode"
+                ]
+              },
+              "then": {
+                "required": [
+                  "sampleRate"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "sampleRate"
+                  ]
+                }
+              }
+            }
+          ],
+          "additionalProperties": false
+        },
+        "riderTimeout": {
+          "$ref": "#/$defs/riderTimeout"
+        }
+      },
+      "required": [
+        "policy"
+      ],
+      "additionalProperties": false
+    },
+    "riderTimeout": {
+      "type": "object",
+      "description": "The CERTIFY RIDER's timeout contract: how long the master waits for a rider reply, how many times it re-issues one, and what it does when the retries are spent. A sibling of 'policy' and meaningful only beside a DEFERRING policy mode -- 'terminal_only' or 'sampled' -- because only those modes issue riders at all. A riderTimeout beside mode 'always', inside a certification block with no policy mode, or with no certification block at all is refused as solver.rider_timeout_pairing: a semantic document error, not a withheld capability, and it never retires. Default: ABSENT, which is today's behaviour unchanged -- the master waits ONE full subproblem reply deadline (PF_SUBPROB_REPLY_TIMEOUT_SECONDS, default 600 seconds) and, when no reply arrives, records the claim unsettled; at a candidate-terminal round the run then ENDS with 'solver.terminal_claim_unsettled' (status error, application exit 9, the claim and the cause named). It never converges on it. That floor is STRUCTURAL and is not what this block configures: omitting the block buys one wait and the floor, never silence. MATERIALIZED AND EXECUTED: the block reaches a C++ struct member, the canonical document and its contentHash, three node attributes on the MASTER module, and a runtime reader the rider collect acts on -- the wait is min(deadlineSeconds, PF_SUBPROB_REPLY_TIMEOUT_SECONDS), each expiry re-issues the rider at a FRESH exchange iteration up to 'retries' times, and a transport-neutral failure record naming the block, the round, the attempt and the observed peer state is emitted on every expiry. Of the two spellings of 'onExhaustion', 'fail_run' is now ACCEPTED AND ACTS -- it ends the run with a named error in the results envelope, a nonzero application exit, and the unsettled claim named -- while 'degrade' is STILL REFUSED by the compatibility ratchet through solver.rider_timeout_not_executed, which names what would have to become true for that refusal to go away. See docs/design/rider_timeouts.md.",
+      "properties": {
+        "deadlineSeconds": {
+          "type": "number",
+          "description": "How long the master waits for a single certify-rider reply before that wait is over, in seconds. Strictly greater than 0: a deadline of zero or less names no wait at all, which is a different request rather than a fast one. REQUIRED when 'riderTimeout' is present, with no default, because a timeout contract that did not state its deadline would be a block with nothing in it. A value outside the domain is refused as solver.rider_timeout_domain, a semantic document error that never retires.",
+          "exclusiveMinimum": 0
+        },
+        "retries": {
+          "type": "integer",
+          "description": "How many times the master re-issues a certify rider after a deadline expires, before the exhaustion response is taken. A nonnegative INTEGER; 0 means the first deadline is also the last. REQUIRED when 'riderTimeout' is present, with no default, for the reason 'deadlineSeconds' is. A negative value, or a number that is not an integer, is refused as solver.rider_timeout_domain.",
+          "minimum": 0
+        },
+        "onExhaustion": {
+          "enum": [
+            "fail_run",
+            "degrade"
+          ],
+          "description": "What the master does once the deadline has expired and every retry is spent. REQUIRED, with no default, because the two answers promise different things and neither is the obvious one. NEITHER OPTION MAY TREAT A TIMEOUT AS A CERTIFICATION -- silence is not proof, and no spelling of this field will ever be allowed to make it one. 'fail_run' fails the run loudly with the unsettled claim NAMED: the run ends with a named error in the results envelope and a nonzero application exit. 'degrade' substitutes a weaker failure response mid-run; it is refused at submit as solver.rider_timeout_not_executed, because mid-run substitution on the failure-response machinery is not implemented; nothing is scheduled to retire it. A word outside this pair is refused as solver.rider_timeout_domain."
+        }
+      },
+      "required": [
+        "deadlineSeconds",
+        "retries",
+        "onExhaustion"
+      ],
+      "additionalProperties": false
+    },
+    "serviceBinding": {
+      "type": "object",
+      "required": [
+        "modelRef",
+        "placement"
+      ],
+      "properties": {
+        "modelRef": {
+          "$ref": "#/$defs/stableId"
+        },
+        "placement": {
+          "$ref": "#/$defs/placement"
+        },
+        "dataRefs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/stableId"
+          },
+          "default": []
+        },
+        "solver": {
+          "$ref": "#/$defs/solver"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        }
+      },
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "role",
+        "level",
+        "services"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "master",
+            "mid",
+            "subproblem"
+          ]
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "services": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "priceMaster": {
+              "$ref": "#/$defs/serviceBinding"
+            },
+            "priceSubproblem": {
+              "$ref": "#/$defs/serviceBinding"
+            },
+            "resourceMaster": {
+              "$ref": "#/$defs/serviceBinding"
+            },
+            "resourceSubproblem": {
+              "$ref": "#/$defs/serviceBinding"
+            }
+          },
+          "additionalProperties": false
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        }
+      },
+      "additionalProperties": false
+    },
+    "promotion": {
+      "type": "object",
+      "required": [
+        "id",
+        "role"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stableId"
+        },
+        "role": {
+          "enum": [
+            "origin",
+            "pass_through",
+            "terminus"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "couplingDeclaration": {
+      "type": "object",
+      "required": [
+        "couplingKey",
+        "kind",
+        "parentSymbol",
+        "childSymbol"
+      ],
+      "properties": {
+        "couplingKey": {
+          "$ref": "#/$defs/stableId"
+        },
+        "kind": {
+          "enum": [
+            "variable",
+            "constraint",
+            "resource"
+          ]
+        },
+        "parentSymbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "childSymbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ownerNodeId": {
+          "$ref": "#/$defs/stableId"
+        },
+        "valueType": {
+          "enum": [
+            "continuous",
+            "integer",
+            "binary",
+            "dual",
+            "cut"
+          ],
+          "default": "continuous"
+        },
+        "promotion": {
+          "$ref": "#/$defs/promotion"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        }
+      },
+      "additionalProperties": false
+    },
+    "coupling": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "authoring_convention",
+            "side_declaration"
+          ]
+        },
+        "declarations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/couplingDeclaration"
+          },
+          "default": []
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "side_declaration"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "declarations"
+            ],
+            "properties": {
+              "declarations": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "boundary": {
+      "type": "object",
+      "required": [
+        "parentNodeId",
+        "childNodeId",
+        "paradigm",
+        "coupling"
+      ],
+      "properties": {
+        "parentNodeId": {
+          "$ref": "#/$defs/stableId"
+        },
+        "childNodeId": {
+          "$ref": "#/$defs/stableId"
+        },
+        "paradigm": {
+          "enum": [
+            "price_directed",
+            "resource_directed"
+          ]
+        },
+        "binding": {
+          "enum": [
+            "dantzig_wolfe",
+            "lagrangian",
+            "benders",
+            "primal_subgradient"
+          ]
+        },
+        "coupling": {
+          "$ref": "#/$defs/coupling"
+        },
+        "options": {
+          "type": "object",
+          "description": "Free-form boundary options. onMissingSubproblem is ACCEPTED AND INERT: the validator reads it only to refuse 'substitute' on a resource-directed boundary (boundary.substitute_invalid_for_resource), and no path carries it to the runtime, which takes the missing-subproblem policy from PF_SUBPROB_POLICY_<serviceId>, then PF_MISSING_SUBPROB_POLICY, then the resource-child default. A definition that sets it still validates and draws the warning boundary.option_not_applied. See docs/design/DESIGN_FAILURE_POLICY.md; wiring it is blocked on the substitute-on-a-mid decision."
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "paradigm": {
+                "const": "price_directed"
+              }
+            },
+            "required": [
+              "paradigm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "binding": {
+                "enum": [
+                  "dantzig_wolfe",
+                  "lagrangian"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "paradigm": {
+                "const": "resource_directed"
+              }
+            },
+            "required": [
+              "paradigm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "binding": {
+                "enum": [
+                  "benders",
+                  "primal_subgradient"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "results": {
+      "type": "object",
+      "properties": {
+        "return": {
+          "enum": [
+            "overall",
+            "overall_and_subproblems"
+          ],
+          "default": "overall"
+        },
+        "output": {
+          "type": "string",
+          "minLength": 1,
+          "default": "results.json"
+        },
+        "waitSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295,
+          "default": 600
+        },
+        "variableFilter": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default": []
+        },
+        "interimProgress": {
+          "type": "boolean",
+          "default": false
+        },
+        "returnScopes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Which nodes report results. \"overall\" is the reserved scope naming the root node's master. Any other entry must name a declared node that carries a master-side service role; a mid node qualifies, because its master half reports for its own subtree. anyOf rather than oneOf: \"overall\" also matches the stableId pattern, and under oneOf a value matching both branches would be invalid. Each scoped master publishes its own envelope, and the results document carries every scope in nodeResults.",
+          "items": {
+            "anyOf": [
+              {
+                "const": "overall"
+              },
+              {
+                "$ref": "#/$defs/stableId"
+              }
+            ]
+          },
+          "default": [
+            "overall"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "if": {
+        "properties": {
+          "innerSolvePolicy": {
+            "const": "bounded_iterations"
+          }
+        },
+        "required": [
+          "innerSolvePolicy"
+        ]
+      },
+      "then": {
+        "required": [
+          "innerIterationBound"
+        ]
+      },
+      "properties": {
+        "maxIterations": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The OUTER cap, applied to the root master only. On a price root it caps the root's pricing rounds per node (DIP TotalPriceItersLimit); on a resource root it caps the Benders rounds. 0 sets no cap from the document (a resource root then keeps its built-in limit of 100 Benders rounds). A run the cap stops reports status iteration_limit and pf_App exits 10. DIP always completes Phase I and one Phase II round, so a root that converges within those rounds reports optimal whatever the cap, and a capped root is not branched on. A mid's inner campaign is governed by innerSolvePolicy, never by this."
+        },
+        "timeLimitSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Wall-clock limit on the root master's solve, applied to the root master only (DIP TimeLimit on a price root; checked at every Benders round boundary on a resource root). 0 means unlimited. A run the limit stops reports status time_limit and pf_App exits 10."
+        },
+        "convergenceTolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Accepted and validated, but NOT read at runtime in this release: no module carries it, so every run uses the built-in absolute Benders tolerance of 1e-6. A resource root's Benders loop uses one tolerance for two things, the stopping gap and the violation a cut must exceed to be installed. Wiring this key without separating those two uses would let a loose value drop feasibility cuts and spin to the iteration cap, so it stays unwired until they are separated."
+        },
+        "innerSolvePolicy": {
+          "enum": [
+            "converged",
+            "single_iteration",
+            "bounded_iterations"
+          ],
+          "description": "How far a mid node's inner campaign runs on each pricing event from its parent. converged imposes no cap. single_iteration caps it at 1 and bounded_iterations at innerIterationBound. The cap is DIP's TotalPriceItersLimit, applied with Alps nodeLimit 0 at the mid, as maxIterations is at the root. DIP never compares the cap in Phase I and always runs the first Phase II round, so a cap of N prices max(N, phaseIRounds + 1) rounds. The column a capped campaign returns is still a valid column: the parent keeps pricing and reports its own outcome. On a resource mid the cap bounds the inner Benders rounds. The root master is governed by maxIterations, never by this."
+        },
+        "innerIterationBound": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "results": {
+          "$ref": "#/$defs/results"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        }
+      },
+      "additionalProperties": false
+    },
+    "runSpec": {
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "counted"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "count"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "count"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "interval"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "intervalSeconds"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "intervalSeconds"
+              ]
+            }
+          }
+        }
+      ],
+      "description": "How many times this definition is solved and on what cadence. 'once' is the default meaning of an absent block: a submission solves exactly once. 'counted' repeats a fixed number of times and requires 'count'; 'interval' repeats on a wall-clock period and requires 'intervalSeconds'; 'continuous' repeats as soon as the previous run finishes. The codec accepts every mode. The conductor's run scheduler (pf run) repeats a stored definition as its mode says; a direct submission (pf_App --problem) solves it once whatever the mode. 'cron' and 'event_triggered' are deliberately NOT in the enum: a mode this schema cannot spell cannot be authored and then silently ignored, and both are roadmap items rather than omissions.",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "once",
+            "counted",
+            "continuous",
+            "interval"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295,
+          "description": "Required if and only if mode is 'counted'. A counted campaign with no count names a repetition the runtime cannot bound."
+        },
+        "intervalSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Required if and only if mode is 'interval'. A zero or negative period is not a cadence."
+        },
+        "overlap": {
+          "enum": [
+            "skip",
+            "queue"
+          ],
+          "default": "skip",
+          "description": "What happens when a run is due while the previous one is still solving: 'skip' drops the due run, 'queue' runs every owed run back to back once the previous one ends (no bound on how many are owed; the scheduler's queueDepth says how many)."
+        },
+        "warmStart": {
+          "type": "object",
+          "properties": {
+            "policy": {
+              "enum": [
+                "carry_when_compatible",
+                "cold"
+              ],
+              "default": "carry_when_compatible"
+            },
+            "fallback": {
+              "const": "cold",
+              "default": "cold",
+              "description": "The only defined fallback. A warm start that cannot be carried is started cold; there is no third answer, and stating it explicitly keeps the field readable rather than implied."
+            }
+          },
+          "additionalProperties": false
+        },
+        "stop": {
+          "type": "object",
+          "properties": {
+            "consecutiveFailures": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295,
+              "default": 3,
+              "description": "Stop the schedule after this many consecutive failed runs."
+            },
+            "maxRuns": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295,
+              "description": "Optional hard ceiling on total runs, independent of mode."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "observability": {
+      "type": "object",
+      "description": "What the submitting side streams and displays while the solve runs. Every field has a default, and the defaults describe what the runtime does when nothing is asked: results stream, only the overall scope is included, no log display is arranged, and logs persist. The codec accepts any values. The conductor's log routing (pf logs) takes logs.display and logs.persist from a stored revision's block as its defaults, explicit arguments winning; the results fields are carried in the canonical document and nothing else reads them.",
+      "properties": {
+        "results": {
+          "type": "object",
+          "properties": {
+            "stream": {
+              "type": "boolean",
+              "default": true
+            },
+            "include": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "overall",
+                  "masters",
+                  "subproblems"
+                ]
+              },
+              "default": [
+                "overall"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "logs": {
+          "type": "object",
+          "properties": {
+            "display": {
+              "enum": [
+                "none",
+                "fanin",
+                "per_service",
+                "tmux"
+              ],
+              "default": "none"
+            },
+            "persist": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "catalog": {
+      "type": "object",
+      "description": "INERT identity metadata for an application catalogue: who this definition is, not what it does. It is canonicalized and preserved through every round trip, it has no runtime meaning whatsoever, and the compatibility ratchet never refuses it -- there is no capability behind it to execute; a malformed applicationId is a document error (catalog.application_id).",
+      "properties": {
+        "applicationId": {
+          "$ref": "#/$defs/stableId"
+        },
+        "title": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/stableId"
+          },
+          "default": []
+        }
+      },
+      "additionalProperties": false
+    },
+    "problemDefinition": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "problem",
+        "resources",
+        "topology"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "pf.problem_definition.v1"
+        },
+        "problem": {
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/stableId"
+            },
+            "version": {
+              "type": "string",
+              "default": "0"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "description": {
+              "type": "string",
+              "default": ""
+            },
+            "metadata": {
+              "$ref": "#/$defs/metadata"
+            }
+          },
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "object",
+          "required": [
+            "models"
+          ],
+          "properties": {
+            "models": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "$ref": "#/$defs/stableId"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/model"
+              }
+            },
+            "data": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/$defs/stableId"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/data"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "topology": {
+          "type": "object",
+          "required": [
+            "rootNodeId",
+            "nodes",
+            "boundaries"
+          ],
+          "properties": {
+            "rootNodeId": {
+              "$ref": "#/$defs/stableId"
+            },
+            "nodes": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "$ref": "#/$defs/stableId"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/node"
+              }
+            },
+            "boundaries": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/$defs/stableId"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/boundary"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "runSpec": {
+          "$ref": "#/$defs/runSpec"
+        },
+        "observability": {
+          "$ref": "#/$defs/observability"
+        },
+        "catalog": {
+          "$ref": "#/$defs/catalog"
+        }
+      },
+      "additionalProperties": false
+    },
+    "problemCommand": {
+      "type": "object",
+      "description": "A control command against an already-submitted problem. It parses standalone: the problem is named by ID and the definition is NOT required in the same document. Cross-document checks -- every target exists, 'start' and 'request_results' address a node carrying a master-side service role -- are performed by pf_ProblemInput::validateCommand against the active definition.",
+      "required": [
+        "schemaVersion",
+        "command"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "pf.problem_command.v1"
+        },
+        "command": {
+          "type": "object",
+          "required": [
+            "id",
+            "problemId",
+            "verb",
+            "targets"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/stableId"
+            },
+            "problemId": {
+              "$ref": "#/$defs/stableId"
+            },
+            "baseRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Optional optimistic-concurrency pin. When present, the executor must match it against the active revision before acting. Absent and zero are distinct: absent means 'act on whatever is active'."
+            },
+            "verb": {
+              "enum": [
+                "start",
+                "pause",
+                "resume",
+                "stop",
+                "halt",
+                "request_results"
+              ]
+            },
+            "targets": {
+              "type": "object",
+              "oneOf": [
+                {
+                  "required": [
+                    "all"
+                  ]
+                },
+                {
+                  "required": [
+                    "nodeIds"
+                  ]
+                }
+              ],
+              "properties": {
+                "all": {
+                  "const": true
+                },
+                "nodeIds": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "#/$defs/stableId"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "applyToChildren": {
+              "type": "boolean",
+              "default": false,
+              "description": "Expand each named target to its descendants, depth-first. Redundant but legal with targets.all, which already selects every node; validateCommand reports that combination as a warning."
+            },
+            "options": {
+              "type": "object",
+              "default": {}
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "jsonPatchOperation": {
+      "type": "object",
+      "required": [
+        "op",
+        "path"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "add",
+            "remove",
+            "replace",
+            "move",
+            "copy",
+            "test"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^(?:$|/.*)$"
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^(?:$|/.*)$"
+        },
+        "value": {}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "add",
+                  "replace",
+                  "test"
+                ]
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "move",
+                  "copy"
+                ]
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "from"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "problemUpdate": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "update",
+        "payload"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "pf.problem_update.v1"
+        },
+        "update": {
+          "type": "object",
+          "required": [
+            "id",
+            "problemId",
+            "baseRevision",
+            "mode"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/stableId"
+            },
+            "problemId": {
+              "$ref": "#/$defs/stableId"
+            },
+            "baseRevision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "baseContentHash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "Optional SHA-256 of the active canonical problem document, including resolved resource SHA-256 pins."
+            },
+            "mode": {
+              "enum": [
+                "json_patch",
+                "merge_patch",
+                "replace"
+              ]
+            },
+            "interrupt": {
+              "enum": [
+                "auto",
+                "always",
+                "never"
+              ],
+              "default": "auto"
+            },
+            "description": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          "additionalProperties": false
+        },
+        "payload": {}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "update": {
+                "properties": {
+                  "mode": {
+                    "const": "json_patch"
+                  }
+                },
+                "required": [
+                  "mode"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/jsonPatchOperation"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "update": {
+                "properties": {
+                  "mode": {
+                    "const": "replace"
+                  }
+                },
+                "required": [
+                  "mode"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/problemDefinition"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}

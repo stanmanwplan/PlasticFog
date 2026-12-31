@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "pf.problem_update.v1",
+  "update": {
+    "id": "update_station_2_capacity_0001",
+    "problemId": "factory_nested_mixed",
+    "baseRevision": 1,
+    "mode": "json_patch",
+    "interrupt": "auto",
+    "description": "Replace only station 2's recourse Zimpl logic: its own capacity rises from 1 to 2."
+  },
+  "payload": [
+    {
+      "op": "remove",
+      "path": "/resources/models/station_2_model/source/file"
+    },
+    {
+      "op": "add",
+      "path": "/resources/models/station_2_model/source/inline",
+      "value": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# Station 2's RECOURSE model in the nested_mixed example, of the shape of the generator's d3-dwben-cbc-clp resource leaf B.\n# This update's copy raises the station's own capacity from 1 to 2 (b_cap); it is maintained by hand with the example.\n#\n# B is feasible at EITHER allocation. It exists so the shape carries\n# two resource boundaries rather than one, and so an asymmetric result\n# is a defect rather than a property of the fixture.\n#\n# CONTINUOUS BY RULE, NOT BY HABIT. Every cut this model produces is derived\n# from LP duality; an integer column here would make the reported multipliers\n# certify nothing, so the cuts would be INVALID rather than weak.\n\nvar xb real >= 0;\n\n# The linking column. Declared continuous even though the master will only\n# ever send 0 or 1: its integrality lives in the MASTER's model, and an\n# allocation fixes it by equal bounds.\nvar g2 real >= 0;\n\n# A real objective, because an LP needs one. Under a PRICE parent its value\n# is computed, certified, installed as a cut, and correctly never charged.\nminimize leaf_b_cost: xb;\n\nsubto b_need: xb + 2 * g2 >= 1;\nsubto b_cap:  xb <= 2;\n"
+    }
+  ]
+}

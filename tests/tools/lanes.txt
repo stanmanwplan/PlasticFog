@@ -1,0 +1,61 @@
+L1|tests/e2e/run_scenario.sh --scenario pf001
+L2|tests/e2e/run_scenario.sh --scenario pf002
+L3|tests/e2e/run_generalized.sh
+L4|tests/e2e/run_reuse.sh
+L5|tests/e2e/run_scenario.sh --scenario pf002 --degrade sub2 --degrade-mode pre-solve
+L6|tests/e2e/run_scenario.sh --scenario pf002 --omit sub2 --mode unavailable
+L7|tests/e2e/run_nested.sh
+L8|tests/e2e/run_resource.sh
+V1|tests/e2e/run_nested.sh --command-variant 1
+V2|tests/e2e/run_nested.sh --update-lane
+V3|tests/e2e/run_resource.sh --degrade robot_b
+V4|tests/e2e/run_nested.sh --mixed-lane
+V5|tests/e2e/run_nested.sh --mixed-lane --mixed-degrade robot_r1
+V6|tests/e2e/run_nested.sh --degrade C1 --degrade-mode pre-solve --degrade-policy substitute
+V7|tests/e2e/run_nested.sh --degrade C1 --degrade-mode pre-solve --degrade-policy abort
+V8|tests/e2e/run_nested.sh --scopes-lane
+W1|tests/e2e/run_workbench.sh
+W2|tests/e2e/run_workbench.sh --scenario wb-spawn
+W3|tests/e2e/run_workbench.sh --scenario wb-discover
+W4|tests/e2e/run_workbench.sh --scenario wb-auto
+W5|tests/e2e/run_workbench.sh --scenario wb-repeat
+W6|tests/e2e/run_workbench.sh --scenario wb-continuous
+W7|tests/e2e/run_workbench.sh --scenario wb-results
+W8|tests/e2e/run_workbench.sh --scenario wb-logs
+E1|tests/e2e/run_engines.sh --lane all
+Z1|ZIMPLCLI tests/e2e/run_scenario.sh --scenario pf001
+K1|tests/e2e/run_engines.sh --lane pfe006-k1
+F1|tests/e2e/run_engines.sh --lane pfe006-farm
+D1|tests/e2e/run_engines.sh --lane pfe006-debt
+S1|tests/e2e/run_engines.sh --lane pfe006-sampled
+X1|tests/e2e/run_engines.sh --lane pfe006-escalate
+I1|tests/e2e/run_inline.sh
+V9|tests/e2e/run_nested.sh --pause-when before-submit
+V10|tests/e2e/run_nested.sh --pause-when before-submit --pause-target cell_c1
+V11|tests/e2e/run_resource.sh --update-lane
+W9|tests/e2e/run_workbench.sh --scenario wb-launch
+W10|tests/e2e/run_workbench.sh --scenario wb-remote-1 --profile $PF_REMOTE_PROFILE
+W11|tests/e2e/run_workbench.sh --scenario wb-remote-2 --profile $PF_REMOTE_PROFILE
+W12|tests/e2e/run_workbench.sh --scenario wb-remote-3 --profile $PF_REMOTE_PROFILE
+W13|tests/e2e/run_workbench.sh --scenario wb-remote-4 --profile $PF_REMOTE_PROFILE
+W14|tests/e2e/run_workbench.sh --scenario wb-remote-5 --profile $PF_REMOTE_PROFILE
+W15|tests/e2e/run_workbench.sh --scenario wb-remote-6 --profile $PF_REMOTE_PROFILE
+W16|tests/e2e/run_workbench.sh --scenario wb-remote-7 --profile $PF_REMOTE_PROFILE
+W17|tests/e2e/run_workbench.sh --scenario wb-fail-1 --profile $PF_REMOTE_PROFILE
+W18|tests/e2e/run_workbench.sh --scenario wb-fail-2 --profile $PF_REMOTE_PROFILE
+W19|tests/e2e/run_workbench.sh --scenario wb-fail-3 --profile $PF_REMOTE_PROFILE
+W20|tests/e2e/run_workbench.sh --scenario wb-fail-4 --profile $PF_REMOTE_PROFILE
+W21|tests/e2e/run_workbench.sh --scenario wb-fail-5 --profile $PF_REMOTE_PROFILE
+W22|tests/e2e/run_workbench.sh --scenario wb-fail-6 --profile $PF_REMOTE_PROFILE
+W23|tests/e2e/run_workbench.sh --scenario wb-fail-7 --profile $PF_REMOTE_PROFILE
+W24|tests/e2e/run_workbench.sh --scenario wb-fail-8
+W25|tests/e2e/run_workbench.sh --scenario wb-fail-9
+W26|tests/e2e/run_workbench.sh --scenario wb-fail-10 --profile $PF_REMOTE_PROFILE
+W27|tests/e2e/run_workbench.sh --scenario wb-named
+FI1|tests/e2e/run_scenario.sh --scenario pf002 --degrade sub2 --degrade-mode liar --chaos sub2=lie_ready_without_reply
+FI2|tests/e2e/run_engines.sh --lane pfe006-k1-fail
+FI3|tests/e2e/run_engines.sh --lane pfe006-rider-drop
+FI4|tests/e2e/run_engines.sh --lane pfe006-rider-stop
+FI5|tests/e2e/run_engines.sh --lane pfe006-rider-update
+FI6|tests/e2e/run_resource.sh --allocation-wrap build-tests/pf_InjectAllocation
+FI7|tests/e2e/run_resource.sh --kill-after-first-cut robot_a

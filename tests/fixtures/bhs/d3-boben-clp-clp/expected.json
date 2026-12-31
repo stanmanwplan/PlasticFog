@@ -1,0 +1,31 @@
+{
+  "assignment": {
+    "g1": 0.5
+  },
+  "bottom": "boben",
+  "configId": "d3-boben-clp-clp",
+  "depth": 3,
+  "engines": [
+    "clp@resourceMaster@0",
+    "clp@resourceMaster@1",
+    "clp@resourceSubproblem@1",
+    "clp@resourceSubproblem@2"
+  ],
+  "kind": "solve",
+  "monolith": {
+    "at": {
+      "g1": 0.5
+    },
+    "how": "cbc on the flattened three-level instance, and independently by family.oracle_boben(False, False)",
+    "objective": 2.5,
+    "tolerance": 0.005,
+    "why": "the CONTINUOUS-linked case -- the one a converged continuous child master can certify. z_mid(y) = y + max(0,2-3y) + max(0,1-2y) on [1/3,1]; min 3y + z_mid(y) is 2.5 at y = 0.5, strictly inside the domain and at a kink, so a certificate that were constant or accidentally tight would not reach it"
+  },
+  "objective": 2.5,
+  "placement": "explicit",
+  "proofStatus": "proven",
+  "seed": 20260906,
+  "status": "optimal",
+  "tolerance": 0.005,
+  "why": "the three-level continuous instance: z_mid(y) = y + max(0,2-3y) + max(0,1-2y) on [1/3,1], and the root solves min 3y + z_mid(y). The optimum is 2.5 at g1 = 0.5 -- reached only if the mid's CERTIFICATE carries its whole subtree's value function up to the root, so a root that saw only the mid's own model, or that took a constant cut, would not find it: the optimum sits at a KINK of z_mid (1/2), strictly inside its domain [1/3, 1]."
+}

@@ -1,0 +1,1 @@
+xxb1-idsub: smoke-d2-dw with leaf ids 10058 (x options) and 1005 (y options); 1005 is a decimal PREFIX of 10058 and sorts first. Optimum unchanged: x1+y2 = 5.0. The hazard: a substring scan of the ids would assign 10058's rows/columns to 1005's block.

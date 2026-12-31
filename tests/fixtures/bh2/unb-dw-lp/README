@@ -1,0 +1,13 @@
+unb-dw-lp: the clp witness: unb-dw with P0 declared `real >= 0 <= 1`
+(Pf.zpl, one line) and both price leaves' engine clp (definition.problem.json, two lines); nothing
+else changed.
+Each block gains Q[s] >= 0 with cost -1 and no upper bound, so every pricing block is unbounded and
+Clp PROVES it (isProvenDualInfeasible): the leaf's engine status is DualInfeasible.
+
+Right while the master carries no rays: the named terminal, `error` exit 7 in seconds, ONE
+`solver.block_unbounded` record per unbounded block under serviceErrors (the leaf's publish site
+carries the named code), no substitution, proofStatus none; the oracle's `unbounded` beside
+the run's `error` reads agree=unproven. Lane pf_e2e_unb-dw-lp.
+
+Measured at 81e0935: `error` exit 7 with `solver.block_unbounded` twice AND the leaf's generic
+`solver.invalid_result ... termination=dual_infeasible` twice.

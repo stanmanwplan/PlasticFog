@@ -1,0 +1,8 @@
+# child_id  device_id
+#
+# Each batt device with the child whose subtree holds it (the child itself when it is the device).
+9458       200242
+9458       200244
+9448       200246
+9438       200250
+9438       200252

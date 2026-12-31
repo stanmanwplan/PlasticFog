@@ -1,0 +1,97 @@
+{
+  "format": "pf-nested-integer-v1",
+  "id": "ic11_integral_control_d2",
+  "meta": {
+    "argument": "The root polygon's vertices are (0,0),(1,0),(0,1), with costs 0,-3,-2. Every relaxation therefore has the unique optimizer (1,0) and value -3, matching exhaustive IP enumeration.",
+    "depth": 2,
+    "hand_values": {
+      "z_DW_int": "-3",
+      "z_DW_rel": "-3",
+      "z_IP": "-3",
+      "z_LP": "-3"
+    },
+    "inner_iteration_caps": "none on every mid",
+    "intent": "A two-leaf integral packing control with a unique root optimum isolates basic model emission, root objective propagation and result classification. Every leaf hull is an interval with integral endpoints, and every root vertex is integral. Branch enforcement should be immaterial mathematically and no inner policy can truncate a mid because there is none.",
+    "tags": [
+      "integral_control",
+      "unique_optimum"
+    ]
+  },
+  "nodes": [
+    {
+      "children": [
+        "A",
+        "B"
+      ],
+      "id": "R",
+      "interface": [],
+      "rows": [
+        {
+          "coeffs": {
+            "A.x": 1,
+            "B.x": 1
+          },
+          "name": "capacity",
+          "rhs": 1,
+          "sense": "<="
+        }
+      ],
+      "variables": {}
+    },
+    {
+      "children": [],
+      "id": "A",
+      "interface": [
+        "x"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "A.x": 1
+          },
+          "name": "bit_cap",
+          "rhs": 1,
+          "sense": "<="
+        }
+      ],
+      "variables": {
+        "x": {
+          "lb": 0,
+          "ub": 1
+        }
+      }
+    },
+    {
+      "children": [],
+      "id": "B",
+      "interface": [
+        "x"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "B.x": 1
+          },
+          "name": "bit_cap",
+          "rhs": 1,
+          "sense": "<="
+        }
+      ],
+      "variables": {
+        "x": {
+          "lb": 0,
+          "ub": 1
+        }
+      }
+    }
+  ],
+  "objective": {
+    "coeffs": {
+      "A.x": -3,
+      "B.x": -2
+    },
+    "constant": 0
+  },
+  "root": "R",
+  "seed": 1601
+}

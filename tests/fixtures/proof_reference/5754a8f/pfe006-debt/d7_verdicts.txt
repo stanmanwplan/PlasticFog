@@ -1,0 +1,36 @@
+PASS  app exit: 10 -- the document that ratchet entry S2 refused is ACCEPTED and EXECUTED (feasible: its proof withheld)
+PASS  results document: present at app/results.json
+PASS  envelope status: feasible
+PASS  envelope bestBound: absent, and the envelope says so (absent=bestBound)
+PASS  envelope objective: -61.0 (ORACLE -61.0 +/-0.005, the SAME optimum pfe006-k1 reaches)
+PASS  pricing rounds: 8 (ORACLE 8 -- the K = 1 trace's seven, and the round its unproven close costs)
+PASS  claim ledger: child A (10058) round 4 -- terminal_skip (ORACLE: A claims at 4,5,6,7)
+PASS  claim ledger: child A (10058) round 5 -- terminal_skip (ORACLE: A claims at 4,5,6,7)
+PASS  claim ledger: child A (10058) round 6 -- terminal_skip (ORACLE: A claims at 4,5,6,7)
+PASS  claim ledger: child A (10058) round 7 -- terminal_skip (ORACLE: A claims at 4,5,6,7)
+PASS  claim ledger: child B (10048) round 7 -- terminal_skip (ORACLE: B's only claim)
+PASS  no claim at round 1 child 10058 -- ORACLE: alpha admits its column, so it is not an emptiness claim
+PASS  no claim at round 1 child 10048 -- ORACLE: alpha admits its column, so it is not an emptiness claim
+PASS  no claim at round 2 child 10058 -- ORACLE: alpha admits its column, so it is not an emptiness claim
+PASS  no claim at round 2 child 10048 -- ORACLE: alpha admits its column, so it is not an emptiness claim
+PASS  no claim at round 3 child 10058 -- ORACLE: alpha admits its column, so it is not an emptiness claim
+PASS  no claim at round 3 child 10048 -- ORACLE: alpha admits its column, so it is not an emptiness claim
+PASS  certified_inline events: 0 -- 'terminal_only' skips every inline certification
+PASS  interception: child 10058 round 7 -- certified_at_terminal (the terminal invariant doing its job)
+PASS  interception: child 10048 round 7 -- certified_at_terminal (the terminal invariant doing its job)
+PASS  settlement claims: 5 (ORACLE 5)
+PASS  settlement certified_inline: 0 (ORACLE 0)
+PASS  settlement skipped: 5 (ORACLE 5)
+PASS  settlement certified_at_terminal: 2 (ORACLE 2)
+PASS  settlement audit_failures: 0 (ORACLE 0)
+PASS  settlement audit_settled: 0 (ORACLE 0)
+PASS  settlement escalated: 0 (ORACLE 0)
+PASS  settlement residual_debt: 3 (ORACLE 3)
+PASS  residual debt NAMES the three interior claims: 10058@4,10058@5,10058@6
+PASS  D7 identity 1: claims (5) == certified_clean (0) + audit_settled (0) + skipped (5)
+PASS  D7 identity 2: skipped (5) >= certified_at_terminal (2)
+PASS  D7 identity 3: audit_settled (0) <= certified_inline (0) + certified_at_terminal (2), and 0 unless audit_failures (0) >= 1 with escalated (0)
+PASS  rider exchanges: 4 published (ORACLE 4 -- the two terminal riders at round 7 and again at round 8)
+PASS  defaults off: ZERO farm stamps -- this document carries no speculation block
+PASS  state machines: zero state.command_rejected records on any stream -- a rider is an ORDINARY reduced-costs cycle
+ASSERT PASS  (pfe006-debt) -- 35 check(s)

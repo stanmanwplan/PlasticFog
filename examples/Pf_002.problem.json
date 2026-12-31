@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pf_002_contention",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "Generalized equivalent of the hardcoded App.cpp demo, using the Pf_002 segment 8-7 contention scenario. Three vehicles compete for segment 8-7 through the rmp_006 coupling constraint, so the optimum (5.33, path lengths 1.48/1.18/1.49) is unreachable by independent per-vehicle solves and only correct distributed coordination reproduces it.",
+    "metadata": {
+      "expectedObjective": "5.33",
+      "expectedPathLengths": "1.48 / 1.18 / 1.49",
+      "regressionPair": "Pf_001.zpl is the separable 4.75 baseline; this file is the coordination test.",
+      "sourceRoot": "Run with --source-root pointing at the directory holding Pf_002.zpl, Sub_01.zpl and the .data files (the app/ directory in this worktree)."
+    }
+  },
+  "resources": {
+    "models": {
+      "rmp_master": {
+        "language": "zimpl",
+        "source": {
+          "file": "Pf_002.zpl"
+        },
+        "metadata": {
+          "modelFile": "The master model is the file named here, read from the source root. It may carry any name: the RMP service compiles it in memory and takes the products by kind.",
+          "note": "Coupling constraints live between #@begin_constraints and #@end_constraints and are named rmp_*. The OverallProblem listener strips that block when generating subproblem source, and genBlockFile() classifies rows into blocks by that name prefix."
+        }
+      },
+      "subproblem_model": {
+        "language": "zimpl",
+        "source": {
+          "file": "Sub_01.zpl"
+        },
+        "metadata": {}
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "file": "subprobs.data"
+        },
+        "metadata": {
+          "note": "The service-IDs collection. Its content is generated from the resolved placements rather than the file, and the OverallProblem listener narrows it to the recipient's own ID when publishing to each subproblem service."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "rmp.data"
+        },
+        "metadata": {}
+      },
+      "intersections": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "intersections.data"
+        },
+        "metadata": {}
+      },
+      "road_segments": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "road_segments.data"
+        },
+        "metadata": {}
+      },
+      "add_rem_segments": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "add_rem_segments.data"
+        },
+        "metadata": {}
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "fleet",
+    "nodes": {
+      "fleet": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "rmp_master",
+            "placement": {
+              "query": {
+                "type": "R",
+                "count": 1,
+                "requireCapabilities": [],
+                "availableOnly": true,
+                "selection": "any"
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "The demo attaches no data modules to the RMP module. The RMP receives every data file through its associated subproblem modules, which the OverallProblem listener gathers into setAssociatedSubprobFiles()."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "vehicle_1": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "subproblem_model",
+            "placement": {
+              "query": {
+                "type": "S",
+                "count": 1,
+                "requireCapabilities": [],
+                "availableOnly": true,
+                "selection": "any"
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "intersections",
+              "road_segments",
+              "add_rem_segments"
+            ],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      },
+      "vehicle_2": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "subproblem_model",
+            "placement": {
+              "query": {
+                "type": "S",
+                "count": 1,
+                "requireCapabilities": [],
+                "availableOnly": true,
+                "selection": "any"
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "intersections",
+              "road_segments",
+              "add_rem_segments"
+            ],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      },
+      "vehicle_3": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "subproblem_model",
+            "placement": {
+              "query": {
+                "type": "S",
+                "count": 1,
+                "requireCapabilities": [],
+                "availableOnly": true,
+                "selection": "any"
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "intersections",
+              "road_segments",
+              "add_rem_segments"
+            ],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "fleet_to_vehicle_1": {
+        "parentNodeId": "fleet",
+        "childNodeId": "vehicle_1",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      },
+      "fleet_to_vehicle_2": {
+        "parentNodeId": "fleet",
+        "childNodeId": "vehicle_2",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      },
+      "fleet_to_vehicle_3": {
+        "parentNodeId": "fleet",
+        "childNodeId": "vehicle_3",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 0.000001,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false
+    },
+    "metadata": {}
+  }
+}

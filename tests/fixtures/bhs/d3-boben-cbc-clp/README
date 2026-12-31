@@ -1,0 +1,1 @@
+d3-boben-cbc-clp -- depth3 | COHERENT Benders-over-Benders, BINARY root over a CONTINUOUS-linked mid | cbc@resourceMaster@0, clp@resourceMaster@1 | monolith 4.0 | SOLVES end to end. Integrality at the PARENT is never the problem: the root branches and the child master still certifies

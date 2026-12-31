@@ -1,0 +1,7 @@
+# studio  format  cost  engineer-hours
+#
+# Studio A is service 10058 and studio B is service 10048.
+10058   live    2     4
+10058   taped   6     2
+10048   live    3     4
+10048   taped   5     1

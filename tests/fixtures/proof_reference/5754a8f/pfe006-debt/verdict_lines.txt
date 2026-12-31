@@ -1,0 +1,2 @@
+ASSERT PASS  (pfe006-debt) -- 35 check(s)
+RESULT: PASS (pfe006-debt, Ns)

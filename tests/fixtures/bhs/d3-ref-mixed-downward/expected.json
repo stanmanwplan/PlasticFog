@@ -1,0 +1,20 @@
+{
+  "bottom": "dw",
+  "code": "topology.mixed_downward_paradigms",
+  "configId": "d3-ref-mixed-downward",
+  "depth": 3,
+  "engines": [
+    "cbc@resourceMaster@1",
+    "clp@resourceSubproblem@2",
+    "dip@priceMaster@0",
+    "dip@priceMaster@1",
+    "symphony@priceSubproblem@1",
+    "symphony@priceSubproblem@2"
+  ],
+  "gate": "codec",
+  "kind": "refuse",
+  "noteFragment": null,
+  "placement": "explicit",
+  "seed": 20260906,
+  "source": "docs/authoring/codes.md topology.*; refusal inventory entry 9"
+}

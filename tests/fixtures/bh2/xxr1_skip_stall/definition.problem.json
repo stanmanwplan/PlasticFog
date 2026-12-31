@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "xxr1_skip_stall",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "XX-R1: two leaves; the per-child skip against the total epigraph stalls the loop at 13.5 (feasible, exit 0) where 12.8 is optimal",
+    "metadata": {
+      "expectedObjective": "12.8 (the tree is expected to publish feasible 13.5)",
+      "pass": "BH2-R8 resource reader (agent_resource); see README"
+    }
+  },
+  "resources": {
+    "models": {
+      "cell_master": {
+        "language": "zimpl",
+        "source": {
+          "file": "Pf.zpl"
+        },
+        "metadata": {}
+      },
+      "leaf_a_model": {
+        "language": "zimpl",
+        "source": {
+          "file": "Leaf_A.zpl"
+        },
+        "metadata": {}
+      },
+      "leaf_b_model": {
+        "language": "zimpl",
+        "source": {
+          "file": "Leaf_B.zpl"
+        },
+        "metadata": {}
+      }
+    },
+    "data": {}
+  },
+  "topology": {
+    "rootNodeId": "cell",
+    "nodes": {
+      "cell": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "resourceMaster": {
+            "modelRef": "cell_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "clp",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      },
+      "leaf_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "leaf_a_model",
+            "solver": {
+              "kind": "cpu",
+              "engine": "clp",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      },
+      "leaf_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "leaf_b_model",
+            "solver": {
+              "kind": "cpu",
+              "engine": "clp",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "cell_to_leaf_a": {
+        "parentNodeId": "cell",
+        "childNodeId": "leaf_a",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "ya",
+              "kind": "variable",
+              "parentSymbol": "ya",
+              "childSymbol": "ga",
+              "ownerNodeId": "cell",
+              "valueType": "continuous",
+              "metadata": {}
+            },
+            {
+              "couplingKey": "epigraph",
+              "kind": "variable",
+              "parentSymbol": "pf_theta",
+              "childSymbol": "pf_theta",
+              "ownerNodeId": "cell",
+              "valueType": "continuous",
+              "metadata": {}
+            }
+          ]
+        },
+        "options": {},
+        "metadata": {}
+      },
+      "cell_to_leaf_b": {
+        "parentNodeId": "cell",
+        "childNodeId": "leaf_b",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "yb",
+              "kind": "variable",
+              "parentSymbol": "yb",
+              "childSymbol": "gb",
+              "ownerNodeId": "cell",
+              "valueType": "continuous",
+              "metadata": {}
+            }
+          ]
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 50,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pp_plant_cells",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "The mixed shape: a price-directed plant over a MID whose downward face is resource-directed. The plant prices two children, one of which is a line that runs its own Benders loop over two robot cells with pure-feasibility recourse. Five nodes, four boundaries, two paradigms, and the plant knows nothing about the second one.",
+    "metadata": {
+      "expectedObjective": "7.0",
+      "oracle": "Hand-derived over the four (mode, leaf-option) combinations, with the two robot cells' feasibility frontier solved in closed form. Four combinations wide, so the enumeration is complete.",
+      "handEnumeration": "The cells first: cell R1 needs x1 >= 3 - 2*g_r1 with x1 <= 1, so g_r1 = 0 is infeasible; cell R2 needs x2 >= 4 - 3*g_r2 with x2 <= 1, so g_r2 = 0 is infeasible. The mid's linking rows set both g to 1 exactly when it advertises m2, so mode m1 is UNDELIVERABLE. At the plant: (m1,l1) slots 3 > 2 infeasible; (m1,l2) cost 5.0 slots 2 -- infeasible two levels down; (m2,l1) cost 7.0 slots 1; (m2,l2) cost 9.0 slots 0. Minimum 7.0 at (m2,l1), UNIQUE.",
+      "whyThisIsACompositionTest": "Read at the plant's level alone the optimum is (m1,l2) at 5.0. Mode m1 is infeasible for reasons that exist only in the cells' models, which the plant never receives. A mid that ignored its cells would return m1 and the plant would report 5.0 -- confidently, and with every participation count green. That gap between 5.0 and 7.0 is what makes this a composition test rather than an arithmetic one.",
+      "whyTheEpigraphIsFree": "pf_theta carries a ZERO objective coefficient in the mid's master. A price parent over a resource child is composed only with pure-feasibility recourse: the mid is pricing a column at the plant's prices, and an epigraph carrying a cost would fold the mid's own recourse cost into that number at a weight no document states. boundary.recourse_cost_not_supported refuses anything else.",
+      "whyTheMidHasTwoHalves": "The mid's price-subproblem half uses the plant's own child template, because from the plant's side it is an ordinary child. Its resource-master half is its own model. Both halves carry the same service id by the one-service rule."
+    }
+  },
+  "resources": {
+    "models": {
+      "plant_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE PLANT MASTER -- the price-directed root of the MIXED shape.  Oracle 7.0.\n#\n# The plant prices two children:\n#\n#     line_m   a MID: a price subproblem here, and a RESOURCE-DIRECTED master to\n#              two robot cells below it\n#     leaf_l   an ordinary leaf price subproblem\n#\n# THE PLANT DOES NOT KNOW THAT, AND MUST NOT.  Nothing in this model mentions\n# Benders, cuts, allocations, cells or recourse, and there is deliberately nowhere\n# an authoring hook for a child's paradigm could go.  The plant prices both\n# children through the identical path, keyed by decision-variable full name, and\n# receives a column from each.  Whether a child answers by solving directly or by\n# running a Benders loop over two cells is the child's business.\n#\n# WHY THE CELLS MATTER TO THE ANSWER.  The plant's own arithmetic prefers mode m1:\n# it is cheap and it uses the shared night slot.  Read at this level alone the\n# optimum is (m1, l2) at 5.0.\n#\n#     5.0 IS THE WRONG ANSWER, AND IT IS THE ANSWER A BROKEN COMPOSITION GIVES.\n#\n# Mode m1 hands neither cell any capacity, and each cell then needs more\n# throughput than it can produce -- so m1 is INFEASIBLE for reasons that exist two\n# levels down, in models this file has never seen.  The mid discovers that through\n# its own Benders loop, its cells answer with FEASIBILITY cuts, and the column the\n# mid returns is therefore always m2.  The plant's optimum is (m2, l1) at 7.0.\n#\n# INLINE, so this compile unit is named Pf.zpl.\n\n# The plant's direct children.  The block generator opens this same file.\nset subprob_ids := {read \"subprobs.data\" as \"<1s>\"};\n\n# THE SHARED RESOURCE: night-shift slots the plant can staff.\nparam slots := read \"rmp.data\" as \"1n\" use 1 comment \"#\";\n\nset choices := {read \"choices.data\" as \"<1s,2s>\" comment \"#\"};\n\nparam choice_cost [choices] := read \"choices.data\" as \"<1s,2s> 3n\" comment \"#\";\nparam choice_slots[choices] := read \"choices.data\" as \"<1s,2s> 4n\" comment \"#\";\n\n# THE INTERFACE COLUMNS.  RUN$<child>$<option>.  The mid's master model declares\n# the same names, which is what the interface-closure rule checks.\nvar RUN[choices] binary;\n\nminimize plant_cost:\n  sum <s,c> in choices with <s> in subprob_ids do (choice_cost[s,c] * RUN[s,c]);\n\n#@begin_constraints\n# The one coupling row at this level.\nsubto rmp_001:\n  sum <s,c> in choices: (choice_slots[s,c] * RUN[s,c]) <= slots;\n#@end_constraints\n\ninclude \"plant_block.zpl\";\n"
+        },
+        "metadata": {
+          "note": "INLINE, named Pf.zpl."
+        }
+      },
+      "plant_block": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# The plant's per-child block rows.  Included by the plant master as\n# \"plant_block.zpl\".  This one template serves BOTH the mid's sub half and the\n# ordinary leaf, and that is the point of the mixed shape: from the plant's side\n# the two children are indistinguishable.\n#\n# The card() guard is required because subprobs.data is a per_service_id resource\n# carrying every subproblem service id in the document -- including the two robot\n# cells two levels down, which the plant has no choices for.\n\nsubto sub000_001: forall <s> in subprob_ids with card({<s,c> in choices}) > 0 do\n  sum <s,c> in choices: RUN[s,c] == 1;\n"
+        },
+        "metadata": {
+          "note": "INLINE, staged into the plant's compile as plant_block.zpl. One template serves both the mid's sub half and the ordinary leaf."
+        }
+      },
+      "line_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE LINE MASTER -- the MID's master half, and the one model here that is BOTH a\n# price-directed subproblem's inner model and a RESOURCE-DIRECTED (Benders)\n# master.  It carries three things:\n#\n#   1. THE INTERFACE COLUMNS RUN$1048$<option>.  These are what the plant prices.\n#      They are declared HERE, in this file, by the self-contained master-half\n#      convention: the mid's runtime compiles exactly this source plus its\n#      children's stubs and never splices the plant's stub of the mid into it.\n#   2. THE LINKING COLUMNS g_r1 and g_r2 -- the capacity this node allocates to\n#      each robot cell.  These are what an allocation publishes, and the\n#      boundaries' side_declaration entries pair them with the cells' own names.\n#   3. pf_theta, the EPIGRAPH.\n#\n# pf_theta CARRIES A ZERO OBJECTIVE COEFFICIENT, AND THAT IS THE RULE, not\n# caution.  A price parent over a resource child is composed only with\n# PURE-FEASIBILITY recourse: this node is pricing a column at its PARENT's prices,\n# and an epigraph carrying a cost would fold this node's own recourse cost into\n# that number at a weight no document states, so the parent would receive a\n# mixture reported as a price.  A non-zero coefficient here is refused by\n# boundary.recourse_cost_not_supported.\n#\n# The epigraph is still declared and the cuts still arrive and are still\n# installed.  They bound a variable the objective does not pay for, which is\n# precisely what \"the recourse is a feasibility test\" means.\n#\n# THE NATIVE OBJECTIVE IS DELIBERATELY NON-ZERO AND DELIBERATELY WRONG for\n# pricing.  An inner campaign sets its objective to the reduced costs arriving on\n# matched interface columns and 0.0 on every other column; the 8 on m2 is what\n# would make a failure to do so pick m1 -- which the cells then refuse -- instead\n# of failing invisibly.\n#\n# LITERAL DATA, and that follows from the topology: a resource master runs no\n# block generator, so it needs no service-id collection, and a master's data\n# attachments come from its CHILDREN, which here are cells that carry none.\n#\n# INLINE, so this compile unit is named Pf.zpl in its own right.\n\nset mode_options := { <\"1048\",\"m1\">, <\"1048\",\"m2\"> };\n\n# INTERFACE.  Priced by the plant, matched by full name.  Declared FIRST so the\n# interface columns take the first MPS columns.\nvar RUN[mode_options] binary;\n\n# LINKING.  Published to the cells as an allocation, one name per boundary.\nvar g_r1 binary;\nvar g_r2 binary;\n\n# THE EPIGRAPH.  Bounded below at zero and NOT above.\nvar pf_theta real >= 0;\n\n# pf_theta IS ABSENT FROM THIS STATEMENT, and that absence is the\n# pure-feasibility rule as the model states it.\nminimize line_alloc:\n  sum <s,o> in mode_options with o == \"m2\" do (8 * RUN[s,o]);\n\n#@begin_constraints\n# Exactly one mode is reported upward per pricing reply.\nsubto rmp_001: sum <s,o> in mode_options: RUN[s,o] == 1;\n\n# THE LINKING ROWS, and they are what make this a decomposition rather than two\n# unrelated decisions: the mode the plant is pricing DETERMINES the capacity each\n# cell receives.  Mode m2 opens both cells; mode m1 opens neither, which is why\n# m1 is the mode the cells refuse.\nsubto rmp_002: g_r1 == sum <s,o> in mode_options with o == \"m2\": RUN[s,o];\nsubto rmp_003: g_r2 == sum <s,o> in mode_options with o == \"m2\": RUN[s,o];\n\n# Keeps pf_theta in a row as well as in the model, so the compiled MPS carries it\n# as a column under every emission path -- which the objective here deliberately\n# does not do.\nsubto rmp_004: pf_theta >= 0;\n#@end_constraints\n"
+        },
+        "metadata": {
+          "note": "INLINE, named Pf.zpl in its own compile unit. Both a price subproblem's inner model and a Benders master; pf_theta carries a zero objective coefficient."
+        }
+      },
+      "cell_r1_recourse": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# ROBOT CELL R1's RECOURSE MODEL -- a resource-directed SUBPROBLEM of the MID,\n# not of the plant.\n#\n# CONTINUOUS BY RULE: every cut it produces is an LP dual, and an integer column\n# would make the multipliers certify nothing about the value function.\n#\n# g_r1 IS THE LINKING COLUMN and it is spelled the SAME on both sides here.  A\n# shared spelling is not a special case that bypasses the translation -- the\n# allocation fixes the column by equal bounds either way.\n#\n# THE FEASIBILITY FRONTIER, which is the whole reason this model exists:\n#\n#     g_r1 = 0  ->  x1 >= 3 and x1 <= 1  ->  INFEASIBLE\n#     g_r1 = 1  ->  x1 >= 1 and x1 <= 1  ->  feasible at x1 = 1\n#\n# So this cell alone rules out the mid's mode m1, and it does so through a\n# FEASIBILITY cut: there is no cost to report, only a refusal.  That is what\n# \"pure-feasibility recourse\" means here, and it is why the plant's oracle moves\n# from 5.0 to 7.0 purely because two cells exist.\n#\n# INLINE, so this compile unit is named cell_r1_recourse.zpl.\n\nvar x1 real >= 0;\n\nvar g_r1 real >= 0;\n\n# A real objective, because an LP needs one.  Its value at the optimum is paid by\n# nobody: pf_theta carries no objective coefficient in the mid's master, so the\n# recourse cost is computed, certified, installed as a cut, and correctly never\n# charged.\nminimize r1_cost: x1;\n\nsubto r1_need: x1 + 2 * g_r1 >= 3;\nsubto r1_cap:  x1 <= 1;\n"
+        },
+        "metadata": {
+          "note": "INLINE, named cell_r1_recourse.zpl."
+        }
+      },
+      "cell_r2_recourse": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# ROBOT CELL R2's RECOURSE MODEL -- a resource-directed SUBPROBLEM of the MID.\n# Continuous, for the reason cell R1's model is.\n#\n#     g_r2 = 0  ->  x2 >= 4 and x2 <= 1  ->  INFEASIBLE\n#     g_r2 = 1  ->  x2 >= 1 and x2 <= 1  ->  feasible at x2 = 1\n#\n# Either cell alone rules out mode m1.  Both do, and the mid needs only one\n# refusal to stop advertising it.\n#\n# INLINE, so this compile unit is named cell_r2_recourse.zpl.\n\nvar x2 real >= 0;\n\nvar g_r2 real >= 0;\n\nminimize r2_cost: x2;\n\nsubto r2_need: x2 + 3 * g_r2 >= 4;\nsubto r2_cap:  x2 <= 1;\n"
+        },
+        "metadata": {
+          "note": "INLINE, named cell_r2_recourse.zpl."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "inline": "1048\n10058\n"
+        },
+        "metadata": {
+          "note": "The document-wide service-id collection. At the plant it arrives carrying the cells' ids too, which is why the plant's child template carries a card() guard."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# night-shift slots the plant can staff\n2\n"
+        },
+        "metadata": {
+          "note": "The plant's night-shift budget, two slots."
+        }
+      },
+      "choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# child_id  option  plant_cost  night_slots\n#\n# 1048 is the LINE (a mid); 10058 is the ordinary leaf.  The plant's own\n# arithmetic prefers the line's mode m1, and the two robot cells below the line\n# are what make m1 undeliverable.  The plant holds no cell model, no capacity\n# figure and no recourse: it holds these four rows and nothing else.\n1048       m1      2.0         2\n1048       m2      6.0         0\n10058      l1      1.0         1\n10058      l2      3.0         0\n"
+        },
+        "metadata": {
+          "note": "The plant's own cost and slot table. Four rows, and they are the whole of what the plant knows."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "plant",
+    "nodes": {
+      "plant": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "plant_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip: the only engine the snapshot lists for priceMaster."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "line_m": {
+        "role": "mid",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "plant_block",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {
+              "note": "The mid's SUB half -- what the plant prices. Its model is the plant's own child template, because from the plant's side this child is ordinary."
+            }
+          },
+          "resourceMaster": {
+            "modelRef": "line_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "cbc",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1048
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "The mid's MASTER half, and it is a RESOURCE master: cbc, because the mode and capacity columns are binary. Same service id as the sub half by the one-service rule."
+            }
+          }
+        },
+        "metadata": {
+          "note": "A MID with two paradigms meeting in it: price upward, resource downward. That is legal. A node mastering some children price-directed and others resource-directed is not, and is refused as topology.mixed_downward_paradigms."
+        }
+      },
+      "leaf_l": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "plant_block",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {
+              "note": "An ordinary leaf, on symphony. clp at this leaf is refused by the deep review (pf_App --dry-run --deep) as solver.engine_mip_capability_required: the leaf's block is integral and clp has no MIP solve. A campaign submitted without that review sends the leaf a pricing request that fails, and the master prices the leaf's block by substitution. clp is still what BOTH robot cells use, at resourceSubproblem, where it IS proven."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "cell_r1": {
+        "role": "subproblem",
+        "level": 2,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "cell_r1_recourse",
+            "solver": {
+              "kind": "cpu",
+              "engine": "clp",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "clp: a continuous recourse. Its refusal of g_r1 = 0 is a FEASIBILITY cut, not a cost."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "cell_r2": {
+        "role": "subproblem",
+        "level": 2,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "cell_r2_recourse",
+            "solver": {
+              "kind": "cpu",
+              "engine": "clp",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "plant_to_line_m": {
+        "parentNodeId": "plant",
+        "childNodeId": "line_m",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {
+          "note": "A price boundary onto a MID. The plant's side of it is identical to its side of plant_to_leaf_l, and that identity is the composition invariant."
+        }
+      },
+      "plant_to_leaf_l": {
+        "parentNodeId": "plant",
+        "childNodeId": "leaf_l",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      },
+      "line_m_to_cell_r1": {
+        "parentNodeId": "line_m",
+        "childNodeId": "cell_r1",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "capacity_1",
+              "kind": "variable",
+              "parentSymbol": "g_r1",
+              "childSymbol": "g_r1",
+              "ownerNodeId": "line_m",
+              "valueType": "binary",
+              "metadata": {
+                "note": "SHARED NAME on both sides, deliberately: a shared spelling is not a special case that bypasses the translation."
+              }
+            },
+            {
+              "couplingKey": "epigraph",
+              "kind": "variable",
+              "parentSymbol": "pf_theta",
+              "childSymbol": "pf_theta",
+              "ownerNodeId": "line_m",
+              "valueType": "continuous",
+              "metadata": {
+                "note": "The epigraph binding. The mid's master model declares pf_theta itself and that declaration wins; this entry is what the pure-feasibility check reads to know WHICH symbol it must not find in the objective."
+              }
+            }
+          ]
+        },
+        "options": {},
+        "metadata": {
+          "note": "The mid's downward face. Both of the mid's child boundaries carry the same paradigm, as the downward-uniformity rule requires."
+        }
+      },
+      "line_m_to_cell_r2": {
+        "parentNodeId": "line_m",
+        "childNodeId": "cell_r2",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "capacity_2",
+              "kind": "variable",
+              "parentSymbol": "g_r2",
+              "childSymbol": "g_r2",
+              "ownerNodeId": "line_m",
+              "valueType": "binary",
+              "metadata": {}
+            }
+          ]
+        },
+        "options": {},
+        "metadata": {
+          "note": "No epigraph declaration here: the epigraph is the mid's own variable and one binding is enough."
+        }
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

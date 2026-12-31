@@ -1,0 +1,1 @@
+origin-dw: each child picks AT MOST one option (<= 1), root demands sum use >= 1, all uses 1, costs A x1 1 x2 3 x3 4, B y1 5 y2 6. Optimum: x1 alone = 1.0, pricing distributed, no substitution. A child whose pricing optimum is the ORIGIN (nothing chosen) replies with an empty vector.

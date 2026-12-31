@@ -1,0 +1,16 @@
+zimpl	v       0	y1      	"y1"
+zimpl	v       1	y2      	"y2"
+zimpl	v       2	z1      	"z1"
+zimpl	v       3	z2      	"z2"
+zimpl	v       4	xa1     	"xa1"
+zimpl	v       5	xa2     	"xa2"
+zimpl	v       6	xb1     	"xb1"
+zimpl	v       7	xb2     	"xb2"
+zimpl	c       0	shared@0	"shared_slot_"	0.0000000000000000e+00
+zimpl	c       1	a_need@1	"a_need_1_"	0.0000000000000000e+00
+zimpl	c       2	a_need@2	"a_need_2_"	0.0000000000000000e+00
+zimpl	c       3	a_cap_  	"a_cap_"	0.0000000000000000e+00
+zimpl	c       4	b_need@4	"b_need_1_"	0.0000000000000000e+00
+zimpl	c       5	b_need@5	"b_need_2_"	0.0000000000000000e+00
+zimpl	c       6	b_cap_  	"b_cap_"	0.0000000000000000e+00
+zimpl	o       0	total_@0	"total_cost"

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "xxr5_theta_floor",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "XX-R5: pf_theta's default lower bound 0 above a negative recourse; the tree converges optimal 0.0 where -5 is optimal",
+    "metadata": {
+      "expectedObjective": "-5 (the tree is expected to publish optimal 0.0)",
+      "pass": "BH2-R8 resource reader (agent_resource); see README"
+    }
+  },
+  "resources": {
+    "models": {
+      "cell_master": {
+        "language": "zimpl",
+        "source": {
+          "file": "Pf.zpl"
+        },
+        "metadata": {}
+      },
+      "leaf_a_model": {
+        "language": "zimpl",
+        "source": {
+          "file": "Leaf_A.zpl"
+        },
+        "metadata": {}
+      }
+    },
+    "data": {}
+  },
+  "topology": {
+    "rootNodeId": "cell",
+    "nodes": {
+      "cell": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "resourceMaster": {
+            "modelRef": "cell_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "clp",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      },
+      "leaf_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "leaf_a_model",
+            "solver": {
+              "kind": "cpu",
+              "engine": "clp",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "cell_to_leaf_a": {
+        "parentNodeId": "cell",
+        "childNodeId": "leaf_a",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "y",
+              "kind": "variable",
+              "parentSymbol": "y",
+              "childSymbol": "g",
+              "ownerNodeId": "cell",
+              "valueType": "continuous",
+              "metadata": {}
+            },
+            {
+              "couplingKey": "epigraph",
+              "kind": "variable",
+              "parentSymbol": "pf_theta",
+              "childSymbol": "pf_theta",
+              "ownerNodeId": "cell",
+              "valueType": "continuous",
+              "metadata": {}
+            }
+          ]
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 50,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

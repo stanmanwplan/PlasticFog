@@ -1,0 +1,10 @@
+"native_detail":"block=10058; round=4; event=sampled_skip; draw=0.87150164279795583; proof_debt=1
+"native_detail":"block=10058; round=5; event=certified_inline; draw=0.042528866282615985; proof_debt=1
+"native_detail":"block=10058; round=6; event=sampled_skip; draw=0.56627762073313936; proof_debt=2
+"native_detail":"block=10048; round=7; event=certified_inline; draw=0.43680814135176171; proof_debt=2
+"native_detail":"block=10058; round=7; event=sampled_skip; draw=0.60551957115715138; proof_debt=3
+"native_detail":"block=10058; round=7; event=certified_at_terminal; proof_debt=2
+"native_detail":"block=10048; round=8; event=sampled_skip; draw=0.75293728836542617; proof_debt=3
+"native_detail":"block=10058; round=8; event=sampled_skip; draw=0.51487546441641474; proof_debt=4
+"native_detail":"block=10048; round=8; event=certified_at_terminal; proof_debt=3
+"native_detail":"block=10058; round=8; event=certified_at_terminal; proof_debt=2

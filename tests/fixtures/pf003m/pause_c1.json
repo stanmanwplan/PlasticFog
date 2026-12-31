@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "pf.problem_command.v1",
+  "command": {
+    "id": "pf_003_pause_c1",
+    "problemId": "pf_003_nested",
+    "verb": "pause",
+    "targets": {
+      "nodeIds": ["cell_c1"]
+    },
+    "applyToChildren": false
+  }
+}

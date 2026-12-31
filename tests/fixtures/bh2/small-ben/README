@@ -1,0 +1,1 @@
+small-ben: every master and leaf cost x 1e-7. Optimum 42e-7 = 4.2e-6. A cut violated by < 1e-6 is never added.

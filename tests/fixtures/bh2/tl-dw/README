@@ -1,0 +1,1 @@
+tl-dw: timeLimitSeconds 0.001 on the smoke fixture. Optimum 5. What envelope at time_limit? bound must be a valid LB (<=5), gap consistent.

@@ -1,0 +1,20 @@
+XX-R5  a finite lower bound on pf_theta that lies above the recourse's true minimum
+is silently binding: the loop converges "optimal" at the master's own argmin with
+the recourse dependence on y ignored.  Zimpl gives `var pf_theta;` LO 0 by default
+(measured: ../../zmax/d.mps), the tree's own diagnostic tells an author to give
+theta a lower bound (pf_BendersMaster.cpp:897-899), and no reviewer rule looks at
+theta's bounds (git grep pf_theta in pf_DeepCheck/pf_ProblemInput/Builder: nothing on bounds).
+
+Document: pf004b's shape with ONE child (definition.problem.json), clp master, clp leaf,
+coupling y<->g.
+
+HAND DERIVATION:
+ round 1  master min 0.5y + theta, y>=0, theta>=0 -> y=0, theta=0, LB 0.
+          child at g=0: x<=0 -> x=0, z=0; 0 <= theta 0 + 1e-9 -> no_cut, quality 0
+          (had it sent the cut theta + g >= 0, violation 0-0 = 0 <= tol: not installed).
+          recourseTotal 0, candidate 0, UB 0, gap 0, installed 0 -> OPTIMAL 0.0, y=0, exit 0.
+ RIGHT ANSWER  min over y in [0,10] of 0.5y - y = -5 at y=10.  Monolith
+          (min 0.5y - x, x<=g, g=y): -5 -> agree=no.
+ The alternative authoring `var pf_theta real >= -infinity` makes round 1 dual
+ infeasible: status unbounded, exit 2, for a problem whose optimum is -5.
+Expected wrong: optimal 0.0 (y=0).  Expected right: -5 (y=10).

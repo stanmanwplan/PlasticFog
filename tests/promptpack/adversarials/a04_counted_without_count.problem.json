@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "adv_counted_without_count",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "ADVERSARIAL: run mode counted with no count.",
+    "metadata": {
+      "promptpack.mode": "legacy_zimpl",
+      "promptpack.provenance": "flat Pf.zpl supplied by the user, request lz_flat_depot_001",
+      "promptpack.split_at": "subto handover"
+    }
+  },
+  "resources": {
+    "models": {
+      "depot_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "param depot_capacity := 50;\nvar dispatched real >= 0;\nminimize haulage_depot: 2 * dispatched;\nsubto capacity: dispatched <= depot_capacity;\n"
+        }
+      },
+      "route_subproblem": {
+        "language": "zimpl",
+        "source": {
+          "inline": "param route_demand := 18;\nvar dispatched real >= 0;\nvar carried real >= 0;\nminimize haulage_route: 3 * carried;\nsubto demand: carried >= route_demand;\nsubto handover: carried <= dispatched;\n"
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "depot",
+    "nodes": {
+      "depot": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "depot_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1001
+                ]
+              }
+            }
+          }
+        }
+      },
+      "route_west": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "route_subproblem",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  2001
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "boundaries": {
+      "depot_to_route_west": {
+        "parentNodeId": "depot",
+        "childNodeId": "route_west",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "dispatched",
+              "kind": "resource",
+              "parentSymbol": "dispatched",
+              "childSymbol": "dispatched",
+              "ownerNodeId": "depot",
+              "valueType": "continuous"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 50,
+    "results": {
+      "return": "overall"
+    }
+  },
+  "runSpec": {
+    "mode": "counted"
+  }
+}

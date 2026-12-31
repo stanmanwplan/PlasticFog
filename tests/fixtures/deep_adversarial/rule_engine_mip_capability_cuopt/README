@@ -1,0 +1,16 @@
+ONE FACT: child_a's priceSubproblem binds cuopt over an INTEGRAL block -- the
+master declares the interface columns PICK binary, and child_a's compiled model
+carries them -- and cuopt has no MIP solve (pf_ProblemInput::
+solverEngineNameSupportsMip("cuopt") is false, as caps().mip is).
+
+Its binding carries the terminal-only certification policy of
+tests/fixtures/pfe006/Pf_e006_debt_cuopt.problem.json (mode terminal_only, seed
+20260816; the default certifier, symphony, proves), so validation has nothing to
+refuse and the one error is the reviewer's: solver.engine_mip_capability_required
+at child_a's engine. child_b binds highs over the same integral block and is
+accepted, because highs has a MIP solve.
+
+The rule reads a capability, not the cuopt probe, so the error is the same on
+every machine. Where the probe refuses, pf_App --dry-run --deep gives the same
+one error and exit 4: the deep review refuses before the executability gate is
+reached.

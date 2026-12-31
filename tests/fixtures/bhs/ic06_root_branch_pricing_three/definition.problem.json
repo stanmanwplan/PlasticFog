@@ -1,0 +1,169 @@
+{
+  "execution": {
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "maxIterations": 0,
+    "metadata": {},
+    "results": {
+      "interimProgress": false,
+      "output": "results.json",
+      "return": "overall",
+      "returnScopes": [
+        "overall"
+      ],
+      "variableFilter": [],
+      "waitSeconds": 900
+    },
+    "timeLimitSeconds": 0.0
+  },
+  "problem": {
+    "description": "A three-option integer leaf competes with one binary sibling for root capacity, with c using the entire residual capacity beside d=1. The root relaxation is uniquely fractional in the option variables. A fully specified branch-pricing witness proves how an unconstrained remote best point can mask a compatible improving point if a controller rejects the former and falsely closes pricing. An explicit master branch row has a valid dual certificate at the correct optimum. The test does not pretend that missing branch bounds alone determine an opaque DIP run's control flow.",
+    "id": "ic06_root_branch_pricing_three",
+    "metadata": {
+      "bhsConfigId": "ic06_root_branch_pricing_three",
+      "bhsDepth": "2",
+      "bhsKind": "solve",
+      "generator": "tests/tools/bhs/intcontract.py",
+      "generatorSeed": "1601",
+      "representedSet": "integer subtree; exact target declared in expected.json"
+    },
+    "revision": 0,
+    "version": "1.0.0"
+  },
+  "resources": {
+    "data": {
+      "l0_ids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "subprobs.data"
+        }
+      }
+    },
+    "models": {
+      "l0_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Pf.zpl"
+        }
+      },
+      "l0_sub": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L0_sub.zpl"
+        }
+      }
+    }
+  },
+  "schemaVersion": "pf.problem_definition.v1",
+  "topology": {
+    "boundaries": {
+      "b_R_A": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "A",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "R"
+      },
+      "b_R_B": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "B",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "R"
+      }
+    },
+    "nodes": {
+      "A": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "l0_ids"
+            ],
+            "metadata": {},
+            "modelRef": "l0_sub",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  11002
+                ]
+              }
+            },
+            "solver": {
+              "engine": "cbc",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "B": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "l0_ids"
+            ],
+            "metadata": {},
+            "modelRef": "l0_sub",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  11003
+                ]
+              }
+            },
+            "solver": {
+              "engine": "cbc",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "R": {
+        "level": 0,
+        "metadata": {},
+        "role": "master",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "l0_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  11001
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      }
+    },
+    "rootNodeId": "R"
+  }
+}

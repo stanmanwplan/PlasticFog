@@ -1,0 +1,1 @@
+dup-it: execution has TWO maxIterations keys (0 then 1). A strict parser refuses; a last-wins parser runs a 1-iteration cap (iteration_limit, 6.0); a first-wins runs to optimal 5. Reviewer and runtime must agree.

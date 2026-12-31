@@ -1,0 +1,6 @@
+{
+  "objective": 6.0,
+  "relaxation": 3.0,
+  "status": "optimal",
+  "why": "min 3 x_l + 5 x_r, x_l + x_r >= 1, x = 2b: (1,0) costs 6; the relaxation's half choice costs 3"
+}

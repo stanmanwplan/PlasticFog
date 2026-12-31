@@ -1,0 +1,20 @@
+{
+  "assignment": [
+    "y"
+  ],
+  "bottom": "benders",
+  "configId": "originstub-mixed",
+  "depth": 3,
+  "engines": [
+    "clp@resourceMaster@1",
+    "dip@priceMaster@0",
+    "highs@resourceSubproblem@2"
+  ],
+  "kind": "solve",
+  "objective": 1.0,
+  "placement": "explicit",
+  "seed": 20260906,
+  "status": "optimal",
+  "tolerance": 0.005,
+  "why": "cert1 (B89): midres-cap with the root's stub `sum P0[1048,*] <= 1`. The root pays +1 for y in [0,1]; the mid's one leaf is infeasible below g1 = y = 1, so the origin is NOT feasible for the mid's block and the optimum is 1. A root that takes the origin (every lambda 0) as its incumbent reports 0."
+}

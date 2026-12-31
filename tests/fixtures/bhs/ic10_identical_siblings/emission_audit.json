@@ -1,0 +1,34 @@
+{
+  "allMidsUncapped": true,
+  "assumptions": [],
+  "auxiliaryBoxLeaves": [],
+  "nodes": {
+    "R": {
+      "blockFile": "L0_sub.zpl",
+      "emittedVisibleColumns": {
+        "A.x": "V$11002$x",
+        "B.x": "V$11003$x"
+      },
+      "integerizedMasterRows": [
+        {
+          "coeffs": {
+            "A.x": 1,
+            "B.x": 1
+          },
+          "name": "capacity",
+          "rhs": 1,
+          "scale": 1,
+          "sense": "<="
+        }
+      ],
+      "masterFile": "Pf.zpl",
+      "serviceId": 11001
+    }
+  },
+  "schemaSHA256": "71defadc5ba09caade4106c59bc608a5bcaa2c97dfb00c47b45f025c3ca7c312",
+  "schemaValidation": {
+    "errors": [],
+    "method": "builtin_schema_subset (jsonschema unavailable)"
+  },
+  "zimplCompiled": false
+}

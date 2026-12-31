@@ -1,0 +1,75 @@
+{
+  "allMidsUncapped": true,
+  "assumptions": [],
+  "auxiliaryBoxLeaves": [],
+  "nodes": {
+    "M": {
+      "blockFile": "L1_sub.zpl",
+      "emittedVisibleColumns": {
+        "M.x": "V$11002$x",
+        "N.x": "V$11003$x"
+      },
+      "integerizedMasterRows": [
+        {
+          "coeffs": {
+            "M.x": 1,
+            "N.x": -1
+          },
+          "name": "relay",
+          "rhs": 0,
+          "scale": 1,
+          "sense": "="
+        }
+      ],
+      "masterFile": "L1_master.zpl",
+      "serviceId": 11002
+    },
+    "N": {
+      "blockFile": "L2_sub.zpl",
+      "emittedVisibleColumns": {
+        "L.b": "V$11004$b",
+        "L.x": "V$11004$x",
+        "N.x": "V$11003$x"
+      },
+      "integerizedMasterRows": [
+        {
+          "coeffs": {
+            "L.x": -1,
+            "N.x": 1
+          },
+          "name": "relay",
+          "rhs": 0,
+          "scale": 1,
+          "sense": "="
+        }
+      ],
+      "masterFile": "L2_master.zpl",
+      "serviceId": 11003
+    },
+    "R": {
+      "blockFile": "L0_sub.zpl",
+      "emittedVisibleColumns": {
+        "M.x": "V$11002$x"
+      },
+      "integerizedMasterRows": [
+        {
+          "coeffs": {
+            "M.x": 1
+          },
+          "name": "root_cap",
+          "rhs": 1,
+          "scale": 1,
+          "sense": "<="
+        }
+      ],
+      "masterFile": "Pf.zpl",
+      "serviceId": 11001
+    }
+  },
+  "schemaSHA256": "71defadc5ba09caade4106c59bc608a5bcaa2c97dfb00c47b45f025c3ca7c312",
+  "schemaValidation": {
+    "errors": [],
+    "method": "builtin_schema_subset (jsonschema unavailable)"
+  },
+  "zimplCompiled": false
+}

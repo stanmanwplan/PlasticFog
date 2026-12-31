@@ -1,0 +1,18 @@
+exec-update-pf004b: update documents whose ONLY change is under /execution, against the pf004b
+robot cell (tests/fixtures/pf004b, problemId pf_004b_robot_cell, the revision its first
+submission commits: 1). No definition of its own: the lane is run_resource.sh --update-lane
+--update-doc <one of these>.
+
+update_time_limit.json      the shipped example examples/pf_problem_merge_update.example.json
+                            ("Change only the solve time limit", timeLimitSeconds 90.0,
+                            merge_patch, interrupt auto) with ONLY update.problemId and
+                            update.baseRevision changed (the example names factory_nested_mixed
+                            at revision 1). The
+                            registered lane pf_e2e_pf004b_exec_update applies this one.
+update_max_iterations.json  maxIterations 50 -> 2: the root's outer cap.
+update_window.json          results.waitSeconds 900 -> 600: the window every master carries.
+update_tolerance.json       convergenceTolerance 1e-6 -> 1e-5: read by no node (K39), so the
+                            update is refused (exit 4) and the key is named as not applied.
+
+What each names (pf004b has no mid): every key but convergenceTolerance names the ROOT (cell)
+alone, reason execution_changed.

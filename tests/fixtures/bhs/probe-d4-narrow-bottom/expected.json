@@ -1,0 +1,25 @@
+{
+  "assignment": [
+    "x2",
+    "y2"
+  ],
+  "bottom": "dw",
+  "configId": "probe-d4-narrow-bottom",
+  "depth": 4,
+  "engines": [
+    "dip@priceMaster@0",
+    "dip@priceMaster@1",
+    "dip@priceMaster@2",
+    "symphony@priceSubproblem@1",
+    "symphony@priceSubproblem@2",
+    "symphony@priceSubproblem@3"
+  ],
+  "kind": "solve",
+  "objective": 5.0,
+  "placement": "explicit",
+  "proofStatus": "proven",
+  "seed": 20260906,
+  "status": "optimal",
+  "tolerance": 0.005,
+  "why": "the bottom leaves the reachable set ['x2', 'x3'], so the root's cheap option x1 is unavailable and the optimum is 5 at ['x2', 'y2']. A composition that lost the deep subtree would report 4."
+}

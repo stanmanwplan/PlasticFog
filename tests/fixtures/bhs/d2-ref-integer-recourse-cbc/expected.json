@@ -1,0 +1,16 @@
+{
+  "bottom": "benders",
+  "code": "problem.integer_resource_recourse",
+  "configId": "d2-ref-integer-recourse-cbc",
+  "depth": 2,
+  "engines": [
+    "cbc@resourceMaster@0",
+    "cbc@resourceSubproblem@1"
+  ],
+  "gate": "codec",
+  "kind": "refuse",
+  "noteFragment": null,
+  "placement": "explicit",
+  "seed": 20260906,
+  "source": "docs/authoring/codes.md problem.*: 'cbc, symphony and dip are refused here; clp and highs are not'; refusal inventory entry 4"
+}

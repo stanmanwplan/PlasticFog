@@ -1,0 +1,25 @@
+unb-dw: each block gains Q[s] >= 0 with cost -1 and no upper bound (row Q[s] - sum P0 >= -1 is slack). The problem is UNBOUNDED (min -> -inf). Right answer: status unbounded.
+
+Status while the master carries no rays. A master carries no rays yet, so an engine's proof that a
+pricing block is unbounded is a named terminal, not the word `unbounded`: the leaf logs
+solver.block_unbounded, the master substitutes nothing and never enters DIP's own pricing of the
+block, and the campaign ends `error` exit 7 with the record solver.block_unbounded
+(`block=<n>; subproblem_service_id=<id>; rays=unsupported`) and proofStatus `none`. The status is
+`unbounded` when the master carries the ray and can prove the whole problem unbounded;
+until then the oracle's `unbounded` beside the run's `error` reads `agree=unproven`, never
+agreement. AS AUTHORED (highs MIP leaves) this fixture reaches the named terminal:
+HiGHS answers kUnboundedOrInfeasible, and the seam probes before it answers -- the LP
+relaxation is unbounded and the MIP with a zero objective is feasible, so the block is UNBOUNDED,
+proven (rational data) -- and the leaf takes the terminal exactly as unb-dw-lp's clp leaves do:
+`error` exit 7 in seconds, ONE `solver.block_unbounded` per block (`engine=highs;
+termination=dual_infeasible`), pricing distributed, no substitution -- in every run measured (8/8).
+Registered as pf_e2e_unb-dw (the application drains the named scopes). The campaign ends at round
+2, a round before unb-dw-lp's and unb-dw-cbc's. The root's failing envelope names BOTH blocks whose
+unbounded terminal it read, so the application drains a record from each (`PF_RESULTS: drained 2
+of 2 named scopes`): 60 of 60 runs with both records, where 2 of 20 missed the second leaf's at
+a50d4d8, before the envelope named both.
+
+Before the probe (measured at 58f8d52): the leaves' solves logged `status=unknown`, the leaf's failure
+path published `solver.invalid_result ... engine=highs; termination=unknown` twice, both blocks were
+substituted (`dip_cbc_fallback`, pricing mixed) and DIP's own pricing threw "CBC solver 2nd status":
+`error` exit 7 with no `solver.block_unbounded` anywhere.

@@ -1,0 +1,25 @@
+cuopt-price-nopolicy: pfe001's models, byte for byte, with child_a's priceSubproblem bound to cuopt
+and carrying Pf_e006_debt_cuopt's terminal-only certification policy (mode terminal_only, seed
+20260816, no certifier key: the default certifier, symphony, proves). child_b keeps highs. pfe001's
+interface columns are binary, so child_a's compiled block is integral, and cuopt has no MIP solve
+(caps().mip is false).
+A DRY-RUN-ONLY fixture: it is never run as a lane.
+
+What it pins: the deep review's rule for an LP-only engine at a price leaf over an integral block.
+The policy settles cuopt's unproven closing claims, so validation has nothing to refuse, and the one
+refusal the deep review gives is that rule's.
+
+Run-free, from a scratch directory, where the cuopt probe passes:
+  pf_App --problem <this>/definition.problem.json --source-root <this> --dry-run --deep
+    exit 4, one error, `error [solver.engine_mip_capability_required]
+    /topology/nodes/child_a/services/priceSubproblem/solver/engine`, naming the engine, the block and
+    its integer columns;
+  pf_App --problem <this>/definition.problem.json --source-root <this> --dry-run
+    exit 0: accepted (validation does not compile the models).
+Where the probe refuses, the deep run gives the same one error and exit 4 (the deep review refuses
+before the executability gate is reached), and the plain run exits 4 at that gate, naming the
+probe's outcome.
+
+A live submission is not deep-reviewed: on the real library the cuOpt wrapper refuses the integral
+block by name (caps().mip is false), the root prices it by substitution, and the application exits
+11.

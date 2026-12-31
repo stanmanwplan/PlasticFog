@@ -1,0 +1,18 @@
+PASS  app exit (mixed): 0
+PASS  app exit (defaults): 0
+PASS  results document (mixed): present
+PASS  results document (defaults): present
+PASS  engine (sub1 / child_a): symphony performed 1 solve(s) as its binding names
+PASS  engine (sub1 / child_a): zero highs solves -- the other child's engine did not leak in
+PASS  engine (sub2 / child_b): highs performed 1 solve(s) as its binding names
+PASS  engine (sub2 / child_b): zero symphony solves -- the role default did not override the binding
+PASS  engine (defaults control): both children resolved the role default symphony, zero highs solves
+PASS  objective equality: the mixed run and the all-defaults run of the SAME document agree (6.0 vs 6.0)
+PASS  envelope objective (mixed): 6.0 (oracle 6.0 +/-0.005)
+PASS  envelope objective (defaults): 6.0 (oracle 6.0 +/-0.005)
+PASS  envelope status (mixed): optimal
+PASS  envelope provenance (mixed): pricing = distributed
+PASS  envelope status (defaults): optimal
+PASS  envelope provenance (defaults): pricing = distributed
+PASS  state machines: zero state.command_rejected records across both runs
+ASSERT PASS  (pfe-mixed) -- 17 check(s)

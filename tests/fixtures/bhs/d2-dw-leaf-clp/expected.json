@@ -1,0 +1,16 @@
+{
+  "bottom": "dw",
+  "code": "solver.engine_mip_capability_required",
+  "configId": "d2-dw-leaf-clp",
+  "depth": 2,
+  "engines": [
+    "clp@priceSubproblem@1",
+    "dip@priceMaster@0"
+  ],
+  "gate": "reviewer",
+  "kind": "refuse",
+  "noteFragment": null,
+  "placement": "explicit",
+  "seed": 20260906,
+  "source": "pf_DeepCheck.cpp checkPriceLeafEngineCapability; docs/authoring/codes.md solver.*"
+}

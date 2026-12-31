@@ -1,0 +1,42 @@
+# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0
+#
+# THE FOURTEEN HELD-OUT REQUESTS.  Tab-separated:
+#
+#   id   mode   shape   oracle   request_id   file
+#
+# `oracle` is either a NUMBER -- derivable by hand, stated in the request file
+# with the enumeration that produces it, and independently reproduced by an
+# exhaustive enumeration before the request was written -- or the literal
+# `via_agree`, which means no hand oracle is derivable and the only check
+# available is that the run agrees with its own assembled monolith.
+#
+# EVERY ONE OF THE FOURTEEN CARRIES A HAND ORACLE.  Every instance was sized so
+# that a complete enumeration is small: two or three blocks, two options each, or
+# a scalar first stage over at most five values.  Every optimum is UNIQUE, which
+# was checked rather than assumed -- a tied argmin would make an oracle a weaker
+# check than it looks.
+#
+# NOTHING HERE IS A LANE AND NOTHING HERE IS RUN BY ctest.  These are inputs to a
+# HUMAN evaluation performed outside this repository, per
+# docs/authoring/evaluation_protocol.md, and scored by tools/authoring_eval/
+# score.sh.  No target reads this file.
+#
+# DISJOINTNESS FROM THE CORPUS is stated per request, in the file's own last
+# section, against the ten goldens of docs/design/corpus.md s3.  No request
+# shares a story or a data set with a golden.
+#
+id	mode	shape	oracle	request_id	file
+NL-1	natural_language	flat_dw	13.0	eval_nl1_bakery_ovens	nl1_natural_language_flat_dw.md
+NL-2	natural_language	flat_benders	12.0	eval_nl2_warehouse_shelving	nl2_natural_language_flat_benders.md
+NL-3	natural_language	nested_price	65.0	eval_nl3_university_rooms	nl3_natural_language_nested_price.md
+MF-1	mathematical_form	flat_dw	14.0	eval_mf1_print_shop_jobs	mf1_mathematical_form_flat_dw.md
+MF-2	mathematical_form	flat_benders	16.0	eval_mf2_wind_farm_crews	mf2_mathematical_form_flat_benders.md
+MF-3	mathematical_form	nested_price	32.0	eval_mf3_container_yard	mf3_mathematical_form_nested_price.md
+AML-1	foreign_aml	flat_dw	12.0	eval_aml1_textile_mill	aml1_foreign_aml_flat_dw.md
+AML-2	foreign_aml	flat_benders	9.0	eval_aml2_ferry_charters	aml2_foreign_aml_flat_benders.md
+AML-3	foreign_aml	nested_price	34.0	eval_aml3_hospital_wards	aml3_foreign_aml_nested_price.md
+LZ-1	legacy_zimpl	flat_dw	12.0	eval_lz1_glass_kilns	lz1_legacy_zimpl_flat_dw.md
+LZ-2	legacy_zimpl	flat_benders	16.0	eval_lz2_mine_trucks	lz2_legacy_zimpl_flat_benders.md
+LZ-3	legacy_zimpl	nested_price	37.0	eval_lz3_data_centre_racks	lz3_legacy_zimpl_nested_price.md
+PA-1	patch	flat_dw	14.0	eval_pa1_bakery_flour_budget	pa1_patch_flat_dw.md
+PA-2	patch	flat_benders	12.0	eval_pa2_wind_farm_crew_cost	pa2_patch_flat_benders.md

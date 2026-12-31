@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "pf.problem_update.v1",
+  "update": {
+    "id": "pp_press_shop_update_0001",
+    "problemId": "pp_press_shop",
+    "baseRevision": 1,
+    "mode": "json_patch",
+    "interrupt": "auto",
+    "description": "Reprice the west line's lean pattern from 9.0 to 7.0 after the subcontract was renegotiated, and bring the recorded oracle in step with the data it records. Nothing else is touched."
+  },
+  "payload": [
+    {
+      "op": "replace",
+      "path": "/resources/data/patterns/source/inline",
+      "value": "# line_id  pattern  shop_cost  press_hours\n#\n# Each line runs EXACTLY ONE pattern.  The cheap pattern of each line uses more\n# press hours than the two lines can have together, so the two cheap patterns\n# cannot both be run -- which is what forces coordination rather than two\n# independent solves.\n#\n# REVISED: the west line's lean pattern came down from 9.0 to 7.0 when the\n# subcontract was renegotiated.  Nothing else moved.\n10058      e1       3.0        3\n10058      e2       7.0        1\n10048      w1       4.0        3\n10048      w2       7.0        1\n"
+    },
+    {
+      "op": "replace",
+      "path": "/problem/metadata/expectedObjective",
+      "value": "10.0"
+    },
+    {
+      "op": "replace",
+      "path": "/problem/metadata/handEnumeration",
+      "value": "(e1,w1): cost 7 but press hours 3+3=6 > 4, INFEASIBLE. (e1,w2): cost 10, hours 4. (e2,w1): cost 11, hours 4. (e2,w2): cost 14, hours 2. Minimum 10.0 at (e1,w2), and it is UNIQUE -- 10 < 11 < 14 with no tie. The optimal pair MOVED when the west lean pattern was repriced: at 9.0 it was (e2,w1) at 11.0."
+    },
+    {
+      "op": "replace",
+      "path": "/problem/metadata/whyCoordinationIsRequired",
+      "value": "Each line's own cheapest pattern consumes more of the single press budget than the pair can afford, so independent solves produce an INFEASIBLE pair. The uncoordinated sum of the per-line minima is 3+4=7, strictly BETTER than the true optimum of 10.0 and unreachable. A run that failed to coordinate could not land on 10.0 by accident."
+    }
+  ]
+}

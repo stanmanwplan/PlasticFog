@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "pf.problem_update.v1",
+  "update": {
+    "id": "limits_reply_update_reply_4",
+    "problemId": "limits_reply",
+    "baseRevision": 1,
+    "mode": "merge_patch",
+    "interrupt": "never",
+    "description": "Change only the silent child's reply limit: nb_leaf_a's solver.limits.replyTimeoutSeconds 3 -> 4. The limit is stamped on the PARENT (the root, pf.limits.20048.replyTimeoutSeconds), so the update names the root alone, reason limits_changed; the leaf compiles what it compiled and is not republished."
+  },
+  "payload": {
+    "topology": {
+      "nodes": {
+        "nb_leaf_a": {
+          "services": {
+            "priceSubproblem": {
+              "solver": {
+                "limits": {
+                  "replyTimeoutSeconds": 4
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

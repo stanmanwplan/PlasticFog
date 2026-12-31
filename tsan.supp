@@ -1,0 +1,16 @@
+# tsan.supp -- ThreadSanitizer suppressions, Column 0 of the BH campaign.
+#
+# THE RULE THIS FILE OBEYS. A suppression here may name ONLY a frame that is
+# entirely vendor -- OpenDDS, ACE, TAO, COIN-OR, HiGHS, ZIMPL, libc or
+# libstdc++. If a report has a frame from this repository's own sources in
+# EITHER racing stack it is SIGNAL: it is recorded as a Column-0 entry and is
+# never silenced here. Every entry below is checked against both the
+# vendor-only and the PlasticFog-touching report sets from the same run, and
+# kept only when it matched at least one vendor-only report and zero
+# PlasticFog-touching ones.
+#
+# WHY THE LIST EXISTS AT ALL. OpenDDS, ACE and TAO are prebuilt and
+# UNINSTRUMENTED here, so TSan cannot see their internal synchronisation and
+# attributes races to library-internal happens-before edges it has no way to
+# observe. Those reports are noise about PlasticFog. The list removes that noise
+# and nothing else.

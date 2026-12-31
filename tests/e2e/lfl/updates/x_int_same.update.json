@@ -1,0 +1,12 @@
+{
+ "schemaVersion": "pf.problem_update.v1",
+ "update": {
+  "id": "x_int_same",
+  "problemId": "perf_f4_d3_c44_plan_p16_n100_int_s3_ub_xp",
+  "baseRevision": 1,
+  "mode": "json_patch",
+  "interrupt": "never",
+  "description": "The same document again: no operation, so document B is document A."
+ },
+ "payload": []
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "pf.problem_command.v1",
+  "command": {
+    "id": "pf_003_resume_c1",
+    "problemId": "pf_003_nested",
+    "verb": "resume",
+    "targets": {
+      "nodeIds": ["cell_c1"]
+    },
+    "applyToChildren": false
+  }
+}

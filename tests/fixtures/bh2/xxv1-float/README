@@ -1,0 +1,1 @@
+xxv1-float: min Q_a + Q_b, each >= 123456789, sum <= 1e9. Optimum 246913578 at (123456789,123456789). float(123456789) = 123456792, so a float wire gives 246913584 (XX-V1).

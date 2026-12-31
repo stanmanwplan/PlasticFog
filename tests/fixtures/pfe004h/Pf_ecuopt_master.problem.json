@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pfecuopt_illegal_role",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "The cuOpt CONDITIONAL lane, ILLEGAL-ROLE document. pfe004h's resource shape with the resourceMaster rebound to engine 'cuopt', which the v1 role table REFUSES because caps().mip is false and that master performs an integral solve. This document must be refused EVEN WITH A WORKING LIBRARY, which is the ordering DELTAS (4) pins: the role check fires first, and a legal role only then gates on the probe.",
+    "metadata": {
+      "whatItPins": "That role legality is INDEPENDENT of availability. The lane runs this document with the stub loaded and the probe reporting ok, and it must still be refused -- through the standing solver.engine_role_incompatible code, with no new code string.",
+      "whyResourceMasterAndNotPriceMaster": "Both are refused, but for DIFFERENT reasons, and this document names the one that is cuopt's own: priceMaster refuses every engine but dip, so a case there would be satisfied by a table that had never heard of cuopt. resourceMaster accepts cbc, clp and highs, so refusing cuopt there is a statement about cuopt's MIP specifically.",
+      "recourseChildrenLeftOnHighs": "Deliberately. The document must differ from the proven pfe004h shape in exactly ONE fact -- the master's engine -- so the refusal it draws cannot be attributed to anything else."
+    }
+  },
+  "resources": {
+    "models": {
+      "cell_master": {
+        "language": "zimpl",
+        "source": {
+          "file": "Pf.zpl"
+        },
+        "metadata": {
+          "mustBeNamedPfZpl": "The RMP service hardcodes the Zimpl output basename and looks for Pf.tbl/Pf.mps, so the root model source must be installed as Pf.zpl. The harness installs Pf_004b.zpl under that name.",
+          "note": "No .block file is generated for this model and none is needed: genBlockFile() partitions a model into DIP pricing blocks, and a Benders master has no blocks -- it grows by ROWS over the linking variables plus pf_theta. The RMP manager's paradigm branch skips block generation entirely for a resource master."
+        }
+      },
+      "robot_a_model": {
+        "language": "zimpl",
+        "source": {
+          "file": "Robot_A.zpl"
+        },
+        "metadata": {
+          "note": "Robot A's recourse LP. Continuous by rule: every cut is derived from LP duality, so an integer column here would make the cuts invalid rather than weak. problem.integer_resource_recourse refuses that at validation, and the subproblem service refuses it again against the compiled model."
+        }
+      },
+      "robot_b_model": {
+        "language": "zimpl",
+        "source": {
+          "file": "Robot_B.zpl"
+        },
+        "metadata": {
+          "note": "Robot B. A separate resource rather than a shared template, because each robot's linking columns pair with DIFFERENT master variables and the pairing lives on the boundary, not in the model."
+        }
+      }
+    },
+    "data": {}
+  },
+  "topology": {
+    "rootNodeId": "cell",
+    "nodes": {
+      "cell": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "resourceMaster": {
+            "modelRef": "cell_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "cuopt",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "cuopt at a resourceMaster: ILLEGAL under the v1 role table. caps().mip is false, so this engine cannot perform the integral solve this role requires. Refused regardless of what the probe reports."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "robot_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "robot_a_model",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "highs on a resource subproblem. The recourse model is CONTINUOUS and stays continuous: pf_Engine_Highs::solveLp builds a continuous HighsLp, so no integer column is introduced and every cut still rests on LP duality. problem.integer_resource_recourse names cbc, symphony and dip as the integer-capable selections it refuses at this role; highs is not one of them, and the subproblem service's compiled-model check still refuses any integer column whatever the document said."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "robot_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "robot_b_model",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "highs on a resource subproblem. The recourse model is CONTINUOUS and stays continuous: pf_Engine_Highs::solveLp builds a continuous HighsLp, so no integer column is introduced and every cut still rests on LP duality. problem.integer_resource_recourse names cbc, symphony and dip as the integer-capable selections it refuses at this role; highs is not one of them, and the subproblem service's compiled-model check still refuses any integer column whatever the document said."
+            }
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "cell_to_robot_a": {
+        "parentNodeId": "cell",
+        "childNodeId": "robot_a",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "slot_1",
+              "kind": "variable",
+              "parentSymbol": "y1",
+              "childSymbol": "g1",
+              "ownerNodeId": "cell",
+              "valueType": "binary",
+              "metadata": {}
+            },
+            {
+              "couplingKey": "slot_2",
+              "kind": "variable",
+              "parentSymbol": "y2",
+              "childSymbol": "g2",
+              "ownerNodeId": "cell",
+              "valueType": "binary",
+              "metadata": {}
+            },
+            {
+              "couplingKey": "epigraph",
+              "kind": "variable",
+              "parentSymbol": "pf_theta",
+              "childSymbol": "pf_theta",
+              "ownerNodeId": "cell",
+              "valueType": "continuous",
+              "metadata": {
+                "note": "The epigraph BINDING, not a shared column: no child fixes pf_theta. It is separated from the coupling proper so that it can never be published inside an allocation, which would fix the master's own recourse variable in a model that does not declare it. Pf_004b.zpl declares pf_theta itself, and that declaration wins."
+              }
+            }
+          ]
+        },
+        "options": {},
+        "metadata": {
+          "note": "The missing-subproblem policy is NOT set in this document: no path carries such a key from the definition to the runtime. It is resolved from PF_SUBPROB_POLICY_<serviceId>, then PF_MISSING_SUBPROB_POLICY, then the resource-child default -- see docs/design/DESIGN_FAILURE_POLICY.md. A document that asked for substitute on a resource child would still be refused at the codec as boundary.substitute_invalid_for_resource; there is no surrogate for a cut."
+        }
+      },
+      "cell_to_robot_b": {
+        "parentNodeId": "cell",
+        "childNodeId": "robot_b",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "slot_1",
+              "kind": "variable",
+              "parentSymbol": "z1",
+              "childSymbol": "g1",
+              "ownerNodeId": "cell",
+              "valueType": "binary",
+              "metadata": {}
+            },
+            {
+              "couplingKey": "slot_2",
+              "kind": "variable",
+              "parentSymbol": "z2",
+              "childSymbol": "g2",
+              "ownerNodeId": "cell",
+              "valueType": "binary",
+              "metadata": {}
+            }
+          ]
+        },
+        "options": {},
+        "metadata": {
+          "note": "Deliberately carries NO epigraph declaration, unlike cell_to_robot_a. The epigraph is the master's own variable and one binding is enough; a second would be a second place to disagree."
+        }
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 50,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

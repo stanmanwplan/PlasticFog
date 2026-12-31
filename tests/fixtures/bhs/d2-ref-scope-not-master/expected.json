@@ -1,0 +1,16 @@
+{
+  "bottom": "dw",
+  "code": "results.scope_not_master",
+  "configId": "d2-ref-scope-not-master",
+  "depth": 2,
+  "engines": [
+    "dip@priceMaster@0",
+    "symphony@priceSubproblem@1"
+  ],
+  "gate": "codec",
+  "kind": "refuse",
+  "noteFragment": null,
+  "placement": "explicit",
+  "seed": 20260906,
+  "source": "docs/authoring/codes.md results.*; refusal inventory entry 10"
+}

@@ -1,0 +1,13 @@
+PASS  app exit: 0
+PASS  results document: present at app/results.json
+PASS  envelope status: optimal
+PASS  envelope objective: 6.0 (oracle 6.0 +/-0.005)
+PASS  envelope provenance: pricing = distributed
+PASS  participation: both children answered over the wire and answered equally (2 each)
+PASS  engine (sub1): highs performed 1 price-subproblem solve(s)
+PASS  engine (sub1): zero symphony solves -- the role default was not used
+PASS  engine (sub2): highs performed 1 price-subproblem solve(s)
+PASS  engine (sub2): zero symphony solves -- the role default was not used
+PASS  dispatch: no engine stamp at a price-master role (dip is pinned there)
+PASS  state machines: zero state.command_rejected records on any stream
+ASSERT PASS  (pfe001) -- 12 check(s)

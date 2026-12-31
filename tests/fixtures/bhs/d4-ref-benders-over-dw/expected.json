@@ -1,0 +1,20 @@
+{
+  "bottom": "dw",
+  "code": null,
+  "configId": "d4-ref-benders-over-dw",
+  "depth": 4,
+  "engines": [
+    "cbc@resourceMaster@0",
+    "clp@resourceSubproblem@1",
+    "dip@priceMaster@1",
+    "dip@priceMaster@2",
+    "symphony@priceSubproblem@2",
+    "symphony@priceSubproblem@3"
+  ],
+  "gate": "note",
+  "kind": "refuse",
+  "noteFragment": "The current OverallProblem listener implements only price-directed",
+  "placement": "explicit",
+  "seed": 20260906,
+  "source": "refusal inventory entry 1"
+}

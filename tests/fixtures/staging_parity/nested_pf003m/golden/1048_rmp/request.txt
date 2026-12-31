@@ -1,0 +1,15 @@
+role=rmp
+entryFileName=M_rmp.zpl
+conNameFormat=Full
+generateTbl=1
+storageMode=MemoryOnly
+sourceFiles=1
+dataFiles=7
+source M_rmp.zpl 7899
+data Inner_Sub_01.zpl 1583
+data mid_options.data 56
+data mid_id.data 5
+data inner_choices.data 129
+data subprobs.data 12
+data realizes.data 221
+data inner_ids.data 22

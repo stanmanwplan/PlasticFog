@@ -1,0 +1,38 @@
+client-alone: the inputs of the
+lanes that run pf_App with a DCPSInfoRepo and one service or none
+(tests/e2e/run_client_alone.sh --inforepo [--service ovr]).
+
+  smoke-d2-dw.topology.json  the topology snapshot a real submission of
+                             tests/fixtures/bh2/smoke-d2-dw/definition.problem.json
+                             wrote (run_document.sh --timeout 60, kept, at
+                             fe5d72d), copied UNCHANGED: revision 1, root
+                             n0_root, OverallProblem service 1025,
+                             resultsWaitSeconds 60 from the argument. It holds
+                             no path of the machine that wrote it.
+  pause_root.json            a pause addressed to that snapshot's root.
+  update_time_limit.json     an execution-only update of it (timeLimitSeconds
+                             120, interrupt never): the root reads it, so the
+                             update names the root and publishes.
+
+The lanes:
+  pf_e2e_client-command-no-match   the pause with an InfoRepo and no service:
+                                   command.no_match, exit 6 (E15).
+  pf_e2e_client-update-no-match    the update with an InfoRepo and no service:
+                                   transport.no_match, match_wait_s=60, exit 6
+                                   (E16).
+  pf_e2e_client-register-no-reply  smoke-d2-dw submitted with an InfoRepo and
+                                   the OverallProblem service alone (no
+                                   Register): transport.timeout
+                                   phase=registry_reply, exit 6 (E19).
+  pf_e2e_client-update-no-answer   the update with an InfoRepo and the
+                                   OverallProblem service alone: the service
+                                   never answers, phase=update_answer, exit 6
+                                   (E18).
+  pf_e2e_client-services-unavailable  smoke-d2-dw submitted with an InfoRepo
+                                   and the Register alone: no service is
+                                   registered, so the
+                                   placement's shortfall is reported --
+                                   client.services_unavailable with
+                                   liveness_excluded=0, exit 8 -- the
+                                   never-started branch of exit 8 (the
+                                   liveness branch is pf_e2e_liveness-excluded).

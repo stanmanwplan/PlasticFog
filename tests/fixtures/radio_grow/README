@@ -1,0 +1,10 @@
+Two problems for one running constellation, the second's children larger than the first's.
+
+radio_three.problem.json  the radio station (examples/radio_station) with a third format, remote, for each studio:
+                          each studio's price model has three columns; the optimum is 2.
+radio_five.problem.json   the same station with five formats for each studio: each studio's price model has five
+                          columns; the optimum is 1.5.
+
+Both read their models and data files from this directory, copies of examples/radio_station's Pf.zpl,
+studio_show.zpl, subprobs.data and rmp.data (run_document.sh --source-root); the formats are inline in each document. The lane pf_e2e_two_problems_child_grows submits the first, then the second to the same
+running services (--then): each studio's service sets up a model with more columns than the one it solved before.

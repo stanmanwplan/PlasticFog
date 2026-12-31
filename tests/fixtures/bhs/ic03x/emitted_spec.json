@@ -1,0 +1,219 @@
+{
+  "format": "pf-nested-integer-v1",
+  "id": "ic03x",
+  "meta": {
+    "argument": "At the plain LP, t=1/2, x=1, u=1/2. Replacing the leaf by its integer hull forces t<=0 but still permits x=1. Replacing the root child by its subtree integer hull forces x=0 and t<=0. Finally root integrality forces u=0. Negate the respective sums: -2, -3/2, -1/2, 0. No other coupling is binding, and each displayed assignment has a feasible lift in its respective relaxation. The root u row may be presolved; this case tests the four mathematical contracts, not a guarantee that a runtime branches.",
+    "depth": 3,
+    "exposure": {
+      "copies": [
+        {
+          "copy": "b_copy",
+          "how": "copy linked by expose_L_b",
+          "mid": "M",
+          "origin": "L.b"
+        },
+        {
+          "copy": "t_copy",
+          "how": "copy linked by expose_L_t",
+          "mid": "M",
+          "origin": "L.t"
+        },
+        {
+          "copy": "x_copy",
+          "how": "copy linked by expose_L_x",
+          "mid": "M",
+          "origin": "L.x"
+        }
+      ],
+      "cost": "copies carry no objective coefficient; only the root objective survives",
+      "definition": "Every integer decision below a mid is visible, as an integer column, to the master that mixes that mid's columns.",
+      "from": "ic03_strict_three_gaps"
+    },
+    "hand_values": {
+      "z_DW_int": "-1/2",
+      "z_DW_rel": "-3/2",
+      "z_IP": "0",
+      "z_LP": "-2"
+    },
+    "inner_iteration_caps": "none on every mid",
+    "intent": "EXPOSED VARIANT of ic03_strict_three_gaps. Three independent integrality losses occupy three different levels. Leaf rounding tightens t; an intermediate cap on x=kb deletes the nonzero integer subtree point; a fractional upper limit on the root's own integer u leaves a final root gap. All costs reach the root through M.y=x+t and R.u. This is a strict four-value sandwich at depth 3, not a lower-level objective accidentally added to the monolith.",
+    "tags": [
+      "strict_sandwich",
+      "mid_fractional",
+      "root_fractional",
+      "leaf_hull_gap"
+    ]
+  },
+  "nodes": [
+    {
+      "children": [
+        "M",
+        "AUX_R"
+      ],
+      "id": "R",
+      "interface": [],
+      "rows": [
+        {
+          "coeffs": {
+            "AUX_R.u": 1,
+            "M.y": 1
+          },
+          "name": "coupling",
+          "rhs": 4,
+          "sense": "<="
+        },
+        {
+          "coeffs": {
+            "AUX_R.u": 2
+          },
+          "name": "root_fraction",
+          "rhs": 1,
+          "sense": "<="
+        }
+      ],
+      "variables": {}
+    },
+    {
+      "children": [
+        "L"
+      ],
+      "id": "M",
+      "interface": [
+        "y",
+        "b_copy",
+        "t_copy",
+        "x_copy"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "L.t": -1,
+            "L.x": -1,
+            "M.y": 1
+          },
+          "name": "report",
+          "rhs": 0,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "L.x": 1
+          },
+          "name": "mid_cap",
+          "rhs": 1,
+          "sense": "<="
+        },
+        {
+          "coeffs": {
+            "L.b": -1,
+            "M.b_copy": 1
+          },
+          "name": "expose_L_b",
+          "rhs": 0,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "L.t": -1,
+            "M.t_copy": 1
+          },
+          "name": "expose_L_t",
+          "rhs": 0,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "L.x": -1,
+            "M.x_copy": 1
+          },
+          "name": "expose_L_x",
+          "rhs": 0,
+          "sense": "="
+        }
+      ],
+      "variables": {
+        "b_copy": {
+          "lb": 0,
+          "ub": 1
+        },
+        "t_copy": {
+          "lb": 0,
+          "ub": 1
+        },
+        "x_copy": {
+          "lb": 0,
+          "ub": 2
+        },
+        "y": {
+          "lb": 0,
+          "ub": 3
+        }
+      }
+    },
+    {
+      "children": [],
+      "id": "L",
+      "interface": [
+        "x",
+        "b",
+        "t"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "L.b": -2,
+            "L.x": 1
+          },
+          "name": "parity",
+          "rhs": 0,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "L.t": 2
+          },
+          "name": "leaf_rounding",
+          "rhs": 1,
+          "sense": "<="
+        }
+      ],
+      "variables": {
+        "b": {
+          "lb": 0,
+          "ub": 1
+        },
+        "t": {
+          "lb": 0,
+          "ub": 1
+        },
+        "x": {
+          "lb": 0,
+          "ub": 2
+        }
+      }
+    },
+    {
+      "children": [],
+      "id": "AUX_R",
+      "interface": [
+        "u"
+      ],
+      "rows": [],
+      "variables": {
+        "u": {
+          "lb": 0,
+          "ub": 1
+        }
+      }
+    }
+  ],
+  "objective": {
+    "coeffs": {
+      "AUX_R.u": -1,
+      "M.y": -1
+    },
+    "constant": 0
+  },
+  "root": "R",
+  "seed": 1601
+}

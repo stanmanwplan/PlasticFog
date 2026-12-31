@@ -1,0 +1,23 @@
+{
+ "schemaVersion": "pf.problem_update.v1",
+ "update": {
+  "id": "perf_f5_n256_t96_wide_coord_k16_lean_demand_x0p95",
+  "problemId": "perf_f5_n256_t96_wide_coord_k16_lean",
+  "baseRevision": 1,
+  "mode": "json_patch",
+  "interrupt": "never",
+  "description": "The EVs' energy and the battery homes' load of 26 of the 256 devices (12 EVs, 14 battery homes) scaled by 0.95: 2 data files."
+ },
+ "payload": [
+  {
+   "op": "replace",
+   "path": "/resources/data/m1048_bth/source/file",
+   "value": "upd_demand/m1048/m_bth.data"
+  },
+  {
+   "op": "replace",
+   "path": "/resources/data/m1048_evpar/source/file",
+   "value": "upd_demand/m1048/m_evpar.data"
+  }
+ ]
+}

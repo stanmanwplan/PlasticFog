@@ -1,0 +1,17 @@
+THE ONE DEFECT: the master's include is on LINE 1.
+
+Z10. The OverallProblem listener strips includes by searching for "\ninclude"
+(pf_OpService_OverallProblem_Listener.cpp:493), so an include with no newline
+before it is never found and never stripped. It then survives into every child's
+prefixed source, and each child's compile tries to include a template that is not
+among its staged files.
+
+The include NAMES A REAL CHILD TEMPLATE and its line is otherwise well formed, so
+this case isolates the first-line rule from zimpl.include_line beside it.
+
+Refused in the CODEC rather than behind --deep: the rule is decidable
+from the model text alone and was measured against every fixture, every golden
+and all 130 .zpl files in the tree with zero violations. The
+negative expectation is the order of authority: the codec refuses above the deep
+stage, so no zimpl.compile_failed line can appear.
+The objective is minimize, not maximize (a maximise objective is refused at staging, zimpl.maximize_unsupported); the defect above is the same under either sense.

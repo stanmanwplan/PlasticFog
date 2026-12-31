@@ -1,0 +1,31 @@
+//*************************************************
+//  Copyright (c) 2026 by Stan Stringfellow
+//  SPDX-License-Identifier: EPL-2.0
+//*************************************************
+//
+// pf_BuildStamp.h -- GENERATED INTO THE BUILD DIRECTORY at configure time from
+// pf_BuildStamp.h.in. THE STAMP IS THE SHORT COMMIT, `git rev-parse --short
+// HEAD`, AND NOTHING ELSE: no time of build and no host name, so two hosts that
+// built one commit print one stamp, and an unchanged tree still builds with
+// `ninja: no work to do.` (a time would make every build do work; a dirty flag
+// read at configure time goes stale the moment a file is edited, so there is
+// none -- uncommitted changes are the operator's). A tree with no git stamps
+// `unknown`.
+//
+// It stays fresh WITHOUT a manual `cmake` re-run: CMakeLists.txt lists the
+// git files that change at a commit or a checkout (HEAD, logs/HEAD, the
+// checked-out ref's loose file where it exists, packed-refs where it exists)
+// in CMAKE_CONFIGURE_DEPENDS, so the next `cmake --build` after a commit
+// reconfigures by itself and configure_file rewrites this header only when the
+// commit changed.
+//
+// Every main answers `--version` with `<name> <commit>` from it (pf_App,
+// pf_RegService, pf_OvrService, pf_RmpService, pf_SubService, pf_Conductor,
+// pf, pf_Launch, pf_InjectStaleCosts); the conductor compares a remote host's
+// pf_Launch --version with its own before the first remote spawn of a
+// deployment; the ADD and the heartbeat carry it under option letter V and the
+// Register records it and warns on a difference (warn-only).
+
+#pragma once
+
+#define PF_BUILD_STAMP "@PF_BUILD_STAMP@"

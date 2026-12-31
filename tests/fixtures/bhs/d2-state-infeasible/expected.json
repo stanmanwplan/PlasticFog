@@ -1,0 +1,14 @@
+{
+  "bottom": "dw",
+  "configId": "d2-state-infeasible",
+  "depth": 2,
+  "engines": [
+    "dip@priceMaster@0",
+    "symphony@priceSubproblem@1"
+  ],
+  "kind": "state",
+  "placement": "explicit",
+  "seed": 20260906,
+  "status": "infeasible",
+  "why": "every child's own compiled model carries two contradictory per-child rows, so each leaf is INFEASIBLE and the envelope must say so rather than report an objective"
+}

@@ -1,0 +1,20 @@
+PASS  hook: PF_PRICING_FORCE_RIDER_STALL=10058:depart,10048:depart -- both children withhold the rider reply and leave
+PASS  hook: PF_PRICING_FORCE_UNPROVEN=10058,10048 -- both children's claims are ledgerable at all
+PASS  READ-BACK deadline_seconds: 5 (fixture 5.0)
+PASS  READ-BACK retries: 4 (fixture 4 -- the largest budget of the three, on purpose)
+PASS  READ-BACK on_exhaustion: fail_run (fixture fail_run)
+PASS  wait_seconds: 5 (ORACLE min(5, 600) = 5)
+PASS  failure records: 2 present -- a rider that got no answer produced a record
+PASS  failure record: carries every s4 field
+PASS  failure record: no transport API name anywhere in it -- the record is transport-neutral
+PASS  peer vocabulary: every record's peer_state is inside the four values of s5
+PASS  NO-SEAM EQUIVALENCE (s6.1): absence has exactly ONE spelling -- peer_state=unknown IFF evidence_source=none, so a build with no seam is indistinguishable from this one reporting unknown
+PASS  a departure was seen: 2 rider_timeout record(s) say peer_state=departed
+PASS  a departure changes the response: no departed record is retried, and each is its child's last attempt
+PASS  app exit: 9 (ORACLE 9 = exit_ServiceFailure) -- fail_run, whatever the seam saw
+PASS  envelope: carries the NAMED error solver.rider_timeout_exhausted
+PASS  envelope: claim=unsettled -- a departed peer is 'observed to leave', NOT 'the claim held'
+PASS  envelope status: error
+PASS  FAIL-LOUD: NO terminal_settle stamp -- no box of the four-box table settles anything
+PASS  FAIL-LOUD: NEITHER child's claim is certified by anything -- a departure changes the response and not the conclusion
+ASSERT PASS  (pfe006-rider-departed) -- 19 check(s)

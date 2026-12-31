@@ -1,0 +1,4 @@
+The master writes "<==" where Zimpl wants "<=", inside the constraint markers,
+so the defect stays master-side: the stub the child is prefaced with has the
+marker region stripped out of it (Z13). Nothing else is wrong.
+The objective is minimize, not maximize (a maximise objective is refused at staging, zimpl.maximize_unsupported); the defect above is the same under either sense.

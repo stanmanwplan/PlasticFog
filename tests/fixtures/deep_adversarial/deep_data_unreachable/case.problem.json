@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "codec_data_unreachable",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "Codec adversarial case. See this case's README for its one defect."
+  },
+  "resources": {
+    "models": {
+      "rmp_master": {
+        "language": "zimpl",
+        "source": {
+          "file": "Pf.zpl"
+        }
+      },
+      "child_template": {
+        "language": "zimpl",
+        "source": {
+          "file": "Child.zpl"
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "inline": "10058\n"
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# budget\n1\n"
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "root",
+    "nodes": {
+      "root": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "rmp_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip"
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": []
+          }
+        }
+      },
+      "child_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "child_template",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs"
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp"
+            ]
+          }
+        }
+      }
+    },
+    "boundaries": {
+      "root_to_child_a": {
+        "parentNodeId": "root",
+        "childNodeId": "child_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        }
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 10,
+    "results": {
+      "return": "overall"
+    }
+  }
+}

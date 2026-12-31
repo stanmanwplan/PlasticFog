@@ -1,0 +1,18 @@
+ONE DEFECT: robot B's recourse model declares xb1 BINARY. The document still
+selects clp, honestly.
+
+Z43 and Z44 are a document-proxy / compiled-model PAIR and this case is what
+separates them. Z43 refuses an integer-capable ENGINE at a resourceSubproblem and
+so cannot see this: clp is a pure LP engine and the selection is legal. The memo
+is explicit that Z43 "is a PROXY, and ... cannot see the model", and that highs --
+which IS integer-capable -- is legal here and pfe004h runs it deliberately, so
+"Z44 is what actually holds".
+
+Z44 is the runtime's own scan of the compiled MPS for integer columns, at
+subproblem setup. Why it matters is benders_cut_algebra.md's: every cut a resource
+child produces is derived from LP DUALITY, so an integer column makes the
+multipliers certify nothing and the cuts INVALID rather than weak -- and an
+invalid cut is adopted by the master as a constraint and the answer reported as
+optimal.
+
+The reviewer reads the same fact off the same artifact, before the run.

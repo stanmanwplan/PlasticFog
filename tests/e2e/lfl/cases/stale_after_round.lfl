@@ -1,0 +1,17 @@
+# stale_after_round.lfl -- A CHILD'S MODEL MOVES IN THE MIDDLE OF ITS PARENT'S PRICING ROUNDS. The integer like-for-like instance with the oracle placed at the mids alone, so that the root prices round after round; after its twenty-third price reply the mid 1048 loosens one bound of its own model by 150 (the test hooks of stale_after_round.env). By then the root's rounds have filed a bound over the model that mid no longer holds (117586.59), above the optimum of the model it then holds (117496: the same model moved before the campaign is answered 117495.99999999988). The next candidate's question finds the model moved: every bound filed so far is withheld, the root prices on over the models its children then hold and earns its bound again -- optimal, the moved model's optimum, the bound equal to it, proven under the models the children shipped (proven_under_contract, contract shipped_models: the mids' live bounds do not close their certificates, and the root prices with their prices). (With the bound left filed the search ends three rounds earlier on it, at 117497.5, and answers that as the optimum.)
+row       f4_d3_c44_plan_p16_n100_int_s3_ub_xp
+instance  generate
+engine    cbc
+columns   1
+timeout   1800
+discovery repository
+env       stale_after_round.env
+key       pf.oracle.placement=mids
+expect status optimal
+expect proofStatus proven_under_contract
+expect contract shipped_models
+expect objective 117495.99999935174
+expect bound 117495.99999935174
+expect envelope_rounds 28
+expect root_record PF_CAMPAIGN_REVISION event=bounds_withheld service=1038 round=23 node=0 block=0 child=1048 node_held_a_bound=1 .* search_bound=this_node_only
+expect root_record PF_CONTRACT_PROOF_WORD event=envelope service=1038 status=optimal proof_status=proven_under_contract contract=shipped_models trust_round=none why=a_price_below_was_under_contract live_bound=none price_below_under_contract=1

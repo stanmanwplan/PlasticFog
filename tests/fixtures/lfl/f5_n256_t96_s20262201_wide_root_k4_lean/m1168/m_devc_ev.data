@@ -1,0 +1,8 @@
+# child_id  device_id
+#
+# Each ev device with the child whose subtree holds it (the child itself when it is the device).
+9578       200195
+9568       200197
+9568       200198
+9568       200200
+9558       200204

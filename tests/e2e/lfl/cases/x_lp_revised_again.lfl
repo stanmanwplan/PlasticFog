@@ -1,0 +1,34 @@
+# x_lp_revised_again.lfl -- THE REVISED DOCUMENT AGAIN. The clean LP cell (x_lp_clean.lfl); its second revision, the
+# root's demand from 321 to 330 (updates/x_lp_demand.update.json), submitted whole by the application 1 s after the
+# first answer; and that revision submitted again, whole, by one more client 1 s after its answer, at the revision its
+# update committed. The second document is a data change, which the root resumes from the basis it kept
+# (PF_ORACLE_START start=warm why=data, CLP from its basis): optimal, proven, 2626.5572233352996, in one round. The
+# third is the second bit for bit: no engine runs (start=kept why=unchanged engine=none), the kept answer goes through
+# the checks and the confirmation as a new answer does, and the third answer is the second, to the digit.
+row       f4_d3_c44_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       x_lp_clean.env
+expect status optimal
+expect proofStatus proven
+expect objective 2573.7879925660686
+expect rounds 1
+expect verdict at-oracle
+revision  x_lp_demand.update.json 1 same
+again     1
+expect root_record PF_ORACLE_START service=1038 campaign=root revision=2 start=warm why=data col_bounds=0 row_sides=1 costs=0 .*engine=clp engine_start=warm engine_start_why=kept
+expect root_record PF_ORACLE_START service=1038 campaign=root revision=2 start=kept why=unchanged col_bounds=0 row_sides=0 costs=0 .*engine=none engine_start=none engine_start_why=unchanged kept_engine=clp
+expect revision_status optimal
+expect revision_proofStatus proven
+expect revision_objective 2626.5572233352996
+expect revision_bound 2626.5572233352987
+expect revision_envelope_rounds 1
+expect again_status optimal
+expect again_proofStatus proven
+expect again_objective 2626.5572233352996
+expect again_bound 2626.5572233352987
+expect again_envelope_rounds 1
+# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0

@@ -1,0 +1,44 @@
+limits-reply-resource: smoke-d2-ben (a resource root 1038 over resource leaves
+20048 and 20038; Pf.zpl and Leaf_B.zpl byte for byte) with leaf A made SLOW -- a dense 800 x 1600 equality LP of
+its own, coupled to nothing, added to Leaf_A.zpl (its objective gains that block's cost), solved by clp -- and ONE
+key, solver.limits.replyTimeoutSeconds 3, on leaf A's binding; the window 120.
+
+Why slow and not silent: no chaos fault keeps a resource child from answering (drop_first_price_samples acts on
+the price listener only; delay_module_adoption_ms and --degrade stop it before the readiness wait, not the
+response wait). A child whose cold first solve takes longer than its declared reply limit is the response wait's
+case exactly, deterministically.
+
+Without the reply limit (measured): leaf A's cold solve takes 14.6 s, then 3.3 s and 0.4 s warm; the Benders
+response wait takes the knob bounded by the window, `environment_seconds=600; bound_seconds=204;
+wait=resource` (the runner's 240 s window); the campaign ends optimal 33291.72.
+
+With the reply limit (the lane pf_e2e_limits-reply-resource): the reply limit is mirrored on the resource root
+(pf.limits.20048.replyTimeoutSeconds=3, source binding) and the Benders response wait reads it: `bound_seconds=3;
+wait=resource ... limit_seconds=3; limit_source=binding`, the child timed out 3.0 s later (`PF_RESOURCE_TIMEOUT:
+subproblem service 20048 did not answer round 1 within 3s. limit_seconds=3 limit_source=binding`), and the
+resource failure rule (no surrogate for a cut) aborts: transport.timeout at subproblem:20048, exit 9. The deep
+review's row: read_by=n0_root. Leaf B, declaring nothing, is waited on with `limit_seconds=600;
+limit_source=environment` (a master that declares a reply limit for some child names every wait's source).
+
+A RESOURCE CHILD'S ENGINE LIMIT. Leaf A on highs (its dense LP: round 1 proves the
+allocation infeasible in about 4 s, rounds 2 and 3 solve to optimality in about 14 s each), engineTimeLimitSeconds on
+its binding and NO reply limit, window 120.
+  engine.problem.json         limit 2
+  engine_round2.problem.json  limit 8 (the lane pf_e2e_limits-engine-resource)
+  engine_clp.problem.json     limit 2 with leaf A on clp (the clp case below)
+Without the limit (measured): leaf A 3952.78 ms primal_infeasible, 14120.7 and 14161.7 ms optimal, optimal
+33291.7, the response wait on the knob (`environment_seconds=600; bound_seconds=204; wait=resource`); clp the same
+(14646.6 ms cold). With the limit: it is stamped on leaf A's module and read by its recourse solve; the deep table
+`engineTimeLimitSeconds value=2 source=binding read_by=nb_leaf_a` and `replyTimeoutSeconds value=14 source=derived
+read_by=n0_root`; the response wait `bound_seconds=14; wait=resource ... limit_seconds=14; limit_source=derived`.
+- engine_round2 (8 s): round 1 cuts; round 2 stops at 8139 ms, `status=unknown`, the child's record
+  `engine=highs; termination=time_limit; limit_seconds=8; limit_source=binding`, "The highs engine stopped at this
+  resource child's declared time limit (limit_seconds=8, limit_source=binding) without a proven optimum, so no cut is
+  sent.", the resource master's abort (solver.invalid_result, exit 9); the wait derived 20 (8 + 12). 3 of 3.
+- engine (2 s): HiGHS 1.15.1 stopped by its limit inside round 1's infeasibility proof answers `primal_infeasible`
+  at about 2.3 s (2295.6, 2315, 2315.33 ms) with NO dual ray, so the child has no feasibility cut ("no usable
+  Farkas ray") and fails the round; the same abort, exit 9 (at 1 s and 3 s alike: 1170 ms, 3286 ms).
+- engine_clp (2 s): Clp's own-container solve stops at the limit -- the child's record `engine=clp;
+  termination=time_limit; limit_seconds=2; limit_source=binding`, no cut -- inside the root's derived 14 s wait
+  (`bound_seconds=14; wait=resource ... limit_seconds=14; limit_source=derived`); the resource master's abort,
+  solver.invalid_result at subproblem:20048, exit 9.

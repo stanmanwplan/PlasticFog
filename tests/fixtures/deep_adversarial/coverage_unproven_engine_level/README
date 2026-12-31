@@ -1,0 +1,27 @@
+NOT A DEFECT, AND THE CASE EXISTS TO PROVE THAT.
+
+pf003m's nested topology with ONE change: the two DEEPEST leaves (cell_c1 and
+cell_c2, level 2, the mid's own children) bind `highs` instead of symphony.
+
+Nothing is wrong with that. highs is legal at a priceSubproblem, the committed
+capability snapshot reports it executable, and run_inline.sh proves it at a
+priceSubproblem at LEVEL 1. What no lane in tests/tools/lanes.txt has ever run is
+highs at a priceSubproblem at LEVEL 2.
+
+That is what the coverage advisory says, and owner ruling A18 is why it says it
+rather than refusing: the ratchet refuses UNSUPPORTED shapes, where the runtime
+lacks the code path; everything EXECUTABLE but UNPROVEN is LABELLED.
+
+WHAT THIS CASE PINS, and both halves matter:
+
+  * `advisory [coverage.unproven_shape] .../cell_c1/services/priceSubproblem/solver/engine`
+    and the same at cell_c2 -- the pointer is the binding that names the engine,
+    which is the node an edit would touch to move to a proven one (A4);
+  * rc = 0. An advisory NEVER changes an exit status. deep_inventory.sh's own
+    rule -- "a case that expects an error and exits 0 is a case whose expectation
+    was met by accident" -- is why the expectation below is marked `~`: it is an
+    ADVISORY expectation, and rc=0 is required rather than tolerated.
+
+Every other dimension of this document is proven, which is what makes the case
+isolate ONE advisory reason: depth 3, shape price_directed:dantzig_wolfe and
+placement explicit are all in tests/e2e/coverage.tsv from L7 run_nested.sh.

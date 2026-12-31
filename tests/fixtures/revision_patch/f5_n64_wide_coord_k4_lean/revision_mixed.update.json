@@ -1,0 +1,43 @@
+{
+ "schemaVersion": "pf.problem_update.v1",
+ "update": {
+  "id": "perf_f5_n64_t96_wide_coord_k4_lean_mixed_x0p95",
+  "problemId": "perf_f5_n64_t96_wide_coord_k4_lean",
+  "baseRevision": 1,
+  "mode": "json_patch",
+  "interrupt": "never",
+  "description": "The demand and the limits of 6 of the 64 devices (2 EVs, 4 battery homes), the prices and the base load scaled by 0.95: 6 data files."
+ },
+ "payload": [
+  {
+   "op": "replace",
+   "path": "/resources/data/m1048_bth/source/file",
+   "value": "upd_mixed/m1048/m_bth.data"
+  },
+  {
+   "op": "replace",
+   "path": "/resources/data/m1048_btpar/source/file",
+   "value": "upd_mixed/m1048/m_btpar.data"
+  },
+  {
+   "op": "replace",
+   "path": "/resources/data/m1048_evpar/source/file",
+   "value": "upd_mixed/m1048/m_evpar.data"
+  },
+  {
+   "op": "replace",
+   "path": "/resources/data/r_base/source/file",
+   "value": "upd_mixed/r_base.data"
+  },
+  {
+   "op": "replace",
+   "path": "/resources/data/r_peak/source/file",
+   "value": "upd_mixed/r_peak.data"
+  },
+  {
+   "op": "replace",
+   "path": "/resources/data/r_price/source/file",
+   "value": "upd_mixed/r_price.data"
+  }
+ ]
+}

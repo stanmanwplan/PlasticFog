@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pf_005x_factory",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "THE FACTORY SHAPE (N6, ruling D12): a price-directed root over a resource-directed mid, with pure-feasibility recourse. The root prices a LEAF (L) and a MID (M) through one shared-capacity row; M is a Benders master to two robots (R1, R2) that answer allocations with cuts. The root neither knows nor cares that its child decomposes by a different paradigm -- there is no authoring hook for it and the lane asserts that the root's own log contains no resource vocabulary. Oracle 5.0.",
+    "metadata": {
+      "expectedObjective": "5.0",
+      "oracle": "Pf_005x_mono.zpl, the hand-flattened monolith, CLI-compiled with the vendored Zimpl (Variables: 8, Constraints: 9, Non Zeros: 16) and solved independently with the vendored SYMPHONY binary at $COIN_OR_INSTALL_DIR/bin/symphony (Solution Cost 5.0000000000), cross-checked with the vendored cbc (Optimal - objective value 5.00000000). Both report the same assignment: PICK_m2 = 1, PICK_l1 = 1, g1 = g2 = 1.",
+      "handEnumeration": "Robot R1 requires x1 + 3*g1 >= 3 with x1 <= 1, so g1 = 0 is INFEASIBLE; R2 is identical in g2. The mid's linking rows set g1 = g2 = [mode m2 chosen], so mode m1 is infeasible and PICK_m2 = 1 in every feasible solution. Root options: m1 (cost 1, use 1), m2 (cost 4, use 0), l1 (cost 1, use 1), l2 (cost 3, use 0); capacity 1. Combinations: (m1,l1) use 2 > 1 infeasible; (m1,l2) cost 4 but infeasible at the robots; (m2,l1) cost 5, use 1, FEASIBLE; (m2,l2) cost 7. Minimum 5.0 at (m2,l1), unique.",
+      "whyTheCompositionIsRequired": "Read at the root alone the optimum is (m1,l2) at 4: m1 is the cheap mode and the capacity row permits it. 4 is exactly what a mid that ignored its robots would report, with every participation count green. The gap between 4 and 5 exists only because two models the root has never seen refuse mode m1, so reaching 5.0 is evidence that the inner Benders loop ran and that its feasibility cuts bound the mid's allocation.",
+      "pureFeasibilityRecourse": "pf_theta carries a ZERO objective coefficient in M_rmp.zpl, which is v1's rule for this shape and is enforced twice: by the builder against the model text (boundary.recourse_cost_not_supported) and, authoritatively, by the RMP solver manager against the COMPILED model. The robots still produce optimality cuts and the master still installs them; they bound a variable the objective does not pay for, which is what makes the recourse a feasibility test. Charging it is the recourse-cost promotion roadmap item.",
+      "whyTheRootReplicatesOneFact": "Sub_01.zpl carries sub000_002, which asserts that mode m1 is not selectable. It is INERT in the main lane -- the root never re-checks a column a subproblem returned -- and load-bearing only in pf005x-degrade, where M aborts and the root resolves block M by its configured Substitute policy: ruling P3 makes Substitute sound only for a block whose data is replicated, so the fixture that sets Substitute is the fixture that earns it.",
+      "sourceRoot": "Run with --source-root pointing at the directory holding Pf.zpl (Pf_005x.zpl installed under that name), Sub_01.zpl, M_rmp.zpl, Robot_R1.zpl, Robot_R2.zpl and subprobs.data."
+    }
+  },
+  "resources": {
+    "models": {
+      "rmp_master": {
+        "language": "zimpl",
+        "source": { "file": "Pf.zpl" },
+        "metadata": {
+          "mustBeNamedPfZpl": "The RMP service hardcodes the Zimpl output basename and looks for Pf.tbl/Pf.mps, so the root model source must be installed as Pf.zpl. The harness installs Pf_005x.zpl under that name."
+        }
+      },
+      "mid_master": {
+        "language": "zimpl",
+        "source": { "file": "M_rmp.zpl" },
+        "metadata": {
+          "note": "M's master half, and the model that makes this fixture what it is: a Benders master whose interface columns PICK$1048$m1..m2 carry the same full names the root prices. It is a resource master downward and a priced column upward at the same time."
+        }
+      },
+      "subproblem_model": {
+        "language": "zimpl",
+        "source": { "file": "Sub_01.zpl" },
+        "metadata": {
+          "note": "The ROOT's per-child template. It is the model of M's SUB half and of the leaf L, and it is what the root's stub generator appends to each child's copy of the root model."
+        }
+      },
+      "robot_r1_model": {
+        "language": "zimpl",
+        "source": { "file": "Robot_R1.zpl" },
+        "metadata": {
+          "note": "R1's recourse model. Continuous by rule: Benders cuts come from LP duality, so an integer column here would make the multipliers certify nothing."
+        }
+      },
+      "robot_r2_model": {
+        "language": "zimpl",
+        "source": { "file": "Robot_R2.zpl" },
+        "metadata": {
+          "note": "R2's recourse model, identical to R1's in structure. Two identical robots make the fixture symmetric, so an asymmetric result is a defect rather than a property."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": { "file": "subprobs.data" },
+        "metadata": {
+          "note": "The ROOT level's per-service-id collection, generated from the resolved placements rather than from the file, and narrowed to the recipient when published to a subproblem service. genBlockFile() reads this file by name at the root, which is why this one datum is a file while every other number in the fixture is a literal. The MID needs no equivalent: a resource master runs no block generator."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "plant",
+    "nodes": {
+      "plant": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "rmp_master",
+            "solver": { "kind": "cpu", "engine": "dip", "options": {} },
+            "placement": { "explicit": { "serviceIds": [1038] } },
+            "dataRefs": [],
+            "metadata": {
+              "note": "The root master, on the first RMP service. Price-directed, and entirely unaware that one of its two children is not."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "line_m": {
+        "role": "mid",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "subproblem_model",
+            "placement": { "explicit": { "serviceIds": [1048] } },
+            "dataRefs": ["subprobs"],
+            "metadata": {
+              "note": "M's SUB half -- the face the root prices. Placed on the SECOND RMP service, not on a subproblem service: the v1 one-service rule requires both halves in one process and the master half has to live on an RMP service. Its dataRefs are what carry the root's own compile inputs, because a master's Zimpl campaign is assembled from its CHILDREN's data attachments."
+            }
+          },
+          "resourceMaster": {
+            "modelRef": "mid_master",
+            "solver": { "kind": "cpu", "engine": "cbc", "options": {} },
+            "placement": { "explicit": { "serviceIds": [1048] } },
+            "dataRefs": [],
+            "metadata": {
+              "note": "M's MASTER half, and the composition itself: a resourceMaster role on a MID node. Same service id as the sub half; a mismatch is refused at build time with graph.mid_placement_mismatch. cbc because the master is integral -- a master whose binaries came back fractional would hand its robots allocations it can never actually choose, and a cut derived at such a point is valid for a point that does not exist."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "leaf_l": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "subproblem_model",
+            "placement": { "explicit": { "serviceIds": [10058] } },
+            "dataRefs": ["subprobs"],
+            "metadata": {
+              "note": "The root's ordinary price-directed leaf. It exists so that the root is genuinely decomposing rather than relaying: the root must coordinate a plain child and a composed one through the same shared row."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "robot_r1": {
+        "role": "subproblem",
+        "level": 2,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "robot_r1_model",
+            "solver": { "kind": "cpu", "engine": "clp", "options": {} },
+            "placement": { "explicit": { "serviceIds": [10048] } },
+            "dataRefs": [],
+            "metadata": {
+              "note": "clp, and not by preference: problem.integer_resource_recourse refuses an integer-capable engine on a resource subproblem, because Benders cuts come from LP duality and integer recourse has none."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "robot_r2": {
+        "role": "subproblem",
+        "level": 2,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "robot_r2_model",
+            "solver": { "kind": "cpu", "engine": "clp", "options": {} },
+            "placement": { "explicit": { "serviceIds": [10038] } },
+            "dataRefs": [],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "plant_to_line_m": {
+        "parentNodeId": "plant",
+        "childNodeId": "line_m",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": { "mode": "authoring_convention", "declarations": [] },
+        "options": { "onMissingSubproblem": "substitute" },
+        "metadata": {
+          "note": "PRICE-directed, and this is the boundary above the resource subtree -- the one condition that makes the whole shape executable. A resource boundary above a resource boundary is the nested-resource tree, which is still refused. onMissingSubproblem is substitute deliberately: it is legal on a price boundary, it is what pf005x-degrade exercises when M aborts, and Sub_01.zpl's replication row is what makes it sound."
+        }
+      },
+      "plant_to_leaf_l": {
+        "parentNodeId": "plant",
+        "childNodeId": "leaf_l",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": { "mode": "authoring_convention", "declarations": [] },
+        "options": { "onMissingSubproblem": "substitute" },
+        "metadata": {}
+      },
+      "line_m_to_robot_r1": {
+        "parentNodeId": "line_m",
+        "childNodeId": "robot_r1",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "capacity_1",
+              "kind": "variable",
+              "parentSymbol": "g1",
+              "childSymbol": "g1",
+              "ownerNodeId": "line_m",
+              "valueType": "binary",
+              "metadata": {
+                "note": "SHARED NAME on both sides, deliberately. pf004b names its couplings differently to prove the translation works; this fixture shares the name to prove that sharing it is not a special case that bypasses the translation."
+              }
+            },
+            {
+              "couplingKey": "epigraph",
+              "kind": "variable",
+              "parentSymbol": "pf_theta",
+              "childSymbol": "pf_theta",
+              "ownerNodeId": "line_m",
+              "valueType": "continuous",
+              "metadata": {
+                "note": "The epigraph binding. M_rmp.zpl declares pf_theta itself and the model declaration wins; this entry is what the document-level pure-feasibility check reads to know WHICH symbol it must not find in the objective."
+              }
+            }
+          ]
+        },
+        "options": { "onMissingSubproblem": "abort" },
+        "metadata": {
+          "note": "abort, stated explicitly. Substitute is INVALID for a resource child at both validation and runtime -- there is no surrogate for a cut, so a substituted child would either exclude feasible allocations or bound nothing, and both would be reported as optimal."
+        }
+      },
+      "line_m_to_robot_r2": {
+        "parentNodeId": "line_m",
+        "childNodeId": "robot_r2",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "capacity_2",
+              "kind": "variable",
+              "parentSymbol": "g2",
+              "childSymbol": "g2",
+              "ownerNodeId": "line_m",
+              "valueType": "binary",
+              "metadata": {}
+            }
+          ]
+        },
+        "options": { "onMissingSubproblem": "abort" },
+        "metadata": {
+          "note": "No epigraph entry on this boundary. The epigraph is the MASTER's own column and there is exactly one of it; naming it once is enough, and naming it twice would invite two boundaries to bind different columns to the same role."
+        }
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": ["overall", "line_m"]
+    },
+    "metadata": {
+      "whyLineMIsAReturnScope": "The mid is the ONLY process that can state its own downward paradigm -- the parent neither knows nor cares, which is the composition invariant -- so the per-node provenance entry saying paradigm = resource_directed can only come from the mid's own envelope. Naming line_m in returnScopes is what routes that envelope to the application, and it is the N6 Task 2 machinery carrying the N6 Task 3 evidence."
+    }
+  }
+}

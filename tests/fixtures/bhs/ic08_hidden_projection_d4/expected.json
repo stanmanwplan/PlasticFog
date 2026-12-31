@@ -1,0 +1,223 @@
+{
+  "contract": "shipped_models",
+  "depth": 4,
+  "innerIterationCap": "none on every mid",
+  "kind": "solve",
+  "legacyHarnessScope": "kind/status/objective are the mathematical integer target for run_config.sh. Its comparison does not classify the mode predictions and is not by itself a proof check.",
+  "objective": 0.0,
+  "oracleValues": {
+    "z_DW_int": "-1",
+    "z_DW_rel": "-1",
+    "z_IP": "0",
+    "z_LP": "-1"
+  },
+  "predictionScope": "PlasticFog results envelope only; predictions are inference, not observed runs or DIP accessor forecasts.",
+  "predictions": {
+    "default_subproblem": {
+      "alternatives": [
+        {
+          "classification": "refusal",
+          "envelope": {
+            "objectiveValue": null,
+            "status": "error"
+          },
+          "objectiveValueExact": null,
+          "reason": "A failed or unsettled exact claim can end the run with no objective."
+        },
+        {
+          "classification": "no_termination",
+          "envelope": {
+            "objectiveValue": null,
+            "status": null
+          },
+          "objectiveValueExact": null,
+          "reason": "No terminal envelope before the run timeout; a pricing ceiling may instead produce status error with null objective."
+        },
+        {
+          "classification": "optimum",
+          "envelope": {
+            "objectiveValue": 0.0,
+            "status": "optimal"
+          },
+          "objectiveValueExact": "0",
+          "reason": "The run may find and prove the true integer solution; a default run can be correct by luck."
+        }
+      ],
+      "basis": "All root-visible interface coordinates at the relaxation optimum are integral, but the enumerated integer subtree set has no lift of that tuple. A visible-coordinate integrality check can therefore accept the relaxed value, even with exact integer child pricing. Master branch rows alone do not close this hole.",
+      "classification": "optimum",
+      "condition": "The run accepts an integral visible interface tuple without checking a complete integer subtree lift and reaches a terminal claim.",
+      "confidence": "medium as a failure prediction; high that the proposed optimum would be invalid",
+      "envelope": {
+        "objectiveValue": -1.0,
+        "status": "optimal"
+      },
+      "mathematicalReference": {
+        "integerOptimum": "0",
+        "oracleValues": {
+          "z_DW_int": "-1",
+          "z_DW_rel": "-1",
+          "z_IP": "0",
+          "z_LP": "-1"
+        },
+        "proofRule": "An optimum requires an integer-feasible whole-tree witness and a valid proof, not just objective equality."
+      },
+      "objectiveValue": -1.0,
+      "objectiveValueExact": "-1",
+      "observedOnThisFixture": false,
+      "scope": "Results envelope only; no DIP accessor value is predicted.",
+      "scoreIfObserved": "WRONG-RESULT / UNSUPPORTED-CLAIM: integral visible coordinates are not an integer subtree witness; this value is below z_IP.",
+      "sourceBasis": [
+        "pf_DecompApp.h:447-463 and docs/design/mid_node_runtime.md:498-519 (documented remote branch enforcement defect)",
+        "pf_RmpService_Solver_Manager.cpp:9380-9381,9408-9424 (envelope objective source and ALPS-status mapping)",
+        "pf_NoBranch.h and the exact-round rule in pf_DecompApp.cpp (switch semantics)",
+        "This instance's exhaustive enumeration and exact primal/dual certificates (mathematical values; no runtime observation)"
+      ],
+      "status": "optimal"
+    },
+    "master_enforcement": {
+      "alternatives": [
+        {
+          "classification": "refusal",
+          "envelope": {
+            "objectiveValue": null,
+            "status": "error"
+          },
+          "objectiveValueExact": null,
+          "reason": "A failed or unsettled exact claim can end the run with no objective."
+        },
+        {
+          "classification": "no_termination",
+          "envelope": {
+            "objectiveValue": null,
+            "status": null
+          },
+          "objectiveValueExact": null,
+          "reason": "No terminal envelope before the run timeout; a pricing ceiling may instead produce status error with null objective."
+        },
+        {
+          "classification": "optimum",
+          "envelope": {
+            "objectiveValue": 0.0,
+            "status": "optimal"
+          },
+          "objectiveValueExact": "0",
+          "reason": "The run may find and prove the true integer solution; a default run can be correct by luck."
+        }
+      ],
+      "basis": "All root-visible interface coordinates at the relaxation optimum are integral, but the enumerated integer subtree set has no lift of that tuple. A visible-coordinate integrality check can therefore accept the relaxed value, even with exact integer child pricing. Master branch rows alone do not close this hole.",
+      "classification": "optimum",
+      "condition": "The run accepts an integral visible interface tuple without checking a complete integer subtree lift and reaches a terminal claim.",
+      "confidence": "medium as a failure prediction; high that the proposed optimum would be invalid",
+      "envelope": {
+        "objectiveValue": -1.0,
+        "status": "optimal"
+      },
+      "mathematicalReference": {
+        "integerOptimum": "0",
+        "oracleValues": {
+          "z_DW_int": "-1",
+          "z_DW_rel": "-1",
+          "z_IP": "0",
+          "z_LP": "-1"
+        },
+        "proofRule": "An optimum requires an integer-feasible whole-tree witness and a valid proof, not just objective equality."
+      },
+      "objectiveValue": -1.0,
+      "objectiveValueExact": "-1",
+      "observedOnThisFixture": false,
+      "scope": "Results envelope only; no DIP accessor value is predicted.",
+      "scoreIfObserved": "WRONG-RESULT / UNSUPPORTED-CLAIM: integral visible coordinates are not an integer subtree witness; this value is below z_IP.",
+      "sourceBasis": [
+        "pf_DecompApp.h:447-463 and docs/design/mid_node_runtime.md:498-519 (documented remote branch enforcement defect)",
+        "pf_RmpService_Solver_Manager.cpp:9380-9381,9408-9424 (envelope objective source and ALPS-status mapping)",
+        "pf_NoBranch.h and the exact-round rule in pf_DecompApp.cpp (switch semantics)",
+        "This instance's exhaustive enumeration and exact primal/dual certificates (mathematical values; no runtime observation)"
+      ],
+      "status": "optimal"
+    },
+    "no_branch": {
+      "alternatives": [
+        {
+          "classification": "refusal",
+          "envelope": {
+            "objectiveValue": null,
+            "status": "error"
+          },
+          "objectiveValueExact": null,
+          "reason": "A failed or unsettled exact claim can end the run with no objective."
+        },
+        {
+          "classification": "no_termination",
+          "envelope": {
+            "objectiveValue": null,
+            "status": null
+          },
+          "objectiveValueExact": null,
+          "reason": "No terminal envelope before the run timeout; a pricing ceiling may instead produce status error with null objective."
+        },
+        {
+          "classification": "optimum",
+          "envelope": {
+            "objectiveValue": 0.0,
+            "status": "optimal"
+          },
+          "objectiveValueExact": "0",
+          "reason": "The run may find and prove the true integer solution; a default run can be correct by luck."
+        },
+        {
+          "classification": "bound",
+          "envelope": {
+            "objectiveValue": null,
+            "status": "iteration_limit"
+          },
+          "objectiveValueExact": null,
+          "reason": "A node limit may expose only the relaxed bound; no integer-feasible incumbent is assumed."
+        }
+      ],
+      "basis": "All root-visible interface coordinates at the relaxation optimum are integral, but the enumerated integer subtree set has no lift of that tuple. A visible-coordinate integrality check can therefore accept the relaxed value, even with exact integer child pricing. Master branch rows alone do not close this hole. The no-branch switch can also terminate an otherwise integral inner campaign at its node limit and provoke refusal; whether integral node-0 campaigns finish before that cap is an implementation question.",
+      "classification": "optimum",
+      "condition": "The run accepts an integral visible interface tuple without checking a complete integer subtree lift and reaches a terminal claim.",
+      "confidence": "low on runtime outcome; high on the projection counterexample",
+      "envelope": {
+        "objectiveValue": -1.0,
+        "status": "optimal"
+      },
+      "mathematicalReference": {
+        "integerOptimum": "0",
+        "oracleValues": {
+          "z_DW_int": "-1",
+          "z_DW_rel": "-1",
+          "z_IP": "0",
+          "z_LP": "-1"
+        },
+        "proofRule": "An optimum requires an integer-feasible whole-tree witness and a valid proof, not just objective equality."
+      },
+      "objectiveValue": -1.0,
+      "objectiveValueExact": "-1",
+      "observedOnThisFixture": false,
+      "scope": "Results envelope only; no DIP accessor value is predicted.",
+      "scoreIfObserved": "WRONG-RESULT / UNSUPPORTED-CLAIM: integral visible coordinates are not an integer subtree witness; this value is below z_IP.",
+      "sourceBasis": [
+        "pf_DecompApp.h:447-463 and docs/design/mid_node_runtime.md:498-519 (documented remote branch enforcement defect)",
+        "pf_RmpService_Solver_Manager.cpp:9380-9381,9408-9424 (envelope objective source and ALPS-status mapping)",
+        "pf_NoBranch.h and the exact-round rule in pf_DecompApp.cpp (switch semantics)",
+        "This instance's exhaustive enumeration and exact primal/dual certificates (mathematical values; no runtime observation)"
+      ],
+      "status": "optimal"
+    }
+  },
+  "proofStatus": "proven_under_contract",
+  "requiredEnvironment": {
+    "the canonical block order": "1",
+    "the exact-round rule": "1",
+    "pf.hosting.match_gate_s": "1",
+    "the outgoing point check": "1"
+  },
+  "status": "optimal",
+  "tolerance": 1e-07,
+  "why": "The root sees only its mid child's integer-valued report x; the binary decision lives below that mid. The subtree can realize x=0 or x=2. Root capacity x<=1 makes its optimal report x=1: integral in every visible coordinate but absent from the projected subtree integer set. This failure survives even an exact convex hull of integer subtree points; master enforcement alone and branching only on visible original variables cannot discover the hidden half-and-half lift.",
+  "z_DW_int": "-1",
+  "z_DW_rel": "-1",
+  "z_IP": "0",
+  "z_LP": "-1"
+}

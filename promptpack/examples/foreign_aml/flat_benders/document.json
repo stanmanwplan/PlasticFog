@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pp_commissioning",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "An AMPL two-stage commissioning model, translated to Zimpl and decomposed along the split the request's decomposition hint proposed: the Slots row stays at the resourceMaster, and the Cover and SpotLimit families split by the unit index into one continuous resourceSubproblem each.",
+    "metadata": {
+      "expectedObjective": "18.0",
+      "oracle": "Hand-derived by enumerating the eleven first-stage combinations the Slots row permits and solving each unit's recourse LP in closed form. Eleven combinations wide, so the enumeration is complete rather than a sample.",
+      "handEnumeration": "Recourse in closed form: spot_north >= max(4 - 3*nb - 2*np, 0) at 5 per unit, so N(0,0)=20, N(1,0)=5, N(0,1)=10, N(1,1)=0; spot_south >= max(5 - 2*sb - 3*sp, 0) at 3 per unit, so S(0,0)=15, S(1,0)=9, S(0,1)=6, S(1,1)=0. Commissioning cost is 2*nb + 4*np + 3*sb + 5*sp, and Slots forbids more than two blocks. The eleven permitted totals, over (nb,np,sb,sp): 0000 35, 1000 22, 0100 29, 0010 32, 0001 31, 1100 21, 1010 19, 1001 18, 0110 26, 0101 25, 0011 28. Minimum 18.0 at (1,0,0,1) -- commission the northern base block and the southern peak block. UNIQUE, the next best being 19.",
+      "whyTheSlotsRowIsLoadBearing": "Commissioning all four blocks would cost 14 and leave no spot purchases at all, a total of 14 -- strictly BETTER than the true optimum of 18.0 and unreachable, because Slots permits only two. The source's Slots row is the only row spanning both units, which is what makes it the master's row and the split legitimate.",
+      "whatTheHintDecidedAndWhatItDidNot": "The request carried a decomposition hint naming paradigm resource_directed, binding benders, blockIndex u, masterRows Slots and blockRows Cover and SpotLimit. Every one of those was adopted and every one is recorded in the response's assumptions, because a hint is a proposal rather than an instruction. What the hint did NOT settle: the flattening of commission[u,b] to scalar columns, which is forced by the coupling-symbol naming rule and not by anything in the source or the hint.",
+      "whyTheColumnsAreFlattened": "A coupling symbol may not contain a comma, a space or a vertical bar: the coupling name lists are serialized into a CSV whose entries split on ',' and whose tokens split on whitespace, and the symbols are joined with '|'. commission[north,base] would break the loader mid-module. The parameter tables keep the source's indices; only the four columns a boundary has to name are spelled out as scalars."
+    }
+  },
+  "resources": {
+    "models": {
+      "commissioning_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE COMMISSIONING PLAN -- the AMPL model's first stage, translated.\n# Oracle 18.0.\n#\n# THE SOURCE'S MODEL/DATA SPLIT IS PRESERVED.  comm_cost is still an indexed\n# parameter table read from a data resource, exactly as the AMPL declared it, so\n# the same model runs against a second data set without a new revision.\n#\n# WHAT DID NOT SURVIVE, AND WHY.  The AMPL's decision variable is\n# commission[u,b], indexed over units and blocks.  A coupling symbol may not\n# contain a comma, a space or a vertical bar: the coupling name lists are\n# serialized into a CSV whose entries split on \",\" and whose tokens split on\n# whitespace, and the symbols are joined with \"|\", so commission[north,base]\n# would break the loader mid-module.  The four columns are therefore FLATTENED to\n# scalar names.  The parameter table keeps the source's indices; only the columns\n# the boundary has to name are spelled out.  This is recorded in the response's\n# assumptions, and it is the one thing about the source that changed.\n#\n# INLINE, so this compile unit is named Pf.zpl.\n\n# The (unit, block) index pairs and the source's commissioning cost table.\nset UB := {read \"commitment.data\" as \"<1s,2s>\" comment \"#\"};\n\nparam comm_cost[UB] := read \"commitment.data\" as \"<1s,2s> 3n\" comment \"#\";\n\n# The source's `slots` scalar -- the number of blocks that may be commissioned.\nparam slots := read \"slots.data\" as \"1n\" use 1 comment \"#\";\n\n# THE FIRST-STAGE COLUMNS, flattened from commission[u,b].  Binary here, and\n# their integrality lives here: each region sees them as continuous columns fixed\n# by equal bounds.\nvar commission_north_base binary;\nvar commission_north_peak binary;\nvar commission_south_base binary;\nvar commission_south_peak binary;\n\n# THE EPIGRAPH.  Not in the AMPL source: it is what a Benders master holds in\n# place of the second stage it no longer contains.  Non-zero coefficient, because\n# the spot purchases the regions make are a real cost this plan pays -- the\n# source's objective charged them, and dropping that charge would answer a\n# different question.  Bounded below at zero and not above.\nvar pf_theta real >= 0;\n\nminimize total:\n    comm_cost[\"north\",\"base\"] * commission_north_base\n  + comm_cost[\"north\",\"peak\"] * commission_north_peak\n  + comm_cost[\"south\",\"base\"] * commission_south_base\n  + comm_cost[\"south\",\"peak\"] * commission_south_peak\n  + pf_theta;\n\n#@begin_constraints\n# THE SOURCE'S `Slots` ROW, and the hint named it as the row that stays at the\n# master. It is the only row of the source that spans both units, which is what\n# makes the split legitimate.\nsubto rmp_001:\n    commission_north_base + commission_north_peak\n  + commission_south_base + commission_south_peak <= slots;\n\n# Keeps pf_theta in a row as well as in the objective.\nsubto rmp_002: pf_theta >= 0;\n#@end_constraints\n"
+        },
+        "metadata": {
+          "note": "INLINE, named Pf.zpl. The source's Slots row is the coupling row, named rmp_001 and held between the constraint markers."
+        }
+      },
+      "north_second_stage": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE NORTHERN UNIT'S SECOND STAGE -- the source's Cover[north] and\n# SpotLimit[north] rows, translated.  A resource-directed SUBPROBLEM.\n#\n# THE HINT SAID THIS.  `blockIndex: u` and `blockRows: Cover, SpotLimit` name\n# exactly the two families that split by unit, and this model is the u = \"north\"\n# member of that split.  Nothing was partitioned by guesswork.\n#\n# CONTINUOUS, and not as a matter of taste: every cut this model produces is an\n# LP dual, and an integer column would make the multipliers certify nothing about\n# the value function -- an invalid cut is adopted by the master as a constraint\n# and the answer reported as optimal.\n#\n# cap_base AND cap_peak ARE THE LINKING COLUMNS, spelled in this unit's own\n# vocabulary.  The boundary pairs commission_north_base <-> cap_base and\n# commission_north_peak <-> cap_peak, and the subproblem service translates in\n# both directions.\n#\n# The source's model/data split survives here too: cover, demand, spot_cost and\n# spot_cap are all read from data resources, so this model does not carry one\n# number of its own.\n\nset UB := {read \"commitment.data\" as \"<1s,2s>\" comment \"#\"};\nparam cover[UB] := read \"commitment.data\" as \"<1s,2s> 4n\" comment \"#\";\n\nset UNITS := {read \"units.data\" as \"<1s>\" comment \"#\"};\nparam demand   [UNITS] := read \"units.data\" as \"<1s> 2n\" comment \"#\";\nparam spot_cost[UNITS] := read \"units.data\" as \"<1s> 3n\" comment \"#\";\nparam spot_cap [UNITS] := read \"units.data\" as \"<1s> 4n\" comment \"#\";\n\nvar spot_north real >= 0;\n\nvar cap_base real >= 0;\nvar cap_peak real >= 0;\n\nminimize north_spot: spot_cost[\"north\"] * spot_north;\n\nsubto n_cover:\n  spot_north + cover[\"north\",\"base\"] * cap_base\n             + cover[\"north\",\"peak\"] * cap_peak >= demand[\"north\"];\n\nsubto n_spot_limit: spot_north <= spot_cap[\"north\"];\n"
+        },
+        "metadata": {
+          "note": "INLINE, named north_second_stage.zpl. The u = north member of the split the hint named."
+        }
+      },
+      "south_second_stage": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE SOUTHERN UNIT'S SECOND STAGE -- the source's Cover[south] and\n# SpotLimit[south] rows, translated.  The u = \"south\" member of the split the\n# hint named.\n#\n# Continuous for the reason the northern model is.  The linking columns carry the\n# same child-side spelling as the north's, and that is not a special case: each\n# boundary carries its own declarations and each child is fixed by its own\n# allocation.\n\nset UB := {read \"commitment.data\" as \"<1s,2s>\" comment \"#\"};\nparam cover[UB] := read \"commitment.data\" as \"<1s,2s> 4n\" comment \"#\";\n\nset UNITS := {read \"units.data\" as \"<1s>\" comment \"#\"};\nparam demand   [UNITS] := read \"units.data\" as \"<1s> 2n\" comment \"#\";\nparam spot_cost[UNITS] := read \"units.data\" as \"<1s> 3n\" comment \"#\";\nparam spot_cap [UNITS] := read \"units.data\" as \"<1s> 4n\" comment \"#\";\n\nvar spot_south real >= 0;\n\nvar cap_base real >= 0;\nvar cap_peak real >= 0;\n\nminimize south_spot: spot_cost[\"south\"] * spot_south;\n\nsubto s_cover:\n  spot_south + cover[\"south\",\"base\"] * cap_base\n             + cover[\"south\",\"peak\"] * cap_peak >= demand[\"south\"];\n\nsubto s_spot_limit: spot_south <= spot_cap[\"south\"];\n"
+        },
+        "metadata": {
+          "note": "INLINE, named south_second_stage.zpl."
+        }
+      }
+    },
+    "data": {
+      "commitment": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# unit   block  comm_cost  cover\n#\n# The source's comm_cost and cover tables, carried across unchanged.  cover is\n# read only by the second-stage models and comm_cost only by the first, but both\n# stay in the one resource the AMPL data section put them in.\nnorth    base   2.0        3\nnorth    peak   4.0        2\nsouth    base   3.0        2\nsouth    peak   5.0        3\n"
+        },
+        "metadata": {
+          "note": "The source's comm_cost and cover tables. The model/data split the AMPL made is preserved: no number is inlined into a model."
+        }
+      },
+      "slots": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# the source's `slots` scalar: how many blocks may be commissioned at all\n2\n"
+        },
+        "metadata": {
+          "note": "The source's slots scalar."
+        }
+      },
+      "units": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# unit   demand  spot_cost  spot_cap\nnorth    4       5.0        5\nsouth    5       3.0        5\n"
+        },
+        "metadata": {
+          "note": "The source's demand, spot_cost and spot_cap tables."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "commissioning",
+    "nodes": {
+      "commissioning": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "resourceMaster": {
+            "modelRef": "commissioning_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "cbc",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "cbc: the commissioning columns are binary. A master needs no dataRefs of its own -- the distribution collects every data module attached to its children and hands the whole set to the master's compile, which is how commitment.data and slots.data reach this model."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "unit_north": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "north_second_stage",
+            "solver": {
+              "kind": "cpu",
+              "engine": "clp",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "commitment",
+              "slots",
+              "units"
+            ],
+            "metadata": {
+              "note": "clp: a continuous recourse whose duals are what the cuts are made of."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "unit_south": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "south_second_stage",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "commitment",
+              "slots",
+              "units"
+            ],
+            "metadata": {
+              "note": "highs, which the snapshot lists for resourceSubproblem and which -- unlike cbc, symphony and dip -- is not additionally refused by problem.integer_resource_recourse. The model is continuous either way; the engine is stated to show the snapshot's role table being read rather than guessed."
+            }
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "commissioning_to_north": {
+        "parentNodeId": "commissioning",
+        "childNodeId": "unit_north",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "block_base",
+              "kind": "variable",
+              "parentSymbol": "commission_north_base",
+              "childSymbol": "cap_base",
+              "ownerNodeId": "commissioning",
+              "valueType": "binary",
+              "metadata": {}
+            },
+            {
+              "couplingKey": "block_peak",
+              "kind": "variable",
+              "parentSymbol": "commission_north_peak",
+              "childSymbol": "cap_peak",
+              "ownerNodeId": "commissioning",
+              "valueType": "binary",
+              "metadata": {}
+            },
+            {
+              "couplingKey": "epigraph",
+              "kind": "variable",
+              "parentSymbol": "pf_theta",
+              "childSymbol": "pf_theta",
+              "ownerNodeId": "commissioning",
+              "valueType": "continuous",
+              "metadata": {
+                "note": "The epigraph binding. Declared on one boundary only; the master model declares pf_theta itself and that declaration wins."
+              }
+            }
+          ]
+        },
+        "options": {},
+        "metadata": {
+          "note": "The linking columns the hint named, one declaration each. The master's names are the flattened commission columns; the child's are its own vocabulary."
+        }
+      },
+      "commissioning_to_south": {
+        "parentNodeId": "commissioning",
+        "childNodeId": "unit_south",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "block_base",
+              "kind": "variable",
+              "parentSymbol": "commission_south_base",
+              "childSymbol": "cap_base",
+              "ownerNodeId": "commissioning",
+              "valueType": "binary",
+              "metadata": {}
+            },
+            {
+              "couplingKey": "block_peak",
+              "kind": "variable",
+              "parentSymbol": "commission_south_peak",
+              "childSymbol": "cap_peak",
+              "ownerNodeId": "commissioning",
+              "valueType": "binary",
+              "metadata": {}
+            }
+          ]
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

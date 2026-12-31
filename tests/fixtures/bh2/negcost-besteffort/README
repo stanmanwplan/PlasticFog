@@ -1,0 +1,23 @@
+negcost-besteffort: negcost-certify's models and data, byte for byte (every root cost negated: a1 -1,
+a2 -4, b1 -2, b2 -6; each child picks exactly one; a1 and b1 share one unit of capacity), with every
+solver.guarantee removed from the document and then ONE binding
+given `solver.guarantee.requirement: best_effort`: child_a's priceSubproblem (service 10058). Run
+under PF_PRICING_FORCE_UNPROVEN=10058: 10058's rounds are
+stamped unproven, so its closing claim carries token `unproven`. Hand optimum a2 + b2 = -10 (uses 0).
+
+Right: `best_effort` is the author's declaration that an unproven answer is wanted, so the
+census does not end the run unsettled: the campaign settles `feasible` with the incumbent -10, no
+bound and no gap (`bestBound: null`, `gap: null`), `proofStatus: unproven`, exit 10, the block and
+the round named at the END of the diagnostics. Never `optimal`: a claim without a proof proves no
+bound.
+
+The leaf carries the declaration: it stamps its closing claim's token `best_effort` from
+its own binding's requirement when the claim is not proven, and the master's census settles on it.
+Run: PF_PRICING_FORCE_UNPROVEN=10058 on the line, `--expect-status feasible --expect -10`.
+
+Control: negcost-certify `optimal -10.000000000004`, proven, exit 0.
+
+Measured (lane `pf_e2e_negcost-besteffort`): `feasible -10.000000000004`, `bestBound: null`,
+`gap: null`, `proofStatus: unproven`, exit 10, the diagnostics ending `unsettled=10058@3: best_effort`;
+the root's reply records read `token=best_effort` from 10058 (rounds 1-3) and its census
+`event=closing_claim_best_effort; round=3`. Without the knob: `optimal -10`, proven (a proof is a proof).

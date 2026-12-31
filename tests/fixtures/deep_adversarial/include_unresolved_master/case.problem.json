@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "deep_include_unresolved_master",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "Deep-reviewer adversarial case. See this case's README for its one defect."
+  },
+  "resources": {
+    "models": {
+      "rmp_master": {
+        "language": "zimpl",
+        "source": { "file": "Pf.zpl" },
+        "metadata": { "mustBeNamedPfZpl": "The RMP service hardcodes the Zimpl output basename and looks for Pf.tbl/Pf.mps, so the root model source must be installed as Pf.zpl. tests/tools/deep_inventory.sh installs this case's Master.zpl under that name, exactly as every lane installs its own root model -- which is why the document names Pf.zpl and the case directory does not carry one." }
+      },
+      "child_template": {
+        "language": "zimpl",
+        "source": { "file": "Child.zpl" }
+      }
+    },
+    "data": {}
+  },
+  "topology": {
+    "rootNodeId": "root",
+    "nodes": {
+      "root": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "rmp_master",
+            "solver": { "kind": "cpu", "engine": "dip" },
+            "placement": { "explicit": { "serviceIds": [1038] } },
+            "dataRefs": []
+          }
+        }
+      },
+      "child_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "child_template",
+            "solver": { "kind": "cpu", "engine": "highs" },
+            "placement": { "explicit": { "serviceIds": [10058] } },
+            "dataRefs": []
+          }
+        }
+      }
+    },
+    "boundaries": {
+      "root_to_child_a": {
+        "parentNodeId": "root",
+        "childNodeId": "child_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": { "mode": "authoring_convention", "declarations": [] }
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 10,
+    "results": { "return": "overall" }
+  }
+}

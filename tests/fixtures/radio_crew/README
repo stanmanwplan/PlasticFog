@@ -1,0 +1,7 @@
+The radio station (examples/radio_station) with a crew: a studio may stay dark (at most one format), every format
+costs 10 less, and each studio has a crew of 1 to 3 (CREW[s], integer, cost 2 each) that adds an engineer hour per
+member. CREW[s] carries the studio's id but appears in the station's engineer-hours row and in the objective only, in
+none of the studio's rows: it is the station's own column, which the studio's compiled model declares in none of its
+rows, with bounds that exclude zero. HiGHS prices the studios. The optimum is -9.
+
+The test pf_DeepGateAdmitsAMasterColumn runs the deep gate on it.

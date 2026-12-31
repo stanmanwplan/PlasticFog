@@ -1,0 +1,18 @@
+# window_copies.lfl -- A BUDGET'S END WHOSE BOUND STANDS ON THE DOCUMENT'S COPIES. The clean LP cell cut by its round budget, the copies named as the bound's source and declared relaxations by the document: the published bound is the LP over the root's rows and its document's copies, and the envelope says what that bound stands on -- its window_bound note carries valid_if=copies_are_relaxations.
+row       f4_d3_c44_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       matrix_24.env
+key       pf.oracle.placement=none
+key       pf.oracle.root_round_budget=1
+key       pf.contract.window_bound_source=copies
+key       pf.contract.copies_are_relaxations=1
+expect status iteration_limit
+expect proofStatus unproven
+expect objective -
+expect bound 2022.0
+expect envelope_rounds 2
+expect diagnostic window_bound: .*source=relaxation; valid_if=copies_are_relaxations; bestBound=

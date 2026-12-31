@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "pf.problem_update.v1",
+  "update": {
+    "id": "pf_004b_update_robot_a_no_sides",
+    "problemId": "pf_004b_robot_cell",
+    "baseRevision": 1,
+    "mode": "json_patch",
+    "interrupt": "never",
+    "description": "Robot A's model with no right-hand side: both needs become >= 0 and the capacity row becomes the ranged row 0 <= xa1 + xa2 <= 5, so the RHS section of its MPS is empty. A change of the model's structure (a row's type), compiled again. The base of update_robot_a_range_side.json and update_robot_a_first_side.json."
+  },
+  "payload": [
+    {
+      "op": "remove",
+      "path": "/resources/models/robot_a_model/source/file"
+    },
+    {
+      "op": "add",
+      "path": "/resources/models/robot_a_model/source/inline",
+      "value": "var xa1 real >= 0;\nvar xa2 real >= 0;\nvar g1 real >= 0;\nvar g2 real >= 0;\nminimize robot_a_cost: 3 * xa1 + 5 * xa2;\nsubto a_need_1: xa1 + 2 * g1 >= 0;\nsubto a_need_2: xa2 + g2 >= 0;\nsubto a_cap: 0 <= xa1 + xa2 <= 5;\n"
+    }
+  ]
+}

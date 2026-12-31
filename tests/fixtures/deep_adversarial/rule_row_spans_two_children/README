@@ -1,0 +1,16 @@
+ONE DEFECT: a per-child row named sub000_002 is indexed over the cross product
+of the child ids, so its compiled name carries BOTH 10058 and 10048 while not
+being rmp_*-named.
+
+The block generator's substring scan (Z22) assigns such a row to the FIRST id it
+reaches in subprobs.data order, so the row silently constrains one child and not
+the other. Nothing in the runtime reports it -- authoring_survey.md s5 ranks this
+gap FIRST of ten precisely because "it is SILENT and it produces a WRONG ANSWER
+rather than a failure".
+
+The repair is the one mid_node_runtime.md s4b.1 applied: rename it rmp_*, because
+a row relating variables of two children is the MASTER's row (Z29). pf003m's
+M_rmp.tbl carries rmp_003 rows with two ids for exactly this reason.
+
+Everything else in this case is the working base: the row is redundant, so the
+model is still feasible and still compiles.

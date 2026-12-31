@@ -1,0 +1,18 @@
+# trust_unformed_below.lfl -- A MID'S CERTIFICATE WITHOUT THE COMPLETE TRUST-PRICE ROUND. The integer like-for-like row (mipa_s3's instance) with one LEAF below the mid 1048 whose price replies carry no proof word (the test hook of trust_unformed_below.env). The mid's own fused MIP certifies its price; its trust-price round holds a price that is not an exact one, so it answers its parent proven_under_contract. The root's own round is complete -- every mid answered it a proved price -- and its L(u*) does not close its own certificate; its answer stands under the same contract for both reasons, and the envelope names each: optimal, proven_under_contract, contract shipped_models, the objective to the digit, no root round.
+row       f4_d3_c44_plan_p16_n100_int_s3_ub_xp
+instance  generate
+engine    cbc
+columns   1
+timeout   1800
+discovery repository
+env       trust_unformed_below.env
+expect status optimal
+expect proofStatus proven_under_contract
+expect contract shipped_models
+expect objective 117645.99999999987
+expect proof certified_mip
+expect rounds 0
+expect confirmed 4
+expect root_record PF_CONTRACT_PROOF_WORD event=price_under_contract service=1038 .* block=0 proof_status=proven_under_contract contract=shipped_models
+expect root_record PF_CONTRACT_PROOF_WORD event=envelope service=1038 status=optimal proof_status=proven_under_contract contract=shipped_models trust_round=complete why=the_live_bound_does_not_close live_bound=open price_below_under_contract=1
+expect diagnostic contract=shipped_models: a price a mid below answered was itself under contract

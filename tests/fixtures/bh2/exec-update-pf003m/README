@@ -1,0 +1,24 @@
+exec-update-pf003m: an update document whose ONLY change is the mids' inner solve policy, against
+the pf003m nested constellation (tests/fixtures/pf003m, problemId pf_003_nested, revision 1).
+No definition of its own.
+
+update_inner_policy.json    innerSolvePolicy converged -> bounded_iterations, innerIterationBound
+                            1, interrupt never: pf.inner_solve_policy and pf.inner_iteration_bound
+                            are stamped on every mid, so the update names the mid line_m alone,
+                            reason execution_changed. A measurement document (run_nested.sh
+                            --update-lane --update-doc, whose verdict is update_c2.json's), not a
+                            registered lane: it reads when a mid's policy takes effect.
+update_root_caps.json       timeLimitSeconds 0.0 -> 90.0, interrupt never: a root-only stamp, yet the client republishes the root plant AND the mid line_m (two PF_REPUBLISH lines, level=0 plant and level=1 line_m, each reason=execution_changed, and PF_REPUBLISH_COUNT 2); the root lane (--update-during-hold).
+patch_reply_20.json         pf.problem_command.v1 verb patch, targets {nodeIds: [line_m]}, limits
+                            {replyTimeoutSeconds: 20}: the mid's reply limit, read by the ROOT (plant, its parent),
+                            never relayed. run_nested.sh --command-during-hold issues it while the root holds campaign
+                            2; the root's waits after the resume take 20 s (limit_source=patch), campaign 3 (a new
+                            token) waits on the knob again (pf_e2e_pf003m_patch_during_hold).
+update_c2_binding.json      the mixed shape: cell_c2's binding alone,
+                            solver.limits.engineTimeLimitSeconds 30, interrupt never: the leaf's
+                            engine reads the limit itself and line_m's wait for it is derived from
+                            it, so the update names line_m and cell_c2 (reason=limits_changed;
+                            pf.update.republished_children 10038) and cell_c1 (10048) is retained.
+                            The leaf's solves take milliseconds, so the limit never stops one.
+                            run_nested.sh --update-during-hold applies it while line_m holds
+                            campaign 2 (pf_e2e_pf003m_update_during_hold_mixed).

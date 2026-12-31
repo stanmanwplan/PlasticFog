@@ -1,0 +1,28 @@
+# x_lp_leaf_stale.lfl -- A LEAF'S LIVE MODEL IS NOT ITS PARENT'S COPY. The clean LP cell's instance with one leaf, 10058 below the mid 1048, losing at its first load the option its mid's fused LP gives it, LCH$10058$ofi (the test hook of x_lp_leaf_stale.env: that column held at its lower bound); the mid's copy of the leaf's model keeps it. The plan that uses it is put to the leaf, which checks it against the model it holds and declines it (bound 164); no slice the leaf cannot execute is seeded, and the campaign prices on to the optimum of the models the leaves then hold, one above the copy's: optimal, proven over them, 2574.7879925660664 to the digit, in 11 rounds. (Where the leaf is not asked, the answer is the copy's optimum, 2573.7879925660686, over a plan the leaf cannot execute.)
+# The mid asks its four leaves to confirm their slices together (PF_ORACLE_CONFIRM event=asked_together
+# asked=together, the leaf 10058 among them), awaits each to its own limit (bounds_s=, 60 s for each of the four here)
+# and seeds each slice as its reply arrives, in block order.
+# A SECOND REVISION raises the root's demand from 321 to 330 (updates/x_lp_demand.update.json): the root resumes its
+# fused LP from the basis it kept (PF_ORACLE_START start=warm), the leaf's hook acts again, and the answer is one above
+# the copy's optimum again, as a cold start gives it: optimal, proven, 2627.557223335299, in 19 rounds.
+row       f4_d3_c44_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       x_lp_leaf_stale.env
+expect status optimal
+expect proofStatus proven
+expect objective 2574.7879925660664
+expect bound 2574.787992566065
+expect envelope_rounds 11
+expect fault_fired yes
+expect mid_record PF_ORACLE_CONFIRM event=asked_together service=1048 campaign=[^ ]+ asked=together leaves=4 blocks=[0-9]+(,[0-9]+){3} children=([0-9]+,)*10058(,[0-9]+)* not_sent=0 bounds_s=60,60,60,60( |$)
+revision  x_lp_demand.update.json 1
+expect root_record PF_ORACLE_START service=1038 campaign=root revision=2 start=warm why=data col_bounds=0 row_sides=1 costs=0 .*engine=clp engine_start=warm engine_start_why=kept
+expect revision_status optimal
+expect revision_proofStatus proven
+expect revision_objective 2627.557223335299
+expect revision_bound 2627.557223335295
+expect revision_envelope_rounds 19

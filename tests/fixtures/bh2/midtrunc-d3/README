@@ -1,0 +1,5 @@
+midtrunc-d3: probe-d3-narrow-bottom (a single-block mid 1048 over ONE leaf 20048) with the root's costs x2 3 and x3 2 (were 2 and 5) and execution.innerSolvePolicy bounded_iterations, innerIterationBound 1. Nothing else differs (Pf.zpl lines 29-30, the execution block, the problem description, expected.json).
+
+Hand optimum 3.0 at x3 + y1. The mid's cap1 is 0, so p1 (use 1) is forbidden and x1 is unreachable; the mid offers x2 or x3, both through p2 (use 0). Root rows: sum use <= 1 with uses x1 1, x2 1, x3 0, y1 1, y2 0. Candidates: x3(2) + y1(1) = 3 (use 1); x3 + y2 = 5; x2(3) + y2(3) = 6; x2 + y1 uses 2 (infeasible). The monolith must say 3.
+
+Why this shape: a single-block mid's inner LP is integral at its root node, so a capped inner campaign ends DIP `Status = NodeLimit` WITH an incumbent and hands up a column (measured on probe-d3-narrow-bottom under single_iteration). With x3 now the cheap mid option, a truncated inner campaign can hand up a column that is not the mid's best for the root's prices. Run it with `--agree --expect 3`; read the root's DW bound lines (rmp.out) and the mid's PF_MID_INNER_END lines (rmp2.out) beside the verdict.

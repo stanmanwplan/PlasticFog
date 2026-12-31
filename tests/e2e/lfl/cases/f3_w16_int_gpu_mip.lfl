@@ -1,0 +1,30 @@
+# f3_w16_int_gpu_mip.lfl -- CUOPT AT THE INTEGER ROOT on the larger two-level integer row: sixteen sites under the
+# root, each choosing one of sixteen plans (its block a MIP, priced by CBC), the root's fused MIP 3,233 rows by 3,456
+# columns, 256 of them integer. The fused MIP is handed to cuOpt (pf.oracle.engine_gpu_mip=cuopt); its point is
+# checked by the product's own rules and admitted as the root's incumbent with no proof and no bound, and the root
+# prices on.
+# What is held: the engine's point admitted; no round-zero certificate (the round-zero record names no bound, and the
+# envelope no proof); the word the pricing gives -- proven, the bound from the children's exact prices closing to the
+# stop tolerance, and no contract beside it: the root's children are the leaves themselves, no mid between whose price
+# could stand under one; the value within the stop tolerance (1e-6, relative) of the value CBC at the root publishes
+# on this row, the manifest's oracle; the bound at or below the value. The value's last digits and the rounds follow
+# the engine's point and are not held. The campaign's window is 600 s. Skipped where cuOpt cannot run.
+row       f3_w16_p16_n200_int
+instance  generate
+engine    cbc
+columns   1
+timeout   600
+discovery repository
+env       f3_int.env
+needs     cuopt
+key       pf.oracle.engine_gpu_mip=cuopt
+expect status optimal
+expect proofStatus proven
+expect contract -
+expect objective_within 95941 1e-6
+expect bound_at_or_below_objective yes
+expect proof none
+expect verdict at-oracle
+expect root_record PF_ORACLE_INTEGER event=engine service=[0-9]+ campaign=[^ ]+ engine=cuopt .* admitted=1 why=admitted
+expect root_record PF_ENGINE_FALLBACK event=not_fired arm=mip .*engine=cuopt .*why=point_within_check
+expect root_record PF_ORACLE_INTEGER event=round_zero service=[0-9]+ campaign=root .* bound=-inf source=none .* certified=0

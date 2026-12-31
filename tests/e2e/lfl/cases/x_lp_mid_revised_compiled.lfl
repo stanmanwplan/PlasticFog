@@ -1,0 +1,28 @@
+# x_lp_mid_revised_compiled.lfl -- x_lp_mid_revised.lfl WITH EVERY REVISION COMPILED: the same cell and the same second
+# revision (the mid 1048's base capacity of ua from 139 to 130) under the command-line compiler
+# (x_lp_mid_revised_compiled.env), which patches nothing: the mid compiles its model again (PF_ZIMPL revision
+# outcome=recompiled). The stamps it ships are the same two, 1000001 and 2000001, the root resumes its fused LP the
+# same way, and the answer is the patched case's, to the digit: optimal, proven, 2576.557223335299, in one round.
+row       f4_d3_c44_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       x_lp_mid_revised_compiled.env
+expect status optimal
+expect proofStatus proven
+expect objective 2573.7879925660686
+expect rounds 1
+expect verdict at-oracle
+expect fault_fired no
+revision  x_lp_mid_capacity.update.json 1
+expect mid_record PF_ZIMPL revision role=rmp revision=2 outcome=recompiled class=unknown columns=0 rows=0 .*reason="the command-line compiler compiles every revision"
+expect mid_record PF_SUBTREE_MODEL event=ship service=1048 parent_service=1038 .*;rev=1000001( |$)
+expect mid_record PF_SUBTREE_MODEL event=ship service=1048 parent_service=1038 .*;rev=2000001( |$)
+expect root_record PF_ORACLE_START service=1038 campaign=root revision=2 start=warm why=data col_bounds=0 row_sides=1 costs=0 .*engine=clp engine_start=warm engine_start_why=kept
+expect revision_status optimal
+expect revision_proofStatus proven
+expect revision_objective 2576.557223335299
+expect revision_bound 2576.5572233352987
+expect revision_envelope_rounds 1

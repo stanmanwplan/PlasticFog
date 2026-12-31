@@ -1,0 +1,131 @@
+{
+  "execution": {
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "maxIterations": 0,
+    "metadata": {},
+    "results": {
+      "interimProgress": false,
+      "output": "results.json",
+      "return": "overall",
+      "returnScopes": [
+        "overall"
+      ],
+      "variableFilter": [],
+      "waitSeconds": 900
+    },
+    "timeLimitSeconds": 0.0
+  },
+  "problem": {
+    "description": "A leaf has a strict LP-versus-integer-hull gap, while the root and all hull-based values are integral. This confirms that the oracle actually enumerates leaf integer points and that a MIP-capable leaf engine is selected. A leaf LP engine mislabeled as an integer pricing oracle could publish x=3/2, which point verification must reject.",
+    "id": "ic13_leaf_hull_gap",
+    "metadata": {
+      "bhsConfigId": "ic13_leaf_hull_gap",
+      "bhsDepth": "2",
+      "bhsKind": "solve",
+      "generator": "tests/tools/bhs/intcontract.py",
+      "generatorSeed": "1601",
+      "representedSet": "integer subtree; exact target declared in expected.json"
+    },
+    "revision": 0,
+    "version": "1.0.0"
+  },
+  "resources": {
+    "data": {
+      "l0_ids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "subprobs.data"
+        }
+      }
+    },
+    "models": {
+      "l0_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Pf.zpl"
+        }
+      },
+      "l0_sub": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L0_sub.zpl"
+        }
+      }
+    }
+  },
+  "schemaVersion": "pf.problem_definition.v1",
+  "topology": {
+    "boundaries": {
+      "b_R_L": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "L",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "R"
+      }
+    },
+    "nodes": {
+      "L": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "l0_ids"
+            ],
+            "metadata": {},
+            "modelRef": "l0_sub",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  11002
+                ]
+              }
+            },
+            "solver": {
+              "engine": "cbc",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "R": {
+        "level": 0,
+        "metadata": {},
+        "role": "master",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "l0_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  11001
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      }
+    },
+    "rootNodeId": "R"
+  }
+}

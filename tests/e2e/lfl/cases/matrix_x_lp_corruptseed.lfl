@@ -1,0 +1,16 @@
+# matrix_x_lp_corruptseed.lfl -- THE FAULT MATRIX, row x_lp_corruptseed: fault=corrupt_seed@1038. Held to the row's recorded outcome.
+row       f4_d3_c44_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       matrix_08.env
+expect status unknown
+expect proofStatus none
+expect objective -
+expect bound 2573.787992566068
+expect envelope_rounds 2
+# the fault is this row's subject: the answer carries its tag, and a service recorded that it acted
+expect diagnostic fault=(.*,)?corrupt_seed@1038
+expect fault_fired yes

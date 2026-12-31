@@ -1,0 +1,16 @@
+{
+  "bottom": "dw",
+  "code": "solver.engine_role_incompatible",
+  "configId": "d2-ref-engrole-cbc-at-pricemaster",
+  "depth": 2,
+  "engines": [
+    "cbc@priceMaster@0",
+    "symphony@priceSubproblem@1"
+  ],
+  "gate": "codec",
+  "kind": "refuse",
+  "noteFragment": null,
+  "placement": "explicit",
+  "seed": 20260906,
+  "source": "pf_problem_input.schema.json $defs/solver: 'dip only on priceMaster'; docs/authoring/codes.md solver.*"
+}

@@ -1,0 +1,1 @@
+poscost-certify: pfe001's certify document unchanged (positive costs), run with PF_PRICING_FORCE_UNPROVEN=10058 as lane pfe-certify does. Optimum 6.0. Control for negcost-certify: every unproven non-improving round of 10058 is certified.

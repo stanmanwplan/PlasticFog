@@ -1,0 +1,8 @@
+role=subprob
+entryFileName=10048.zpl
+conNameFormat=Default
+generateTbl=1
+storageMode=MemoryOnly
+sourceFiles=1
+dataFiles=0
+source 10048.zpl 2301

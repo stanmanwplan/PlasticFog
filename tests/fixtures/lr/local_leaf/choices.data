@@ -1,0 +1,14 @@
+# child_id  option  root_cost  resource_use
+#
+# Each child picks EXACTLY ONE option. The cheap option of each child consumes
+# more of the shared capacity than the two of them can have together, so the two
+# cheap options cannot both be taken -- which is what forces coordination. The
+# full four-combination enumeration is in README.md beside this file.
+#
+# These numbers are pfi001's OWN and are deliberately not pfe001's: the two
+# fixtures share a shape and nothing else, so an oracle read off the wrong one
+# cannot pass here.
+10058       a1      2.0        3
+10058       a2      5.0        1
+10048       b1      3.0        2
+10048       b2      8.0        0

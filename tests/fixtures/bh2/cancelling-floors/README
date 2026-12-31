@@ -1,0 +1,6 @@
+cancelling-floors: a resource root over three resource leaves whose objective floors over their column bounds are
+1e16 (leaf A: 1e16 xa, xa in [1, 2]), -1 (leaf B: -xb, xb in [0, 1]) and -1e16 (leaf C: -1e16 xc, xc in [0, 1]), its
+boundaries named so that the deep gate reads them in that order. Z52's arithmetic: the children's provable floor is
+their exact sum, 1e16 - 1 - 1e16 = -1, where a sum rounded at each step reads 0; the root's pf_theta >= 0 stands above
+-1, so the deep gate refuses it (zimpl.theta_floor_unproven, the floor to write: -1). The document is a check of the
+deep gate's arithmetic only: no lane runs it.

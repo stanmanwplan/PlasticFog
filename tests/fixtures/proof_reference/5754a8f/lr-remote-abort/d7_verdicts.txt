@@ -1,0 +1,13 @@
+PASS  env: PF_SUBPROB_POLICY_10058=abort
+PASS  env: PF_SUBPROB_REPLY_TIMEOUT_SECONDS=15
+PASS  app exit: 9 (ORACLE 9 = exit_ServiceFailure)
+PASS  results document: present at app/results.json
+PASS  envelope status: error
+PASS  serviceErrors: exactly one entry -- one leaf failure is routed once
+PASS  serviceErrors[0].code: solver.invalid_result -- the leaf REPORTED its failure
+PASS  serviceErrors[0].scope: subproblem:10058
+PASS  serviceErrors[0].originServiceId: 10058
+PASS  serviceErrors[0].detail: names the policy and its source -- policy=abort; source=env:PF_SUBPROB_POLICY_10058
+PASS  degradedBlocks[0]: 10058 reason reported_failure -- the peer answered and the answer was unusable
+PASS  decision: made inside the 15s reply deadline -- the failure was reported, not waited out
+ASSERT PASS  (lr-remote-abort) -- 12 check(s)

@@ -1,0 +1,19 @@
+{
+  "assignment": [
+    "k1=3",
+    "k4=1",
+    "y1=1"
+  ],
+  "bottom": "dw",
+  "configId": "gap-highs-dw",
+  "depth": 2,
+  "engines": [
+    "dip@priceMaster@0",
+    "highs@priceSubproblem@1"
+  ],
+  "kind": "solve",
+  "objective": -100014.0,
+  "placement": "explicit",
+  "status": "optimal",
+  "why": "leaf 20048 has two integer points, (3,0,0,1) at -100015 and (0,1,1,0) at -100010; plus y1 at 1"
+}

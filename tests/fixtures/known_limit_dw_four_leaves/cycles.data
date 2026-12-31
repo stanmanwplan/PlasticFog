@@ -1,0 +1,15 @@
+# tank_id  cycle   cost   rinse_units
+#
+# Every tank may run OPEN (cheap, two rinse units) or CLOSED (dearer, none).  The
+# closed-loop premium differs per tank -- 4, 5, 6 and 7 -- and that is what makes
+# the optimum unique: with an allowance of five, at most two tanks may run open,
+# so exactly two must pay a premium, and the two cheapest premiums are the ones to
+# pay.
+10058     open     1.0    2
+10058     closed   5.0    0
+10048     open     2.0    2
+10048     closed   7.0    0
+10038     open     3.0    2
+10038     closed   9.0    0
+10028     open     4.0    2
+10028     closed  11.0    0

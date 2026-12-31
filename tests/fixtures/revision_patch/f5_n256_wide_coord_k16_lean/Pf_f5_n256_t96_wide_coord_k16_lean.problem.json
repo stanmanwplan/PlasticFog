@@ -1,0 +1,2541 @@
+{
+  "execution": {
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "maxIterations": 0,
+    "metadata": {},
+    "results": {
+      "interimProgress": false,
+      "output": "results.json",
+      "return": "overall",
+      "returnScopes": [
+        "overall"
+      ],
+      "variableFilter": [],
+      "waitSeconds": 3600
+    },
+    "timeLimitSeconds": 0.0
+  },
+  "problem": {
+    "description": "Performance instance f5_n256_t96_wide_coord_k16_lean, family f5 (M-22's distribution grid): 256 devices (76 batt, 90 ev, 90 flex) on a system -> 2 substations -> 2 feeders each -> 4 transformers each -> 16 devices each tree, 96 fifteen-minute slots; shape WIDE_COORD (masters at the system, feeder levels), nesting depth 3; every flexible load as the convex hull of its start times (the nested relaxation). M-35: every leaf service holds 16 consecutive devices of this tree (16 leaves); a non-master physical node whose devices all lie in one leaf keeps its capacity rows inside that leaf. M-35: a master's rows for a mid child are an interface stub (the child's own capacity rows over its AGG columns); the gathered model is the child's true model.",
+    "id": "perf_f5_n256_t96_wide_coord_k16_lean",
+    "metadata": {
+      "generator": "tests/tools/perf/gen_perf.py",
+      "generatorSeed": "20262201",
+      "perfCalibration": "binding shares per physical level at the calibrated optimum (M-22's band-targeted rule): {\"0\": 0.2292, \"1\": 0.2865, \"2\": 0.2448, \"3\": 0.2272}; beta {\"0\": 0.000977, \"1\": 0.125, \"2\": 0.25, \"3\": 0.125}",
+      "perfFamily": "f5",
+      "perfInstance": "f5_n256_t96_wide_coord_k16_lean",
+      "perfLocalCopies": "M-35 lean: a parent's per-child block rows for a MID child are an interface stub (its own capacity rows over its AGG columns), a relaxation; a leaf child's rows are its whole model; the gathered model is a mid's true model",
+      "perfParameters": "tree=2,2,4,16 T=96 shape=WIDE_COORD dpl=16 copies=lean",
+      "perfPhysical": "M-22 f5: N=256 T=96 seed=20262201 tree=2,2,4,16; devices {\"batt\": 76, \"ev\": 90, \"flex\": 90}; relaxation: flexible loads as convex hulls",
+      "perfShape": "root 1038; mids level 1: 1048 1058 1068 1078; leaves 16 (16 devices each)",
+      "sourceRoot": "Run with --source-root at a directory holding Pf.zpl (Pf_f5_n256_t96_wide_coord_k16_lean.zpl installed under that name) and every other file of this instance directory."
+    },
+    "revision": 0,
+    "version": "1.0.0"
+  },
+  "resources": {
+    "data": {
+      "m1048_bth": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_bth.data"
+        }
+      },
+      "m1048_btpar": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_btpar.data"
+        }
+      },
+      "m1048_cap": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_cap.data"
+        }
+      },
+      "m1048_dev_batt": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_dev_batt.data"
+        }
+      },
+      "m1048_dev_ev": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_dev_ev.data"
+        }
+      },
+      "m1048_dev_flex": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_dev_flex.data"
+        }
+      },
+      "m1048_devc_batt": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_devc_batt.data"
+        }
+      },
+      "m1048_devc_ev": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_devc_ev.data"
+        }
+      },
+      "m1048_devc_flex": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_devc_flex.data"
+        }
+      },
+      "m1048_eta": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_eta.data"
+        }
+      },
+      "m1048_evpar": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_evpar.data"
+        }
+      },
+      "m1048_evsl": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_evsl.data"
+        }
+      },
+      "m1048_flk": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_flk.data"
+        }
+      },
+      "m1048_flt": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_flt.data"
+        }
+      },
+      "m1048_kall": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_kall.data"
+        }
+      },
+      "m1048_kids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_kids.data"
+        }
+      },
+      "m1048_ncap": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_ncap.data"
+        }
+      },
+      "m1048_nmc": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_nmc.data"
+        }
+      },
+      "m1048_nmf": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_nmf.data"
+        }
+      },
+      "m1048_self": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_self.data"
+        }
+      },
+      "m1048_subprobs": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/subprobs.data"
+        }
+      },
+      "m1048_zero": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/m_zero.data"
+        }
+      },
+      "m1058_bth": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_bth.data"
+        }
+      },
+      "m1058_btpar": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_btpar.data"
+        }
+      },
+      "m1058_cap": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_cap.data"
+        }
+      },
+      "m1058_dev_batt": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_dev_batt.data"
+        }
+      },
+      "m1058_dev_ev": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_dev_ev.data"
+        }
+      },
+      "m1058_dev_flex": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_dev_flex.data"
+        }
+      },
+      "m1058_devc_batt": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_devc_batt.data"
+        }
+      },
+      "m1058_devc_ev": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_devc_ev.data"
+        }
+      },
+      "m1058_devc_flex": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_devc_flex.data"
+        }
+      },
+      "m1058_eta": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_eta.data"
+        }
+      },
+      "m1058_evpar": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_evpar.data"
+        }
+      },
+      "m1058_evsl": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_evsl.data"
+        }
+      },
+      "m1058_flk": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_flk.data"
+        }
+      },
+      "m1058_flt": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_flt.data"
+        }
+      },
+      "m1058_kall": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_kall.data"
+        }
+      },
+      "m1058_kids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_kids.data"
+        }
+      },
+      "m1058_ncap": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_ncap.data"
+        }
+      },
+      "m1058_nmc": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_nmc.data"
+        }
+      },
+      "m1058_nmf": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_nmf.data"
+        }
+      },
+      "m1058_self": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_self.data"
+        }
+      },
+      "m1058_subprobs": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/subprobs.data"
+        }
+      },
+      "m1058_zero": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/m_zero.data"
+        }
+      },
+      "m1068_bth": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_bth.data"
+        }
+      },
+      "m1068_btpar": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_btpar.data"
+        }
+      },
+      "m1068_cap": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_cap.data"
+        }
+      },
+      "m1068_dev_batt": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_dev_batt.data"
+        }
+      },
+      "m1068_dev_ev": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_dev_ev.data"
+        }
+      },
+      "m1068_dev_flex": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_dev_flex.data"
+        }
+      },
+      "m1068_devc_batt": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_devc_batt.data"
+        }
+      },
+      "m1068_devc_ev": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_devc_ev.data"
+        }
+      },
+      "m1068_devc_flex": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_devc_flex.data"
+        }
+      },
+      "m1068_eta": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_eta.data"
+        }
+      },
+      "m1068_evpar": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_evpar.data"
+        }
+      },
+      "m1068_evsl": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_evsl.data"
+        }
+      },
+      "m1068_flk": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_flk.data"
+        }
+      },
+      "m1068_flt": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_flt.data"
+        }
+      },
+      "m1068_kall": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_kall.data"
+        }
+      },
+      "m1068_kids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_kids.data"
+        }
+      },
+      "m1068_ncap": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_ncap.data"
+        }
+      },
+      "m1068_nmc": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_nmc.data"
+        }
+      },
+      "m1068_nmf": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_nmf.data"
+        }
+      },
+      "m1068_self": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_self.data"
+        }
+      },
+      "m1068_subprobs": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/subprobs.data"
+        }
+      },
+      "m1068_zero": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1068/m_zero.data"
+        }
+      },
+      "m1078_bth": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_bth.data"
+        }
+      },
+      "m1078_btpar": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_btpar.data"
+        }
+      },
+      "m1078_cap": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_cap.data"
+        }
+      },
+      "m1078_dev_batt": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_dev_batt.data"
+        }
+      },
+      "m1078_dev_ev": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_dev_ev.data"
+        }
+      },
+      "m1078_dev_flex": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_dev_flex.data"
+        }
+      },
+      "m1078_devc_batt": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_devc_batt.data"
+        }
+      },
+      "m1078_devc_ev": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_devc_ev.data"
+        }
+      },
+      "m1078_devc_flex": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_devc_flex.data"
+        }
+      },
+      "m1078_eta": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_eta.data"
+        }
+      },
+      "m1078_evpar": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_evpar.data"
+        }
+      },
+      "m1078_evsl": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_evsl.data"
+        }
+      },
+      "m1078_flk": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_flk.data"
+        }
+      },
+      "m1078_flt": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_flt.data"
+        }
+      },
+      "m1078_kall": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_kall.data"
+        }
+      },
+      "m1078_kids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_kids.data"
+        }
+      },
+      "m1078_ncap": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_ncap.data"
+        }
+      },
+      "m1078_nmc": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_nmc.data"
+        }
+      },
+      "m1078_nmf": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_nmf.data"
+        }
+      },
+      "m1078_self": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_self.data"
+        }
+      },
+      "m1078_subprobs": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/subprobs.data"
+        }
+      },
+      "m1078_zero": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1078/m_zero.data"
+        }
+      },
+      "r_base": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_base.data"
+        }
+      },
+      "r_cap": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_cap.data"
+        }
+      },
+      "r_dev_batt": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_dev_batt.data"
+        }
+      },
+      "r_dev_ev": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_dev_ev.data"
+        }
+      },
+      "r_dev_flex": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_dev_flex.data"
+        }
+      },
+      "r_kall": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_kall.data"
+        }
+      },
+      "r_kids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_kids.data"
+        }
+      },
+      "r_peak": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_peak.data"
+        }
+      },
+      "r_price": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_price.data"
+        }
+      },
+      "r_rncap": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_rncap.data"
+        }
+      },
+      "r_rnf": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_rnf.data"
+        }
+      },
+      "r_rnn": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_rnn.data"
+        }
+      },
+      "r_scap": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_scap.data"
+        }
+      },
+      "r_self": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_self.data"
+        }
+      },
+      "r_stubs": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "r_stubs.data"
+        }
+      },
+      "subprobs": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "subprobs.data"
+        }
+      }
+    },
+    "models": {
+      "mid_master_1048": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "M_1048.zpl"
+        }
+      },
+      "mid_master_1058": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "M_1058.zpl"
+        }
+      },
+      "mid_master_1068": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "M_1068.zpl"
+        }
+      },
+      "mid_master_1078": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "M_1078.zpl"
+        }
+      },
+      "rmp_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Pf.zpl"
+        }
+      },
+      "subproblem_model": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Sub_01.zpl"
+        }
+      },
+      "template_1048": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L_1048.zpl"
+        }
+      },
+      "template_1058": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L_1058.zpl"
+        }
+      },
+      "template_1068": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L_1068.zpl"
+        }
+      },
+      "template_1078": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L_1078.zpl"
+        }
+      }
+    }
+  },
+  "schemaVersion": "pf.problem_definition.v1",
+  "topology": {
+    "boundaries": {
+      "mid_1048_to_leaf_10028": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_10028",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1048"
+      },
+      "mid_1048_to_leaf_10038": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_10038",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1048"
+      },
+      "mid_1048_to_leaf_10048": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_10048",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1048"
+      },
+      "mid_1048_to_leaf_10058": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_10058",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1048"
+      },
+      "mid_1058_to_leaf_10008": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_10008",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1058"
+      },
+      "mid_1058_to_leaf_10018": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_10018",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1058"
+      },
+      "mid_1058_to_leaf_9988": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_9988",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1058"
+      },
+      "mid_1058_to_leaf_9998": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_9998",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1058"
+      },
+      "mid_1068_to_leaf_9948": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_9948",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1068"
+      },
+      "mid_1068_to_leaf_9958": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_9958",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1068"
+      },
+      "mid_1068_to_leaf_9968": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_9968",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1068"
+      },
+      "mid_1068_to_leaf_9978": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_9978",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1068"
+      },
+      "mid_1078_to_leaf_9908": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_9908",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1078"
+      },
+      "mid_1078_to_leaf_9918": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_9918",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1078"
+      },
+      "mid_1078_to_leaf_9928": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_9928",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1078"
+      },
+      "mid_1078_to_leaf_9938": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_9938",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1078"
+      },
+      "root_to_mid_1048": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "mid_1048",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "root"
+      },
+      "root_to_mid_1058": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "mid_1058",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "root"
+      },
+      "root_to_mid_1068": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "mid_1068",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "root"
+      },
+      "root_to_mid_1078": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "mid_1078",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "root"
+      }
+    },
+    "nodes": {
+      "leaf_10008": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1005"
+          ],
+          "kinds": {
+            "batt": 3,
+            "ev": 6,
+            "flex": 7
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1058_subprobs",
+              "m1058_kids",
+              "m1058_bth",
+              "m1058_btpar",
+              "m1058_cap",
+              "m1058_dev_batt",
+              "m1058_dev_ev",
+              "m1058_dev_flex",
+              "m1058_devc_batt",
+              "m1058_devc_ev",
+              "m1058_devc_flex",
+              "m1058_eta",
+              "m1058_evpar",
+              "m1058_evsl",
+              "m1058_flk",
+              "m1058_flt",
+              "m1058_kall",
+              "m1058_ncap",
+              "m1058_nmc",
+              "m1058_nmf",
+              "m1058_self",
+              "m1058_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1058",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10008
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_10018": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1004"
+          ],
+          "kinds": {
+            "batt": 5,
+            "ev": 6,
+            "flex": 5
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1058_subprobs",
+              "m1058_kids",
+              "m1058_bth",
+              "m1058_btpar",
+              "m1058_cap",
+              "m1058_dev_batt",
+              "m1058_dev_ev",
+              "m1058_dev_flex",
+              "m1058_devc_batt",
+              "m1058_devc_ev",
+              "m1058_devc_flex",
+              "m1058_eta",
+              "m1058_evpar",
+              "m1058_evsl",
+              "m1058_flk",
+              "m1058_flt",
+              "m1058_kall",
+              "m1058_ncap",
+              "m1058_nmc",
+              "m1058_nmf",
+              "m1058_self",
+              "m1058_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1058",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10018
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_10028": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1003"
+          ],
+          "kinds": {
+            "batt": 5,
+            "ev": 5,
+            "flex": 6
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1048_subprobs",
+              "m1048_kids",
+              "m1048_bth",
+              "m1048_btpar",
+              "m1048_cap",
+              "m1048_dev_batt",
+              "m1048_dev_ev",
+              "m1048_dev_flex",
+              "m1048_devc_batt",
+              "m1048_devc_ev",
+              "m1048_devc_flex",
+              "m1048_eta",
+              "m1048_evpar",
+              "m1048_evsl",
+              "m1048_flk",
+              "m1048_flt",
+              "m1048_kall",
+              "m1048_ncap",
+              "m1048_nmc",
+              "m1048_nmf",
+              "m1048_self",
+              "m1048_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1048",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10028
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_10038": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1002"
+          ],
+          "kinds": {
+            "batt": 4,
+            "ev": 5,
+            "flex": 7
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1048_subprobs",
+              "m1048_kids",
+              "m1048_bth",
+              "m1048_btpar",
+              "m1048_cap",
+              "m1048_dev_batt",
+              "m1048_dev_ev",
+              "m1048_dev_flex",
+              "m1048_devc_batt",
+              "m1048_devc_ev",
+              "m1048_devc_flex",
+              "m1048_eta",
+              "m1048_evpar",
+              "m1048_evsl",
+              "m1048_flk",
+              "m1048_flt",
+              "m1048_kall",
+              "m1048_ncap",
+              "m1048_nmc",
+              "m1048_nmf",
+              "m1048_self",
+              "m1048_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1048",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10038
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_10048": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1001"
+          ],
+          "kinds": {
+            "batt": 3,
+            "ev": 5,
+            "flex": 8
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1048_subprobs",
+              "m1048_kids",
+              "m1048_bth",
+              "m1048_btpar",
+              "m1048_cap",
+              "m1048_dev_batt",
+              "m1048_dev_ev",
+              "m1048_dev_flex",
+              "m1048_devc_batt",
+              "m1048_devc_ev",
+              "m1048_devc_flex",
+              "m1048_eta",
+              "m1048_evpar",
+              "m1048_evsl",
+              "m1048_flk",
+              "m1048_flt",
+              "m1048_kall",
+              "m1048_ncap",
+              "m1048_nmc",
+              "m1048_nmf",
+              "m1048_self",
+              "m1048_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1048",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_10058": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1000"
+          ],
+          "kinds": {
+            "batt": 7,
+            "ev": 3,
+            "flex": 6
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1048_subprobs",
+              "m1048_kids",
+              "m1048_bth",
+              "m1048_btpar",
+              "m1048_cap",
+              "m1048_dev_batt",
+              "m1048_dev_ev",
+              "m1048_dev_flex",
+              "m1048_devc_batt",
+              "m1048_devc_ev",
+              "m1048_devc_flex",
+              "m1048_eta",
+              "m1048_evpar",
+              "m1048_evsl",
+              "m1048_flk",
+              "m1048_flt",
+              "m1048_kall",
+              "m1048_ncap",
+              "m1048_nmc",
+              "m1048_nmf",
+              "m1048_self",
+              "m1048_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1048",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_9908": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1015"
+          ],
+          "kinds": {
+            "batt": 5,
+            "ev": 6,
+            "flex": 5
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1078_subprobs",
+              "m1078_kids",
+              "m1078_bth",
+              "m1078_btpar",
+              "m1078_cap",
+              "m1078_dev_batt",
+              "m1078_dev_ev",
+              "m1078_dev_flex",
+              "m1078_devc_batt",
+              "m1078_devc_ev",
+              "m1078_devc_flex",
+              "m1078_eta",
+              "m1078_evpar",
+              "m1078_evsl",
+              "m1078_flk",
+              "m1078_flt",
+              "m1078_kall",
+              "m1078_ncap",
+              "m1078_nmc",
+              "m1078_nmf",
+              "m1078_self",
+              "m1078_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1078",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  9908
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_9918": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1014"
+          ],
+          "kinds": {
+            "batt": 3,
+            "ev": 6,
+            "flex": 7
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1078_subprobs",
+              "m1078_kids",
+              "m1078_bth",
+              "m1078_btpar",
+              "m1078_cap",
+              "m1078_dev_batt",
+              "m1078_dev_ev",
+              "m1078_dev_flex",
+              "m1078_devc_batt",
+              "m1078_devc_ev",
+              "m1078_devc_flex",
+              "m1078_eta",
+              "m1078_evpar",
+              "m1078_evsl",
+              "m1078_flk",
+              "m1078_flt",
+              "m1078_kall",
+              "m1078_ncap",
+              "m1078_nmc",
+              "m1078_nmf",
+              "m1078_self",
+              "m1078_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1078",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  9918
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_9928": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1013"
+          ],
+          "kinds": {
+            "batt": 3,
+            "ev": 6,
+            "flex": 7
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1078_subprobs",
+              "m1078_kids",
+              "m1078_bth",
+              "m1078_btpar",
+              "m1078_cap",
+              "m1078_dev_batt",
+              "m1078_dev_ev",
+              "m1078_dev_flex",
+              "m1078_devc_batt",
+              "m1078_devc_ev",
+              "m1078_devc_flex",
+              "m1078_eta",
+              "m1078_evpar",
+              "m1078_evsl",
+              "m1078_flk",
+              "m1078_flt",
+              "m1078_kall",
+              "m1078_ncap",
+              "m1078_nmc",
+              "m1078_nmf",
+              "m1078_self",
+              "m1078_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1078",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  9928
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_9938": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1012"
+          ],
+          "kinds": {
+            "batt": 7,
+            "ev": 5,
+            "flex": 4
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1078_subprobs",
+              "m1078_kids",
+              "m1078_bth",
+              "m1078_btpar",
+              "m1078_cap",
+              "m1078_dev_batt",
+              "m1078_dev_ev",
+              "m1078_dev_flex",
+              "m1078_devc_batt",
+              "m1078_devc_ev",
+              "m1078_devc_flex",
+              "m1078_eta",
+              "m1078_evpar",
+              "m1078_evsl",
+              "m1078_flk",
+              "m1078_flt",
+              "m1078_kall",
+              "m1078_ncap",
+              "m1078_nmc",
+              "m1078_nmf",
+              "m1078_self",
+              "m1078_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1078",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  9938
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_9948": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1011"
+          ],
+          "kinds": {
+            "batt": 7,
+            "ev": 6,
+            "flex": 3
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1068_subprobs",
+              "m1068_kids",
+              "m1068_bth",
+              "m1068_btpar",
+              "m1068_cap",
+              "m1068_dev_batt",
+              "m1068_dev_ev",
+              "m1068_dev_flex",
+              "m1068_devc_batt",
+              "m1068_devc_ev",
+              "m1068_devc_flex",
+              "m1068_eta",
+              "m1068_evpar",
+              "m1068_evsl",
+              "m1068_flk",
+              "m1068_flt",
+              "m1068_kall",
+              "m1068_ncap",
+              "m1068_nmc",
+              "m1068_nmf",
+              "m1068_self",
+              "m1068_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1068",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  9948
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_9958": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1010"
+          ],
+          "kinds": {
+            "batt": 5,
+            "ev": 7,
+            "flex": 4
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1068_subprobs",
+              "m1068_kids",
+              "m1068_bth",
+              "m1068_btpar",
+              "m1068_cap",
+              "m1068_dev_batt",
+              "m1068_dev_ev",
+              "m1068_dev_flex",
+              "m1068_devc_batt",
+              "m1068_devc_ev",
+              "m1068_devc_flex",
+              "m1068_eta",
+              "m1068_evpar",
+              "m1068_evsl",
+              "m1068_flk",
+              "m1068_flt",
+              "m1068_kall",
+              "m1068_ncap",
+              "m1068_nmc",
+              "m1068_nmf",
+              "m1068_self",
+              "m1068_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1068",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  9958
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_9968": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1009"
+          ],
+          "kinds": {
+            "batt": 7,
+            "ev": 6,
+            "flex": 3
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1068_subprobs",
+              "m1068_kids",
+              "m1068_bth",
+              "m1068_btpar",
+              "m1068_cap",
+              "m1068_dev_batt",
+              "m1068_dev_ev",
+              "m1068_dev_flex",
+              "m1068_devc_batt",
+              "m1068_devc_ev",
+              "m1068_devc_flex",
+              "m1068_eta",
+              "m1068_evpar",
+              "m1068_evsl",
+              "m1068_flk",
+              "m1068_flt",
+              "m1068_kall",
+              "m1068_ncap",
+              "m1068_nmc",
+              "m1068_nmf",
+              "m1068_self",
+              "m1068_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1068",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  9968
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_9978": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1008"
+          ],
+          "kinds": {
+            "batt": 5,
+            "ev": 7,
+            "flex": 4
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1068_subprobs",
+              "m1068_kids",
+              "m1068_bth",
+              "m1068_btpar",
+              "m1068_cap",
+              "m1068_dev_batt",
+              "m1068_dev_ev",
+              "m1068_dev_flex",
+              "m1068_devc_batt",
+              "m1068_devc_ev",
+              "m1068_devc_flex",
+              "m1068_eta",
+              "m1068_evpar",
+              "m1068_evsl",
+              "m1068_flk",
+              "m1068_flt",
+              "m1068_kall",
+              "m1068_ncap",
+              "m1068_nmc",
+              "m1068_nmf",
+              "m1068_self",
+              "m1068_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1068",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  9978
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_9988": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1007"
+          ],
+          "kinds": {
+            "batt": 4,
+            "ev": 4,
+            "flex": 8
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1058_subprobs",
+              "m1058_kids",
+              "m1058_bth",
+              "m1058_btpar",
+              "m1058_cap",
+              "m1058_dev_batt",
+              "m1058_dev_ev",
+              "m1058_dev_flex",
+              "m1058_devc_batt",
+              "m1058_devc_ev",
+              "m1058_devc_flex",
+              "m1058_eta",
+              "m1058_evpar",
+              "m1058_evsl",
+              "m1058_flk",
+              "m1058_flt",
+              "m1058_kall",
+              "m1058_ncap",
+              "m1058_nmc",
+              "m1058_nmf",
+              "m1058_self",
+              "m1058_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1058",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  9988
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_9998": {
+        "level": 2,
+        "metadata": {
+          "devices": 16,
+          "insideNodes": [
+            "transformer 1006"
+          ],
+          "kinds": {
+            "batt": 3,
+            "ev": 7,
+            "flex": 6
+          },
+          "physical": "leaf group"
+        },
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1058_subprobs",
+              "m1058_kids",
+              "m1058_bth",
+              "m1058_btpar",
+              "m1058_cap",
+              "m1058_dev_batt",
+              "m1058_dev_ev",
+              "m1058_dev_flex",
+              "m1058_devc_batt",
+              "m1058_devc_ev",
+              "m1058_devc_flex",
+              "m1058_eta",
+              "m1058_evpar",
+              "m1058_evsl",
+              "m1058_flk",
+              "m1058_flt",
+              "m1058_kall",
+              "m1058_ncap",
+              "m1058_nmc",
+              "m1058_nmf",
+              "m1058_self",
+              "m1058_zero"
+            ],
+            "metadata": {},
+            "modelRef": "template_1058",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  9998
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "mid_1048": {
+        "level": 1,
+        "metadata": {
+          "physical": "feeder"
+        },
+        "role": "mid",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip; this feeder's inner campaign over its own leaves of 16 devices."
+            },
+            "modelRef": "mid_master_1048",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1048
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          },
+          "priceSubproblem": {
+            "dataRefs": [
+              "subprobs",
+              "r_kids",
+              "r_base",
+              "r_cap",
+              "r_dev_batt",
+              "r_dev_ev",
+              "r_dev_flex",
+              "r_kall",
+              "r_peak",
+              "r_price",
+              "r_rncap",
+              "r_rnf",
+              "r_rnn",
+              "r_scap",
+              "r_self",
+              "r_stubs"
+            ],
+            "metadata": {},
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1048
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "mid_1058": {
+        "level": 1,
+        "metadata": {
+          "physical": "feeder"
+        },
+        "role": "mid",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip; this feeder's inner campaign over its own leaves of 16 devices."
+            },
+            "modelRef": "mid_master_1058",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1058
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          },
+          "priceSubproblem": {
+            "dataRefs": [
+              "subprobs",
+              "r_kids",
+              "r_base",
+              "r_cap",
+              "r_dev_batt",
+              "r_dev_ev",
+              "r_dev_flex",
+              "r_kall",
+              "r_peak",
+              "r_price",
+              "r_rncap",
+              "r_rnf",
+              "r_rnn",
+              "r_scap",
+              "r_self",
+              "r_stubs"
+            ],
+            "metadata": {},
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1058
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "mid_1068": {
+        "level": 1,
+        "metadata": {
+          "physical": "feeder"
+        },
+        "role": "mid",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip; this feeder's inner campaign over its own leaves of 16 devices."
+            },
+            "modelRef": "mid_master_1068",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1068
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          },
+          "priceSubproblem": {
+            "dataRefs": [
+              "subprobs",
+              "r_kids",
+              "r_base",
+              "r_cap",
+              "r_dev_batt",
+              "r_dev_ev",
+              "r_dev_flex",
+              "r_kall",
+              "r_peak",
+              "r_price",
+              "r_rncap",
+              "r_rnf",
+              "r_rnn",
+              "r_scap",
+              "r_self",
+              "r_stubs"
+            ],
+            "metadata": {},
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1068
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "mid_1078": {
+        "level": 1,
+        "metadata": {
+          "physical": "feeder"
+        },
+        "role": "mid",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip; this feeder's inner campaign over its own leaves of 16 devices."
+            },
+            "modelRef": "mid_master_1078",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1078
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          },
+          "priceSubproblem": {
+            "dataRefs": [
+              "subprobs",
+              "r_kids",
+              "r_base",
+              "r_cap",
+              "r_dev_batt",
+              "r_dev_ev",
+              "r_dev_flex",
+              "r_kall",
+              "r_peak",
+              "r_price",
+              "r_rncap",
+              "r_rnf",
+              "r_rnn",
+              "r_scap",
+              "r_self",
+              "r_stubs"
+            ],
+            "metadata": {},
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1078
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "root": {
+        "level": 0,
+        "metadata": {
+          "physical": "system"
+        },
+        "role": "master",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip, the only engine legal at a price master."
+            },
+            "modelRef": "rmp_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      }
+    },
+    "rootNodeId": "root"
+  }
+}

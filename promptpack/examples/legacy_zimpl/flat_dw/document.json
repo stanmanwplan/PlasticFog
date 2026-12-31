@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pp_depot_dispatch",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "A flat Zimpl dispatch model the user already runs, converted into a price-directed decomposition. The user's fleet row is the only row spanning both routes, so it becomes the coupling row at the priceMaster and the per-route row becomes the child template.",
+    "metadata": {
+      "expectedObjective": "14.0",
+      "oracle": "Hand-derived by enumerating the four plan pairs against a fleet of three vans. The numbers are the user's, unchanged, so this oracle is a property of the legacy model rather than of the conversion.",
+      "handEnumeration": "(day,day): cost 10 but vans 2+2 = 4 > 3, INFEASIBLE. (day,split): cost 4+10 = 14, vans 3. (split,day): cost 9+6 = 15, vans 3. (split,split): cost 19, vans 2. Minimum 14.0 at (north day, south split), UNIQUE.",
+      "whyTheSplitIsLegitimate": "The user's `fleet` row is the only row of the legacy model that spans both routes; `one_plan` is indexed by route alone. That is a block-angular matrix, so the split is a reading of the model the user already has rather than a partition invented for the occasion.",
+      "whyCoordinationIsRequired": "Each route's own cheapest plan takes two vans, so the two cheap plans need four and the fleet has three. Independent solves produce an INFEASIBLE pair whose cost, 10, is strictly better than the true optimum of 14.0 and unreachable.",
+      "whatWasKeptAndWhatChanged": "Kept: plan_cost, plan_vans, vans, run, dispatch_cost, PLANS, and every number. Changed, and each recorded as an assumption: ROUTES is read from subprobs.data rather than declared literally; ROUTES * PLANS is spelled out as the literal set RP; `fleet` became rmp_001 and moved inside the constraint markers; `one_plan` became sub000_001 and moved to the child template. Added: the objective's ROUTES guard and the child row's card() guard, both distribution requirements that change neither the feasible region nor the objective."
+    }
+  },
+  "resources": {
+    "models": {
+      "depot_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE DEPOT MASTER -- the master half of the user's existing flat dispatch model.\n# Oracle 14.0.\n#\n# WHAT WAS KEPT.  Every parameter, every variable and the objective are the\n# user's, spelled as they spelled them: plan_cost, plan_vans, vans, run,\n# dispatch_cost, PLANS.  The numbers are untouched.  A conversion that reformatted\n# or renamed the model would produce a diff the user cannot review against the\n# model they know.\n#\n# WHAT CHANGED, and there are four things, all recorded in the response's\n# assumptions:\n#\n#   1. ROUTES is read from subprobs.data instead of being a literal set.  It has\n#      to be: the per_service_id collection is what narrows to one route at each\n#      route's own service, and the objective's guard needs that narrowing.\n#   2. The legacy ROUTES * PLANS cross product is spelled out as the literal set\n#      RP.  ROUTES narrows per recipient, so a parameter indexed over ROUTES *\n#      PLANS would carry values for indices outside its own index set at a child.\n#      RP is the same at every level, which is what a parameter table needs.\n#   3. `subto fleet` became `subto rmp_001` and moved inside the constraint\n#      markers.  It is the linking row and it is the master's alone.\n#   4. `subto one_plan` became `subto sub000_001` and moved to the child template.\n#\n# INLINE, so this compile unit is named Pf.zpl.\n\n# CHANGE 1.  The routes, as service ids, narrowed to the recipient at each child.\nset ROUTES := {read \"subprobs.data\" as \"<1s>\"};\n\n# The user's own set, unchanged.\nset PLANS := { \"day\", \"split\" };\n\n# CHANGE 2.  The legacy ROUTES * PLANS, spelled out.\nset RP := { <\"10058\",\"day\">, <\"10058\",\"split\">,\n            <\"10048\",\"day\">, <\"10048\",\"split\"> };\n\n# The user's tables, values unchanged.\nparam plan_cost[RP] :=\n  <\"10058\",\"day\">    4.0,\n  <\"10058\",\"split\">  9.0,\n  <\"10048\",\"day\">    6.0,\n  <\"10048\",\"split\"> 10.0;\n\nparam plan_vans[RP] :=\n  <\"10058\",\"day\">    2,\n  <\"10058\",\"split\">  1,\n  <\"10048\",\"day\">    2,\n  <\"10048\",\"split\">  1;\n\n# The user's fleet size, unchanged and still a literal.\nparam vans := 3;\n\n# The user's decision variable, unchanged.\nvar run[RP] binary;\n\n# The user's objective, with one addition: the `with <r> in ROUTES` guard.  It is\n# a distribution requirement of this runtime and not a change to the mathematics.\n# Without it each route's compiled model would carry the other route's columns as\n# free binaries at zero cost.\nminimize dispatch_cost:\n  sum <r,p> in RP with <r> in ROUTES do (plan_cost[r,p] * run[r,p]);\n\n#@begin_constraints\n# CHANGE 3.  The user's `subto fleet`, renamed and moved inside the markers.  It\n# is the only row that spans both routes, which is what makes it the linking row\n# and what makes this split legitimate rather than invented.\nsubto rmp_001: sum <r,p> in RP: (plan_vans[r,p] * run[r,p]) <= vans;\n#@end_constraints\n\ninclude \"route_rows.zpl\";\n"
+        },
+        "metadata": {
+          "note": "INLINE, named Pf.zpl. The user's model text, with the linking row renamed and moved inside the constraint markers."
+        }
+      },
+      "route_rows": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE ROUTE ROWS -- the user's `subto one_plan`, moved to a child template and\n# renamed.  Included by the master as \"route_rows.zpl\".\n#\n# The rename is not cosmetic.  A constraint's full name must either begin `rmp` or\n# carry the owning service id as a substring, because the block generator reads\n# the owning id out of the name; `one_plan` carries neither and the row would fail\n# the setup.  Indexing over ROUTES is what puts the id there.\n#\n# The card() guard is an addition.  subprobs.data is a per_service_id resource\n# carrying every subproblem service id in the document, so an id with no RP pairs\n# would compile to a sum over an empty set and Zimpl would refuse the model with\n#\n#   *** Error 106: Empty LHS, constraint trivially violated\n#\n# It is a no-op on this flat topology, where both ids do have pairs.\n\nsubto sub000_001: forall <r> in ROUTES with card({<r,p> in RP}) > 0 do\n  sum <r,p> in RP: run[r,p] == 1;\n"
+        },
+        "metadata": {
+          "note": "INLINE, staged into the master's compile as route_rows.zpl."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "inline": "10058\n10048\n"
+        },
+        "metadata": {
+          "note": "The service-id collection, and the one resource the conversion added. The legacy model had a literal ROUTES set; a per_service_id resource is what narrows to one route at each route's own service."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "depot",
+    "nodes": {
+      "depot": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "depot_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip: the only engine the snapshot lists for priceMaster."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "route_north": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "route_rows",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs"
+            ],
+            "metadata": {
+              "note": "symphony. cbc at this route is accepted by the deep review and solves the route's binary block, and a lane proves cbc@priceSubproblem@1, so the coverage advisory does not flag it. clp at this route is refused by the deep review (pf_App --dry-run --deep) as solver.engine_mip_capability_required, since clp has no MIP solve; a campaign submitted without that review sends the route a pricing request that fails with \"Engine 'clp' does not solve a MIP.\" and the log line 'The clp engine refused the subproblem solve.', and the master prices the route's block by substitution (dip_cbc_fallback). The pack's engine table lists symphony, highs and cbc at priceSubproblem, the engines a lane proves there. symphony is a MIP solver too, so the conversion still does not quietly change the user's solver class."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "route_south": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "route_rows",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs"
+            ],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "depot_to_route_north": {
+        "parentNodeId": "depot",
+        "childNodeId": "route_north",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {
+          "note": "authoring_convention, NOT side_declaration. The interface is the run$<route>$<plan> full-name contract the model text already encodes, and nothing in the runtime reads coupling declarations on a price boundary -- the pf.coupling.* stamps are emitted on resource boundaries only. A declaration list here would be a convention the runtime ignores."
+        }
+      },
+      "depot_to_route_south": {
+        "parentNodeId": "depot",
+        "childNodeId": "route_south",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

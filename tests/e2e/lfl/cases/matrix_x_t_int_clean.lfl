@@ -1,0 +1,15 @@
+# matrix_x_t_int_clean.lfl -- THE FAULT MATRIX, row x_t_int_clean: fault=none. Held to the row's recorded outcome.
+row       f4_d3_c44_plan_p16_n100_int_s3_ub_xp
+instance  generate
+engine    cbc
+columns   1
+timeout   1800
+discovery repository
+env       matrix_26.env
+key       pf.oracle.placement=none
+key       pf.oracle.root_round_budget=1
+expect status iteration_limit
+expect proofStatus unproven
+expect objective -
+expect bound 116575.80826689646
+expect envelope_rounds 2

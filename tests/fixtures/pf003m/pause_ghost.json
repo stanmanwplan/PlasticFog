@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "pf.problem_command.v1",
+  "command": {
+    "id": "pf_003_pause_ghost",
+    "problemId": "pf_003_nested",
+    "verb": "pause",
+    "targets": {
+      "nodeIds": ["cell_c9_does_not_exist"]
+    },
+    "applyToChildren": false
+  }
+}

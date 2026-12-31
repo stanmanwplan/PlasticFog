@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "pf.problem_update.v1",
+  "update": {
+    "id": "limits_engine_highs_engine_3",
+    "problemId": "limits_engine_highs",
+    "baseRevision": 1,
+    "mode": "merge_patch",
+    "interrupt": "never",
+    "description": "limits2 R5: change only the leaf's engine limit, nb_leaf_a's solver.limits.engineTimeLimitSeconds 2 -> 3. The leaf reads it itself (pf.limits.engineTimeLimitSeconds on its own module), so the leaf is republished, reason limits_changed; the root declares no reply limit for it, so its derived bound moves with it (pf.limits.20048.childTimeLimitSeconds) and the root is named too, limits_changed."
+  },
+  "payload": {
+    "topology": {
+      "nodes": {
+        "nb_leaf_a": {
+          "services": {
+            "priceSubproblem": {
+              "solver": {
+                "limits": {
+                  "engineTimeLimitSeconds": 3
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pp_foundry_plans",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "A written formulation transcribed: two furnaces each select one melt plan, subject to one shared power cap. The cap row is the only row spanning both blocks, so the matrix is block-angular and the decomposition is the author's own structure -- price_directed / dantzig_wolfe with the cap at the master.",
+    "metadata": {
+      "expectedObjective": "9.0",
+      "oracle": "Hand-derived by exhaustive enumeration of the four (p,q) plan combinations against b = 5. Four combinations wide, so the enumeration is complete rather than a sample.",
+      "handEnumeration": "(p1,q1): c = 5 but a = 4+3 = 7 > 5, INFEASIBLE. (p1,q2): c = 10, a = 5. (p2,q1): c = 9, a = 5. (p2,q2): c = 14, a = 3. Minimum 9.0 at (p2,q1), UNIQUE.",
+      "whyCoordinationIsRequired": "Each block's own cheapest plan uses more of b than the pair can afford, so independent solves produce an INFEASIBLE pair whose cost, 5, is strictly better than the true optimum of 9.0 and unreachable.",
+      "transcription": "The author's names are preserved: set K, index pairs (k,p), parameters c, a, b, variable x. The two substitutions are recorded in the response envelope's assumptions -- K's elements A and B become service ids, and the author's row name one_plan becomes sub000_001 because the block generator reads the owning service id out of a row's full name."
+    }
+  },
+  "resources": {
+    "models": {
+      "foundry_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE FOUNDRY MASTER -- the linking row of the author's formulation, transcribed.\n# Oracle 9.0.\n#\n# THE AUTHOR'S NAMES ARE PRESERVED.  The formulation's set K, its index pairs\n# (k,p), its parameters c, a and b and its variable x are spelled here exactly\n# as the author wrote them, so the source and this model can be read side by\n# side.  The only substitutions are the ones recorded in the response's\n# assumptions: K's elements A and B become the service ids 10058 and 10048,\n# because a block's identity in a PlasticFog document IS its service id.\n#\n# INLINE, so this compile unit is named Pf.zpl.\n\n# K -- the author's block index set, as service ids.  The block generator opens\n# this same file to partition the compiled model.\nset K := {read \"subprobs.data\" as \"<1s>\"};\n\n# b -- the shared power cap.\nparam b := read \"rmp.data\" as \"1n\" use 1 comment \"#\";\n\n# The (k,p) index pairs of the author's double sum, and the coefficients c and a\n# indexed over them.\nset KP := {read \"coefficients.data\" as \"<1s,2s>\" comment \"#\"};\n\nparam c[KP] := read \"coefficients.data\" as \"<1s,2s> 3n\" comment \"#\";\nparam a[KP] := read \"coefficients.data\" as \"<1s,2s> 4n\" comment \"#\";\n\n# x -- the author's binary plan selector.  The full names x$<k>$<p> are the\n# interface between the foundry and each furnace.\nvar x[KP] binary;\n\n# The author's objective.  The `with <k> in K` guard is a DISTRIBUTION\n# REQUIREMENT and is not part of the source formulation: the objective travels\n# into every child's compiled model, and without the guard one furnace's model\n# would carry the other's columns as free binaries at zero cost.  It is a no-op\n# at the master, where K is the whole document.\nminimize total_cost:\n  sum <k,p> in KP with <k> in K do (c[k,p] * x[k,p]);\n\n#@begin_constraints\n# THE AUTHOR'S BUDGET ROW.  It is the only row that spans both blocks, which is\n# what makes the matrix block-angular and this decomposition a transcription of\n# the author's own structure rather than a partition by guesswork.\nsubto rmp_001: sum <k,p> in KP: (a[k,p] * x[k,p]) <= b;\n#@end_constraints\n\n# The child template, included by its model id.\ninclude \"block_rows.zpl\";\n"
+        },
+        "metadata": {
+          "note": "INLINE, so this compile unit is named Pf.zpl. The author's budget row is the coupling row, named rmp_001 and held between the constraint markers."
+        }
+      },
+      "block_rows": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE AUTHOR'S PER-BLOCK ROW: \"sum over p of x[k,p] = 1 for all k in K\".\n# Included by the master as \"block_rows.zpl\" -- this model's own id.\n#\n# The row is named sub000_001 rather than the author's `one_plan`, and that is\n# the one naming rule the transcription cannot preserve: the block generator\n# reads the owning service id out of a row's full name, and a row that carried\n# neither the rmp prefix nor a known service id would fail the setup.  The\n# author's own name for the row is recorded in the response's assumptions.\n#\n# THE `with card(...) > 0` GUARD is required because subprobs.data is a\n# per_service_id resource carrying every subproblem service id in the whole\n# document; an id with no (k,p) pairs at this level would compile to a sum over\n# an empty set, which Zimpl refuses with\n#\n#   *** Error 106: Empty LHS, constraint trivially violated\n\nsubto sub000_001: forall <k> in K with card({<k,p> in KP}) > 0 do\n  sum <k,p> in KP: x[k,p] == 1;\n"
+        },
+        "metadata": {
+          "note": "INLINE, so this template is staged into the master's compile as block_rows.zpl."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "inline": "10058\n10048\n"
+        },
+        "metadata": {
+          "note": "K, as service ids. A per_service_id resource: the authored bytes are replaced by the document's resolved subproblem service ids."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# b -- the shared power cap, in MW\n5\n"
+        },
+        "metadata": {
+          "note": "b, the shared power cap."
+        }
+      },
+      "coefficients": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# k        p    c[k,p]   a[k,p]\n#\n# The author's coefficient tables, transcribed unchanged.  k is the block index\n# (A = 10058, B = 10048); p is the melt plan.\n10058      p1   2.0      4\n10058      p2   6.0      2\n10048      q1   3.0      3\n10048      q2   8.0      1\n"
+        },
+        "metadata": {
+          "note": "c and a, the author's coefficient tables."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "foundry",
+    "nodes": {
+      "foundry": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "foundry_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip is the only engine the snapshot lists for priceMaster."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "furnace_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "block_rows",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "coefficients"
+            ],
+            "metadata": {
+              "note": "The author's block A. Its dataRefs are what put the coefficient tables into the master's compile as well as its own."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "furnace_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "block_rows",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "coefficients"
+            ],
+            "metadata": {
+              "note": "The author's block B."
+            }
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "foundry_to_furnace_a": {
+        "parentNodeId": "foundry",
+        "childNodeId": "furnace_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {
+          "note": "authoring_convention: the interface is the x$<k>$<p> full-name contract the transcribed model already encodes."
+        }
+      },
+      "foundry_to_furnace_b": {
+        "parentNodeId": "foundry",
+        "childNodeId": "furnace_b",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

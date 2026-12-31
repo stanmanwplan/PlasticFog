@@ -1,0 +1,1 @@
+notheta-ben: the root objective omits pf_theta (theta still declared, theta_floor kept). The author's intended problem is still master + recourse = 42; c_theta reads 0 so the loop and the assembler both drop the recourse: 2.0 both ways, agree=yes (XX-R4). Feasibility needs y1=z1=1 so 2.0 is the master-only optimum.

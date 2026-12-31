@@ -1,0 +1,2 @@
+ASSERT PASS  (pfe006-farm) -- 25 check(s)
+RESULT: PASS (pfe006-farm, Ns)

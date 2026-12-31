@@ -1,0 +1,63 @@
+{
+  "allMidsUncapped": true,
+  "assumptions": [],
+  "auxiliaryBoxLeaves": [],
+  "nodes": {
+    "M": {
+      "blockFile": "L1_sub.zpl",
+      "emittedVisibleColumns": {
+        "L.b": "V$11003$b",
+        "L.x": "V$11003$x",
+        "M.y": "V$11002$y"
+      },
+      "integerizedMasterRows": [
+        {
+          "coeffs": {
+            "L.x": -1,
+            "M.y": 1
+          },
+          "name": "report",
+          "rhs": 0,
+          "scale": 1,
+          "sense": "="
+        },
+        {
+          "coeffs": {
+            "L.x": 1
+          },
+          "name": "mid_cap",
+          "rhs": 1,
+          "scale": 1,
+          "sense": "<="
+        }
+      ],
+      "masterFile": "L1_master.zpl",
+      "serviceId": 11002
+    },
+    "R": {
+      "blockFile": "L0_sub.zpl",
+      "emittedVisibleColumns": {
+        "M.y": "V$11002$y"
+      },
+      "integerizedMasterRows": [
+        {
+          "coeffs": {
+            "M.y": 1
+          },
+          "name": "root_cap",
+          "rhs": 2,
+          "scale": 1,
+          "sense": "<="
+        }
+      ],
+      "masterFile": "Pf.zpl",
+      "serviceId": 11001
+    }
+  },
+  "schemaSHA256": "71defadc5ba09caade4106c59bc608a5bcaa2c97dfb00c47b45f025c3ca7c312",
+  "schemaValidation": {
+    "errors": [],
+    "method": "builtin_schema_subset (jsonschema unavailable)"
+  },
+  "zimplCompiled": false
+}

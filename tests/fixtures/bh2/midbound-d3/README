@@ -1,0 +1,1 @@
+midbound-d3: d3-dwdw-highs with innerSolvePolicy bounded_iterations, innerIterationBound 2. Hand optimum 6.0. Does a truncated mid return a column the root trusts, or abort like single_iteration?

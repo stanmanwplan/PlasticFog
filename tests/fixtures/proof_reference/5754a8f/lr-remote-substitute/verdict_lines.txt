@@ -1,0 +1,2 @@
+ASSERT PASS  (lr-remote-substitute) -- 17 check(s)
+RESULT: PASS (lr-remote-substitute, Ns)

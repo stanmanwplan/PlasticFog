@@ -1,0 +1,1 @@
+inf-lp: xxr5 (continuous master y<=10, continuous leaf x<=g) plus leaf row x>=20: INFEASIBLE for every y. Right answer: infeasible. The monolith is an infeasible LP: monolith_oracle.sh's regex reads HiGHS's 'Objective value : 0' as monolith=0 (XX-O2).

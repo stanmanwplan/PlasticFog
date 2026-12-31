@@ -1,0 +1,18 @@
+# matrix_x_int_corruptseed_rgu.lfl -- THE FAULT MATRIX, row x_int_corruptseed_rgu: fault=corrupt_seed@1038. Held to what the row publishes under the keys' defaults.
+# bound, envelope_rounds: the row's with every column kept at the root (pf.oracle.root_compress, default off) -- its rounds
+# take the path that gives. With that key on the row publishes bound 117644.99999999988, envelope_rounds 21.
+row       f4_d3_c44_plan_p16_n100_int_s3_ub_xp
+instance  generate
+engine    cbc
+columns   1
+timeout   1800
+discovery repository
+env       matrix_18.env
+expect status feasible
+expect proofStatus unproven
+expect objective 117645.99999999988
+expect bound 117644.99999999123
+expect envelope_rounds 26
+# the fault is this row's subject: the answer carries its tag, and a service recorded that it acted
+expect diagnostic fault=(.*,)?corrupt_seed@1038
+expect fault_fired yes

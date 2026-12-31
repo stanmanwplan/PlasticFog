@@ -1,0 +1,98 @@
+{
+  "format": "pf-nested-integer-v1",
+  "id": "ic14_reported_cost_control",
+  "meta": {
+    "argument": "The report ranges over integer values {1,3,5}, and its continuous hull is [1,5]. Minimizing the report chooses cost=1 and leaf x=0 under every definition. Although other integral reports such as 2 lack a lift, none is optimal in this control.",
+    "depth": 3,
+    "hand_values": {
+      "z_DW_int": "1",
+      "z_DW_rel": "1",
+      "z_IP": "1",
+      "z_LP": "1"
+    },
+    "inner_iteration_caps": "none on every mid",
+    "intent": "The mid reports an affine cost coordinate cost=1+2x, and only the root pays for it. This small positive-objective control checks explicitly the convention that a mid's inner objective is its parent's prices on its interface columns and zero on every other column, so a cost the mid reports is paid at the root alone: feasibility below the root encodes the report, and no native inner objective is added. The chosen optimum is an actual integer subtree point and every optimum is uniquely at x=0.",
+    "tags": [
+      "integral_control",
+      "root_only_objective",
+      "reported_cost"
+    ]
+  },
+  "nodes": [
+    {
+      "children": [
+        "M"
+      ],
+      "id": "R",
+      "interface": [],
+      "rows": [
+        {
+          "coeffs": {
+            "M.cost": 1
+          },
+          "name": "root_capacity",
+          "rhs": 5,
+          "sense": "<="
+        }
+      ],
+      "variables": {}
+    },
+    {
+      "children": [
+        "L"
+      ],
+      "id": "M",
+      "interface": [
+        "cost"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "L.x": -2,
+            "M.cost": 1
+          },
+          "name": "report_cost",
+          "rhs": 1,
+          "sense": "="
+        }
+      ],
+      "variables": {
+        "cost": {
+          "lb": 1,
+          "ub": 5
+        }
+      }
+    },
+    {
+      "children": [],
+      "id": "L",
+      "interface": [
+        "x"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "L.x": 1
+          },
+          "name": "leaf_cap",
+          "rhs": 2,
+          "sense": "<="
+        }
+      ],
+      "variables": {
+        "x": {
+          "lb": 0,
+          "ub": 2
+        }
+      }
+    }
+  ],
+  "objective": {
+    "coeffs": {
+      "M.cost": 1
+    },
+    "constant": 0
+  },
+  "root": "R",
+  "seed": 1601
+}

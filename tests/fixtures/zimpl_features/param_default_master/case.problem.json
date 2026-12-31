@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "zf_param_default_master",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "Zimpl feature matrix: param_default at the master. See ../README.md.",
+    "metadata": {
+      "expectedObjective": "2.0",
+      "oracle": "Two options for one leaf costing 2.0 and 5.0; the block row forces exactly one and the coupling row permits at most one, so the optimum is the cheaper option. The feature row is inert by construction."
+    }
+  },
+  "resources": {
+    "models": {
+      "fm_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# The Zimpl feature matrix. Feature: param_default, position: master.\n# Minimal flat price/DW. Hand-derived objective 2.0.\nset subprob_ids := {read \"subprobs.data\" as \"<1s>\"};\nset choices := {read \"choices.data\" as \"<1s,2s>\" comment \"#\"};\nparam cost[choices] := read \"choices.data\" as \"<1s,2s> 3n\" comment \"#\";\n\nvar RUN[choices] binary;\nvar EXTRA real >= 0 <= 10;\nparam f_pd[choices] := <\"10058\",\"a\"> 4 default 1;\n\nminimize plan_cost:\n  sum <s,c> in choices with <s> in subprob_ids do (cost[s,c] * RUN[s,c]);\n\n#@begin_constraints\nsubto rmp_001: sum <s,c> in choices: RUN[s,c] <= 1;\nsubto rmp_002_feature: EXTRA >= f_pd[\"10058\",\"b\"] - 1;\n#@end_constraints\n\ninclude \"fm_child.zpl\";\n"
+        }
+      },
+      "fm_child": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# The per-child block row, plus this position's feature when the position is leaf.\nsubto sub000_001: forall <s> in subprob_ids with card({<s,c> in choices}) > 0 do\n  sum <s,c> in choices: RUN[s,c] == 1;\n"
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "inline": "10058\n"
+        }
+      },
+      "choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# leaf_id  option  cost\n10058     a       2.0\n10058     b       5.0\n"
+        }
+      },
+      "extra": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# a comment line the read skips\n7\n9\n"
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "plan",
+    "nodes": {
+      "plan": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "fm_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip"
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": []
+          }
+        }
+      },
+      "leaf": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "fm_child",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs"
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "choices",
+              "extra"
+            ]
+          }
+        }
+      }
+    },
+    "boundaries": {
+      "plan_to_leaf": {
+        "parentNodeId": "plan",
+        "childNodeId": "leaf",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        }
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 20,
+    "convergenceTolerance": 1e-06,
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 120
+    }
+  }
+}

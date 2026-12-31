@@ -1,0 +1,34 @@
+# x_lp_gpu_root_contract.lfl -- CUOPT AT THE ROOT, ITS POINT ADMITTED UNDER THE APPLICATION CONTRACT. The clean LP
+# cell with the GPU engine at the root for any size (pf.oracle.engine_gpu=cuopt_pdlp, engine_gpu_min_rows=1), PDLP's
+# tolerances at 1e-6 and the application contract at 1e-4: the root's fused LP goes to cuOpt, whose point misses the
+# row check's 1e-9 on some rows and no row by more than 1e-4, and is admitted under the contract. The answer is
+# proven_under_contract with its contract named. PDLP's point does not repeat to the digit, so its value is held by
+# the lane's verdict against the row's optimum. Skipped where cuOpt cannot run.
+# A SECOND REVISION raises the root's demand from 321 to 330 (updates/x_lp_demand.update.json): cuOpt's PDLP starts
+# from the point of the root's first answer, handed over through the library's two setters (PF_ORACLE_START
+# engine_start=warm engine_start_why=given); that point's answer goes through the same row check and is admitted under
+# the same contract: proven_under_contract, contract app1e-4.
+row       f4_d3_c44_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       x_lp_clean.env
+needs     cuopt
+key       pf.oracle.engine_gpu=cuopt_pdlp
+key       pf.oracle.engine_gpu_min_rows=1
+key       pf.oracle.engine_tol=1e-6
+key       pf.oracle.point_contract=1e-4
+expect status optimal
+expect proofStatus proven_under_contract
+expect contract app1e-4
+expect diagnostic proof=at-oracle;contract=app1e-4
+expect root_record PF_ENGINE_POINT event=admitted .*engine=cuopt_pdlp .*point_contract=app:1e-4
+expect verdict at-oracle
+revision  x_lp_demand.update.json 1
+expect root_record PF_ORACLE_START service=1038 campaign=root revision=2 start=warm why=data col_bounds=0 row_sides=1 costs=0 .*engine=cuopt_pdlp engine_start=warm engine_start_why=given
+expect revision_status optimal
+expect revision_proofStatus proven_under_contract
+expect revision_contract app1e-4
+expect revision_diagnostic proof=at-oracle;contract=app1e-4

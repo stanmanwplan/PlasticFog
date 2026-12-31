@@ -1,0 +1,50 @@
+A CONTROL, AND WHAT IT PINS IS AN ABSENCE.
+
+ONE DEFECT: the mid's inner master (M_rmp.zpl) gives pf_theta a nonzero objective
+coefficient, on the MIXED shape -- a price-directed root over a mid that is itself
+a Benders master over two robots.
+
+Two checks exist for this rule and they are a document-proxy / compiled-model pair,
+exactly as Z43/Z44 are on the other one:
+
+  Z45  the graph builder's PROXY OVER MODEL TEXT. pf_ModelObjectiveMentionsEpigraph
+       strips Zimpl comments and searches each objective statement for the epigraph
+       symbol as a whole token (pf_ResourceDrive.cpp:260-297).
+  Z46  the RUNTIME's authoritative check, which reads the coefficient off the
+       COMPILED model ("This is the AUTHORITATIVE check",
+       pf_RmpService_Solver_Manager.cpp:6349-6352).
+
+The reviewer implements Z46's mirror, and this case is the measurement
+that it CANNOT FIRE. Z45 is a `fail()` in the graph builder
+(pf_ProblemGraph_Builder.cpp:1216-1220), so the PROJECTION aborts and the deep
+stage -- which sits after a SUCCESSFUL projection -- is never entered:
+
+    Graph projection failed:
+    error [boundary.recourse_cost_not_supported] /topology/boundaries/line_m_to_robot_r1: ...
+
+and NO zimpl.recourse_cost_not_pure_feasibility line appears. That absence is the
+whole point of the case, and it is the only way to observe the order of authority
+from outside the binary.
+
+WHY THE REVIEWER'S CHECK IS KEPT ANYWAY. It is kept for the reason
+zimpl.staging_failed is: the reviewer holds the mid master's
+compiled MPS and can read the coefficient, and a reviewer that dropped the check
+on the floor would be lying by omission if the text proxy were ever relaxed. The
+proxy's only possible false negative would need the epigraph to carry an objective
+coefficient without appearing in the objective statement, which Zimpl cannot
+produce -- so the code is marked `unreachable by control` rather than claimed.
+
+WHY THIS CASE SETS onMissingSubproblem. The key is INERT at runtime (measured) --
+the policy is resolved from PF_SUBPROB_POLICY_<serviceId>,
+then PF_MISSING_SUBPROB_POLICY, then the resource-child default
+(docs/design/DESIGN_FAILURE_POLICY.md) -- and every boundary that
+sets it draws a boundary.option_not_applied WARNING, so the tracked fixtures
+and exemplars carry the key only where it is evidence. This case keeps
+its four settings because it is the CODEC TWIN of pf005x, and
+case.problem.json:235 -- "substitute" on the price boundary above the mid --
+is half of the measured evidence on a substitute policy above a mid, the other half being
+tests/fixtures/pf005x/Pf_005x.problem.json:163, which
+DESIGN_FAILURE_POLICY.md s5 cites by number. Sweeping the key out of here
+would delete that evidence. The warnings this case draws at validation
+are expected; EXPECTED beside this README pins the
+error and the absence that are the case's subject.

@@ -1,0 +1,14 @@
+ONE DEFECT: the master's objective has lost its `with <s> in subprob_ids` guard.
+
+The guard is a DISTRIBUTION requirement rather than a filter, and the base
+master's own comment says so. At the master it changes nothing. In each CHILD's
+compiled model -- which is the master's stub prefaced onto the child's template,
+with subprobs.data narrowed to that child's own id (Z16) -- it leaves the SIBLING's
+interface columns alive as free binaries carrying a real objective coefficient.
+
+The consequence is silent and it is a wrong answer: the parent maps replies by
+full name, so a value the child's local solver put on the sibling's column is
+folded into the sibling's block proposal. pf003m reported 6.0 against an oracle of
+5.0 on this defect before it was fixed (docs/design/authoring_survey.md s5, gap 2).
+
+Detectable only from the COMPILED artifact, which is why the reviewer compiles.

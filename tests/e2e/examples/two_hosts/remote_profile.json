@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "pf.deploy_profile.v1",
+  "name": "two_hosts",
+  "conductorHost": "hosta",
+  "hosts": {
+    "hosta": {
+      "address": "198.51.100.3",
+      "provider": "local"
+    },
+    "hostb": {
+      "address": "198.51.100.4",
+      "provider": "ssh",
+      "ssh": "hostb",
+      "layoutRoot": "/opt/pf/src",
+      "launcher": "/opt/pf/src/build-tests/pf_Launch",
+      "runRoot": "/var/tmp/pf-runs",
+      "envScript": "/opt/pf/env.sh"
+    }
+  },
+  "placements": {
+    "priceSubproblem": "hostb"
+  },
+  "defaultHost": "hosta",
+  "infoRepo": {
+    "host": "hosta"
+  },
+  "onChannelLoss": "keep"
+}

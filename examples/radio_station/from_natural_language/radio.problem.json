@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pp_radio_night",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "A community radio station prices two studios against one shared night engineer who gives the building 5 hours a night. A flat price-directed decomposition: the station is the priceMaster holding the single engineer-hours row, and each studio is a priceSubproblem airing exactly one show format a night, live or taped. Every model and every data resource is carried inline.",
+    "metadata": {
+      "expectedObjective": "7.0",
+      "oracle": "Worked out by hand by checking all four format combinations against an engineer budget of 5 hours. With only four combinations, this check is complete and is the oracle.",
+      "handEnumeration": "(A live, B live): cost 2+3=5 but hours 4+4=8 > 5, INFEASIBLE. (A live, B taped): cost 2+5=7, hours 4+1=5 <= 5, feasible with the budget exactly used. (A taped, B live): cost 6+3=9 but hours 2+4=6 > 5, INFEASIBLE. (A taped, B taped): cost 6+5=11, hours 2+1=3. Minimum 7.0 at (A live, B taped), and it is UNIQUE: the only other feasible pair costs 11.",
+      "whyCoordinationIsRequired": "Each studio's own cheapest format is the live show (2 for A, 3 for B), and each live show takes 4 of the engineer's hours. Solved separately, the studios return (A live, B live), which needs 8 hours against 5 and is INFEASIBLE. The sum of the two separate minima is 2+3=5, strictly BETTER than the true optimum of 7.0 and unreachable. A run that failed to coordinate could not land on 7.0 by accident.",
+      "whyTheBudgetIsInclusive": "The optimum uses exactly 5 engineer hours. The prose 'has to fit inside those 5 hours' is read as total hours <= 5. Under a strict reading the optimum would be (A taped, B taped) at 11.0.",
+      "studioServiceIds": "Studio A is service 10058 and studio B is service 10048; the station is service 1038. All three are stand-in explicit placements, not ids the user supplied.",
+      "whyEverythingIsInline": "Both models and all three data resources are carried inline, so this document is the whole artifact. An inline master is named Pf.zpl, an inline child <modelId>.zpl, and an inline data resource <dataId>.data. There is no source root to stage.",
+      "sourceProse": "We are a community radio station with two studios and one night engineer. The engineer gives the building 5 hours a night, so whatever the two studios put on the air has to fit inside those 5 hours. Each studio airs exactly one show format each night. Studio A can go live, which costs 2 and takes 4 of the engineer's hours, or run a taped show, which costs 6 and takes 2 hours. Studio B: a live show costs 3 and takes 4 hours, a taped show costs 5 and takes 1 hour. Every studio has to air something -- we do not leave a studio dark. We want the cheapest night that fits in the engineer's 5 hours."
+    }
+  },
+  "resources": {
+    "models": {
+      "station_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# THE RADIO STATION MASTER -- the root of a price-directed decomposition over two\n# studios that share one night engineer's hours.  Oracle 7.0.\n#\n# This model is carried INLINE in the document, so its compile unit is named\n# Pf.zpl.  Nothing on disk is needed to run it.\n\n# THE SERVICE IDS of this master's own children, the two studios.  The block\n# generator opens this same file to partition the compiled model, so the master\n# reads it rather than spelling the ids in the text.\nset subprob_ids := {read \"subprobs.data\" as \"<1s>\"};\n\n# THE SHARED RESOURCE: engineer hours available per night.\nparam engineer_hours := read \"rmp.data\" as \"1n\" use 1 comment \"#\";\n\n# Each studio's show formats, with the cost the station pays and the engineer\n# hours the format takes.  The cost arithmetic lives here, at the parent, and is\n# never sent down: a studio receives reduced costs and nothing else.\nset formats := {read \"formats.data\" as \"<1s,2s>\" comment \"#\"};\n\nparam format_cost [formats] := read \"formats.data\" as \"<1s,2s> 3n\" comment \"#\";\nparam format_hours[formats] := read \"formats.data\" as \"<1s,2s> 4n\" comment \"#\";\n\n# THE INTERFACE COLUMNS.  The full names AIR$<studio>$<format> are the contract\n# between the station and each studio.\nvar AIR[formats] binary;\n\n# The `with <s> in subprob_ids` guard is needed because this objective is copied\n# into each studio's model.  Zimpl keeps any column that has a non-zero objective\n# coefficient, so without the guard each studio's model would also carry the\n# other studio's interface columns.  At the master it changes nothing.\nminimize night_cost:\n  sum <s,f> in formats with <s> in subprob_ids do (format_cost[s,f] * AIR[s,f]);\n\n#@begin_constraints\n# THE ONE COUPLING ROW, and it belongs to the master alone: whatever the two\n# studios air must fit inside the engineer's hours.  Using every one of them is\n# allowed.  A row named rmp_* is assigned to block 0, and this region is removed\n# from the declarations each studio receives, so the row is never declared a\n# second time inside a studio's model.\nsubto rmp_001:\n  sum <s,f> in formats: (format_hours[s,f] * AIR[s,f]) <= engineer_hours;\n#@end_constraints\n\n# THE CHILD TEMPLATE IS NAMED BY ITS MODEL ID, not by a file: an inline child is\n# staged into this master's compile as \"<modelId>.zpl\".  The quoted name is the\n# only thing on the line below.\ninclude \"studio_block.zpl\";\n"
+        },
+        "metadata": {
+          "note": "INLINE, so this compile unit is named Pf.zpl. The coupling row rmp_001 sits inside the master's constraint region."
+        }
+      },
+      "studio_block": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# THE PER-STUDIO BLOCK ROW for the radio station, carried INLINE.  The master\n# reaches it as \"studio_block.zpl\" -- this model's own key in resources.models.\n#\n# Nothing here is named rmp_*, so nothing here lands in block 0.  The row is\n# indexed by the studio's service id, so the block generator reads that id out\n# of the row name and assigns the row to that studio's block.\n#\n# THE `with card(...) > 0` GUARD IS REQUIRED, NOT DECORATION.  subprobs.data is\n# a per_service_id resource: its authored bytes are discarded and replaced by\n# every subproblem service id in the WHOLE document, so an id with no formats at\n# this level would compile to a sum over an empty set and Zimpl would refuse the\n# model with Error 106, Empty LHS.\n#\n# Every studio airs EXACTLY ONE format a night: no studio is left dark, and no\n# studio airs two.\n\nsubto sub000_001: forall <s> in subprob_ids with card({<s,f> in formats}) > 0 do\n  sum <s,f> in formats: AIR[s,f] == 1;\n"
+        },
+        "metadata": {
+          "note": "INLINE, so this template is staged into the master's compile as studio_block.zpl -- the name on the master's include line."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "inline": "10058\n10048\n"
+        },
+        "metadata": {
+          "note": "The service-id collection. Its authored bytes are DISCARDED and replaced by the resolved subproblem service ids of the whole document. They are written out anyway so a reader can see what the master will open."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# engineer hours available per night\n5\n"
+        },
+        "metadata": {
+          "note": "The shared engineer budget, 5 hours a night."
+        }
+      },
+      "formats": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# studio_id  format  station_cost  engineer_hours\n#\n# Studio A is service 10058 and studio B is service 10048.  Each studio airs\n# EXACTLY ONE format a night.  Each studio's cheaper format is the live show,\n# and the two live shows together need 8 engineer hours against 5.  That is\n# what forces coordination rather than two independent solves.\n10058      live     2.0      4\n10058      taped    6.0      2\n10048      live     3.0      4\n10048      taped    5.0      1\n"
+        },
+        "metadata": {
+          "note": "The station's cost and engineer-hours table, one row per (studio, format). Reaches every service under the bare name formats.data."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "station",
+    "nodes": {
+      "station": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "station_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip, the only engine legal at priceMaster. A master needs no dataRefs of its own: every data module attached to its CHILDREN is collected and handed to the master's compile."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "studio_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "studio_block",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "formats"
+            ],
+            "metadata": {
+              "note": "Studio A. symphony is the role default for priceSubproblem and is written out. These dataRefs are what put formats.data, rmp.data and subprobs.data into the MASTER's compile as well as this studio's."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "studio_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "studio_block",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "formats"
+            ],
+            "metadata": {
+              "note": "Studio B."
+            }
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "station_to_studio_a": {
+        "parentNodeId": "station",
+        "childNodeId": "studio_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {
+          "note": "authoring_convention: the interface is the AIR$<studio>$<format> full-name contract the models already encode. Nothing in the runtime reads coupling declarations on a price boundary."
+        }
+      },
+      "station_to_studio_b": {
+        "parentNodeId": "station",
+        "childNodeId": "studio_b",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

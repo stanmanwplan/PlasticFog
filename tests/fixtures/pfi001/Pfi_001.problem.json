@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pfi001_inline_price",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "The ALL-INLINE price-directed lane. A flat root over two leaf subproblems contending for a shared capacity of 3, with EVERY model carried inline in this document and no model file anywhere in the fixture. This is the smallest document that can prove the inline default: the graph builder names an inline master's source Pf.zpl and an inline child's source <modelId>.zpl, so a document that names no file at all still stages, compiles and solves.",
+    "metadata": {
+      "expectedObjective": "8.0",
+      "oracle": "Hand-derived by exhaustive enumeration of all four option combinations, recorded in README.md beside this file. There is no monolith .zpl for this fixture BY DESIGN -- a flattened oracle file would be a model file, and this fixture exists to have none. The instance is four combinations wide, so the hand enumeration IS the oracle and it is complete rather than a sample.",
+      "handEnumeration": "Four combinations, capacity 3. (a1,b1): cost 5 but shared use 3+2=5 > 3, INFEASIBLE. (a1,b2): cost 10, use 3. (a2,b1): cost 8, use 3. (a2,b2): cost 13, use 1. Minimum 8.0 at (a2,b1), and it is UNIQUE -- 8 < 10 < 13 with no tie.",
+      "whyCoordinationIsRequired": "Each child's own cheapest option consumes more of the single shared resource than the pair can afford: A wants a1 (cost 2, use 3) and B wants b1 (cost 3, use 2), so independent solves produce an INFEASIBLE pair. The uncoordinated sum of the per-child minima is 5, strictly BETTER than the true optimum of 8.0 and unreachable. A run that failed to coordinate could not land on 8.0 by accident.",
+      "whyParticipationIsAsserted": "DIP prices an unanswered block locally with its internal CBC fallback, and that fallback would reproduce 8.0 exactly. A correct objective is therefore NOT by itself evidence that anything was distributed, so the lane asserts the per-boundary traffic as EQUALITY -- each child answered exactly as many times as the other -- as assert_pfe001.sh does.",
+      "whyEveryModelIsInline": "A JSON document with inline models is the natural artefact a model emits. The graph builder gives an inline master the source-code file name Pf.zpl; without that default an all-inline master would reach the compiler with an EMPTY entryFileName and be rejected before Zimpl ran. This fixture is the executable proof that such a document runs.",
+      "includeNamesTheModelId": "The master's include line reads include \"pfi001_child.zpl\"; -- the child model's own key in resources.models, suffixed .zpl. That is the name the graph builder's default gives an inline child when the plan stages it into the master's compile as an associated file, so an inline document includes its children BY MODEL ID. See docs/design/inline_models.md.",
+      "sourceRoot": "Run with --source-root pointing at the directory holding subprobs.data, rmp.data and choices.data. NO .zpl file is needed there, and the fixture ships none: the models travel in this document."
+    }
+  },
+  "resources": {
+    "models": {
+      "pfi001_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "#============================================\n#\n#                DESCRIPTION\n#\n#============================================\n\n# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# The ROOT master of the INLINE lane pfi001. Oracle 8.0.\n#\n# THIS MODEL IS NOT A FILE. It is carried INLINE in Pfi_001.problem.json, which\n# is what this fixture exists to prove: a document that names no model file at\n# all still stages, compiles and solves. The graph builder defaults an inline\n# master's source-code file name to Pf.zpl, which is the name the\n# RMP service already hardcodes for its Pf.tbl/Pf.mps outputs and the name every\n# file-sourced fixture installs its root model under.\n#\n#     app --> ovr --> root (RMP service 1038, priceMaster, dip)\n#                       |                    |\n#                       v                    v\n#               A (Sub 10058)         B (Sub 10048)\n#\n# WHY THE COUPLING BINDS, AND WHY THAT IS THE WHOLE POINT.\n#\n# Each child's own cheapest option consumes more shared capacity than the pair\n# can afford: A would take a1 (cost 2, use 3) and B would take b1 (cost 3,\n# use 2), for a total use of 5 against a capacity of 3. Independent parallel\n# solves therefore produce an INFEASIBLE pair, and the uncoordinated sum of the\n# per-child minima is 2 + 3 = 5, which is STRICTLY BETTER than the true optimum\n# of 8.0 and is unreachable. A run that failed to coordinate could not land on\n# 8.0 by accident.\n#\n# THE ENUMERATION IS IN THE README, by hand, over all four combinations.\n\n#============================================\n#\n#                SERVICE ID's\n#\n#============================================\n\n# The root's two direct children, both leaves.\nset subprob_ids := {read \"subprobs.data\" as \"<1s>\"};\n\n#============================================\n#\n#                 STATE DATA\n#\n#============================================\n\n# The shared resource the two children contend for.\nparam cap := read \"rmp.data\" as \"1n\" use 1 comment \"#\";\n\n# Each child's options, with the cost the ROOT pays and the shared resource the\n# option consumes. The original-cost arithmetic lives here, on the parent side,\n# and is never sent down: a child receives folded reduced costs and nothing\n# else.\nset choices := {read \"choices.data\" as \"<1s,2s>\" comment \"#\"};\n\nparam choice_cost[choices] := read \"choices.data\" as \"<1s,2s> 3n\" comment \"#\";\nparam choice_use [choices] := read \"choices.data\" as \"<1s,2s> 4n\" comment \"#\";\n\n#============================================\n#\n#             DECISION VARIABLES\n#\n#============================================\n\n# The interface columns. These full names -- PICK$<child>$<option> -- are the\n# contract between the root and each child.\nvar PICK[choices] binary;\n\n#============================================\n#\n#                 OBJECTIVE\n#\n#============================================\n\n# The `with <s> in subprob_ids` guard is a DISTRIBUTION REQUIREMENT, not a\n# filter: the objective travels into every child's model as part of the stub,\n# and without the guard a child's compiled model would carry the OTHER child's\n# interface columns as free binaries at zero cost. It is a no-op at the master\n# itself.\nminimize total_cost:\n  sum <s,c> in choices with <s> in subprob_ids do (choice_cost[s,c] * PICK[s,c]);\n\n#============================================\n#\n#                 CONSTRAINTS\n#\n#============================================\n#@begin_constraints\n# The one coupling row. Rows named rmp_* are assigned to block 0 by\n# genBlockFile(); everything else is assigned to its child's block by the\n# service id embedded in the row name. Z13: everything between these markers is\n# the master's alone and is stripped out of what each child is prefaced with.\nsubto rmp_001: sum <s,c> in choices: (choice_use[s,c] * PICK[s,c]) <= cap;\n#@end_constraints\n\n#============================================\n#\n#                 SUBPROBLEMS\n#\n#============================================\n# THE INCLUDE NAMES THE CHILD MODEL'S ID, not a file: an inline child model is\n# staged into this master's compile under \"<modelId>.zpl\", so the\n# document's own resources.models key IS the name to include. Z11: the file name\n# is the quoted text and nothing else is on the line. Z10: it is not line 1.\ninclude \"pfi001_child.zpl\";\n"
+        },
+        "metadata": {
+          "note": "INLINE. The graph builder gives an inline master the source-code file name Pf.zpl, which is the name the RMP service hardcodes for its Pf.tbl/Pf.mps outputs. Coupling constraints live between #@begin_constraints and #@end_constraints and are named rmp_*."
+        }
+      },
+      "pfi001_child": {
+        "language": "zimpl",
+        "source": {
+          "inline": "#============================================\n#\n#                DESCRIPTION\n#\n#============================================\n\n# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# The root's per-child block rows for the INLINE lane pfi001, carried INLINE in\n# Pfi_001.problem.json.\n#\n# Included by the master as \"pfi001_child.zpl\" -- the model's own id in\n# resources.models, which is the name the graph builder's default gives an inline child\n# when it is staged into the master's compile. Nothing here is named rmp_*, so\n# nothing here lands in block 0; every row is indexed by the child service id,\n# so genBlockFile() reads that id out of the row name and assigns the row to\n# that child's block.\n#\n# The `with card(...) > 0` guard is carried for the same reason every other\n# price fixture carries it: subprobs.data is a per-service-id collection filled\n# with every subproblem service id in the DOCUMENT, and an id with no choices\n# would compile to `sum over an empty set == 1`, which Zimpl refuses with\n#\n#   *** Error 106: Empty LHS, constraint trivially violated\n#\n# It is a no-op on this flat topology, where both ids do have choices.\n\n#============================================\n#\n#                 CONSTRAINTS\n#\n#============================================\n\nsubto sub000_001: forall <s> in subprob_ids with card({<s,c> in choices}) > 0 do\n  sum <s,c> in choices: PICK[s,c] == 1;\n"
+        },
+        "metadata": {
+          "note": "INLINE. The graph builder gives an inline child the source-code file name <modelId>.zpl, so this model is staged into the master's compile as pfi001_child.zpl and that is the name the master's include line carries."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "file": "subprobs.data"
+        },
+        "metadata": {
+          "note": "The service-IDs collection. Generated from the resolved placements rather than from the file, and narrowed to the recipient's own id when published to each subproblem service."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "rmp.data"
+        },
+        "metadata": {
+          "note": "The shared capacity, 3."
+        }
+      },
+      "choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "choices.data"
+        },
+        "metadata": {
+          "note": "The root's original-cost data. DATA may be files even in an all-inline document: this fixture is about MODEL sources, and keeping the instance data in files is what lets a reader diff the numbers against the README's enumeration."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "root",
+    "nodes": {
+      "root": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "pfi001_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip, and dip is the ONLY engine legal at a price master. Stated explicitly rather than defaulted, so the document says what the runtime will do."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "child_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "pfi001_child",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      },
+      "child_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "pfi001_child",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "root_to_child_a": {
+        "parentNodeId": "root",
+        "childNodeId": "child_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {
+          "note": "authoring_convention: the interface is the PICK$<child>$<option> full-name contract the model already encodes."
+        }
+      },
+      "root_to_child_b": {
+        "parentNodeId": "root",
+        "childNodeId": "child_b",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

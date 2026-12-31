@@ -1,0 +1,7 @@
+# mid_id  resource  base_cap  exp_cost  exp_bound  loc_use  use_cap
+#
+# Per shared resource: this mid's base capacity, the cost and bound of expanding it, what one unit of local processing uses, and the valid cap on the use it may REPORT upward.
+1048     ua         130        4          357         3         1036
+1048     ub         104        2          227         3         745
+1048     uc         243        1          512         2         1375
+1048     ud         140        2          279         3         882

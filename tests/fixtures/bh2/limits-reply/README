@@ -1,0 +1,21 @@
+limits-reply: d2-dw-leaf-highs (tests/fixtures/bhs/d2-dw-leaf-highs: root 1038 over
+leaves 20048 and 20038 on one template, tmpl_l0; hand optimum 5.0) with ONE added key,
+solver.limits.replyTimeoutSeconds 3, on the silent child's binding (nb_leaf_a, service 20048), and the
+window execution.results.waitSeconds 120 (was 900). Pf.zpl, L0_sub.zpl and subprobs.data are
+d2-dw-leaf-highs's, byte for byte.
+
+The lane runs it with --chaos sub1=drop_first_price_samples:1: leaf 20048 ignores the first price it
+is sent, so the root's first wait for it ends at the DECLARED limit. Measured (3 of 3): the builder stamps
+pf.limits.20048.replyTimeoutSeconds=3 (replyTimeoutSource=binding) on the root's module; the root's
+state.reply_deadline record for that wait ends `limit_seconds=3; limit_source=binding`, its
+transport.timeout record `timeout_seconds=3; limit_source=binding`, three seconds after the request;
+the default policy substitutes the block (provenance mixed), and a campaign that finishes over a stand-in
+claims no proof of the original problem: it ends feasible, exit 10 (client.completed_degraded, substituted=1).
+
+Without the key (the control, measured): the same wait takes the knob, bounded by the
+window -- `environment_seconds=600; bound_seconds=215` under the runner's 240 s window -- and the
+campaign ends transport.window_exhausted, exit 9, after 218 s.
+
+update_reply_4.json: a limits-only update, nb_leaf_a's replyTimeoutSeconds 3 -> 4. The stamp
+changes on the root alone, so `pf_App --update ... --dry-run` names the root's rmp_module alone,
+reason limits_changed (measured: PF_REPUBLISH_DRY_COUNT 1); the leaf compiles what it compiled.

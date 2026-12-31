@@ -1,0 +1,41 @@
+wire-third-dw: the precision of a value on the wire. d2-dw-leaf-highs's document with both price
+leaves' engine clp (definition.problem.json,
+two lines) and the models replaced (Pf.zpl, L0_sub.zpl): the interface columns are CONTINUOUS,
+P0[choices] real >= 0 <= 1, one per leaf.
+
+  leaf 20048: 3 z == 1          so z = 1/3 (the LP's value; the DATA is 3 and 1)
+  leaf 20038:   w == 1          so w = 1
+  objective:  300000 z - 99999 w      shared row z + w <= 2 (not binding)
+
+Every number in the document has at most six significant digits, so the review's precision rule
+(data.precision_exceeds_mps, for the MPS writer) passes it; the value the wire must carry is the
+SOLUTION's 1/3, which no float holds.
+
+THE EXACT ANSWER. The only feasible point is (z, w) = (1/3, 1); objective 300000/3 - 99999 = 1.
+Primal: P0$200@0 (z) = 0.3333333333333333 (the double nearest 1/3), P0$200@1 (w) = 1.
+
+THE TWO ARMS OF A FLOAT WIRE. float(1/3) = 0.3333333432674408 (0x3EAAAAAB, 11184811 / 2^25), an
+error of +9.934e-9 in z.
+  (a) the column's COST carried on the wire: this tree carries no cost. SUBPROB_SOLUTION.costs holds
+      the column's VALUES (its name is historical); the master recomputes the cost. Had the leaf
+      carried c'x = 300000 * (1/3) = 100000 it would have arrived exact (100000 is a float), and
+      the objective would have been right: this arm shows nothing.
+  (b) the cost RECOMPUTED by the master from the values (pf_DecompApp.cpp, the column build:
+      varOrigCost += m_objective[k] * elems[k]): 300000 * 0.3333333432674408 = 100000.00298023224,
+      objective 1.0029802322387695. Difference from the exact 1: +2.98023e-3, which is 2980 times
+      the harness's agreement tolerance at 1 (max(1e-6 * |oracle|, 1e-9) = 1e-6), so `agree=no`
+      by three orders of magnitude, not by rounding of the comparison.
+  The primal z is printed as the float's value on a float wire and as 1/3's double on a double one.
+
+Run (bh2's wire):
+  PF_RUNS_KEEP=0 timeout 900 tests/e2e/run_document.sh --problem tests/fixtures/bh2/wire-third-dw/definition.problem.json \
+    --source-root tests/fixtures/bh2/wire-third-dw --workdir <scratch> --domain 260 --inforepo-port 12360 \
+    --agree --expect 1 --keep --timeout 240
+
+On a float wire (measured at 58f8d52): `optimal 1.0029802322387695`, proofStatus proven, primal P0$200@0 =
+0.3333333432674408, `oracle=1 agree=no`, `monolith=1 solver=cbc agree=no`, RESULT FAIL: arm (b) to the
+digit. Right: `optimal 1` (to 1e-6 relative), `agree=yes`, the primal at 1/3's double.
+
+A double wire (Messenger.idl `double realValue`) reaches the right answer: `optimal 1.0`, proven,
+primal 0.3333333333333333, `agree=yes`, the monolith agrees. Lane `pf_e2e_wire-third-dw`; unit
+`pf_WireValue`.

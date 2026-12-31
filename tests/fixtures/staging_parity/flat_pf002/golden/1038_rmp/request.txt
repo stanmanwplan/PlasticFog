@@ -1,0 +1,15 @@
+role=rmp
+entryFileName=Pf.zpl
+conNameFormat=Full
+generateTbl=1
+storageMode=MemoryOnly
+sourceFiles=1
+dataFiles=7
+source Pf.zpl 5831
+data Sub_01.zpl 2032
+data My_DataFile_1.data 17
+data subprobs.data 17
+data rmp.data 67
+data intersections.data 1262
+data road_segments.data 4344
+data add_rem_segments.data 1331

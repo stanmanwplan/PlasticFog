@@ -1,0 +1,10 @@
+# HOW the harness reaches each other host -- the harness's map: PF_E2E_HOST_MAP=<this file>, set around a lane
+# registered for two hosts only (a run that places no service elsewhere ignores it).
+#   ssh <host> <prefix>   the command that runs a command on that host; here the wrapper beside this file
+#   host <host> repo= build= env= root= pids=
+#                         that host's clone (the same commit as this host's), its build directory, the environment
+#                         script its services start under, the directory its run directories are made in, and the
+#                         file its pids are recorded in
+# The paths are placeholders: /opt/pf/src stands for the clone on each host.
+ssh hostb /opt/pf/src/tests/e2e/examples/two_hosts/ssh_to_host.sh hostb
+host hostb repo=/opt/pf/src build=/opt/pf/src/build-release env=/opt/pf/env.sh root=/var/tmp/pf-runs pids=/var/tmp/pf-runs/pids.tsv

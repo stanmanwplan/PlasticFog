@@ -1,0 +1,1 @@
+small-dw: costs x 1e-7, uses unchanged. Optimum x1+y2 = 5e-7. Probes the reduced-cost tolerance against scale.

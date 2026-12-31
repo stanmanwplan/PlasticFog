@@ -1,0 +1,77 @@
+machine,from_state,event,guard,action,to_state,legacy_target,pages,notes
+rf_RmpSolverStateMachine,st_NONE,cmd_SETUP,setup_successful,setup_or_select_rmp,st_READY,,25,Compile/prepare RMP artifacts and initialize iteration/response tracking.
+rf_RmpSolverStateMachine,st_NONE,cmd_SELECT,select_successful,setup_or_select_rmp,st_READY,,25,Select an existing module/problem to solve.
+rf_RmpSolverStateMachine,st_NONE,cmd_NONE,,no_op,st_NONE,,25,Explicit diagram no-op.
+rf_RmpSolverStateMachine,st_NONE,"{cmd_ADD,cmd_REMOVE,cmd_LOAD,cmd_SAVE,cmd_ALERT,cmd_MESSAGE}",,handle_async_without_state_change,st_NONE,,25,Asynchronous handling; does not affect st_NONE.
+rf_RmpSolverStateMachine,st_READY,cmd_SOLVE,rerun_allowed,begin_rmp_solve,st_RUNNING_SOLVER,,26,Enter master/decomposition solve session.
+rf_RmpSolverStateMachine,st_READY,cmd_UPDATE,update_successful,update_current_rmp,st_READY,,26,Update current selected RMP and remain ready.
+rf_RmpSolverStateMachine,st_READY,cmd_WAIT,update_successful,refresh_current_rmp_subprob_solution_view,st_READY,,26,Diagram routes WAIT through the same update-style action as UPDATE.
+rf_RmpSolverStateMachine,st_READY,cmd_HALT,,halt_to_idle,st_NONE,,26,Return to idle.
+rf_RmpSolverStateMachine,st_RUNNING_SOLVER,ev_generated_reduced_costs,max_iters_not_reached,publish_reduced_costs_to_subproblems,st_SENDING_REDUCED_COSTS,st_SENDING_PRICES,26,Solver generated reduced costs rather than a terminal decision package.
+rf_RmpSolverStateMachine,st_RUNNING_SOLVER,ev_generated_decisions,,publish_or_cache_decisions,st_COMPLETED,,"26,33",Terminal decision variables are available.
+rf_RmpSolverStateMachine,st_RUNNING_SOLVER,ev_solver_failure,,emit_solver_failure_and_reset,st_NONE,,"26,28,33",Error bubble in diagrams; operationally resets to idle.
+rf_RmpSolverStateMachine,st_RUNNING_SOLVER,ev_max_iters_reached,,emit_max_iters_without_solution_and_reset,st_NONE,,"26,33",Error bubble in diagrams; operationally resets to idle.
+rf_RmpSolverStateMachine,st_RUNNING_SOLVER,cmd_RESULTS,,queue_until_completed_or_none,st_RUNNING_SOLVER,,28,"Deferred command rule: a results request during a campaign waits for the campaign to complete and is then answered with the completed solve (st_COMPLETED's return_results_idempotently); the campaign runs on."
+rf_RmpSolverStateMachine,st_RUNNING_SOLVER,"{cmd_ADD,cmd_REMOVE,cmd_LOAD,cmd_SAVE,cmd_MESSAGE}",,queue_until_completed_or_none,st_RUNNING_SOLVER,,28,"Deferred command rule, no immediate state change."
+rf_RmpSolverStateMachine,st_RUNNING_SOLVER,cmd_ALERT,high_priority,handle_async_alert_immediately,st_RUNNING_SOLVER,,28,"If not high priority, queue using the general deferred-command rule."
+rf_RmpSolverStateMachine,st_RUNNING_SOLVER,cmd_HALT,,halt_to_idle,st_NONE,,"26,28,33",Stop active work and reset.
+rf_RmpSolverStateMachine,st_SENDING_REDUCED_COSTS,ev_reduced_costs_published_ok,,arm_subprob_solution_wait_for_current_iteration,st_WAITING_SUBPROB_SOLUTION,st_WAITING_COSTS,"26,29,33",Begin waiting for subproblem solutions.
+rf_RmpSolverStateMachine,st_SENDING_REDUCED_COSTS,ev_reduced_costs_published_failed,,emit_failed_to_publish_reduced_costs_and_reset,st_NONE,,"26,29,33","Error bubble in diagrams; operationally resets to idle. Pass 4: this row is the ABORT policy outcome, not the only response to a failed publish. Under Substitute or Retry a per-block write failure never raises this event -- it converges on the no-solution outcome and is resolved by apply_missing_subproblem_policy (row 26). This row still fires when the WHOLE round failed to reach the wire, because the table has no route from st_SENDING_REDUCED_COSTS to the policy hook; see docs/design/DESIGN_FAILURE_POLICY.md section 4."
+rf_RmpSolverStateMachine,st_SENDING_REDUCED_COSTS,cmd_RESULTS,,queue_until_completed_or_none,st_SENDING_REDUCED_COSTS,,29,"Deferred command rule: answered with the completed solve when the campaign completes; the campaign runs on."
+rf_RmpSolverStateMachine,st_SENDING_REDUCED_COSTS,cmd_UPDATE,,queue_until_waiting_subprob_solution,st_SENDING_REDUCED_COSTS,,29,No immediate state change.
+rf_RmpSolverStateMachine,st_SENDING_REDUCED_COSTS,"{cmd_ADD,cmd_REMOVE,cmd_LOAD,cmd_SAVE,cmd_MESSAGE}",,queue_until_completed_or_none,st_SENDING_REDUCED_COSTS,,29,Deferred command rule.
+rf_RmpSolverStateMachine,st_SENDING_REDUCED_COSTS,cmd_ALERT,high_priority,handle_async_alert_immediately,st_SENDING_REDUCED_COSTS,,29,"If not high priority, queue it."
+rf_RmpSolverStateMachine,st_SENDING_REDUCED_COSTS,cmd_HALT,,halt_to_idle,st_NONE,,"26,29,33",Stop active work and reset.
+rf_RmpSolverStateMachine,st_WAITING_SUBPROB_SOLUTION,ev_all_subprob_solutions_received,,resume_rmp_iteration_with_subprob_solutions,st_RUNNING_SOLVER,,"26,32,33",Deliver subproblem solutions back into the active master solve loop.
+rf_RmpSolverStateMachine,st_WAITING_SUBPROB_SOLUTION,ev_subprob_solution_timeout,policy=retry|ignore|fail,apply_missing_subproblem_policy,policy_dependent,,"26,32,33",The diagrams show timeout/failure; the dev-plan normalizes this as a policy-driven outcome.
+rf_RmpSolverStateMachine,st_WAITING_SUBPROB_SOLUTION,cmd_UPDATE,,update_subprob_solution_vector_for_reporting_subproblem_then_continue,st_WAITING_SUBPROB_SOLUTION,,32,"Page-32 update path, renamed for corrected terminology."
+rf_RmpSolverStateMachine,st_WAITING_SUBPROB_SOLUTION,cmd_RESULTS,,queue_until_completed_or_none,st_WAITING_SUBPROB_SOLUTION,,32,"Deferred command rule: answered with the completed solve when the campaign completes; the campaign runs on."
+rf_RmpSolverStateMachine,st_WAITING_SUBPROB_SOLUTION,"{cmd_ADD,cmd_REMOVE,cmd_LOAD,cmd_SAVE,cmd_MESSAGE}",,queue_until_completed_or_none,st_WAITING_SUBPROB_SOLUTION,,32,Deferred command rule.
+rf_RmpSolverStateMachine,st_WAITING_SUBPROB_SOLUTION,cmd_ALERT,high_priority,handle_async_alert_immediately,st_WAITING_SUBPROB_SOLUTION,,32,"If not high priority, queue it."
+rf_RmpSolverStateMachine,st_WAITING_SUBPROB_SOLUTION,cmd_HALT,,halt_to_idle,st_NONE,,"26,33",Stop active work and reset.
+rf_RmpSolverStateMachine,st_COMPLETED,cmd_RESULTS,,return_results_idempotently,st_COMPLETED,,33,Stay completed and return results to explicit destinations.
+rf_RmpSolverStateMachine,st_COMPLETED,cmd_UPDATE,update_successful,update_previous_problem_and_rerun,st_RUNNING_SOLVER,,33,Warm-start-friendly update path.
+rf_RmpSolverStateMachine,st_COMPLETED,cmd_SOLVE,rerun_allowed,rerun_previous_problem,st_RUNNING_SOLVER,,33,"Re-run previous problem, possibly after update."
+rf_RmpSolverStateMachine,st_COMPLETED,cmd_WAIT,,collate_subprob_solutions_and_handle_queue,st_WAITING_SUBPROB_SOLUTION,st_WAITING_COSTS,33,"Explicit page-33 path, renamed for corrected terminology."
+rf_RmpSolverStateMachine,st_COMPLETED,"{cmd_ADD,cmd_REMOVE,cmd_LOAD,cmd_SAVE,cmd_ALERT,cmd_MESSAGE}",,handle_async_without_state_change,st_COMPLETED,,33,Asynchronous handling; does not affect state.
+rf_RmpSolverStateMachine,st_COMPLETED,cmd_HALT,,halt_to_idle,st_NONE,,33,Stop and return to idle.
+rf_SubprobSolverStateMachine,st_NONE,cmd_SETUP,setup_successful,setup_or_select_subproblem,st_READY,,"25,27",Compile/prepare subproblem artifacts.
+rf_SubprobSolverStateMachine,st_NONE,cmd_SELECT,select_successful,setup_or_select_subproblem,st_READY,,"25,27",Select an existing prepared subproblem.
+rf_SubprobSolverStateMachine,st_NONE,cmd_NONE,,no_op,st_NONE,,25,Explicit diagram no-op.
+rf_SubprobSolverStateMachine,st_NONE,"{cmd_ADD,cmd_REMOVE,cmd_LOAD,cmd_SAVE,cmd_ALERT,cmd_MESSAGE}",,handle_async_without_state_change,st_NONE,,25,Asynchronous handling; does not affect st_NONE.
+rf_SubprobSolverStateMachine,st_READY,ev_reduced_costs_received,,begin_subproblem_solve_for_reduced_costs,st_RUNNING_SOLVER,,27,Normalized internal event from the page-27 cycle plus the dev-plan contract.
+rf_SubprobSolverStateMachine,st_READY,cmd_SOLVE,,begin_subproblem_solve,st_RUNNING_SOLVER,,27,Direct solve request path.
+rf_SubprobSolverStateMachine,st_READY,cmd_UPDATE,update_successful,update_current_subproblem_reduced_costs,st_READY,,27,Update current selected subproblem and remain ready.
+rf_SubprobSolverStateMachine,st_READY,cmd_WAIT,update_successful,refresh_current_subproblem_reduced_costs,st_READY,,27,Diagram routes WAIT through the same update-style action as UPDATE.
+rf_SubprobSolverStateMachine,st_READY,cmd_HALT,,halt_to_idle,st_NONE,,27,Return to idle.
+rf_SubprobSolverStateMachine,st_RUNNING_SOLVER,ev_subprob_solution_ready,,package_subprob_solution_for_rmp,st_SENDING_SUBPROB_SOLUTION,st_SENDING_COSTS,27,Local solver produced the subproblem solution.
+rf_SubprobSolverStateMachine,st_RUNNING_SOLVER,ev_solver_failure,,emit_solver_failure_and_reset,st_NONE,,"27,28",Error bubble in diagrams; operationally resets to idle.
+rf_SubprobSolverStateMachine,st_RUNNING_SOLVER,cmd_RESULTS,,return_local_results,st_COMPLETED,,"27,28",Additional running-state transition applies to both DIP and SYMPHONY on page 28.
+rf_SubprobSolverStateMachine,st_RUNNING_SOLVER,"{cmd_ADD,cmd_REMOVE,cmd_LOAD,cmd_SAVE,cmd_MESSAGE}",,queue_until_completed_or_none,st_RUNNING_SOLVER,,28,Deferred command rule.
+rf_SubprobSolverStateMachine,st_RUNNING_SOLVER,cmd_ALERT,high_priority,handle_async_alert_immediately,st_RUNNING_SOLVER,,28,"If not high priority, queue it."
+rf_SubprobSolverStateMachine,st_RUNNING_SOLVER,cmd_HALT,,halt_to_idle,st_NONE,,"27,28",Stop active work and reset.
+rf_SubprobSolverStateMachine,st_SENDING_SUBPROB_SOLUTION,ev_subprob_solution_published_ok,,await_next_reduced_costs,st_WAITING_REDUCED_COSTS,st_WAITING_PRICES,"27,30",Subproblem solution publication completed successfully.
+rf_SubprobSolverStateMachine,st_SENDING_SUBPROB_SOLUTION,ev_subprob_solution_published_failed,,emit_failed_to_publish_subprob_solution_and_reset,st_NONE,,"27,30",Error bubble in diagrams; operationally resets to idle.
+rf_SubprobSolverStateMachine,st_SENDING_SUBPROB_SOLUTION,cmd_RESULTS,,return_local_results,st_COMPLETED,,"27,30",Explicit page-30 behavior.
+rf_SubprobSolverStateMachine,st_SENDING_SUBPROB_SOLUTION,cmd_UPDATE,,queue_until_waiting_reduced_costs,st_SENDING_SUBPROB_SOLUTION,,30,No immediate state change.
+rf_SubprobSolverStateMachine,st_SENDING_SUBPROB_SOLUTION,"{cmd_ADD,cmd_REMOVE,cmd_LOAD,cmd_SAVE,cmd_MESSAGE}",,queue_until_completed_or_none,st_SENDING_SUBPROB_SOLUTION,,30,Deferred command rule.
+rf_SubprobSolverStateMachine,st_SENDING_SUBPROB_SOLUTION,cmd_ALERT,high_priority,handle_async_alert_immediately,st_SENDING_SUBPROB_SOLUTION,,30,"If not high priority, queue it."
+rf_SubprobSolverStateMachine,st_SENDING_SUBPROB_SOLUTION,cmd_HALT,,halt_to_idle,st_NONE,,"27,30",Stop active work and reset.
+rf_SubprobSolverStateMachine,st_WAITING_REDUCED_COSTS,ev_reduced_costs_received,,begin_subproblem_solve_for_next_iteration,st_RUNNING_SOLVER,,"27,31",Repeat the local solve cycle for the next reduced-cost vector.
+rf_SubprobSolverStateMachine,st_WAITING_REDUCED_COSTS,cmd_UPDATE,,update_reduced_costs_vector_then_continue,st_WAITING_REDUCED_COSTS,,31,"Page-31 update path, renamed for corrected terminology."
+rf_SubprobSolverStateMachine,st_WAITING_REDUCED_COSTS,cmd_RESULTS,,return_local_results,st_COMPLETED,,"27,31",Explicit page-31 behavior.
+rf_SubprobSolverStateMachine,st_WAITING_REDUCED_COSTS,"{cmd_ADD,cmd_REMOVE,cmd_LOAD,cmd_SAVE,cmd_MESSAGE}",,queue_until_completed_or_none,st_WAITING_REDUCED_COSTS,,31,Deferred command rule.
+rf_SubprobSolverStateMachine,st_WAITING_REDUCED_COSTS,cmd_ALERT,high_priority,handle_async_alert_immediately,st_WAITING_REDUCED_COSTS,,31,"If not high priority, queue it."
+rf_SubprobSolverStateMachine,st_WAITING_REDUCED_COSTS,cmd_HALT,,halt_to_idle,st_NONE,,"27,31",Stop active work and reset.
+rf_SubprobSolverStateMachine,st_COMPLETED,cmd_RESULTS,,return_local_results_idempotently,st_COMPLETED,,27,Normalized idempotent result return for code generation; the diagram mainly uses st_COMPLETED as a result-return sink.
+rf_SubprobSolverStateMachine,st_COMPLETED,cmd_HALT,,halt_to_idle,st_NONE,,27,Return to idle after local completion.
+rf_RmpSolverStateMachine,st_RUNNING_SOLVER,ev_generated_allocation,max_iters_not_reached,publish_allocation_to_subproblems,st_SENDING_REDUCED_COSTS,st_SENDING_PRICES,,"N5 resource-directed. Mirrors the ev_generated_reduced_costs row: the master has solved and has an allocation to send down. No diagram page: the 2021 diagrams describe price-directed decomposition only. See docs/design/resource_machine_rows.md."
+rf_RmpSolverStateMachine,st_SENDING_REDUCED_COSTS,ev_allocation_published,,arm_resource_response_wait_for_current_iteration,st_WAITING_SUBPROB_SOLUTION,st_WAITING_COSTS,,"N5 resource-directed. Mirrors ev_reduced_costs_published_ok. Begin waiting for cut responses. No diagram page."
+rf_RmpSolverStateMachine,st_SENDING_REDUCED_COSTS,ev_allocation_published_failed,,emit_failed_to_publish_allocation_and_reset,st_NONE,,,"N5 resource-directed. Mirrors ev_reduced_costs_published_failed including its Pass-4 qualification: this row is the ABORT outcome for a whole round that failed to reach the wire. A per-child write failure converges on the no-solution outcome and is resolved by apply_missing_subproblem_policy instead. No diagram page."
+rf_RmpSolverStateMachine,st_WAITING_SUBPROB_SOLUTION,ev_resource_responses_received,,resume_resource_iteration_with_responses,st_RUNNING_SOLVER,,,"N5 resource-directed. Mirrors ev_all_subprob_solutions_received: every child has answered with a cut or with no_cut. Deliver them into the master and continue. No diagram page."
+rf_RmpSolverStateMachine,st_WAITING_SUBPROB_SOLUTION,ev_resource_response_timeout,policy=retry|ignore|fail,apply_missing_subproblem_policy,policy_dependent,,,"N5 resource-directed. Mirrors ev_subprob_solution_timeout and SHARES ITS ACTION deliberately: one policy hook one resolution path. Substitute is invalid for a resource child (there is no honest local surrogate for a cut) but that is a policy rule enforced in pf_FailurePolicy and at validation, not a second table row. No diagram page."
+rf_SubprobSolverStateMachine,st_READY,ev_allocation_received,,begin_subproblem_solve_for_allocation,st_RUNNING_SOLVER,,,"N5 resource-directed. Mirrors ev_reduced_costs_received out of st_READY: the FIRST allocation of a campaign arrives here. No diagram page."
+rf_SubprobSolverStateMachine,st_RUNNING_SOLVER,ev_cut_ready,,package_cut_for_resource_master,st_SENDING_SUBPROB_SOLUTION,st_SENDING_COSTS,,"N5 resource-directed. Mirrors ev_subprob_solution_ready. The local solve produced a feasibility cut an optimality cut or no_cut. No diagram page."
+rf_SubprobSolverStateMachine,st_SENDING_SUBPROB_SOLUTION,ev_cut_published,,await_next_allocation,st_WAITING_REDUCED_COSTS,st_WAITING_PRICES,,"N5 resource-directed. Mirrors ev_subprob_solution_published_ok. No diagram page."
+rf_SubprobSolverStateMachine,st_SENDING_SUBPROB_SOLUTION,ev_cut_published_failed,,emit_failed_to_publish_cut_and_reset,st_NONE,,,"N5 resource-directed. Mirrors ev_subprob_solution_published_failed. No diagram page."
+rf_SubprobSolverStateMachine,st_WAITING_REDUCED_COSTS,ev_allocation_received,,begin_subproblem_solve_for_next_allocation,st_RUNNING_SOLVER,,,"N5 resource-directed. Mirrors ev_reduced_costs_received out of st_WAITING_REDUCED_COSTS: a leaf rests HERE between rounds not in st_READY (the correction N4 section 5.1 recorded) so every allocation after the first arrives in this state. No diagram page."

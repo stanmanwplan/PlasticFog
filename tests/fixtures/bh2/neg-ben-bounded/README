@@ -1,0 +1,14 @@
+neg-ben-bounded: neg-ben-free (theta's floor -1000) with leaf A's negative-cost columns bounded above,
+xa1 <= 5 and xa2 <= 5 (the control that passes the reviewer's theta-floor rule Z52).
+The bounds are implied by a_cap (xa1 + xa2 <= 5 over xa >= 0), so leaf A's feasible set is neg-ben's.
+Hand enumeration (neg-ben's, unchanged). Leaf A (coupling g1=y1, g2=y2): xa1 >= 4-2y1, xa2 >= 3-y2, xa1+xa2 <= 5
+ -> y1 must be 1 (else xa1>=4 and xa2>=2 exceed 5); the minimum of -3xa1-6xa2 is at xa1=2, xa2=3 -> -24
+ whenever feasible (y1=1).
+Leaf B (g1=z1, g2=z2): xb1 >= 4-2z1, xb2 >= 3-z2, xb1+xb2 <= 5 -> z1 must be 1; recB(z2=0)=3*2+5*3=21,
+ recB(z2=1)=3*2+5*2=16.
+Shared slot y2+z2<=1. Total = y1+y2+z1+z2 + recA + recB:
+ (y2,z2)=(0,0): 2-24+21 = -1 ; (1,0): 3-24+21 = 0 ; (0,1): 3-24+16 = -5.  OPTIMUM -5 at y=(1,0), z=(1,1).
+Z52's arithmetic: leaf A's floor over its column bounds -3*5 + -6*5 = -45 (g1, g2 cost 0); leaf B's 0
+(3, 5 over columns >= 0); provable floor -45; the root's pf_theta >= -1000 <= -45, accepted.
+Theta can carry the true total -24+16 = -8 (or -3 at z2=0), both above -1000, so the floor never binds.
+Run: --expect -5 (the bh2 README's line).

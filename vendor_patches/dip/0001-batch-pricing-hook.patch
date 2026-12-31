@@ -1,0 +1,174 @@
+--- a/Dip/src/DecompApp.h
++++ b/Dip/src/DecompApp.h
+@@ -354,6 +354,51 @@
+       return DecompSolStatNoSolution;
+    }
+ 
++   /**
++    * Solve the relaxed problem for every block of one pricing round at once.
++    *
++    * Optional batch counterpart to solveRelaxed(). DecompAlgo calls this once,
++    * on a single thread, at the top of the all-blocks pricing branch, before
++    * any per-block work for that round has started. An application that can
++    * answer several blocks more cheaply together than separately should
++    * override it -- for instance one that dispatches its subproblems to remote
++    * solvers, where answering block by block serialises N round trips that
++    * could have overlapped.
++    *
++    * redCostX and origCost are this round's shared arrays over the core
++    * columns; they are the same arrays solveRelaxed() would be handed for
++    * every block of the round. blocks lists the block ids being priced.
++    *
++    * For each block it chooses to answer, the implementation puts that block's
++    * columns in varsPerBlock[block] and inserts the block id into
++    * blocksAnswered. Answering a block with no columns is meaningful and is
++    * not the same as declining to answer it, which is why membership is
++    * carried by blocksAnswered rather than inferred from varsPerBlock.
++    *
++    * Reduced costs are returned exactly as solveRelaxed() returns them, that
++    * is WITHOUT the convexity dual subtracted: DecompAlgo applies that
++    * adjustment to every returned DecompVar_Point itself, so the two entry
++    * points stay interchangeable. That is also why no alpha is passed in.
++    *
++    * The returned status applies to the batch as a whole and is used for each
++    * answered block exactly as solveRelaxed()'s return value would have been;
++    * only DecompSolStatOptimal marks column generation exact.
++    *
++    * Any block left out of blocksAnswered is priced by the ordinary per-block
++    * path, so answering some blocks, or none, is always safe.
++    *
++    * The default implementation answers nothing, which leaves an application
++    * that does not override it unaffected in every respect.
++    */
++   virtual DecompSolverStatus solveRelaxedAll(const double*  redCostX,
++					      const double*  origCost,
++					      const std::vector<int>& blocks,
++					      std::map<int, DecompVarList>&
++					                     varsPerBlock,
++					      std::set<int>& blocksAnswered) {
++      return DecompSolStatNoSolution;
++   }
++
+ 
+    virtual void printOriginalColumn(const int   index,
+                                     std::ostream*    os = &std::cout) const;
+--- a/Dip/src/DecompAlgo.h
++++ b/Dip/src/DecompAlgo.h
+@@ -204,6 +204,15 @@
+    int m_rrLastBlock;
+    int m_rrIterSinceAll;
+ 
++   //---
++   //--- results of the batch pricing pre-hook, DecompApp::solveRelaxedAll
++   //---   filled on one thread at the top of the all-blocks pricing branch,
++   //---   read-only while the subproblem loop runs, cleared once it is done
++   //---
++   std::map<int, DecompVarList> m_batchVars;
++   std::set<int>                m_batchAnswered;
++   DecompSolverStatus           m_batchStatus;
++
+    //
+    int m_nArtCols;
+ 
+@@ -1014,6 +1023,9 @@
+       m_numConvexCon (1),
+       m_rrLastBlock (-1),
+       m_rrIterSinceAll(0),
++      m_batchVars   (),
++      m_batchAnswered(),
++      m_batchStatus (DecompSolStatNoSolution),
+ 
+       m_colLBNode(NULL),
+       m_colUBNode(NULL),
+--- a/Dip/src/DecompAlgo.cpp
++++ b/Dip/src/DecompAlgo.cpp
+@@ -4765,6 +4765,39 @@
+    //--- solve min{ (c - u.A'')x - alpha |  x in F'}
+    //---
+    if (doAllBlocks) {
++      //---
++      //--- Batch pricing pre-hook.
++      //---
++      //--- Give the application one chance to price every block of this round
++      //--- in a single call, before any per-block work starts. An application
++      //--- that dispatches its subproblems to remote solvers can use this to
++      //--- issue all of the round's requests together and let the solves
++      //--- overlap, rather than serialising one round trip per block.
++      //---
++      //--- The default implementation of solveRelaxedAll() answers nothing, so
++      //--- an application that does not override it takes exactly the path it
++      //--- always took.
++      //---
++      //--- These three members are written here, on this thread, before the
++      //--- subproblem loop below exists; they are only read inside it, and are
++      //--- cleared once it has joined. That is what makes them safe under
++      //--- SubProbParallel without a lock.
++      //---
++      std::vector<int> batchBlocks;
++      batchBlocks.reserve(m_numConvexCon);
++
++      for (int batchBlock = 0; batchBlock < m_numConvexCon; batchBlock++) {
++	 batchBlocks.push_back(batchBlock);
++      }
++
++      m_batchVars.clear();
++      m_batchAnswered.clear();
++      m_batchStatus = m_app->solveRelaxedAll(redCostX,
++					     origObjective,
++					     batchBlocks,
++					     m_batchVars,
++					     m_batchAnswered);
++
+ #ifdef _OPENMP
+       UTIL_DEBUG(m_app->m_param.LogDebugLevel, 3,
+ 		 (*m_osLog)
+@@ -4925,6 +4958,16 @@
+ 
+       UTIL_DELARR(potentialVarsT);
+ 
++      //---
++      //--- The subproblem loop has joined and every answered block's columns
++      //--- have been collected, so the pre-hook's results are finished with.
++      //--- Cleared here so that nothing can carry into the round-robin branch
++      //--- or into the next round.
++      //---
++      m_batchVars.clear();
++      m_batchAnswered.clear();
++      m_batchStatus = DecompSolStatNoSolution;
++
+    } //END: if(doAllBlocks)
+    else {
+       //---
+@@ -6337,7 +6380,31 @@
+    //#ifndef RELAXED_THREADED
+    if (m_param.SolveRelaxAsIp != 1) {
+ 
+-      if (isNested) {
++      //---
++      //--- If the batch pre-hook (DecompApp::solveRelaxedAll) already answered
++      //--- this block, take its columns here instead of asking the application
++      //--- for them again. Everything below -- the alpha adjustment, nNewVars,
++      //--- m_isColGenExact, the built-in IP fallback -- then runs exactly as it
++      //--- does for a per-block answer. A block the hook did not answer falls
++      //--- through to the ordinary call and is unaffected.
++      //---
++      //--- count() and find() are const, so the concurrent reads the subproblem
++      //--- loop makes here are safe; nothing writes these members while that
++      //--- loop is running.
++      //---
++      //--- Nested models never consume a batch answer: the hook prices the
++      //--- base relaxation of each block only.
++      //---
++      if (!isNested && m_batchAnswered.count(whichBlock)) {
++         std::map<int, DecompVarList>::const_iterator bit
++            = m_batchVars.find(whichBlock);
++
++         if (bit != m_batchVars.end()) {
++            userVars = bit->second;
++         }
++
++         solverStatus = m_batchStatus;
++      } else if (isNested) {
+          solverStatus
+             = m_app->solveRelaxedNest(whichBlock, redCostX, alpha, userVars);
+       } else {

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "pf.problem_update.v1",
+  "update": {
+    "id": "update_execution_iterations_0002",
+    "problemId": "pf_004b_robot_cell",
+    "baseRevision": 1,
+    "mode": "merge_patch",
+    "interrupt": "auto",
+    "description": "Change only the outer iteration cap."
+  },
+  "payload": {
+    "execution": {
+      "maxIterations": 2
+    }
+  }
+}

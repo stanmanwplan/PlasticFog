@@ -1,0 +1,28 @@
+# child_id  option  root_cost  resource_use
+#
+# THE FARM FIXTURE'S INSTANCE DATA. Every number here is load-bearing and every
+# one of them is derived in README.md beside this file.
+#
+# The costs SUM TO EXACTLY ZERO over all ten options. That is not decoration:
+# DIP's generateInitVars() perturbs the original cost vector by
+# UtilURand(-aveC, aveC) with aveC the MEAN of the objective coefficients, so a
+# mean of exactly zero makes every initialization attempt solve the UNPERTURBED
+# problem and the initial columns are hand-derivable. See README.md s2.
+#
+# Usages are all strictly less than 1, which is what makes DIP's phase-I master
+# prefer an artificial on the coupling row to an artificial on a convexity row.
+# See README.md s4, round 1.
+#
+# a4 is BALLAST: strictly worse than a1 in BOTH cost and usage, so it is never
+# any child's argmin for any dual, and it carries the positive balance that
+# makes the coefficient sum exactly zero. README.md s3 proves it is never priced.
+10058       a1      -90        0.5
+10058       a2      -54        0.25
+10058       a3      1          0
+10058       a4      685        0.75
+10048       b1      -152       0.75
+10048       b2      -150       0.625
+10048       b3      -123       0.5
+10048       b4      -93        0.375
+10048       b5      -31        0.125
+10048       b6      7          0

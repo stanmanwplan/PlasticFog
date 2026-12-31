@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "pf.problem_update.v1",
+  "update": {
+    "id": "client_alone_update_time_limit",
+    "problemId": "d2_dw_leaf_highs",
+    "baseRevision": 1,
+    "mode": "merge_patch",
+    "interrupt": "never",
+    "description": "Change only the solve time limit (an execution change the root reads)."
+  },
+  "payload": {
+    "execution": {
+      "timeLimitSeconds": 120
+    }
+  }
+}

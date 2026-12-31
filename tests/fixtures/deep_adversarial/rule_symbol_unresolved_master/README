@@ -1,0 +1,16 @@
+ONE DEFECT: the cell_to_robot_a boundary declares parentSymbol "y9", and the
+cell master's model declares y1, y2, z1, z2 and pf_theta -- not y9.
+
+THIS IS THE HALF THE RUNTIME DOES NOT CHECK. Z42's enforcing site checks the
+CHILD side only, and the memo says so in as many words: "There is NO equivalent
+check on the master side for parentSymbol." So a document naming a parent symbol
+its master model does not carry reaches a live run, and every allocation the
+master publishes under that declaration names a column the master does not have.
+
+The pointer is the declaration's own parentSymbol -- the smallest node an edit
+would touch -- and not the model's /source, because the
+document and the model disagree and it is the DOCUMENT that is wrong here: y2 is
+the column that exists.
+
+Note that the second declaration is the one altered, so the case also proves the
+pointer's INDEX is right rather than only its shape.

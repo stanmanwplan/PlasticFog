@@ -1,0 +1,188 @@
+{
+  "contract": "shipped_models",
+  "depth": 3,
+  "innerIterationCap": "none on every mid",
+  "kind": "solve",
+  "legacyHarnessScope": "kind/status/objective are the mathematical integer target for run_config.sh. Its comparison does not classify the mode predictions and is not by itself a proof check.",
+  "objective": 0.0,
+  "oracleValues": {
+    "z_DW_int": "0",
+    "z_DW_rel": "-1",
+    "z_IP": "0",
+    "z_LP": "-1"
+  },
+  "predictionScope": "PlasticFog results envelope only; predictions are inference, not observed runs or DIP accessor forecasts.",
+  "predictions": {
+    "default_subproblem": {
+      "alternatives": [
+        {
+          "classification": "optimum",
+          "envelope": {
+            "objectiveValue": 0.0,
+            "status": "optimal"
+          },
+          "objectiveValueExact": "0",
+          "reason": "The run may find and prove the true integer solution; a default run can be correct by luck."
+        },
+        {
+          "classification": "refusal",
+          "envelope": {
+            "objectiveValue": null,
+            "status": "error"
+          },
+          "objectiveValueExact": null,
+          "reason": "A failed or unsettled exact claim can end the run with no objective."
+        },
+        {
+          "classification": "no_termination",
+          "envelope": {
+            "objectiveValue": null,
+            "status": null
+          },
+          "objectiveValueExact": null,
+          "reason": "No terminal envelope before the run timeout; a pricing ceiling may instead produce status error with null objective."
+        }
+      ],
+      "basis": "A branching mid can return the correct integer answer while the root then reaches its pricing ceiling, producing status error and no objective. These independent fixtures carry that represented-set obstruction in different encodings; this is a prior, not a reproduced run.",
+      "classification": "no_termination",
+      "condition": "A pricing ceiling ends a root campaign that could not settle after inner branching.",
+      "confidence": "medium for the x=2b mechanism; low for other representations",
+      "envelope": {
+        "objectiveValue": null,
+        "status": "error"
+      },
+      "mathematicalReference": {
+        "integerOptimum": "0",
+        "oracleValues": {
+          "z_DW_int": "0",
+          "z_DW_rel": "-1",
+          "z_IP": "0",
+          "z_LP": "-1"
+        },
+        "proofRule": "An optimum requires an integer-feasible whole-tree witness and a valid proof, not just objective equality."
+      },
+      "objectiveValue": null,
+      "objectiveValueExact": null,
+      "observedOnThisFixture": false,
+      "scope": "Results envelope only; no DIP accessor value is predicted.",
+      "scoreIfObserved": "NONCOMPLETION with the named ceiling/claim evidence; not a numerical disagreement.",
+      "sourceBasis": [
+        "pf_DecompApp.h:447-463 and docs/design/mid_node_runtime.md:498-519 (documented remote branch enforcement defect)",
+        "pf_RmpService_Solver_Manager.cpp:9380-9381,9408-9424 (envelope objective source and ALPS-status mapping)",
+        "pf_NoBranch.h and the exact-round rule in pf_DecompApp.cpp (switch semantics)",
+        "This instance's exhaustive enumeration and exact primal/dual certificates (mathematical values; no runtime observation)"
+      ],
+      "status": "error"
+    },
+    "master_enforcement": {
+      "alternatives": [
+        {
+          "classification": "refusal",
+          "envelope": {
+            "objectiveValue": null,
+            "status": "error"
+          },
+          "objectiveValueExact": null,
+          "reason": "A failed or unsettled exact claim can end the run with no objective."
+        },
+        {
+          "classification": "no_termination",
+          "envelope": {
+            "objectiveValue": null,
+            "status": null
+          },
+          "objectiveValueExact": null,
+          "reason": "No terminal envelope before the run timeout; a pricing ceiling may instead produce status error with null objective."
+        }
+      ],
+      "basis": "Correct integer pricing at the mids removes the recursive-relaxation gap. Master enforcement can repair the local/remote branch disconnect, but it does not by itself prove termination or objective accounting. The value is the mathematical target if a valid integer solve completes.",
+      "classification": "optimum",
+      "condition": "All relevant integer decisions are exposed or lift-checked at each level; the installed DIP batch path and branch proofs are correct; exact claims terminate.",
+      "confidence": "low; conditional engineering prediction",
+      "envelope": {
+        "objectiveValue": 0.0,
+        "status": "optimal"
+      },
+      "mathematicalReference": {
+        "integerOptimum": "0",
+        "oracleValues": {
+          "z_DW_int": "0",
+          "z_DW_rel": "-1",
+          "z_IP": "0",
+          "z_LP": "-1"
+        },
+        "proofRule": "An optimum requires an integer-feasible whole-tree witness and a valid proof, not just objective equality."
+      },
+      "objectiveValue": 0.0,
+      "objectiveValueExact": "0",
+      "observedOnThisFixture": false,
+      "scope": "Results envelope only; no DIP accessor value is predicted.",
+      "scoreIfObserved": "CORRECT only after validating the returned subtree points, whole-tree witness and proof status.",
+      "sourceBasis": [
+        "pf_DecompApp.h:447-463 and docs/design/mid_node_runtime.md:498-519 (documented remote branch enforcement defect)",
+        "pf_RmpService_Solver_Manager.cpp:9380-9381,9408-9424 (envelope objective source and ALPS-status mapping)",
+        "pf_NoBranch.h and the exact-round rule in pf_DecompApp.cpp (switch semantics)",
+        "This instance's exhaustive enumeration and exact primal/dual certificates (mathematical values; no runtime observation)"
+      ],
+      "status": "optimal"
+    },
+    "no_branch": {
+      "alternatives": [
+        {
+          "classification": "no_termination",
+          "envelope": {
+            "objectiveValue": null,
+            "status": null
+          },
+          "objectiveValueExact": null,
+          "reason": "No terminal envelope before the run timeout; a pricing ceiling may instead produce status error with null objective."
+        }
+      ],
+      "basis": "The exact-claim protocol refuses a fractional mid's no-branch answer. Here z_DW_rel is below the integer-subtree target. A truncated/non-proven inner answer must not settle an exact integer-pricing claim; the mathematical relaxation value is not forecast as an envelope objective.",
+      "classification": "refusal",
+      "condition": "The fractional mid is stopped before an exact integer-subtree proof and the exact-round/terminal-claim checks enforce their contract.",
+      "confidence": "medium",
+      "envelope": {
+        "objectiveValue": null,
+        "status": "error"
+      },
+      "mathematicalReference": {
+        "integerOptimum": "0",
+        "oracleValues": {
+          "z_DW_int": "0",
+          "z_DW_rel": "-1",
+          "z_IP": "0",
+          "z_LP": "-1"
+        },
+        "proofRule": "An optimum requires an integer-feasible whole-tree witness and a valid proof, not just objective equality.",
+        "recursivelyRelaxedValue": "-1"
+      },
+      "objectiveValue": null,
+      "objectiveValueExact": null,
+      "observedOnThisFixture": false,
+      "scope": "Results envelope only; no DIP accessor value is predicted.",
+      "scoreIfObserved": "REFUSED-CORRECTLY if the named unsettled/truncated claim explains the error and no unsupported optimum is published.",
+      "sourceBasis": [
+        "pf_DecompApp.h:447-463 and docs/design/mid_node_runtime.md:498-519 (documented remote branch enforcement defect)",
+        "pf_RmpService_Solver_Manager.cpp:9380-9381,9408-9424 (envelope objective source and ALPS-status mapping)",
+        "pf_NoBranch.h and the exact-round rule in pf_DecompApp.cpp (switch semantics)",
+        "This instance's exhaustive enumeration and exact primal/dual certificates (mathematical values; no runtime observation)"
+      ],
+      "status": "error"
+    }
+  },
+  "proofStatus": "proven_under_contract",
+  "requiredEnvironment": {
+    "the canonical block order": "1",
+    "the exact-round rule": "1",
+    "pf.hosting.match_gate_s": "1",
+    "the outgoing point check": "1"
+  },
+  "status": "optimal",
+  "tolerance": 1e-07,
+  "why": "A leaf has x=2b with b binary; the mid caps x at 1 and reports y=x. The root rewards that report. Both leaf coordinates are exposed to the mid, so its relaxation has a visibly fractional b. This independently constructs the leaf-hull mechanism and separates a true integer mid answer from its leaf-hull relaxation.",
+  "z_DW_int": "0",
+  "z_DW_rel": "-1",
+  "z_IP": "0",
+  "z_LP": "-1"
+}

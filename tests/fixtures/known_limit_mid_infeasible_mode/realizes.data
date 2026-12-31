@@ -1,0 +1,11 @@
+# site_id  mode  line_id  plan
+#
+# Every mode is made of exactly one plan per line.  Mode b is the one that needs
+# BOTH lines on their preferred plan at the same time (p1 and q1), and the site's
+# inner coupling row -- one crew chief, one sign-off -- forbids exactly that.
+1048       a     10048    p2
+1048       a     10038    q2
+1048       b     10048    p1
+1048       b     10038    q1
+1048       c     10048    p2
+1048       c     10038    q1

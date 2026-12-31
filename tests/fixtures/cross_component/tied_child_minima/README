@@ -1,0 +1,1 @@
+tied_child_minima -- two price leaves (cbc) whose exact minima tie at the optimal linking dual; the joint plan of the tied minimizers violates the linking equality. Optimal 1.

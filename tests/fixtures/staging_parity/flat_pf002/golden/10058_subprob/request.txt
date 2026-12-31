@@ -1,0 +1,14 @@
+role=subprob
+entryFileName=10058.zpl
+conNameFormat=Default
+generateTbl=1
+storageMode=MemoryOnly
+sourceFiles=1
+dataFiles=6
+source 10058.zpl 6974
+data rmp.data 67
+data intersections.data 1262
+data road_segments.data 4344
+data add_rem_segments.data 1331
+data My_DataFile_1.data 5
+data subprobs.data 5

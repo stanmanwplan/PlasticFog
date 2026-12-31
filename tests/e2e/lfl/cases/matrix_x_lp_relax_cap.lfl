@@ -1,0 +1,18 @@
+# matrix_x_lp_relax_cap.lfl -- THE FAULT MATRIX, row x_lp_relax_cap: fault=relax@1048. Held to what the row publishes under the keys' defaults.
+# objective, envelope_rounds: the row's with every column kept at the root (pf.oracle.root_compress, default off) -- its rounds
+# take the path that gives. With that key on the row publishes objective 2573.7879925660686, envelope_rounds 11.
+row       f4_d3_c44_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       matrix_27.env
+expect status optimal
+expect proofStatus proven
+expect objective 2573.787992566068
+expect bound 2573.7879925660595
+expect envelope_rounds 11
+# the fault is this row's subject: the answer carries its tag, and a service recorded that it acted
+expect diagnostic fault=(.*,)?relax@1048
+expect fault_fired yes

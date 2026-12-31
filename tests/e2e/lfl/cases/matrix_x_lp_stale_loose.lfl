@@ -1,0 +1,16 @@
+# matrix_x_lp_stale_loose.lfl -- THE FAULT MATRIX, row x_lp_stale_loose: fault=stale_loose@1048. Held to the row's recorded outcome.
+row       f4_d3_c44_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       matrix_09.env
+expect status optimal
+expect proofStatus proven
+expect objective 2572.7879925660686
+expect bound 2572.787992566068
+expect envelope_rounds 1
+# the fault is this row's subject: the answer carries its tag, and a service recorded that it acted
+expect diagnostic fault=(.*,)?stale_loose@1048
+expect fault_fired yes

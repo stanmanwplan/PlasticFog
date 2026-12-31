@@ -1,0 +1,289 @@
+{
+ "schemaVersion": "pf.problem_definition.v1",
+ "problem": {
+  "id": "wb_002_auto",
+  "version": "1.0.0",
+  "revision": 0,
+  "description": "Every binding uses placement.auto [query, spawn]: the query arm is tried first and the spawn arm fires when nothing has registered. Lane wb-auto.",
+  "metadata": {
+   "expectedObjective": "5.33",
+   "expectedPathLengths": "1.48 / 1.18 / 1.49",
+   "fixtureNote": "Pass W3 fixture. A COPY of the pf002 generalized model set, self-contained so a catalog import resolves every reference. The models and data are byte copies of app/Pf_002.zpl (installed here as Pf.zpl), app/Sub_01.zpl and app/*.data; the one byte difference is an em dash in a Pf.zpl COMMENT rewritten as '--', because new files in this tree are plain ASCII. The oracle is unchanged and is read from tests/e2e/assert_scenario.sh, never restated here."
+  }
+ },
+ "resources": {
+  "models": {
+   "rmp_master": {
+    "language": "zimpl",
+    "source": {
+     "file": "Pf.zpl"
+    },
+    "metadata": {
+     "mustBeNamedPfZpl": "The RMP service hardcodes the Zimpl output basename: it runs `zimpl <sourceFile> -t mps -n cf` and then looks for Pf.tbl/Pf.mps (pf_RmpService_Solver_Manager.cpp:2051-2053), while DecompAuto passes instance=Pf.mps and blockfile=Pf.block (:1096-1097). The model source must therefore be named Pf.zpl. Install the scenario first: cp app/Pf_002.zpl app/Pf.zpl.",
+     "note": "Coupling constraints live between #@begin_constraints and #@end_constraints and are named rmp_*. The OverallProblem listener strips that block when generating subproblem source, and genBlockFile() classifies rows into blocks by that name prefix."
+    }
+   },
+   "subproblem_model": {
+    "language": "zimpl",
+    "source": {
+     "file": "Sub_01.zpl"
+    },
+    "metadata": {}
+   }
+  },
+  "data": {
+   "subprobs": {
+    "format": "zimpl_data",
+    "distribution": "per_service_id",
+    "source": {
+     "file": "subprobs.data"
+    },
+    "metadata": {
+     "note": "The service-IDs collection. Its content is generated from the resolved placements rather than the file, and the OverallProblem listener narrows it to the recipient's own ID when publishing to each subproblem service."
+    }
+   },
+   "rmp": {
+    "format": "zimpl_data",
+    "distribution": "all_nodes",
+    "source": {
+     "file": "rmp.data"
+    },
+    "metadata": {}
+   },
+   "intersections": {
+    "format": "zimpl_data",
+    "distribution": "all_nodes",
+    "source": {
+     "file": "intersections.data"
+    },
+    "metadata": {}
+   },
+   "road_segments": {
+    "format": "zimpl_data",
+    "distribution": "all_nodes",
+    "source": {
+     "file": "road_segments.data"
+    },
+    "metadata": {}
+   },
+   "add_rem_segments": {
+    "format": "zimpl_data",
+    "distribution": "all_nodes",
+    "source": {
+     "file": "add_rem_segments.data"
+    },
+    "metadata": {}
+   }
+  }
+ },
+ "topology": {
+  "rootNodeId": "fleet",
+  "nodes": {
+   "fleet": {
+    "role": "master",
+    "level": 0,
+    "services": {
+     "priceMaster": {
+      "modelRef": "rmp_master",
+      "placement": {
+       "auto": [
+        {
+         "query": {
+          "type": "R",
+          "count": 1,
+          "requireCapabilities": [],
+          "availableOnly": true,
+          "selection": "any"
+         }
+        },
+        {
+         "spawn": {
+          "count": 1,
+          "options": {}
+         }
+        }
+       ]
+      },
+      "dataRefs": [],
+      "metadata": {
+       "note": "The demo attaches no data modules to the RMP module. The RMP receives every data file through its associated subproblem modules, which the OverallProblem listener gathers into setAssociatedSubprobFiles()."
+      }
+     }
+    },
+    "metadata": {}
+   },
+   "vehicle_1": {
+    "role": "subproblem",
+    "level": 1,
+    "services": {
+     "priceSubproblem": {
+      "modelRef": "subproblem_model",
+      "placement": {
+       "auto": [
+        {
+         "query": {
+          "type": "S",
+          "count": 1,
+          "requireCapabilities": [],
+          "availableOnly": true,
+          "selection": "any"
+         }
+        },
+        {
+         "spawn": {
+          "count": 1,
+          "options": {}
+         }
+        }
+       ]
+      },
+      "dataRefs": [
+       "subprobs",
+       "rmp",
+       "intersections",
+       "road_segments",
+       "add_rem_segments"
+      ],
+      "metadata": {}
+     }
+    },
+    "metadata": {}
+   },
+   "vehicle_2": {
+    "role": "subproblem",
+    "level": 1,
+    "services": {
+     "priceSubproblem": {
+      "modelRef": "subproblem_model",
+      "placement": {
+       "auto": [
+        {
+         "query": {
+          "type": "S",
+          "count": 1,
+          "requireCapabilities": [],
+          "availableOnly": true,
+          "selection": "any"
+         }
+        },
+        {
+         "spawn": {
+          "count": 1,
+          "options": {}
+         }
+        }
+       ]
+      },
+      "dataRefs": [
+       "subprobs",
+       "rmp",
+       "intersections",
+       "road_segments",
+       "add_rem_segments"
+      ],
+      "metadata": {}
+     }
+    },
+    "metadata": {}
+   },
+   "vehicle_3": {
+    "role": "subproblem",
+    "level": 1,
+    "services": {
+     "priceSubproblem": {
+      "modelRef": "subproblem_model",
+      "placement": {
+       "auto": [
+        {
+         "query": {
+          "type": "S",
+          "count": 1,
+          "requireCapabilities": [],
+          "availableOnly": true,
+          "selection": "any"
+         }
+        },
+        {
+         "spawn": {
+          "count": 1,
+          "options": {}
+         }
+        }
+       ]
+      },
+      "dataRefs": [
+       "subprobs",
+       "rmp",
+       "intersections",
+       "road_segments",
+       "add_rem_segments"
+      ],
+      "metadata": {}
+     }
+    },
+    "metadata": {}
+   }
+  },
+  "boundaries": {
+   "fleet_to_vehicle_1": {
+    "parentNodeId": "fleet",
+    "childNodeId": "vehicle_1",
+    "paradigm": "price_directed",
+    "binding": "dantzig_wolfe",
+    "coupling": {
+     "mode": "authoring_convention",
+     "declarations": []
+    },
+    "options": {},
+    "metadata": {}
+   },
+   "fleet_to_vehicle_2": {
+    "parentNodeId": "fleet",
+    "childNodeId": "vehicle_2",
+    "paradigm": "price_directed",
+    "binding": "dantzig_wolfe",
+    "coupling": {
+     "mode": "authoring_convention",
+     "declarations": []
+    },
+    "options": {},
+    "metadata": {}
+   },
+   "fleet_to_vehicle_3": {
+    "parentNodeId": "fleet",
+    "childNodeId": "vehicle_3",
+    "paradigm": "price_directed",
+    "binding": "dantzig_wolfe",
+    "coupling": {
+     "mode": "authoring_convention",
+     "declarations": []
+    },
+    "options": {},
+    "metadata": {}
+   }
+  }
+ },
+ "execution": {
+  "maxIterations": 0,
+  "timeLimitSeconds": 0.0,
+  "convergenceTolerance": 1e-06,
+  "innerSolvePolicy": "converged",
+  "results": {
+   "return": "overall",
+   "output": "results.json",
+   "waitSeconds": 900,
+   "variableFilter": [],
+   "interimProgress": false
+  },
+  "metadata": {}
+ },
+ "catalog": {
+  "applicationId": "wb002.auto",
+  "title": "Workbench pf002 -- auto placement",
+  "tags": [
+   "workbench",
+   "deployment",
+   "pf002"
+  ]
+ }
+}

@@ -1,0 +1,3 @@
+midcert-d3: d3-dwdw-highs with solver.guarantee.certification terminal_only on the priceSubproblem bindings of the MID's two leaves (nb_leaf_a, nb_leaf_b: services 20048 and 20038 under the mid 1048) and execution.innerSolvePolicy single_iteration. Hand optimum 6.0 (expected.json).
+
+The policy sits on the leaves, whose engines make the claims, and the mid's own closing claim carries their proofs up; a policy on the MID's own binding (n1_mid) is refused by the codec (policy.mid_binding): a mid executes no rider, so a policy there is honoured by nothing (that shape is midpolicy-d3). The document is midguar-d3 but for innerSolvePolicy single_iteration. The lane: optimal 6.0, agree=yes, exit 0.

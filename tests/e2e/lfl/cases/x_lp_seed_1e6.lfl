@@ -1,0 +1,32 @@
+# x_lp_seed_1e6.lfl -- A SEED MOVED PAST THE BAND AFTER ITS CONFIRMATION. x_lp_seed_tiny's instance and hook with the
+# move at 1e-6 (x_lp_seed_1e6.env): past the band in which the mid judges its stored point in the sent point's place
+# (1e-9 of each coordinate's own magnitude with no application contract, 3.7e-7 for the moved coordinate) and inside
+# the slice tolerance a linear plan's part is held to (8.26e-5 here). The mid checks the moved point and declines it (a
+# residual of 6.5e-7 on a row of the root's coupling), the root refuses the incumbent at every round, and the campaign
+# ends unknown with no objective and the bound it holds carried: the end the root's point failing a check takes.
+# A SECOND REVISION raises the root's demand from 321 to 330 (updates/x_lp_demand.update.json): the root resumes its
+# fused LP from the basis it kept (PF_ORACLE_START start=warm), the hook moves the confirmed seed again, and the campaign
+# ends unknown again with its bound carried, 2626.5572233352987, as a cold start's does.
+row       f4_d3_c44_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       x_lp_seed_1e6.env
+expect status unknown
+expect proofStatus none
+expect objective -
+expect bound 2573.787992566068
+expect rounds 1
+expect diagnostic fault=(.*,)?corrupt_seed@1038
+expect fault_fired yes
+expect root_record PF_POINT_ACCEPT event=incumbent_refused .* where=confirm:block0:child1048:declined;
+expect root_record PF_UNKNOWN_CARRIES_BOUND event=carried service=1038 why=points_refused .* points_refused=1
+revision  x_lp_demand.update.json 1
+expect root_record PF_ORACLE_START service=1038 campaign=root revision=2 start=warm why=data col_bounds=0 row_sides=1 costs=0 .*engine=clp engine_start=warm engine_start_why=kept
+expect revision_status unknown
+expect revision_proofStatus none
+expect revision_objective -
+expect revision_bound 2626.5572233352987
+expect revision_diagnostic fault=(.*,)?corrupt_seed@1038

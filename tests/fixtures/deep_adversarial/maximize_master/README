@@ -1,0 +1,6 @@
+The master declares `maximize total` (Master.zpl line 8). The contract is
+minimise-only: Zimpl negates a maximise objective into a MIN
+MPS with no OBJSENSE, so a run would report the negated minimum as the answer.
+The staging pass refuses it on every submission, dry run and update,
+zimpl.maximize_unsupported at the master's model, before --deep is reached --
+so no zimpl.compile_failed line can appear. Nothing else is wrong.

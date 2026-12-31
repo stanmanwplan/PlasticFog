@@ -1,0 +1,124 @@
+# PlasticFog prompt pack manifest
+#
+# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0
+#
+# THE PARSED SUBSET IS DELIBERATELY TINY, because this file is read by TWO
+# independent implementations -- the C++ assembler behind `pf promptpack build`
+# and the pure-script assembler tests/promptpack/build_pack.sh -- and the
+# conformance target asserts their outputs are sha256-equal.  A richer YAML
+# would mean two YAML parsers, and two parsers of anything is where a byte
+# difference comes from.  The subset is:
+#
+#   * a blank line, or a line whose first non-space character is '#', is skipped
+#   * `key: "value"` at column 0 sets a scalar
+#   * `modes:` at column 0 opens the mode table
+#   * `  <name>:` at two spaces names a mode
+#   * `    - "path"` at four spaces appends one component to that mode
+#
+# THE GRAMMAR IS THOSE FIVE LINES, and both parsers implement exactly those.
+# What a mode contains is decided by which components its mode list names, and
+# by nothing else.
+#
+# EVERY MODE LISTS ITS COMPONENTS IN ASSEMBLY ORDER, in full.  There is no
+# implicit ordering rule and no shared prefix that a reader has to hold in
+# their head: what the pack contains and what order it is in is what this file
+# says, line by line.  A mode that shares six of its seven components with
+# another mode repeats those six, and that repetition is the point.
+#
+#---------------------------------------------------------------------------
+# HOW AN EXAMPLE IS CARRIED.
+#
+# An example is a TRIPLE on disk: `request.md` is what a user of that mode wrote,
+# `envelope.json` is the whole response object, and `document.json` is the
+# document alone.  The envelope carries the document INSIDE it, at
+# payload.document, because that is what a response really is -- so a mode's
+# bundle lists the REQUEST and the ENVELOPE and not the third file, and the
+# document therefore appears in a bundle exactly once.  The standalone document is
+# what GOLDENS.tsv validates, and the conformance target asserts that it is the
+# same document the envelope carries, so the two cannot drift.
+#
+# The `patch` mode is the exception and legitimately so: its bundle lists the
+# natural_language flat_dw DOCUMENT as its base -- the same file, not a copy --
+# because an update document cannot be read without the document it is built
+# against, and then the applied result as a third piece.
+#
+# WHICH EXAMPLES A MODE CARRIES.  One per SHAPE the mode must be able to produce.
+# `natural_language` receives prose with no structural hint in it, so it must be
+# able to produce any of the four shapes this build executes -- flat price, nested
+# price with a mid, flat resource, and the mixed factory shape -- and it carries
+# one worked triple for each.  The other four modes arrive with their structure
+# already visible in the input and carry one.
+#
+# Two goldens are deliberately NOT bundled: `flat_dw_engines` and
+# `flat_dw_query`.  Each teaches a FIELD rather than a shape -- the engine role
+# table and the interaction between placement and the deep gate -- and both fields
+# are stated in the mode text and in the repair protocol, where a rule belongs.
+# They are pack examples and conformance goldens all the same, and the lane runs
+# them.
+#---------------------------------------------------------------------------
+
+packVersion: "1.0.0"
+schemaVersion: "pf.problem_definition.v1"
+updateSchemaVersion: "pf.problem_update.v1"
+
+# THE SNAPSHOT INJECTION POINT.  `pf promptpack build` REGENERATES this file
+# from the live runtime registry before assembling, so the pack can never carry
+# a capability statement older than the build that answers for it.  The pure
+# script path does not regenerate; it assembles what is on disk, which is why
+# the conformance target runs the binary path first.
+snapshotInjectionPoint: "capabilities/generated_capability_snapshot.json"
+
+modes:
+  natural_language:
+    - "core/core_protocol.md"
+    - "schemas/response_envelope.schema.json"
+    - "schemas/clarification.schema.json"
+    - "capabilities/generated_capability_snapshot.json"
+    - "modes/natural_language.md"
+    - "examples/natural_language/flat_dw/request.md"
+    - "examples/natural_language/flat_dw/envelope.json"
+    - "examples/natural_language/nested_price/request.md"
+    - "examples/natural_language/nested_price/envelope.json"
+    - "examples/natural_language/flat_benders/request.md"
+    - "examples/natural_language/flat_benders/envelope.json"
+    - "examples/natural_language/mixed/request.md"
+    - "examples/natural_language/mixed/envelope.json"
+    - "repair/validation_repair_protocol.md"
+  mathematical_form:
+    - "core/core_protocol.md"
+    - "schemas/response_envelope.schema.json"
+    - "schemas/clarification.schema.json"
+    - "capabilities/generated_capability_snapshot.json"
+    - "modes/mathematical_form.md"
+    - "examples/mathematical_form/flat_dw/request.md"
+    - "examples/mathematical_form/flat_dw/envelope.json"
+    - "repair/validation_repair_protocol.md"
+  foreign_aml:
+    - "core/core_protocol.md"
+    - "schemas/response_envelope.schema.json"
+    - "schemas/clarification.schema.json"
+    - "capabilities/generated_capability_snapshot.json"
+    - "modes/foreign_aml.md"
+    - "examples/foreign_aml/flat_benders/request.md"
+    - "examples/foreign_aml/flat_benders/envelope.json"
+    - "repair/validation_repair_protocol.md"
+  legacy_zimpl:
+    - "core/core_protocol.md"
+    - "schemas/response_envelope.schema.json"
+    - "schemas/clarification.schema.json"
+    - "capabilities/generated_capability_snapshot.json"
+    - "modes/legacy_zimpl.md"
+    - "examples/legacy_zimpl/flat_dw/request.md"
+    - "examples/legacy_zimpl/flat_dw/envelope.json"
+    - "repair/validation_repair_protocol.md"
+  patch:
+    - "core/core_protocol.md"
+    - "schemas/response_envelope.schema.json"
+    - "schemas/clarification.schema.json"
+    - "capabilities/generated_capability_snapshot.json"
+    - "modes/patch.md"
+    - "examples/natural_language/flat_dw/document.json"
+    - "examples/patch/flat_dw_update/request.md"
+    - "examples/patch/flat_dw_update/envelope.json"
+    - "examples/patch/flat_dw_update/applied.document.json"
+    - "repair/validation_repair_protocol.md"

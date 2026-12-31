@@ -1,0 +1,1 @@
+xxb5-rowless: a per-child binary BONUS[s] with cost -3 and NO row. Optimum: 5 - 3 - 3 = -1.0 (both bonuses on, x1+y2). The hazard: double counting (a block column AND a DIP master-only column): -4 or worse.

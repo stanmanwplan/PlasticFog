@@ -1,0 +1,238 @@
+{
+  "contentHash": "aa27bdf5da38ec5fc0c48acbb2462e661d378a1f04743665a581fbe11cb12151",
+  "correlationId": "d2_dw_leaf_highs@r1.aa27bdf5da38-1012.021c91a4bef25c67",
+  "nodes": {
+    "n0_root": {
+      "downParadigm": "price_directed",
+      "enginesByRole": {
+        "priceMaster": {
+          "engine": "dip",
+          "kind": "cpu",
+          "options": {}
+        }
+      },
+      "modelRefs": [
+        "root_master"
+      ],
+      "placementServiceIds": [
+        1038
+      ],
+      "role": "master",
+      "runState": "idle"
+    },
+    "nb_leaf_a": {
+      "enginesByRole": {
+        "priceSubproblem": {
+          "engine": "highs",
+          "kind": "cpu",
+          "options": {}
+        }
+      },
+      "modelRefs": [
+        "tmpl_l0"
+      ],
+      "placementServiceIds": [
+        20048
+      ],
+      "role": "subproblem",
+      "runState": "unknown",
+      "upParadigm": "price_directed"
+    },
+    "nb_leaf_b": {
+      "enginesByRole": {
+        "priceSubproblem": {
+          "engine": "highs",
+          "kind": "cpu",
+          "options": {}
+        }
+      },
+      "modelRefs": [
+        "tmpl_l0"
+      ],
+      "placementServiceIds": [
+        20038
+      ],
+      "role": "subproblem",
+      "runState": "unknown",
+      "upParadigm": "price_directed"
+    }
+  },
+  "overallProblemServiceId": 1025,
+  "problem": {
+    "execution": {
+      "convergenceTolerance": 9.9999999999999995e-07,
+      "innerSolvePolicy": "converged",
+      "maxIterations": 0,
+      "metadata": {},
+      "results": {
+        "interimProgress": false,
+        "output": "results.json",
+        "return": "overall",
+        "returnScopes": [
+          "overall"
+        ],
+        "variableFilter": [],
+        "waitSeconds": 900
+      },
+      "timeLimitSeconds": 0.0
+    },
+    "problem": {
+      "description": "depth2 | price_directed:dantzig_wolfe | highs@priceSubproblem@1 | explicit",
+      "id": "d2_dw_leaf_highs",
+      "metadata": {
+        "bhsBottom": "dw",
+        "bhsConfigId": "d2-dw-leaf-highs",
+        "bhsDepth": "2",
+        "bhsKind": "solve",
+        "generator": "tests/tools/bhs/generate.py",
+        "generatorSeed": "20260906"
+      },
+      "revision": 1,
+      "version": "1.0.0"
+    },
+    "resources": {
+      "data": {
+        "lev0_subprobs": {
+          "distribution": "per_service_id",
+          "format": "zimpl_data",
+          "metadata": {},
+          "source": {
+            "file": "subprobs.data",
+            "sha256": "9bbab7de8ccb082b6d1ee0703450a99c9c7d4eb28f2dcdbe59e2fc8cf72bcfa5"
+          }
+        }
+      },
+      "models": {
+        "root_master": {
+          "language": "zimpl",
+          "metadata": {},
+          "source": {
+            "file": "Pf.zpl",
+            "sha256": "696fcdde0d7896a362de9a920ac475db4d0380fa8c2ba70eb25269c9e99106b9"
+          }
+        },
+        "tmpl_l0": {
+          "language": "zimpl",
+          "metadata": {},
+          "source": {
+            "file": "L0_sub.zpl",
+            "sha256": "14fc88c85cd2f9dd3c3ab19e23ebc23020be0ef520a07cca93303906b92c7c19"
+          }
+        }
+      }
+    },
+    "schemaVersion": "pf.problem_definition.v1",
+    "topology": {
+      "boundaries": {
+        "b_root_to_nb_leaf_a": {
+          "binding": "dantzig_wolfe",
+          "childNodeId": "nb_leaf_a",
+          "coupling": {
+            "declarations": [],
+            "mode": "authoring_convention"
+          },
+          "metadata": {},
+          "options": {},
+          "paradigm": "price_directed",
+          "parentNodeId": "n0_root"
+        },
+        "b_root_to_nb_leaf_b": {
+          "binding": "dantzig_wolfe",
+          "childNodeId": "nb_leaf_b",
+          "coupling": {
+            "declarations": [],
+            "mode": "authoring_convention"
+          },
+          "metadata": {},
+          "options": {},
+          "paradigm": "price_directed",
+          "parentNodeId": "n0_root"
+        }
+      },
+      "nodes": {
+        "n0_root": {
+          "level": 0,
+          "metadata": {},
+          "role": "master",
+          "services": {
+            "priceMaster": {
+              "dataRefs": [],
+              "metadata": {},
+              "modelRef": "root_master",
+              "placement": {
+                "explicit": {
+                  "serviceIds": [
+                    1038
+                  ]
+                }
+              },
+              "solver": {
+                "engine": "dip",
+                "kind": "cpu",
+                "options": {}
+              }
+            }
+          }
+        },
+        "nb_leaf_a": {
+          "level": 1,
+          "metadata": {},
+          "role": "subproblem",
+          "services": {
+            "priceSubproblem": {
+              "dataRefs": [
+                "lev0_subprobs"
+              ],
+              "metadata": {},
+              "modelRef": "tmpl_l0",
+              "placement": {
+                "explicit": {
+                  "serviceIds": [
+                    20048
+                  ]
+                }
+              },
+              "solver": {
+                "engine": "highs",
+                "kind": "cpu",
+                "options": {}
+              }
+            }
+          }
+        },
+        "nb_leaf_b": {
+          "level": 1,
+          "metadata": {},
+          "role": "subproblem",
+          "services": {
+            "priceSubproblem": {
+              "dataRefs": [
+                "lev0_subprobs"
+              ],
+              "metadata": {},
+              "modelRef": "tmpl_l0",
+              "placement": {
+                "explicit": {
+                  "serviceIds": [
+                    20038
+                  ]
+                }
+              },
+              "solver": {
+                "engine": "highs",
+                "kind": "cpu",
+                "options": {}
+              }
+            }
+          }
+        }
+      },
+      "rootNodeId": "n0_root"
+    }
+  },
+  "problemId": "d2_dw_leaf_highs",
+  "resultsWaitSeconds": 60,
+  "resultsWaitSource": "argument",
+  "revision": 1,
+  "schemaVersion": "pf.runtime_topology.v1"
+}

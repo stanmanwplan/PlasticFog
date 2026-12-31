@@ -1,0 +1,32 @@
+PASS  hook: PF_PRICING_FORCE_RIDER_STALL=10058:2 -- the first TWO rider replies withheld, the third answered
+PASS  hook: PF_PRICING_FORCE_UNPROVEN=10058,10048 -- both children's claims are ledgerable at all
+PASS  READ-BACK deadline_seconds: 15 (fixture 15.0) -- a DIFFERENT value from the fail lane's 5
+PASS  READ-BACK retries: 3 (fixture 3)
+PASS  READ-BACK on_exhaustion: fail_run (fixture fail_run -- present, and deliberately NOT reached)
+PASS  wait_seconds: 15 (ORACLE min(15, 600) = 15)
+PASS  timeouts on child A: 2 (ORACLE 2 -- the two withheld replies, and no more)
+PASS  response sequence: 'retried retried' (ORACLE 'retried retried' -- no fail_run, because the budget never ran out)
+PASS  attempt numbering: '0 1' -- two expiries out of a budget of 3, so the answer arrived with room to spare
+PASS  rider re-issues: 2 (ORACLE 2 -- ONE PER EXPIRY, which is what makes this a loop that acts)
+PASS  re-issue iterations: '19 20' -- each attempt a FRESH exchange the child's stale-price guard cannot drop
+PASS  NO fail_run: the response the document names was never reached, because the debt was SETTLED first
+PASS  child A: certified_at_terminal -- THE RECOVERED RIDER SETTLED THE DEBT
+PASS  child B: certified_at_terminal -- the control child settled normally
+PASS  control child B: ZERO rider_timeout records -- only the named child was stalled
+PASS  app exit: 10 -- the run completed (feasible: its proof withheld)
+PASS  envelope status: feasible
+PASS  envelope bestBound: absent, and the envelope says so (absent=bestBound)
+PASS  envelope serviceErrors: 0 -- a recovered rider leaves no structured failure behind
+PASS  envelope objective: -61.0 (ORACLE -61.0 +/-0.005 -- pfe006-k1's own optimum)
+PASS  pricing rounds: 8 (ORACLE 8 -- pfe006-debt's own count; a rider re-issue is not a pricing round)
+PASS  settlement claims: 5 (ORACLE 5 -- pfe006-debt's own value, unchanged by a recovery)
+PASS  settlement certified_inline: 0 (ORACLE 0 -- pfe006-debt's own value, unchanged by a recovery)
+PASS  settlement skipped: 5 (ORACLE 5 -- pfe006-debt's own value, unchanged by a recovery)
+PASS  settlement certified_at_terminal: 2 (ORACLE 2 -- pfe006-debt's own value, unchanged by a recovery)
+PASS  settlement audit_failures: 0 (ORACLE 0 -- pfe006-debt's own value, unchanged by a recovery)
+PASS  settlement audit_settled: 0 (ORACLE 0 -- pfe006-debt's own value, unchanged by a recovery)
+PASS  settlement escalated: 0 (ORACLE 0 -- pfe006-debt's own value, unchanged by a recovery)
+PASS  settlement residual_debt: 3 (ORACLE 3 -- pfe006-debt's own value, unchanged by a recovery)
+PASS  residual debt NAMES the three interior claims: 10058@4,10058@5,10058@6
+PASS  state machines: zero state.command_rejected records on any stream
+ASSERT PASS  (pfe006-rider-recover) -- 31 check(s)

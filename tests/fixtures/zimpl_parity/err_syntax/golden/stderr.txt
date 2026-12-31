@@ -1,0 +1,3 @@
+*** Error 800: File bad.zpl Line 8 : syntax error
+*** var x[S] real minimize obj: sum <i> in S : x[i];
+***                      ^^^

@@ -1,0 +1,379 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "wb_003_repeat",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "The workbench REPEAT scenario (pass W4). The wb001 nested factory driven by a runSpec: mode counted, count 3, overlap skip, warmStart carry_when_compatible. One constellation serves all three runs, so runs 2 and 3 re-submit the SAME revision over the N4 re-arm/reuse path and the services' Zimpl artifact cache answers from memory -- the standing evidence is a PF_ZIMPL timing line with cacheHit=1. All three runs must reach the same oracle of 5.0: a repeated run that drifted would be a reuse defect, not a scheduling one.",
+    "metadata": {
+      "expectedObjective": "5.0",
+      "oracle": "Unchanged from pf003m: Pf_003_mono.zpl, hand-flattened and solved independently with the vendored SYMPHONY binary, cross-checked with cbc. Both report 5.0 at M = m2 and L = l2. tests/e2e/assert_nested.sh carries the same value as ORACLE_OBJ, and tests/e2e/assert_wb_basic.sh reads it from there rather than restating it.",
+      "handEnumeration": "M in {m1: cost 3 use 1, m2: cost 2 use 1, m3: cost 5 use 0}; L in {l1: cost 1 use 1, l2: cost 3 use 0}; capacity 1. Feasible pairs and totals: (m1,l2)=6, (m2,l2)=5, (m3,l1)=6, (m3,l2)=8. (m1,l1) and (m2,l1) consume 2 and are infeasible. Minimum 5.0 at (m2,l2), unique.",
+      "whyCoordinationIsRequired": "The unconstrained per-child minima are m2 (2) and l1 (1), a total use of 2 against a capacity of 1. The optimum 5.0 is therefore strictly worse than the sum of the independent minima (3), which is the property that makes this a decomposition test rather than an arithmetic test -- the same property pf002 gets from its segment 8-7 contention.",
+      "midStructure": "M's inner feasible set in interface space is exactly three points, because its inner coupling row forbids (p1,q1): m1=(p1,q2), m2=(p2,q1), m3=(p2,q2). The injection mathematics over that set is validated at unit level against hand-computed columns in tests/unit/pf_MidPricing_Tests.cpp before any constellation runs.",
+      "sourceRoot": "Run with --source-root pointing at this directory, or at a directory a `pf spec export` of this revision produced -- they hold the same bytes.",
+      "selfContained": "Every file this document references lives in this directory, so an OFFLINE `pf spec import` resolves every source and reports ZERO unresolved. The models and data are copies of tests/fixtures/wb001's, which are themselves copies of tests/fixtures/pf003m's; the pf003m originals are never edited. The oracle is unchanged at 5.0.",
+      "variantOf": "tests/fixtures/wb001/Wb_001.problem.json",
+      "whyNoInterval": "The schema refuses 'intervalSeconds' beside mode 'counted' (run_spec.interval_not_applicable), because a cadence stated next to a count is a number nothing would read. The 2-second cadence is exercised by Wb_003_interval.problem.json in this same directory and in the same lane, against the same constellation.",
+      "standingGuard": "runs 2..3 carry: cacheHit=1 in the constellation's own PF_ZIMPL timing lines. run_reuse.sh is the contrast case and reports cacheHit=0 on every line, because its two submissions are two DIFFERENT scenarios and therefore two different digests."
+    }
+  },
+  "resources": {
+    "models": {
+      "rmp_master": {
+        "language": "zimpl",
+        "source": {
+          "file": "Pf.zpl"
+        },
+        "metadata": {
+          "mustBeNamedPfZpl": "The RMP service hardcodes the Zimpl output basename and looks for Pf.tbl/Pf.mps, so the root model source must be installed as Pf.zpl. Install the scenario first: cp Pf_003.zpl Pf.zpl.",
+          "note": "Coupling constraints live between #@begin_constraints and #@end_constraints and are named rmp_*. genBlockFile() assigns those to block 0 and assigns every other row to the block of whichever child service id appears in the row name."
+        }
+      },
+      "mid_master": {
+        "language": "zimpl",
+        "source": {
+          "file": "M_rmp.zpl"
+        },
+        "metadata": {
+          "note": "M's INNER master, over C1 and C2. This is the model M prices its own children against when its parent prices M. Its interface columns -- PICK$1048$m1..m3 -- carry the same full names the root uses, which is what lets the root's reduced costs match by name at the mid.",
+          "nativeObjectiveIsDeliberate": "M_rmp.zpl carries a native inner cost of 10.0 on CPICK$10048$p1. It exists so that a failure to apply the D8 zeroing ruling changes the answer instead of hiding: with the native cost left in place, unit case A returns m3 instead of m1. It is NOT part of the problem being solved and is absent from the oracle."
+        }
+      },
+      "subproblem_model": {
+        "language": "zimpl",
+        "source": {
+          "file": "Sub_01.zpl"
+        },
+        "metadata": {
+          "note": "The ROOT's per-child template. It is the model of M's SUB half and of the leaf L, and it is what the root's stub generator appends to each of its children's copies of the root model."
+        }
+      },
+      "inner_subproblem_model": {
+        "language": "zimpl",
+        "source": {
+          "file": "Inner_Sub_01.zpl"
+        },
+        "metadata": {
+          "note": "The MID's per-child template, for C1 and C2. It is a separate resource from subproblem_model because a child of M lives in M's namespace (inner_ids, inner_choices, CPICK), not the root's (subprob_ids, choices, PICK). Handing C1 the root's template would compile M's stub against sets the mid level never defines."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "file": "subprobs.data"
+        },
+        "metadata": {
+          "note": "Generated from the resolved placements rather than the file, and narrowed to the recipient's own id when published to each subproblem service."
+        }
+      },
+      "inner_ids": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "file": "inner_ids.data"
+        },
+        "metadata": {
+          "note": "The MID level's per-service-id collection. Like subprobs it is generated from the resolved placements rather than from the file, and narrowed to the recipient's own id when published to a subproblem service -- so M reads the document-wide list and C1 reads {10048}. Inner_Sub_01.zpl's `with` guard is what makes the wide reading at M safe."
+        }
+      },
+      "inner_subprobs": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "inner/subprobs.data"
+        },
+        "metadata": {
+          "note": "M's block generator opens a file literally named subprobs.data and needs it to hold M's OWN children, so this resource is authored under inner/ and reaches the campaign under the bare name subprobs.data. It cannot be the document-wide per-service-id collection: that one contains M's own sub-half id (1048), and M's interface columns PICK$1048$* carry that id in their names, so the block generator would demand a block for the mid itself and fail the setup."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "rmp.data"
+        },
+        "metadata": {}
+      },
+      "choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "choices.data"
+        },
+        "metadata": {
+          "note": "The root's original-cost data. It stays parent-side: a child receives folded reduced costs and never these coefficients."
+        }
+      },
+      "mid_id": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "mid_id.data"
+        },
+        "metadata": {}
+      },
+      "mid_options": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "mid_options.data"
+        },
+        "metadata": {}
+      },
+      "inner_choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "inner_choices.data"
+        },
+        "metadata": {}
+      },
+      "realizes": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "realizes.data"
+        },
+        "metadata": {}
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "plant",
+    "nodes": {
+      "plant": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "rmp_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "The root master, on the first RMP service."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "line_m": {
+        "role": "mid",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {
+              "note": "M's SUB half -- the face the root prices. Placed on the SECOND RMP service, not on a subproblem service: the v1 one-service rule requires both halves in one process, and the master half has to live on an RMP service."
+            }
+          },
+          "priceMaster": {
+            "modelRef": "mid_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1048
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "M's MASTER half -- the face that prices C1 and C2. Same service id as the sub half above; a mismatch is refused at build time with graph.mid_placement_mismatch.",
+              "whyNoDataRefs": "A master's Zimpl campaign is assembled from its CHILDREN's data attachments, not its own: the OverallProblem listener gathers each associated subproblem module's data collections and hands them to the master as the compile's virtual data files. The root's priceMaster carries no dataRefs for the same reason. M's inputs therefore ride on cell_c1 and cell_c2 below."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "leaf_l": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      },
+      "cell_c1": {
+        "role": "subproblem",
+        "level": 2,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "inner_subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "inner_subprobs",
+              "inner_ids",
+              "mid_id",
+              "mid_options",
+              "inner_choices",
+              "realizes"
+            ],
+            "metadata": {
+              "note": "These attachments are what M's own compile reads, as well as C1's. inner_subprobs lands as subprobs.data for M's block generator; inner_ids is the per-service-id collection the inner per-child row iterates."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "cell_c2": {
+        "role": "subproblem",
+        "level": 2,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "inner_subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10038
+                ]
+              }
+            },
+            "dataRefs": [
+              "inner_subprobs",
+              "inner_ids",
+              "mid_id",
+              "mid_options",
+              "inner_choices",
+              "realizes"
+            ],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "plant_to_line_m": {
+        "parentNodeId": "plant",
+        "childNodeId": "line_m",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {
+          "note": "The nesting boundary. From the root's side it is priced exactly as plant_to_leaf_l is; the difference is entirely in how the child answers."
+        }
+      },
+      "plant_to_leaf_l": {
+        "parentNodeId": "plant",
+        "childNodeId": "leaf_l",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      },
+      "line_m_to_cell_c1": {
+        "parentNodeId": "line_m",
+        "childNodeId": "cell_c1",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      },
+      "line_m_to_cell_c2": {
+        "parentNodeId": "line_m",
+        "childNodeId": "cell_c2",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  },
+  "catalog": {
+    "applicationId": "wb003.repeat",
+    "title": "Workbench repeat -- counted three times, warm start carried",
+    "tags": [
+      "workbench",
+      "nested",
+      "wb003",
+      "runspec"
+    ]
+  },
+  "runSpec": {
+    "mode": "counted",
+    "count": 3,
+    "overlap": "skip",
+    "warmStart": {
+      "policy": "carry_when_compatible",
+      "fallback": "cold"
+    },
+    "stop": {
+      "consecutiveFailures": 3
+    }
+  }
+}

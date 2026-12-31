@@ -1,0 +1,4 @@
+# Name Price
+"San Diego" 1000
+Chicago 1200
+Berlin 1400

@@ -1,0 +1,125 @@
+{
+  "format": "pf-nested-integer-v1",
+  "id": "ic12_integral_control_d4",
+  "meta": {
+    "argument": "Each subtree interface integer set is {0,1,2} and its relaxation is [0,2]. Relay equalities introduce no gap. The root cap gives [0,1] and the unique optimum is x=1 at every node, value -1 under all four definitions.",
+    "depth": 4,
+    "hand_values": {
+      "z_DW_int": "-1",
+      "z_DW_rel": "-1",
+      "z_IP": "-1",
+      "z_LP": "-1"
+    },
+    "inner_iteration_caps": "none on every mid",
+    "intent": "A depth-four integral relay control has the same visible cap and topology as the hidden-parity trap, but its leaf permits all three integer reports 0,1,2. The root's integral x=1 now has a genuine full-tree integer lift. Every local relaxation has only integral endpoint vertices, so a discrepancy identifies composition or runtime behavior rather than a mathematical integrality gap.",
+    "tags": [
+      "integral_control",
+      "unique_optimum",
+      "depth4",
+      "hidden_projection_control"
+    ]
+  },
+  "nodes": [
+    {
+      "children": [
+        "M"
+      ],
+      "id": "R",
+      "interface": [],
+      "rows": [
+        {
+          "coeffs": {
+            "M.x": 1
+          },
+          "name": "root_cap",
+          "rhs": 1,
+          "sense": "<="
+        }
+      ],
+      "variables": {}
+    },
+    {
+      "children": [
+        "N"
+      ],
+      "id": "M",
+      "interface": [
+        "x"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "M.x": 1,
+            "N.x": -1
+          },
+          "name": "relay",
+          "rhs": 0,
+          "sense": "="
+        }
+      ],
+      "variables": {
+        "x": {
+          "lb": 0,
+          "ub": 2
+        }
+      }
+    },
+    {
+      "children": [
+        "L"
+      ],
+      "id": "N",
+      "interface": [
+        "x"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "L.x": -1,
+            "N.x": 1
+          },
+          "name": "relay",
+          "rhs": 0,
+          "sense": "="
+        }
+      ],
+      "variables": {
+        "x": {
+          "lb": 0,
+          "ub": 2
+        }
+      }
+    },
+    {
+      "children": [],
+      "id": "L",
+      "interface": [
+        "x"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "L.x": 1
+          },
+          "name": "bound_row",
+          "rhs": 2,
+          "sense": "<="
+        }
+      ],
+      "variables": {
+        "x": {
+          "lb": 0,
+          "ub": 2
+        }
+      }
+    }
+  ],
+  "objective": {
+    "coeffs": {
+      "M.x": -1
+    },
+    "constant": 0
+  },
+  "root": "R",
+  "seed": 1601
+}

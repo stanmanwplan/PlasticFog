@@ -1,0 +1,135 @@
+{
+  "execution": {
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "maxIterations": 8,
+    "metadata": {},
+    "results": {
+      "interimProgress": false,
+      "output": "results.json",
+      "return": "overall",
+      "returnScopes": [
+        "overall"
+      ],
+      "variableFilter": [],
+      "waitSeconds": 900
+    },
+    "timeLimitSeconds": 0.0
+  },
+  "problem": {
+    "description": "XX-R2: a highs resource child whose Farkas certificate is dominated by a negative equality-row multiplier; the wrapper flips it and the cut is never installed",
+    "id": "rayscale_ben",
+    "metadata": {
+      "expectedObjective": "-8 (the tree is expected to spin to iteration_limit)",
+      "pass": "BH2-R8 resource reader (agent_resource); see README"
+    },
+    "revision": 0,
+    "version": "1.0.0"
+  },
+  "resources": {
+    "data": {},
+    "models": {
+      "cell_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Pf.zpl"
+        }
+      },
+      "leaf_a_model": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Leaf_A.zpl"
+        }
+      }
+    }
+  },
+  "schemaVersion": "pf.problem_definition.v1",
+  "topology": {
+    "boundaries": {
+      "cell_to_leaf_a": {
+        "binding": "benders",
+        "childNodeId": "leaf_a",
+        "coupling": {
+          "declarations": [
+            {
+              "childSymbol": "g",
+              "couplingKey": "y",
+              "kind": "variable",
+              "metadata": {},
+              "ownerNodeId": "cell",
+              "parentSymbol": "y",
+              "valueType": "continuous"
+            },
+            {
+              "childSymbol": "pf_theta",
+              "couplingKey": "epigraph",
+              "kind": "variable",
+              "metadata": {},
+              "ownerNodeId": "cell",
+              "parentSymbol": "pf_theta",
+              "valueType": "continuous"
+            }
+          ],
+          "mode": "side_declaration"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "resource_directed",
+        "parentNodeId": "cell"
+      }
+    },
+    "nodes": {
+      "cell": {
+        "level": 0,
+        "metadata": {},
+        "role": "master",
+        "services": {
+          "resourceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "cell_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "solver": {
+              "engine": "cbc",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_a": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "resourceSubproblem": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "leaf_a_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      }
+    },
+    "rootNodeId": "cell"
+  }
+}

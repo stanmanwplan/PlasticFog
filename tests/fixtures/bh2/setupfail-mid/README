@@ -1,0 +1,14 @@
+setupfail-mid: d3-dwdw-highs (tests/fixtures/bhs/d3-dwdw-highs, the base every d3 row of this corpus
+names) with ONE added row in the MID's master model (L1_master.zpl), `orphan_row_001`, outside the
+rmp_* coupling block and naming no child service id. The root (Pf.zpl), the leaves (L1_sub.zpl,
+L0_sub.zpl) and the document are d3-dwdw-highs's, byte for byte. The mid (service 1048) cannot set
+up its inner campaign: its block plan refuses the row (`data.mapping_failed`), then `compile.failed`.
+
+Right: the submission is REJECTED at once: the mid publishes the refusal on
+PF_SERVICE_STATUS, correlated, category validation, scope `subproblem:1048`; the root, hearing a
+correlated validation status from its own child before its first result, ends its campaign without
+another request to the mid and publishes the rejection at ITS scope (`overall`) with the child's
+code and `origin=subproblem:1048` in the detail; the client takes the NACK path: exit 9 in seconds,
+`data.mapping_failed` under serviceErrors, no envelope, proofStatus none.
+
+Measured at 81e0935; see the corpus README's row.

@@ -1,0 +1,6 @@
+placement.deep_requires_explicit	/topology/nodes/fleet/services/priceMaster/placement
+placement.deep_requires_explicit	/topology/nodes/vehicle_1/services/priceSubproblem/placement
+placement.deep_requires_explicit	/topology/nodes/vehicle_2/services/priceSubproblem/placement
+placement.deep_requires_explicit	/topology/nodes/vehicle_3/services/priceSubproblem/placement
+!zimpl.compile_failed	-
+!zimpl.staging_failed	-

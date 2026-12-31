@@ -1,0 +1,10 @@
+# child_id  option  plant_cost  night_slots
+#
+# 1048 is the LINE (a mid); 10058 is the ordinary leaf.  The plant's own
+# arithmetic prefers the line's mode m1, and the two robot cells below the line
+# are what make m1 undeliverable.  The plant holds no cell model, no capacity
+# figure and no recourse: it holds these four rows and nothing else.
+1048       m1      2.0         2
+1048       m2      6.0         0
+10058      l1      1.0         1
+10058      l2      3.0         0

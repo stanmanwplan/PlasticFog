@@ -1,0 +1,13 @@
+ONE DEFECT: a per-child row (sub000_009) is declared INSIDE the
+#@begin_constraints region.
+
+Z13 is the most consequential convention in the tree, and without this rule it is
+enforced only by consequence. What is inside the region is COUPLING and is the
+master's; what is outside is the SHARED declaration block that gets prefaced into
+every child. A sub*-named row inside the region is routed to a child's block by
+the substring scan, so the child is constrained by a row its own model never
+declared -- and the row is invisible to the child's author, because the stub the
+child compiles has the region stripped out of it.
+
+The row is redundant here (sub000_001 already forces the sum to 1), so the model
+compiles and stays feasible: the name and its POSITION are the only defect.

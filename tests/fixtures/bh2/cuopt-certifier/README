@@ -1,0 +1,1 @@
+cuopt-certifier: pfe001's certify document with onUncertified.engine = cuopt (an engine whose caps().proofStatuses is false) as the CERTIFYING engine. The reviewer accepts it (run-free half: pf_App --dry-run --deep prints no refusal).

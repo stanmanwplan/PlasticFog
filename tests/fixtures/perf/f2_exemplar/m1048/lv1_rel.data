@@ -1,0 +1,11 @@
+# mid_id  option  leaf_id  choice
+#
+# Option k is realized when every leaf of this mid takes its choice k.
+1048     oa         10058    oa
+1048     oa         10048    oa
+1048     ob         10058    ob
+1048     ob         10048    ob
+1048     oc         10058    oc
+1048     oc         10048    oc
+1048     od         10058    od
+1048     od         10048    od

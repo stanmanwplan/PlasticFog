@@ -1,0 +1,548 @@
+{
+  "execution": {
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "maxIterations": 0,
+    "metadata": {},
+    "results": {
+      "interimProgress": false,
+      "output": "results.json",
+      "return": "overall",
+      "returnScopes": [
+        "overall"
+      ],
+      "variableFilter": [],
+      "waitSeconds": 3600
+    },
+    "timeLimitSeconds": 0.0
+  },
+  "problem": {
+    "description": "Performance instance f2_exemplar, family f2 (deep): a price-directed root over 2 price-directed mids, each over 2 LP-relaxed choose-one leaves, depth 3.",
+    "id": "perf_f2_exemplar",
+    "metadata": {
+      "generator": "tests/tools/perf/gen_perf.py",
+      "generatorSeed": "20261029",
+      "perfFamily": "f2",
+      "perfInstance": "f2_exemplar",
+      "perfParameters": "depth=3 children-per-level=2,2 childsize=4",
+      "perfShape": "root 1038; mids 1048 1058; leaves 2 per mid, 4 in all",
+      "sourceRoot": "Run with --source-root at a directory holding Pf.zpl (Pf_f2_exemplar.zpl installed under that name) and every other file of this instance directory."
+    },
+    "revision": 0,
+    "version": "1.0.0"
+  },
+  "resources": {
+    "data": {
+      "choices": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "choices.data"
+        }
+      },
+      "m1048_cap": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/lv1_cap.data"
+        }
+      },
+      "m1048_ch": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/lv1_ch.data"
+        }
+      },
+      "m1048_ids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/lv1_ids.data"
+        }
+      },
+      "m1048_opts": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/lv1_opts.data"
+        }
+      },
+      "m1048_rel": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/lv1_rel.data"
+        }
+      },
+      "m1048_subprobs": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1048/subprobs.data"
+        }
+      },
+      "m1058_cap": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/lv1_cap.data"
+        }
+      },
+      "m1058_ch": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/lv1_ch.data"
+        }
+      },
+      "m1058_ids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/lv1_ids.data"
+        }
+      },
+      "m1058_opts": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/lv1_opts.data"
+        }
+      },
+      "m1058_rel": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/lv1_rel.data"
+        }
+      },
+      "m1058_subprobs": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "m1058/subprobs.data"
+        }
+      },
+      "rmp": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "rmp.data"
+        }
+      },
+      "subprobs": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "subprobs.data"
+        }
+      }
+    },
+    "models": {
+      "leaf_model": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L1_sub.zpl"
+        }
+      },
+      "mid_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "M_rmp.zpl"
+        }
+      },
+      "rmp_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Pf.zpl"
+        }
+      },
+      "subproblem_model": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Sub_01.zpl"
+        }
+      }
+    }
+  },
+  "schemaVersion": "pf.problem_definition.v1",
+  "topology": {
+    "boundaries": {
+      "mid_1048_to_leaf_10048": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_10048",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1048"
+      },
+      "mid_1048_to_leaf_10058": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_10058",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1048"
+      },
+      "mid_1058_to_leaf_10028": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_10028",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1058"
+      },
+      "mid_1058_to_leaf_10038": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "leaf_10038",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "mid_1058"
+      },
+      "root_to_mid_1048": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "mid_1048",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "root"
+      },
+      "root_to_mid_1058": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "mid_1058",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "root"
+      }
+    },
+    "nodes": {
+      "leaf_10028": {
+        "level": 2,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1058_subprobs",
+              "m1058_ids",
+              "m1058_cap",
+              "m1058_opts",
+              "m1058_ch",
+              "m1058_rel"
+            ],
+            "metadata": {},
+            "modelRef": "leaf_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10028
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_10038": {
+        "level": 2,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1058_subprobs",
+              "m1058_ids",
+              "m1058_cap",
+              "m1058_opts",
+              "m1058_ch",
+              "m1058_rel"
+            ],
+            "metadata": {},
+            "modelRef": "leaf_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10038
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_10048": {
+        "level": 2,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1048_subprobs",
+              "m1048_ids",
+              "m1048_cap",
+              "m1048_opts",
+              "m1048_ch",
+              "m1048_rel"
+            ],
+            "metadata": {},
+            "modelRef": "leaf_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "leaf_10058": {
+        "level": 2,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "m1048_subprobs",
+              "m1048_ids",
+              "m1048_cap",
+              "m1048_opts",
+              "m1048_ch",
+              "m1048_rel"
+            ],
+            "metadata": {},
+            "modelRef": "leaf_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "mid_1048": {
+        "level": 1,
+        "metadata": {},
+        "role": "mid",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip; this mid's inner campaign over its own leaves."
+            },
+            "modelRef": "mid_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1048
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          },
+          "priceSubproblem": {
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {},
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1048
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "mid_1058": {
+        "level": 1,
+        "metadata": {},
+        "role": "mid",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip; this mid's inner campaign over its own leaves."
+            },
+            "modelRef": "mid_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1058
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          },
+          "priceSubproblem": {
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {},
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1058
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "root": {
+        "level": 0,
+        "metadata": {},
+        "role": "master",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip, the only engine legal at a price master."
+            },
+            "modelRef": "rmp_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      }
+    },
+    "rootNodeId": "root"
+  }
+}

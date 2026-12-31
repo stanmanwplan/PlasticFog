@@ -1,0 +1,981 @@
+{
+  "enumeration": {
+    "L": {
+      "candidate_count": 24,
+      "point_count": 4,
+      "points": [
+        {
+          "L.b": "0",
+          "L.t": "0",
+          "L.x": "0"
+        },
+        {
+          "L.b": "0",
+          "L.t": "1",
+          "L.x": "0"
+        },
+        {
+          "L.b": "1",
+          "L.t": "0",
+          "L.x": "3"
+        },
+        {
+          "L.b": "1",
+          "L.t": "1",
+          "L.x": "3"
+        }
+      ]
+    },
+    "M": {
+      "candidate_count": 576,
+      "point_count": 2,
+      "points": [
+        {
+          "L.b": "0",
+          "L.t": "0",
+          "L.x": "0",
+          "M.b_copy": "0",
+          "M.t_copy": "0",
+          "M.x_copy": "0",
+          "M.y": "0",
+          "N.b": "0",
+          "N.t": "0",
+          "N.x": "0"
+        },
+        {
+          "L.b": "0",
+          "L.t": "1",
+          "L.x": "0",
+          "M.b_copy": "0",
+          "M.t_copy": "1",
+          "M.x_copy": "0",
+          "M.y": "1",
+          "N.b": "0",
+          "N.t": "1",
+          "N.x": "0"
+        }
+      ]
+    },
+    "N": {
+      "candidate_count": 96,
+      "point_count": 4,
+      "points": [
+        {
+          "L.b": "0",
+          "L.t": "0",
+          "L.x": "0",
+          "N.b": "0",
+          "N.t": "0",
+          "N.x": "0"
+        },
+        {
+          "L.b": "0",
+          "L.t": "1",
+          "L.x": "0",
+          "N.b": "0",
+          "N.t": "1",
+          "N.x": "0"
+        },
+        {
+          "L.b": "1",
+          "L.t": "0",
+          "L.x": "3",
+          "N.b": "1",
+          "N.t": "0",
+          "N.x": "3"
+        },
+        {
+          "L.b": "1",
+          "L.t": "1",
+          "L.x": "3",
+          "N.b": "1",
+          "N.t": "1",
+          "N.x": "3"
+        }
+      ]
+    },
+    "R": {
+      "candidate_count": 4,
+      "point_count": 2,
+      "points": [
+        {
+          "L.b": "0",
+          "L.t": "0",
+          "L.x": "0",
+          "M.b_copy": "0",
+          "M.t_copy": "0",
+          "M.x_copy": "0",
+          "M.y": "0",
+          "N.b": "0",
+          "N.t": "0",
+          "N.x": "0",
+          "R.u": "0"
+        },
+        {
+          "L.b": "0",
+          "L.t": "1",
+          "L.x": "0",
+          "M.b_copy": "0",
+          "M.t_copy": "1",
+          "M.x_copy": "0",
+          "M.y": "1",
+          "N.b": "0",
+          "N.t": "1",
+          "N.x": "0",
+          "R.u": "0"
+        }
+      ]
+    }
+  },
+  "format": "pf-nested-oracle-v1",
+  "instance_id": "ic04x",
+  "ordering": {
+    "checked_exactly": true,
+    "statement": "z_LP <= z_DW_rel <= z_DW_int <= z_IP"
+  },
+  "spec_sha256": "839226e406c4b4c119ad31aa5c28554ccfb439188f2b531c0aef0174e13eb9db",
+  "z_DW_int": {
+    "certificate": {
+      "arithmetic": "fractions.Fraction",
+      "dual": {
+        "equality": {
+          "hull:M:link:L.b": "0",
+          "hull:M:link:L.t": "0",
+          "hull:M:link:L.x": "0",
+          "hull:M:link:M.b_copy": "0",
+          "hull:M:link:M.t_copy": "0",
+          "hull:M:link:M.x_copy": "0",
+          "hull:M:link:M.y": "-1",
+          "hull:M:link:N.b": "0",
+          "hull:M:link:N.t": "0",
+          "hull:M:link:N.x": "0",
+          "hull:M:sum": "0"
+        },
+        "inequality": {
+          "row:R:coupling": "0",
+          "row:R:root_fraction": "-1/3"
+        },
+        "lower": {
+          "L.b": "0",
+          "L.t": "0",
+          "L.x": "0",
+          "M.b_copy": "0",
+          "M.t_copy": "0",
+          "M.x_copy": "0",
+          "M.y": "0",
+          "N.b": "0",
+          "N.t": "0",
+          "N.x": "0",
+          "R.u": "0",
+          "lambda:M:0": "0",
+          "lambda:M:1": "0"
+        },
+        "upper": {
+          "L.b": "0",
+          "L.t": "0",
+          "L.x": "0",
+          "M.b_copy": "0",
+          "M.t_copy": "0",
+          "M.x_copy": "0",
+          "M.y": "0",
+          "N.b": "0",
+          "N.t": "0",
+          "N.x": "0",
+          "R.u": "0",
+          "lambda:M:0": "0",
+          "lambda:M:1": "-1"
+        }
+      },
+      "dual_objective": "-5/3",
+      "feasibility_tolerance": "0",
+      "primal": {
+        "L.b": "0",
+        "L.t": "1",
+        "L.x": "0",
+        "M.b_copy": "0",
+        "M.t_copy": "1",
+        "M.x_copy": "0",
+        "M.y": "1",
+        "N.b": "0",
+        "N.t": "1",
+        "N.x": "0",
+        "R.u": "2/3",
+        "lambda:M:0": "0",
+        "lambda:M:1": "1"
+      },
+      "primal_objective": "-5/3",
+      "proven_absolute_gap": "0"
+    },
+    "interval": [
+      "-5/3",
+      "-5/3"
+    ],
+    "lp": {
+      "bounds": {
+        "L.b": [
+          "0",
+          "1"
+        ],
+        "L.t": [
+          "0",
+          "2"
+        ],
+        "L.x": [
+          "0",
+          "3"
+        ],
+        "M.b_copy": [
+          "0",
+          "1"
+        ],
+        "M.t_copy": [
+          "0",
+          "2"
+        ],
+        "M.x_copy": [
+          "0",
+          "3"
+        ],
+        "M.y": [
+          "0",
+          "5"
+        ],
+        "N.b": [
+          "0",
+          "1"
+        ],
+        "N.t": [
+          "0",
+          "2"
+        ],
+        "N.x": [
+          "0",
+          "3"
+        ],
+        "R.u": [
+          "0",
+          "1"
+        ],
+        "lambda:M:0": [
+          "0",
+          "1"
+        ],
+        "lambda:M:1": [
+          "0",
+          "1"
+        ]
+      },
+      "constant": "0",
+      "equalities": [
+        {
+          "coeffs": {
+            "lambda:M:0": "1",
+            "lambda:M:1": "1"
+          },
+          "name": "hull:M:sum",
+          "rhs": "1"
+        },
+        {
+          "coeffs": {
+            "L.b": "1"
+          },
+          "name": "hull:M:link:L.b",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "L.t": "1",
+            "lambda:M:1": "-1"
+          },
+          "name": "hull:M:link:L.t",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "L.x": "1"
+          },
+          "name": "hull:M:link:L.x",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "M.b_copy": "1"
+          },
+          "name": "hull:M:link:M.b_copy",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "M.t_copy": "1",
+            "lambda:M:1": "-1"
+          },
+          "name": "hull:M:link:M.t_copy",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "M.x_copy": "1"
+          },
+          "name": "hull:M:link:M.x_copy",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "M.y": "1",
+            "lambda:M:1": "-1"
+          },
+          "name": "hull:M:link:M.y",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "N.b": "1"
+          },
+          "name": "hull:M:link:N.b",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "N.t": "1",
+            "lambda:M:1": "-1"
+          },
+          "name": "hull:M:link:N.t",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "N.x": "1"
+          },
+          "name": "hull:M:link:N.x",
+          "rhs": "0"
+        }
+      ],
+      "inequalities_le": [
+        {
+          "coeffs": {
+            "M.y": "1",
+            "R.u": "1"
+          },
+          "name": "row:R:coupling",
+          "rhs": "6"
+        },
+        {
+          "coeffs": {
+            "R.u": "3"
+          },
+          "name": "row:R:root_fraction",
+          "rhs": "2"
+        }
+      ],
+      "objective": {
+        "M.y": "-1",
+        "R.u": "-1"
+      },
+      "variables": [
+        "L.b",
+        "L.t",
+        "L.x",
+        "M.b_copy",
+        "M.t_copy",
+        "M.x_copy",
+        "M.y",
+        "N.b",
+        "N.t",
+        "N.x",
+        "R.u",
+        "lambda:M:0",
+        "lambda:M:1"
+      ]
+    },
+    "note": "Exact feasible primal and dual with equal objectives.",
+    "solution": {
+      "L.b": "0",
+      "L.t": "1",
+      "L.x": "0",
+      "M.b_copy": "0",
+      "M.t_copy": "1",
+      "M.x_copy": "0",
+      "M.y": "1",
+      "N.b": "0",
+      "N.t": "1",
+      "N.x": "0",
+      "R.u": "2/3"
+    },
+    "status": "exact",
+    "value": "-5/3"
+  },
+  "z_DW_rel": {
+    "certificate": {
+      "arithmetic": "fractions.Fraction",
+      "dual": {
+        "equality": {
+          "hull:L:link:L.b": "0",
+          "hull:L:link:L.t": "-1",
+          "hull:L:link:L.x": "0",
+          "hull:L:sum": "-1",
+          "row:M:expose_N_b": "0",
+          "row:M:expose_N_t": "0",
+          "row:M:expose_N_x": "0",
+          "row:M:report": "-1",
+          "row:N:relay_b": "0",
+          "row:N:relay_t": "-1",
+          "row:N:relay_x": "0"
+        },
+        "inequality": {
+          "row:M:mid_cap": "-1",
+          "row:R:coupling": "0",
+          "row:R:root_fraction": "-1/3"
+        },
+        "lower": {
+          "L.b": "0",
+          "L.t": "0",
+          "L.x": "0",
+          "M.b_copy": "0",
+          "M.t_copy": "0",
+          "M.x_copy": "0",
+          "M.y": "0",
+          "N.b": "0",
+          "N.t": "0",
+          "N.x": "0",
+          "R.u": "0",
+          "lambda:L:0": "1",
+          "lambda:L:1": "0",
+          "lambda:L:2": "1",
+          "lambda:L:3": "0"
+        },
+        "upper": {
+          "L.b": "0",
+          "L.t": "0",
+          "L.x": "0",
+          "M.b_copy": "0",
+          "M.t_copy": "0",
+          "M.x_copy": "0",
+          "M.y": "0",
+          "N.b": "0",
+          "N.t": "0",
+          "N.x": "0",
+          "R.u": "0",
+          "lambda:L:0": "0",
+          "lambda:L:1": "0",
+          "lambda:L:2": "0",
+          "lambda:L:3": "0"
+        }
+      },
+      "dual_objective": "-11/3",
+      "feasibility_tolerance": "0",
+      "primal": {
+        "L.b": "2/3",
+        "L.t": "1",
+        "L.x": "2",
+        "M.b_copy": "2/3",
+        "M.t_copy": "1",
+        "M.x_copy": "2",
+        "M.y": "3",
+        "N.b": "2/3",
+        "N.t": "1",
+        "N.x": "2",
+        "R.u": "2/3",
+        "lambda:L:0": "0",
+        "lambda:L:1": "1/3",
+        "lambda:L:2": "0",
+        "lambda:L:3": "2/3"
+      },
+      "primal_objective": "-11/3",
+      "proven_absolute_gap": "0"
+    },
+    "interval": [
+      "-11/3",
+      "-11/3"
+    ],
+    "lp": {
+      "bounds": {
+        "L.b": [
+          "0",
+          "1"
+        ],
+        "L.t": [
+          "0",
+          "2"
+        ],
+        "L.x": [
+          "0",
+          "3"
+        ],
+        "M.b_copy": [
+          "0",
+          "1"
+        ],
+        "M.t_copy": [
+          "0",
+          "2"
+        ],
+        "M.x_copy": [
+          "0",
+          "3"
+        ],
+        "M.y": [
+          "0",
+          "5"
+        ],
+        "N.b": [
+          "0",
+          "1"
+        ],
+        "N.t": [
+          "0",
+          "2"
+        ],
+        "N.x": [
+          "0",
+          "3"
+        ],
+        "R.u": [
+          "0",
+          "1"
+        ],
+        "lambda:L:0": [
+          "0",
+          "1"
+        ],
+        "lambda:L:1": [
+          "0",
+          "1"
+        ],
+        "lambda:L:2": [
+          "0",
+          "1"
+        ],
+        "lambda:L:3": [
+          "0",
+          "1"
+        ]
+      },
+      "constant": "0",
+      "equalities": [
+        {
+          "coeffs": {
+            "L.x": "-1",
+            "N.x": "1"
+          },
+          "name": "row:N:relay_x",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "L.b": "-1",
+            "N.b": "1"
+          },
+          "name": "row:N:relay_b",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "L.t": "-1",
+            "N.t": "1"
+          },
+          "name": "row:N:relay_t",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "M.y": "1",
+            "N.t": "-1",
+            "N.x": "-1"
+          },
+          "name": "row:M:report",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "M.x_copy": "1",
+            "N.x": "-1"
+          },
+          "name": "row:M:expose_N_x",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "M.b_copy": "1",
+            "N.b": "-1"
+          },
+          "name": "row:M:expose_N_b",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "M.t_copy": "1",
+            "N.t": "-1"
+          },
+          "name": "row:M:expose_N_t",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "lambda:L:0": "1",
+            "lambda:L:1": "1",
+            "lambda:L:2": "1",
+            "lambda:L:3": "1"
+          },
+          "name": "hull:L:sum",
+          "rhs": "1"
+        },
+        {
+          "coeffs": {
+            "L.b": "1",
+            "lambda:L:2": "-1",
+            "lambda:L:3": "-1"
+          },
+          "name": "hull:L:link:L.b",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "L.t": "1",
+            "lambda:L:1": "-1",
+            "lambda:L:3": "-1"
+          },
+          "name": "hull:L:link:L.t",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "L.x": "1",
+            "lambda:L:2": "-3",
+            "lambda:L:3": "-3"
+          },
+          "name": "hull:L:link:L.x",
+          "rhs": "0"
+        }
+      ],
+      "inequalities_le": [
+        {
+          "coeffs": {
+            "N.x": "1"
+          },
+          "name": "row:M:mid_cap",
+          "rhs": "2"
+        },
+        {
+          "coeffs": {
+            "M.y": "1",
+            "R.u": "1"
+          },
+          "name": "row:R:coupling",
+          "rhs": "6"
+        },
+        {
+          "coeffs": {
+            "R.u": "3"
+          },
+          "name": "row:R:root_fraction",
+          "rhs": "2"
+        }
+      ],
+      "objective": {
+        "M.y": "-1",
+        "R.u": "-1"
+      },
+      "variables": [
+        "L.b",
+        "L.t",
+        "L.x",
+        "M.b_copy",
+        "M.t_copy",
+        "M.x_copy",
+        "M.y",
+        "N.b",
+        "N.t",
+        "N.x",
+        "R.u",
+        "lambda:L:0",
+        "lambda:L:1",
+        "lambda:L:2",
+        "lambda:L:3"
+      ]
+    },
+    "note": "Exact feasible primal and dual with equal objectives.",
+    "solution": {
+      "L.b": "2/3",
+      "L.t": "1",
+      "L.x": "2",
+      "M.b_copy": "2/3",
+      "M.t_copy": "1",
+      "M.x_copy": "2",
+      "M.y": "3",
+      "N.b": "2/3",
+      "N.t": "1",
+      "N.x": "2",
+      "R.u": "2/3"
+    },
+    "status": "exact",
+    "value": "-11/3"
+  },
+  "z_IP": {
+    "proof": "Complete Cartesian enumeration, exact row tests, exact objective comparison.",
+    "solution": {
+      "L.b": "0",
+      "L.t": "1",
+      "L.x": "0",
+      "M.b_copy": "0",
+      "M.t_copy": "1",
+      "M.x_copy": "0",
+      "M.y": "1",
+      "N.b": "0",
+      "N.t": "1",
+      "N.x": "0",
+      "R.u": "0"
+    },
+    "status": "exact",
+    "value": "-1"
+  },
+  "z_LP": {
+    "certificate": {
+      "arithmetic": "fractions.Fraction",
+      "dual": {
+        "equality": {
+          "row:L:parity": "0",
+          "row:M:expose_N_b": "0",
+          "row:M:expose_N_t": "0",
+          "row:M:expose_N_x": "0",
+          "row:M:report": "-1",
+          "row:N:relay_b": "0",
+          "row:N:relay_t": "-1",
+          "row:N:relay_x": "0"
+        },
+        "inequality": {
+          "row:L:leaf_rounding": "-1/3",
+          "row:M:mid_cap": "-1",
+          "row:R:coupling": "0",
+          "row:R:root_fraction": "-1/3"
+        },
+        "lower": {
+          "L.b": "0",
+          "L.t": "0",
+          "L.x": "0",
+          "M.b_copy": "0",
+          "M.t_copy": "0",
+          "M.x_copy": "0",
+          "M.y": "0",
+          "N.b": "0",
+          "N.t": "0",
+          "N.x": "0",
+          "R.u": "0"
+        },
+        "upper": {
+          "L.b": "0",
+          "L.t": "0",
+          "L.x": "0",
+          "M.b_copy": "0",
+          "M.t_copy": "0",
+          "M.x_copy": "0",
+          "M.y": "0",
+          "N.b": "0",
+          "N.t": "0",
+          "N.x": "0",
+          "R.u": "0"
+        }
+      },
+      "dual_objective": "-4",
+      "feasibility_tolerance": "0",
+      "primal": {
+        "L.b": "2/3",
+        "L.t": "4/3",
+        "L.x": "2",
+        "M.b_copy": "2/3",
+        "M.t_copy": "4/3",
+        "M.x_copy": "2",
+        "M.y": "10/3",
+        "N.b": "2/3",
+        "N.t": "4/3",
+        "N.x": "2",
+        "R.u": "2/3"
+      },
+      "primal_objective": "-4",
+      "proven_absolute_gap": "0"
+    },
+    "interval": [
+      "-4",
+      "-4"
+    ],
+    "lp": {
+      "bounds": {
+        "L.b": [
+          "0",
+          "1"
+        ],
+        "L.t": [
+          "0",
+          "2"
+        ],
+        "L.x": [
+          "0",
+          "3"
+        ],
+        "M.b_copy": [
+          "0",
+          "1"
+        ],
+        "M.t_copy": [
+          "0",
+          "2"
+        ],
+        "M.x_copy": [
+          "0",
+          "3"
+        ],
+        "M.y": [
+          "0",
+          "5"
+        ],
+        "N.b": [
+          "0",
+          "1"
+        ],
+        "N.t": [
+          "0",
+          "2"
+        ],
+        "N.x": [
+          "0",
+          "3"
+        ],
+        "R.u": [
+          "0",
+          "1"
+        ]
+      },
+      "constant": "0",
+      "equalities": [
+        {
+          "coeffs": {
+            "L.b": "-3",
+            "L.x": "1"
+          },
+          "name": "row:L:parity",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "L.x": "-1",
+            "N.x": "1"
+          },
+          "name": "row:N:relay_x",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "L.b": "-1",
+            "N.b": "1"
+          },
+          "name": "row:N:relay_b",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "L.t": "-1",
+            "N.t": "1"
+          },
+          "name": "row:N:relay_t",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "M.y": "1",
+            "N.t": "-1",
+            "N.x": "-1"
+          },
+          "name": "row:M:report",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "M.x_copy": "1",
+            "N.x": "-1"
+          },
+          "name": "row:M:expose_N_x",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "M.b_copy": "1",
+            "N.b": "-1"
+          },
+          "name": "row:M:expose_N_b",
+          "rhs": "0"
+        },
+        {
+          "coeffs": {
+            "M.t_copy": "1",
+            "N.t": "-1"
+          },
+          "name": "row:M:expose_N_t",
+          "rhs": "0"
+        }
+      ],
+      "inequalities_le": [
+        {
+          "coeffs": {
+            "L.t": "3"
+          },
+          "name": "row:L:leaf_rounding",
+          "rhs": "4"
+        },
+        {
+          "coeffs": {
+            "N.x": "1"
+          },
+          "name": "row:M:mid_cap",
+          "rhs": "2"
+        },
+        {
+          "coeffs": {
+            "M.y": "1",
+            "R.u": "1"
+          },
+          "name": "row:R:coupling",
+          "rhs": "6"
+        },
+        {
+          "coeffs": {
+            "R.u": "3"
+          },
+          "name": "row:R:root_fraction",
+          "rhs": "2"
+        }
+      ],
+      "objective": {
+        "M.y": "-1",
+        "R.u": "-1"
+      },
+      "variables": [
+        "L.b",
+        "L.t",
+        "L.x",
+        "M.b_copy",
+        "M.t_copy",
+        "M.x_copy",
+        "M.y",
+        "N.b",
+        "N.t",
+        "N.x",
+        "R.u"
+      ]
+    },
+    "note": "Exact feasible primal and dual with equal objectives.",
+    "solution": {
+      "L.b": "2/3",
+      "L.t": "4/3",
+      "L.x": "2",
+      "M.b_copy": "2/3",
+      "M.t_copy": "4/3",
+      "M.x_copy": "2",
+      "M.y": "10/3",
+      "N.b": "2/3",
+      "N.t": "4/3",
+      "N.x": "2",
+      "R.u": "2/3"
+    },
+    "status": "exact",
+    "value": "-4"
+  }
+}

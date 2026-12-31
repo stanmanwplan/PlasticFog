@@ -1,0 +1,160 @@
+{
+  "format": "pf-nested-integer-v1",
+  "id": "ic05_root_branch_pricing_two",
+  "meta": {
+    "argument": "The root row is w*b+(cap-w)*c+w*d<=cap. The node-0 solution has d=1, b=1/2, a=1/2, c=0, value -15; all leaf hulls equal their ordinary LP sets. At b=0 the true optimum uses c=d=1, value -14. Start that node with only a available: its restricted value is -10. At convexity dual 10, unrestricted remote pricing prefers forbidden b (reduced cost -10) over compatible c (reduced cost -4). Rejecting b and falsely declaring closure leaves -10; the b=1 branch has d=0 and value 0. Such a controller returns the provably wrong optimum -10. With the master row b<=0, convexity dual 6 and branch-row dual -6 make reduced costs (a,b,c)=(4,0,0), certifying c and value -14. This proves the specified failure mechanism and the corrected mathematical branch formulation. Whether DIP takes that trace, stalls, refuses, or already generated c requires the actual stack.",
+    "branch_witness": {
+      "branch": "A.b <= 0",
+      "capacity": {
+        "b_weight": 2,
+        "c_weight": 1,
+        "d_weight": 2,
+        "rhs": 3
+      },
+      "compatible_improving_point": "c",
+      "convexity_dual": 10,
+      "correct_objective": -14,
+      "false_rule": "Reject the forbidden best remote reply and equate zero admitted columns with proven pricing closure.",
+      "forbidden_remote_best": "b",
+      "initial_branch_columns_A": [
+        "a"
+      ],
+      "master_enforcement_dual_certificate_A": {
+        "branch_b_upper": -6,
+        "convexity": 6,
+        "pricing_reduced_costs": {
+          "a": 4,
+          "b": 0,
+          "c": 0
+        }
+      },
+      "node0_dual": {
+        "A_convexity": 10,
+        "B_convexity": -10,
+        "capacity": "-5"
+      },
+      "reduced_cost_compatible": -4,
+      "reduced_cost_forbidden": -10,
+      "remote_pricing_objective": {
+        "a": 10,
+        "b": 0,
+        "c": 6
+      },
+      "root_solution": {
+        "A.a": "1/2",
+        "A.b": "1/2",
+        "A.c": "0",
+        "B.d": "1"
+      },
+      "scope": "conditional adversarial trace, not an observed DIP trace",
+      "sibling_d_cost": -20,
+      "wrong_stop_objective": -10
+    },
+    "depth": 2,
+    "hand_values": {
+      "z_DW_int": "-15",
+      "z_DW_rel": "-15",
+      "z_IP": "-14",
+      "z_LP": "-15"
+    },
+    "inner_iteration_caps": "none on every mid",
+    "intent": "A three-option integer leaf competes with one binary sibling for root capacity, with c using the entire residual capacity beside d=1. The root relaxation is uniquely fractional in the option variables. A fully specified branch-pricing witness proves how an unconstrained remote best point can mask a compatible improving point if a controller rejects the former and falsely closes pricing. An explicit master branch row has a valid dual certificate at the correct optimum. The test does not pretend that missing branch bounds alone determine an opaque DIP run's control flow.",
+    "qualification": "The masking this witness describes cannot be asserted as an unconditional PlasticFog/DIP outcome without DIP source or an execution; the supplied proof is explicitly conditional on the named false-stop rule.",
+    "tags": [
+      "root_fractional",
+      "remote_branch_witness",
+      "branch_scoped_pricing"
+    ]
+  },
+  "nodes": [
+    {
+      "children": [
+        "A",
+        "B"
+      ],
+      "id": "R",
+      "interface": [],
+      "rows": [
+        {
+          "coeffs": {
+            "A.b": 2,
+            "A.c": 1,
+            "B.d": 2
+          },
+          "name": "capacity",
+          "rhs": 3,
+          "sense": "<="
+        }
+      ],
+      "variables": {}
+    },
+    {
+      "children": [],
+      "id": "A",
+      "interface": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "A.a": 1,
+            "A.b": 1,
+            "A.c": 1
+          },
+          "name": "one_option",
+          "rhs": 1,
+          "sense": "="
+        }
+      ],
+      "variables": {
+        "a": {
+          "lb": 0,
+          "ub": 1
+        },
+        "b": {
+          "lb": 0,
+          "ub": 1
+        },
+        "c": {
+          "lb": 0,
+          "ub": 1
+        }
+      }
+    },
+    {
+      "children": [],
+      "id": "B",
+      "interface": [
+        "d"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "B.d": 1
+          },
+          "name": "bit_cap",
+          "rhs": 1,
+          "sense": "<="
+        }
+      ],
+      "variables": {
+        "d": {
+          "lb": 0,
+          "ub": 1
+        }
+      }
+    }
+  ],
+  "objective": {
+    "coeffs": {
+      "A.a": 10,
+      "A.c": 6,
+      "B.d": -20
+    },
+    "constant": 0
+  },
+  "root": "R",
+  "seed": 1601
+}

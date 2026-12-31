@@ -1,0 +1,1 @@
+d2-ben-cbc-clp -- depth2 | resource_directed:benders | cbc@resourceMaster@0, clp@resourceSubproblem@1 | explicit

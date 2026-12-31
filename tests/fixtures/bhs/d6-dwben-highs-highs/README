@@ -1,0 +1,1 @@
+d6-dwben-highs-highs -- depth6 | DW>...>DW>Benders | highs@resourceMaster@4, highs@resourceSubproblem@5 | explicit, pf.oracle.mid_warm=off, set so that the deepest mid runs more than 64 rounds (with nothing set, pf.oracle.mid_warm=auto, it runs 20, measured, to the same answer)

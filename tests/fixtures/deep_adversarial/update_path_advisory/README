@@ -1,0 +1,24 @@
+NOT A DEFECT: an UPDATE whose merged document the deep review answers with an
+advisory, run through the UPDATE path rather than a submission's.
+
+case.update.json gives ONE leaf's solver binding (nb_leaf_a, priceSubproblem)
+an options block. Nothing refuses that: the codec accepts a scalar options
+block and the builder stamps it, but no engine in this build reads
+solver.options, so the deep review says so with `solver.options_inert` at the
+binding's options, at the Advisory level.
+
+WHAT THIS CASE PINS. `pf_App --update ... --dry-run --deep` prints every
+non-empty deep report on its own stream, as the submission's dry run does: the
+line must begin `advisory [solver.options_inert]` at the pointer below, and
+rc = 0, because an advisory never changes an exit status. A report that the
+update path filtered to warnings only would print nothing here and fail.
+
+NOTHING IS COPIED. The update is checked against the tracked snapshot of the
+client-alone pair and its source root, both read-only, named by the two lines
+below; the last line is the expectation, in the EXPECTED form (code, a tab,
+the JSON Pointer), `~` marking an advisory. tests/tools/deep_inventory.sh
+reads these three lines.
+
+against=tests/fixtures/bh2/client-alone/smoke-d2-dw.topology.json
+sourceRoot=tests/fixtures/bh2/smoke-d2-dw
+~solver.options_inert	/topology/nodes/nb_leaf_a/services/priceSubproblem/solver/options

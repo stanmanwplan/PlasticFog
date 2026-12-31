@@ -1,0 +1,16 @@
+PASS  app exit: 0 -- the guarantee block is ACCEPTED and executed
+PASS  results document: present at app/results.json
+PASS  envelope status: optimal
+PASS  envelope objective: 6.0 (pfe001's own oracle 6.0 +/-0.005, read from assert_pfe001.sh)
+PASS  streams: identified sub1 as the forced child (service 10058)
+PASS  certification: 1 solve(s) referred from candidate highs to certifier symphony
+PASS  certification: symphony performed 1 price-subproblem solve(s) on sub1
+PASS  control (sub2): ZERO certifications -- highs' own proof was accepted
+PASS  control (sub2): 1 round(s) recorded proven=1 -- the branch was reachable and was not taken
+PASS  provenance: the root wrote a perNode entry (its binding carried a guarantee)
+PASS  provenance: root engine = dip (the coordinator that actually ran)
+PASS  provenance: root terminationStatus = 'optimal' (present, unnormalized)
+PASS  provenance: root proofStatus = proved
+PASS  provenance: unproven did not survive to a declared-optimal root (status=optimal, proofStatus=proved)
+PASS  state machines: zero state.command_rejected records on any stream
+ASSERT PASS  (pfe-certify) -- 15 check(s)

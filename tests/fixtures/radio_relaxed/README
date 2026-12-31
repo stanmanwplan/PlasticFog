@@ -1,0 +1,7 @@
+The radio station with its studios' on-air choice made continuous: no studio's price model has an integer column.
+
+radio_relaxed_cbc.problem.json  the station with CBC bound at both studios (the price children); optimum 7.0.
+
+Every model and data file the document names is in this directory (run_document.sh --source-root). The lane
+pf_e2e_radio_relaxed_cbc submits it and holds the optimum 7.0, proven: a CBC child prices its continuous block with
+CBC's MIP verb, which solves a model with no integer column as its LP (CBC has no LP verb).

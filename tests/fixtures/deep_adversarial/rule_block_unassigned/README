@@ -1,0 +1,15 @@
+ONE DEFECT: the master spells its per-child id set inline
+(`set subprob_ids := {"10058", "10048"};`) instead of reading subprobs.data, and
+the document therefore declares no such collection.
+
+The model COMPILES -- that is what makes this case worth pinning. The failure is
+one level further on, in the block generator, which opens the file by its exact
+hardcoded name (pf_RmpService_Solver_Manager.cpp:1586,
+m_SubIdsFileName = "subprobs.data") and can assign no row to any block without
+it.
+
+authoring_survey.md s5 ranks this gap 5 and records what a live service says about
+it: "Fails Z23 at the mid's setup with 'The RMP does not contain a block
+assignment', which names neither the file nor the fix." The reviewer's message
+carries the generator's own words at the master's own /source, before any service
+starts.

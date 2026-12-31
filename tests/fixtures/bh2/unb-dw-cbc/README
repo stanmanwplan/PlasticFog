@@ -1,0 +1,35 @@
+unb-dw-cbc: unb-dw with both price leaves' engine cbc (definition.problem.json, two lines);
+nothing else changed.
+Each block gains Q[s] >= 0 with cost -1 and no upper bound (row Q[s] - sum P0 >= -1 is slack), so
+every pricing block is UNBOUNDED, and the problem is unbounded.
+
+WHAT CBC SAYS. On this block (and on a four-column copy of it built in-process) a fresh CbcModel over
+an OsiClp copy ends `status() 0, secondaryStatus() 0` -- "search completed" -- with no incumbent and
+bestObjective 1e50, so `isProvenInfeasible()` answers TRUE and `isProvenDualInfeasible()` FALSE
+(CbcModel.cpp: the first is status 0 and secondary 0 or 1 with no solution, the second status 0 and
+secondary 7); the tree's solver is not dual infeasible either. Cbc never sets secondary 7 here: asking
+dual infeasibility first does not by itself find the unboundedness. A completed search with no
+solution is a proof of infeasibility only over a BOUNDED relaxation; this one's relaxation (the same
+model, integrality dropped, solved by Clp) is proven dual infeasible, and the same model with a zero
+objective has an integer solution, so the MIP is unbounded (rational data).
+
+Right while the master carries no rays: the named terminal, as unb-dw-lp's -- `error` exit 7 in
+seconds, ONE `solver.block_unbounded` record per block under serviceErrors, no substitution,
+proofStatus none; the oracle's `unbounded` beside the run's `error` reads agree=unproven.
+
+Measured at 58f8d52, before the cbc map below: the leaves log `engine=cbc;
+role=price_subproblem_mip; status=primal_infeasible` and `solver.invalid_result ... termination=
+primal_infeasible; The cbc engine proved the subproblem to be primal infeasible.`, both blocks are
+substituted (`dip_cbc_fallback`), DIP's own pricing throws, the master reads the two as a proof, and the
+campaign ends `infeasible` exit 2, `pricing=mixed`, the diagnostic "block 0 (subproblem service 20048)
+proved its pricing subproblem infeasible at iteration 5, ... the problem is reported infeasible" -- a
+wrong verdict for an unbounded problem.
+
+The cbc map asks dual infeasibility first, calls infeasible a proof only at
+secondary 1 (the root relaxation proved infeasible), and the engine probes a finished empty search:
+the relaxation (Clp) proven dual infeasible, the zero-objective MIP feasible -> DualInfeasible. The
+leaves log `engine=cbc; role=price_subproblem_mip; status=dual_infeasible`, and the campaign ends
+`error` exit 7 in 2 s with ONE `solver.block_unbounded` per block (`engine=cbc;
+termination=dual_infeasible`), pricing distributed, no substitution, proofStatus none. Lane
+pf_e2e_unb-dw-cbc, run as pf_e2e_unb-dw-lp is: --expect-status error --expect-record
+solver.block_unbounded@subproblem:20048 --expect-record solver.block_unbounded@subproblem:20038.

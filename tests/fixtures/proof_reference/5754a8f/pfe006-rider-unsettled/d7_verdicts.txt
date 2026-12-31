@@ -1,0 +1,29 @@
+PASS  hook: PF_PRICING_FORCE_RIDER_STALL=10058 -- child A withholds every rider reply; child B is the control
+PASS  hook: PF_PRICING_FORCE_UNPROVEN=10058,10048 -- both children's claims are ledgerable at all
+PASS  document: NO riderTimeout block anywhere -- the ABSENT semantics, which is what this lane is about
+PASS  document: terminal_only certification, so every emptiness claim defers to the interception
+PASS  the stall FIRED: 1 hook=PF_PRICING_FORCE_RIDER_STALL record(s) for child A
+PASS  rider_publish rounds for child A: 1-- R DERIVED as 1 (never pinned)
+PASS  rider_reply for child A at R=1: outcome=timeout -- the one wait the absent semantics take, expired
+PASS  rider re-issues: 0 -- no riderTimeout block means riderRetryBudget 0 and the loop body runs ONCE
+PASS  rider_timeout failure records: 0 -- the FR3b record is gated on hasRiderTimeout, byte-exact
+PASS  solver.rider_timeout_exhausted: absent -- THE TWO CODES ARE NOT FOLDED; this run's document asked for nothing
+PASS  control child B: its rider answered at the SAME round R=1 inside the same 20-second wait
+PASS  control child B: certified_at_terminal at R=1 -- exactly one settled claim on this round
+PASS  child A carries NO certified_at_terminal at R=1 -- silence is not proof
+PASS  child A carries NO certified_inline anywhere -- terminal_only certifies nothing inline
+PASS  NO terminal_settle stamp in the run -- no round of it was a settled terminal
+PASS  T5a a terminal_unsettled record exists -- the arm fired
+PASS  T5b the arm fired at R=1 -- the candidate-terminal round, not some other
+PASS  T5c unsettled=10058@1:timeout -- the list names the stalled child, the round and the cause, and nothing else
+PASS  T1 envelope status: error
+PASS  T2 document proofStatus: none -- no proof is claimed, because nothing proved the claim
+PASS  T4 app exit: 9 (ORACLE 9 = exit_ServiceFailure)
+PASS  T3a envelope: carries the NAMED error solver.terminal_claim_unsettled
+PASS  T3b the error NAMES the claim -- claim=10058@1
+PASS  T3c the error names the CAUSE -- cause=timeout
+PASS  T3d the error is path-scoped to the child -- subproblem:10058
+PASS  T3e claim_kind=terminal_skip -- the debt this claim was, said in s4's own vocabulary
+PASS  envelope: EXACTLY ONE serviceErrors entry -- one campaign, one named cause
+PASS  state machines: zero state.command_rejected records on any stream -- every rider is an ORDINARY reduced-costs cycle
+ASSERT PASS  (pfe006-rider-unsettled) -- 28 check(s)

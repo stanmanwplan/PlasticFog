@@ -1,0 +1,16 @@
+# matrix_x_lp4_corrupt_l2.lfl -- THE FAULT MATRIX, row x_lp4_corrupt_l2: fault=corrupt@1068. Held to the row's recorded outcome.
+row       f4_d4_c224_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       matrix_10.env
+expect status unknown
+expect proofStatus none
+expect objective -
+expect bound 2573.7879925660677
+expect envelope_rounds 1
+# the fault is this row's subject: the answer carries its tag, and a service recorded that it acted
+expect diagnostic fault=(.*,)?corrupt@1068
+expect fault_fired yes

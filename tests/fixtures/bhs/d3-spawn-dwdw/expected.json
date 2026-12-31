@@ -1,0 +1,15 @@
+{
+  "bottom": "dw",
+  "configId": "d3-spawn-dwdw",
+  "depth": 3,
+  "engines": [
+    "dip@priceMaster@0",
+    "dip@priceMaster@1",
+    "symphony@priceSubproblem@1",
+    "symphony@priceSubproblem@2"
+  ],
+  "kind": "probe",
+  "placement": "spawn",
+  "seed": 20260906,
+  "why": "does this build's submission path accept a spawn placement at this depth, and can the oracle reach it?"
+}

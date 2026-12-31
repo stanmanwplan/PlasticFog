@@ -1,0 +1,4 @@
+# peak_price_per_slot_kwh
+#
+# The peak charge (EUR per kW-day) divided by the slot length (h), so PEAK is in kWh per slot like BUY.
+0.95

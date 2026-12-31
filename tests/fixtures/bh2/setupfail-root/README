@@ -1,0 +1,13 @@
+setupfail-root: smoke-d2-dw (d2-dw-leaf-highs) with ONE added master row, `orphan_row_001`, outside
+the rmp_* coupling block and naming no child service id. Everything else is smoke-d2-dw's, byte for
+byte. The block plan maps every non-rmp row of the master to the child whose id its name carries;
+this row carries none, so the RMP's setup refuses the model: `data.mapping_failed` ("A non-RMP
+constraint row does not contain a recognized subproblem service ID."), then `compile.failed`, and the
+state machine rejects cmd_SETUP. No answer exists to compare: the submission cannot be set up.
+
+Right: the submission is REJECTED at once: the RMP publishes the first named cause on
+PF_SERVICE_STATUS, correlated, category validation, scope `overall`; the client takes the NACK path,
+exit 9 in seconds, `data.mapping_failed` under serviceErrors, no envelope, proofStatus none.
+
+The lane pf_e2e_setupfail-root runs it and asserts exactly that: exit 9 with
+`data.mapping_failed` (run_document.sh `--expect-code`, whose default exit is 9).

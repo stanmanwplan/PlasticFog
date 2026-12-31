@@ -1,0 +1,10 @@
+# child_id  option  root_cost  resource_use
+#
+# Each child picks EXACTLY ONE option. The cheap option of each child consumes
+# the one unit of shared capacity, so the two cheap options cannot both be
+# taken -- which is what forces coordination. See the README for the full
+# enumeration.
+10058       a1      1.0        1
+10058       a2      4.0        0
+10048       b1      2.0        1
+10048       b2      6.0        0

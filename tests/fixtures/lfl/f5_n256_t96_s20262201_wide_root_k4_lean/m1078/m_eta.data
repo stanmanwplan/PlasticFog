@@ -1,0 +1,4 @@
+# eta_charge  eta_discharge_inverse
+#
+# The battery efficiency and its inverse, both as data (0.95 and 1/0.95 to six digits), so Zimpl computes no coefficient.
+0.95 1.05263

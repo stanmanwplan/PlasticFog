@@ -1,0 +1,122 @@
+{
+  "execution": {
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "maxIterations": 0,
+    "metadata": {},
+    "results": {
+      "interimProgress": false,
+      "output": "results.json",
+      "return": "overall",
+      "returnScopes": [
+        "overall"
+      ],
+      "variableFilter": [],
+      "waitSeconds": 120
+    },
+    "timeLimitSeconds": 0.0
+  },
+  "problem": {
+    "description": "limits2 R1: one cbc leaf (20048) over market split 5 x 34 (optimum 2), solver.limits.engineTimeLimitSeconds 2 on its binding, window 120",
+    "id": "limits_engine_cbc",
+    "metadata": {},
+    "revision": 0,
+    "version": "1.0.0"
+  },
+  "resources": {
+    "data": {
+      "lev0_subprobs": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "subprobs.data"
+        }
+      }
+    },
+    "models": {
+      "root_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Pf_ms534.zpl"
+        }
+      },
+      "tmpl_l0": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L0_ms.zpl"
+        }
+      }
+    }
+  },
+  "schemaVersion": "pf.problem_definition.v1",
+  "topology": {
+    "boundaries": {
+      "b_root_to_nb_leaf_a": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "nb_leaf_a",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "n0_root"
+      }
+    },
+    "nodes": {
+      "n0_root": {
+        "level": 0,
+        "metadata": {},
+        "role": "master",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "root_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            }
+          }
+        }
+      },
+      "nb_leaf_a": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "lev0_subprobs"
+            ],
+            "metadata": {},
+            "modelRef": "tmpl_l0",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  20048
+                ]
+              }
+            },
+            "solver": {
+              "engine": "cbc",
+              "kind": "cpu",
+              "limits": {
+                "engineTimeLimitSeconds": 2
+              },
+              "options": {}
+            }
+          }
+        }
+      }
+    },
+    "rootNodeId": "n0_root"
+  }
+}

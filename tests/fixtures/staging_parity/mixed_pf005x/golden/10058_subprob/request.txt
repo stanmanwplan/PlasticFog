@@ -1,0 +1,9 @@
+role=subprob
+entryFileName=10058.zpl
+conNameFormat=Default
+generateTbl=1
+storageMode=MemoryOnly
+sourceFiles=1
+dataFiles=1
+source 10058.zpl 8519
+data subprobs.data 5

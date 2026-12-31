@@ -1,0 +1,16 @@
+ONE DEFECT: the cell_to_robot_b boundary declares childSymbol "g9", and robot B's
+model declares g1 and g2 -- not g9.
+
+This is Z42 itself, moved to review time. The runtime refuses it at subproblem
+setup, inside a live service, with "A declared coupling variable is not a column
+of the compiled subproblem model." -- and the in-code note says why it is REFUSED
+rather than skipped: "a coupling name the model does not declare means the
+document and the model disagree, and every cut derived under that disagreement
+would be wrong in a way the master cannot detect."
+
+The reviewer says the same thing before anything starts. The lookup mirrors the
+runtime's own ORDER -- the MPS column names first, the .tbl full-name aliases
+second, never over them.
+
+The FIRST declaration of the SECOND boundary is the one altered, so the case pins
+both indices of the pointer.

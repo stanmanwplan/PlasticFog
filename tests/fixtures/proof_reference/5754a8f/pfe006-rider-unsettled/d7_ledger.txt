@@ -1,0 +1,3 @@
+"native_detail":"block=10048; round=1; event=terminal_skip; proof_debt=1
+"native_detail":"block=10058; round=1; event=terminal_skip; proof_debt=2
+"native_detail":"block=10048; round=1; event=certified_at_terminal; proof_debt=1

@@ -1,0 +1,24 @@
+THE ONE DEFECT: the boundary's ONLY declaration is the epigraph.
+
+The Z35/Z41 asymmetry, and it is a document error the codec could catch and did
+not. Z35 is a SCHEMA rule -- side_declaration requires at least one declaration,
+and this document has one, so the schema is satisfied. Z41 is a RUNTIME rule at
+the CHILD (pf_SubprobService_Solver_Manager.cpp:3414-3415): "A resource
+subproblem has no coupling variables, so every cut it produced would be a
+constant and would bound nothing."
+
+The two do not meet because Z36 removes the epigraph from the coupling proper:
+the epigraph is the MASTER'S OWN variable and no child fixes it, so a boundary
+whose only declaration is the epigraph declares no coupling variable at all.
+It passes the schema and fails at the child's setup, in a live service, at round
+one of a campaign.
+
+This is the AG ratchet's G11 (docs/design/ag_campaign_schema.md), a
+schema-shaped rule: the codec
+can see the paradigm, the coupling mode and every declaration's key at once, and
+this is where it says so. The spelling adopted is coupling.epigraph_only_boundary.
+
+THE POINTER IS THE DECLARATIONS ARRAY rather than one declaration, because the
+defect is the array's CONTENT AS A WHOLE -- no single entry is wrong.
+
+Enforced in the CODEC: zero violations across every fixture and golden.

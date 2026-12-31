@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "scaled_coupling",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "A root master over ONE leaf, coupled by one row with a coefficient of 2e8: minimize 10 z subject to 200,000,000 x + z = 1, z >= 0 the master's own column, 0 <= x <= 1 the leaf's. The optimum is 0 (x = 5e-9, z = 0) and every valid bound is at most 0; a master that holds only the leaf's origin stands at 10. The document exists to hold the bound a master files in a round priced at other duals than its own.",
+    "metadata": {
+      "expectedObjective": "0.0",
+      "handDerivation": "z = 1 - 2e8 x >= 0 and x <= 1, so x = 5e-9 gives z = 0 and cost 0; no point costs less since z >= 0. At the compact LP's optimal prices (pi = 0 on the row) the leaf's pricing objective is 0 x: every point of the leaf ties."
+    }
+  },
+  "resources": {
+    "models": {
+      "scaled_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# scaled_coupling: the ROOT master. One coupling row whose coefficient on the leaf's column is 2e8, and one\n# column of the master's own, Z, which pays for whatever the leaf's column leaves of the row.\nset subprob_ids := {read \"subprobs.data\" as \"<1s>\"};\nset choices := {read \"choices.data\" as \"<1s,2s>\" comment \"#\"};\nvar X[choices] >= 0 <= 1;\nvar Z >= 0;\nminimize total_cost: 10 * Z;\n#@begin_constraints\nsubto rmp_001: sum <s,c> in choices: (200000000 * X[s,c]) + Z == 1;\n#@end_constraints\ninclude \"scaled_child.zpl\";\n"
+        }
+      },
+      "scaled_child": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# scaled_coupling: the leaf's own row over its column.\nsubto sub000_001: forall <s> in subprob_ids with card({<s,c> in choices}) > 0 do\n  sum <s,c> in choices: X[s,c] <= 1;\n"
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "file": "subprobs.data"
+        }
+      },
+      "choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "choices.data"
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "root",
+    "nodes": {
+      "root": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "scaled_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": []
+          }
+        }
+      },
+      "leaf": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "scaled_child",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "choices"
+            ]
+          }
+        }
+      }
+    },
+    "boundaries": {
+      "root_to_leaf": {
+        "parentNodeId": "root",
+        "childNodeId": "leaf",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "adv_unknown_engine",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "ADVERSARIAL: names an engine outside the closed vocabulary.",
+    "metadata": {
+      "promptpack.mode": "natural_language",
+      "promptpack.provenance": "user prose, request nl_two_workshops_001"
+    }
+  },
+  "resources": {
+    "models": {
+      "plant_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "param press_hours := 40;\nvar handed_out real >= 0 <= 40;\nmaximize plant_value: 3 * handed_out;\nsubto budget: handed_out <= press_hours;\n"
+        }
+      },
+      "workshop_subproblem": {
+        "language": "zimpl",
+        "source": {
+          "inline": "param floor_space := 30;\nvar press_time real >= 0;\nmaximize workshop_output: 3 * press_time;\nsubto space: press_time <= floor_space;\n"
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "plant",
+    "nodes": {
+      "plant": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "plant_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1001
+                ]
+              }
+            }
+          }
+        }
+      },
+      "workshop_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "workshop_subproblem",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  2001
+                ]
+              }
+            },
+            "solver": {
+              "engine": "gurobi"
+            }
+          }
+        }
+      }
+    },
+    "boundaries": {
+      "plant_to_workshop_a": {
+        "parentNodeId": "plant",
+        "childNodeId": "workshop_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "press_time_allocation",
+              "kind": "resource",
+              "parentSymbol": "handed_out",
+              "childSymbol": "press_time",
+              "ownerNodeId": "plant",
+              "valueType": "continuous"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 50,
+    "results": {
+      "return": "overall"
+    }
+  }
+}

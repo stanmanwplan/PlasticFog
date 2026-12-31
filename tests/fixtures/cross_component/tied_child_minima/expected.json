@@ -1,0 +1,5 @@
+{
+  "objective": 1.0,
+  "status": "optimal",
+  "why": "x1 + x2 = 1 with unit costs: one leaf on; the tied 'off' minimizers together are infeasible"
+}

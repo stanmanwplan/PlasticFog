@@ -1,0 +1,4 @@
+"native_detail":"block=10048; round=1; event=terminal_skip; proof_debt=1
+"native_detail":"block=10058; round=1; event=terminal_skip; proof_debt=2
+"native_detail":"block=10048; round=1; event=rider_policy_readback; deadline_seconds=5; retries=4; on_exhaustion=fail_run; reply_timeout_seconds=600; wait_seconds=5
+"native_detail":"block=10058; round=1; event=rider_policy_readback; deadline_seconds=5; retries=4; on_exhaustion=fail_run; reply_timeout_seconds=600; wait_seconds=5

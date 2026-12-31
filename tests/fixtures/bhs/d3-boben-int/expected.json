@@ -1,0 +1,28 @@
+{
+  "bottom": "boben",
+  "code": "zimpl.integer_recourse_column",
+  "configId": "d3-boben-int",
+  "depth": 3,
+  "engines": [
+    "clp@resourceMaster@0",
+    "clp@resourceMaster@1",
+    "clp@resourceSubproblem@1",
+    "clp@resourceSubproblem@2"
+  ],
+  "gate": "reviewer",
+  "kind": "refuse",
+  "monolith": {
+    "at": {
+      "g1": 1.0
+    },
+    "how": "cbc on the flattened instance with the mid's options binary, and independently by family.oracle_boben(False, True)",
+    "objective": 4.0,
+    "relaxation": 2.5,
+    "tolerance": 0.005,
+    "why": "THE PERMANENT REFUSAL, and the reason it is permanent. This shape must NEVER be executed: the child master's model has integer columns, so its multipliers certify its RELAXATION -- whose optimum is 2.5 -- and a parent fed them reports 2.5 as `optimal` against this true 4.0, with the recourse-cost identity passing. Measured, in tests/unit/pf_BendersCertificate_Tests.cpp's T5. The codec admits its topology; the REVIEWER refuses it on zimpl.integer_recourse_column -- the same document, refused for the reason that is permanent"
+  },
+  "noteFragment": null,
+  "placement": "explicit",
+  "seed": 20260906,
+  "source": "the reviewer's zimpl.integer_recourse_column over the mid's own compiled master (its upward face is a resourceSubproblem role, so the rule reaches it and names its four integer columns); and at runtime pf_BendersMaster::canCertify(), which is the authoritative predicate and is asked before any campaign. NOT a topology refusal: the codec admits this document's SHAPE"
+}

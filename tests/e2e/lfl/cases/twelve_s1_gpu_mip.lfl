@@ -1,0 +1,28 @@
+# twelve_s1_gpu_mip.lfl -- CUOPT AT THE INTEGER ROOT on the twelve's s1 row (twelve_s1_c's, CBC at the root): the
+# root's fused MIP handed to cuOpt (pf.oracle.engine_gpu_mip=cuopt), its point checked by the product's own rules and
+# admitted as the root's incumbent with no proof and no bound, and the root pricing on.
+# What is held: the engine's point admitted; no round-zero certificate (the round-zero record names no bound, and the
+# envelope no proof); the word the pricing gives -- proven under the models the children shipped, where the bound
+# from the children's exact prices closes; the value within the stop tolerance (1e-6, relative) of the CBC row's; the
+# bound at or below the value. The value's last digits and the rounds follow the engine's point and are not held.
+# Skipped where cuOpt cannot run.
+row       f4_d3_c44_plan_p16_n100_int_s1_ub_xp
+instance  generate
+engine    cbc
+columns   1
+timeout   1800
+discovery repository
+env       twelve_c.env
+needs     cuopt
+key       pf.oracle.engine_gpu_mip=cuopt
+expect status optimal
+expect proofStatus proven_under_contract
+expect contract shipped_models
+expect objective_within 136990.2500000007 1e-6
+expect bound_at_or_below_objective yes
+expect proof none
+expect verdict at-oracle
+expect root_record PF_ORACLE_INTEGER event=engine service=[0-9]+ campaign=[^ ]+ engine=cuopt .* admitted=1 why=admitted
+expect root_record PF_ENGINE_FALLBACK event=not_fired arm=mip .*engine=cuopt .*why=point_within_check
+expect root_record PF_ORACLE_INTEGER event=round_zero service=[0-9]+ campaign=root .* bound=-inf source=none .* certified=0
+expect root_record PF_CONTRACT_PROOF_WORD event=envelope service=[0-9]+ status=optimal proof_status=proven_under_contract contract=shipped_models trust_round=none why=a_price_below_was_under_contract live_bound=none

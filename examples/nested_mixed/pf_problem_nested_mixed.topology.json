@@ -1,0 +1,416 @@
+{
+  "contentHash": "b0313707983c3b7f20b254a4c0d6c7f281d7684664995a0512eae50f2ebf6893",
+  "correlationId": "factory_nested_mixed@r1.b0313707983c-1012.9b07397ef3465fca",
+  "nodes": {
+    "line_a": {
+      "downParadigm": "resource_directed",
+      "enginesByRole": {
+        "priceSubproblem": {
+          "engine": "symphony",
+          "kind": "cpu",
+          "options": {}
+        },
+        "resourceMaster": {
+          "engine": "cbc",
+          "kind": "cpu",
+          "options": {}
+        }
+      },
+      "modelRefs": [
+        "line_a_master",
+        "line_option"
+      ],
+      "placementServiceIds": [
+        1048
+      ],
+      "role": "mid",
+      "runState": "unknown",
+      "upParadigm": "price_directed"
+    },
+    "line_b": {
+      "enginesByRole": {
+        "priceSubproblem": {
+          "engine": "symphony",
+          "kind": "cpu",
+          "options": {}
+        }
+      },
+      "modelRefs": [
+        "line_option"
+      ],
+      "placementServiceIds": [
+        20058
+      ],
+      "role": "subproblem",
+      "runState": "unknown",
+      "upParadigm": "price_directed"
+    },
+    "plant": {
+      "downParadigm": "price_directed",
+      "enginesByRole": {
+        "priceMaster": {
+          "engine": "dip",
+          "kind": "cpu",
+          "options": {}
+        }
+      },
+      "modelRefs": [
+        "plant_master"
+      ],
+      "placementServiceIds": [
+        1038
+      ],
+      "role": "master",
+      "runState": "idle"
+    },
+    "station_1": {
+      "enginesByRole": {
+        "resourceSubproblem": {
+          "engine": "clp",
+          "kind": "cpu",
+          "options": {}
+        }
+      },
+      "modelRefs": [
+        "station_1_model"
+      ],
+      "placementServiceIds": [
+        20048
+      ],
+      "role": "subproblem",
+      "runState": "unknown",
+      "upParadigm": "resource_directed"
+    },
+    "station_2": {
+      "enginesByRole": {
+        "resourceSubproblem": {
+          "engine": "clp",
+          "kind": "cpu",
+          "options": {}
+        }
+      },
+      "modelRefs": [
+        "station_2_model"
+      ],
+      "placementServiceIds": [
+        20038
+      ],
+      "role": "subproblem",
+      "runState": "unknown",
+      "upParadigm": "resource_directed"
+    }
+  },
+  "overallProblemServiceId": 1025,
+  "problem": {
+    "execution": {
+      "convergenceTolerance": 9.9999999999999995e-07,
+      "innerSolvePolicy": "converged",
+      "maxIterations": 0,
+      "metadata": {},
+      "results": {
+        "interimProgress": false,
+        "output": "results.json",
+        "return": "overall",
+        "returnScopes": [
+          "overall"
+        ],
+        "variableFilter": [],
+        "waitSeconds": 900
+      },
+      "timeLimitSeconds": 0.0
+    },
+    "problem": {
+      "description": "A nested, MIXED decomposition: a plant buys one option from each of its two lines under one shared capacity (Dantzig-Wolfe, price-directed); line_a is at once a price child of the plant and the Benders (resource-directed) master of its two stations, which answer its capacity allocation with recourse cuts. Each line keeps its own paradigm downward, so no node mixes paradigms among its children. Run with --source-root examples (the models are under examples/nested_mixed/); the optimum is 6, at line_a's option x2 and its allocation y2 (the shape of the ladder row d3-dwben-cbc-clp).",
+      "id": "factory_nested_mixed",
+      "metadata": {},
+      "revision": 1,
+      "version": "1.0.0"
+    },
+    "resources": {
+      "data": {
+        "line_slots": {
+          "distribution": "per_service_id",
+          "format": "zimpl_data",
+          "metadata": {},
+          "source": {
+            "file": "nested_mixed/subprobs.data",
+            "sha256": "0f94370907609ac7cf68abc1216d64d9ae5d39b66037a08c59dd9d4164ee9702"
+          }
+        }
+      },
+      "models": {
+        "line_a_master": {
+          "language": "zimpl",
+          "metadata": {},
+          "source": {
+            "file": "nested_mixed/B1_master.zpl",
+            "sha256": "51a594c95f7e3cd4b1cc3e59c3e89b94bcbb3d4ca191e7fc231e542f8153b435"
+          }
+        },
+        "line_option": {
+          "language": "zimpl",
+          "metadata": {},
+          "source": {
+            "file": "nested_mixed/L0_sub.zpl",
+            "sha256": "bbcabe3a2a6372564c9b9d585dd88c67ce3cad1a776f32c5a37a22843ec1a7c4"
+          }
+        },
+        "plant_master": {
+          "language": "zimpl",
+          "metadata": {},
+          "source": {
+            "file": "nested_mixed/Pf.zpl",
+            "sha256": "717bcf4169bfcbc4c06525fb3f6bd2f8c3244c1f53173e39a4661be611352cdb"
+          }
+        },
+        "station_1_model": {
+          "language": "zimpl",
+          "metadata": {},
+          "source": {
+            "file": "nested_mixed/Leaf_A.zpl",
+            "sha256": "9224246c3bcc02172793524479303b1a970b25ba764a3101cd20823af06140ee"
+          }
+        },
+        "station_2_model": {
+          "language": "zimpl",
+          "metadata": {},
+          "source": {
+            "file": "nested_mixed/Leaf_B.zpl",
+            "sha256": "ae9ead900e388f080b62e37c97acdf5e64d53019eeb4e197cc50b947790095a0"
+          }
+        }
+      }
+    },
+    "schemaVersion": "pf.problem_definition.v1",
+    "topology": {
+      "boundaries": {
+        "line_a_to_station_1": {
+          "binding": "benders",
+          "childNodeId": "station_1",
+          "coupling": {
+            "declarations": [
+              {
+                "childSymbol": "g1",
+                "couplingKey": "capacity_1",
+                "kind": "variable",
+                "metadata": {},
+                "ownerNodeId": "line_a",
+                "parentSymbol": "g1",
+                "valueType": "binary"
+              },
+              {
+                "childSymbol": "pf_theta",
+                "couplingKey": "epigraph",
+                "kind": "variable",
+                "metadata": {},
+                "ownerNodeId": "line_a",
+                "parentSymbol": "pf_theta",
+                "valueType": "continuous"
+              }
+            ],
+            "mode": "side_declaration"
+          },
+          "metadata": {},
+          "options": {},
+          "paradigm": "resource_directed",
+          "parentNodeId": "line_a"
+        },
+        "line_a_to_station_2": {
+          "binding": "benders",
+          "childNodeId": "station_2",
+          "coupling": {
+            "declarations": [
+              {
+                "childSymbol": "g2",
+                "couplingKey": "capacity_2",
+                "kind": "variable",
+                "metadata": {},
+                "ownerNodeId": "line_a",
+                "parentSymbol": "g2",
+                "valueType": "binary"
+              }
+            ],
+            "mode": "side_declaration"
+          },
+          "metadata": {},
+          "options": {},
+          "paradigm": "resource_directed",
+          "parentNodeId": "line_a"
+        },
+        "plant_to_line_a": {
+          "binding": "dantzig_wolfe",
+          "childNodeId": "line_a",
+          "coupling": {
+            "declarations": [],
+            "mode": "authoring_convention"
+          },
+          "metadata": {},
+          "options": {},
+          "paradigm": "price_directed",
+          "parentNodeId": "plant"
+        },
+        "plant_to_line_b": {
+          "binding": "dantzig_wolfe",
+          "childNodeId": "line_b",
+          "coupling": {
+            "declarations": [],
+            "mode": "authoring_convention"
+          },
+          "metadata": {},
+          "options": {},
+          "paradigm": "price_directed",
+          "parentNodeId": "plant"
+        }
+      },
+      "nodes": {
+        "line_a": {
+          "level": 1,
+          "metadata": {},
+          "role": "mid",
+          "services": {
+            "priceSubproblem": {
+              "dataRefs": [
+                "line_slots"
+              ],
+              "metadata": {},
+              "modelRef": "line_option",
+              "placement": {
+                "explicit": {
+                  "serviceIds": [
+                    1048
+                  ]
+                }
+              },
+              "solver": {
+                "engine": "symphony",
+                "kind": "cpu",
+                "options": {}
+              }
+            },
+            "resourceMaster": {
+              "dataRefs": [],
+              "metadata": {},
+              "modelRef": "line_a_master",
+              "placement": {
+                "explicit": {
+                  "serviceIds": [
+                    1048
+                  ]
+                }
+              },
+              "solver": {
+                "engine": "cbc",
+                "kind": "cpu",
+                "options": {}
+              }
+            }
+          }
+        },
+        "line_b": {
+          "level": 1,
+          "metadata": {},
+          "role": "subproblem",
+          "services": {
+            "priceSubproblem": {
+              "dataRefs": [
+                "line_slots"
+              ],
+              "metadata": {},
+              "modelRef": "line_option",
+              "placement": {
+                "explicit": {
+                  "serviceIds": [
+                    20058
+                  ]
+                }
+              },
+              "solver": {
+                "engine": "symphony",
+                "kind": "cpu",
+                "options": {}
+              }
+            }
+          }
+        },
+        "plant": {
+          "level": 0,
+          "metadata": {},
+          "role": "master",
+          "services": {
+            "priceMaster": {
+              "dataRefs": [],
+              "metadata": {},
+              "modelRef": "plant_master",
+              "placement": {
+                "explicit": {
+                  "serviceIds": [
+                    1038
+                  ]
+                }
+              },
+              "solver": {
+                "engine": "dip",
+                "kind": "cpu",
+                "options": {}
+              }
+            }
+          }
+        },
+        "station_1": {
+          "level": 2,
+          "metadata": {},
+          "role": "subproblem",
+          "services": {
+            "resourceSubproblem": {
+              "dataRefs": [],
+              "metadata": {},
+              "modelRef": "station_1_model",
+              "placement": {
+                "explicit": {
+                  "serviceIds": [
+                    20048
+                  ]
+                }
+              },
+              "solver": {
+                "engine": "clp",
+                "kind": "cpu",
+                "options": {}
+              }
+            }
+          }
+        },
+        "station_2": {
+          "level": 2,
+          "metadata": {},
+          "role": "subproblem",
+          "services": {
+            "resourceSubproblem": {
+              "dataRefs": [],
+              "metadata": {},
+              "modelRef": "station_2_model",
+              "placement": {
+                "explicit": {
+                  "serviceIds": [
+                    20038
+                  ]
+                }
+              },
+              "solver": {
+                "engine": "clp",
+                "kind": "cpu",
+                "options": {}
+              }
+            }
+          }
+        }
+      },
+      "rootNodeId": "plant"
+    }
+  },
+  "problemId": "factory_nested_mixed",
+  "resultsWaitSeconds": 300,
+  "resultsWaitSource": "argument",
+  "revision": 1,
+  "schemaVersion": "pf.runtime_topology.v1"
+}

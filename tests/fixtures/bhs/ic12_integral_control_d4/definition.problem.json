@@ -1,0 +1,303 @@
+{
+  "execution": {
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "maxIterations": 0,
+    "metadata": {},
+    "results": {
+      "interimProgress": false,
+      "output": "results.json",
+      "return": "overall",
+      "returnScopes": [
+        "overall"
+      ],
+      "variableFilter": [],
+      "waitSeconds": 900
+    },
+    "timeLimitSeconds": 0.0
+  },
+  "problem": {
+    "description": "A depth-four integral relay control has the same visible cap and topology as the hidden-parity trap, but its leaf permits all three integer reports 0,1,2. The root's integral x=1 now has a genuine full-tree integer lift. Every local relaxation has only integral endpoint vertices, so a discrepancy identifies composition or runtime behavior rather than a mathematical integrality gap.",
+    "id": "ic12_integral_control_d4",
+    "metadata": {
+      "bhsConfigId": "ic12_integral_control_d4",
+      "bhsDepth": "4",
+      "bhsKind": "solve",
+      "generator": "tests/tools/bhs/intcontract.py",
+      "generatorSeed": "1601",
+      "representedSet": "integer subtree; exact target declared in expected.json"
+    },
+    "revision": 0,
+    "version": "1.0.0"
+  },
+  "resources": {
+    "data": {
+      "l0_ids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "subprobs.data"
+        }
+      },
+      "l1_ids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "l1_ids.data"
+        }
+      },
+      "l1_subprobs": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "l1/subprobs.data"
+        }
+      },
+      "l2_ids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "l2_ids.data"
+        }
+      },
+      "l2_subprobs": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "l2/subprobs.data"
+        }
+      }
+    },
+    "models": {
+      "l0_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Pf.zpl"
+        }
+      },
+      "l0_sub": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L0_sub.zpl"
+        }
+      },
+      "l1_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L1_master.zpl"
+        }
+      },
+      "l1_sub": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L1_sub.zpl"
+        }
+      },
+      "l2_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L2_master.zpl"
+        }
+      },
+      "l2_sub": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L2_sub.zpl"
+        }
+      }
+    }
+  },
+  "schemaVersion": "pf.problem_definition.v1",
+  "topology": {
+    "boundaries": {
+      "b_M_N": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "N",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "M"
+      },
+      "b_N_L": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "L",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "N"
+      },
+      "b_R_M": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "M",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "R"
+      }
+    },
+    "nodes": {
+      "L": {
+        "level": 3,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "l2_subprobs",
+              "l2_ids"
+            ],
+            "metadata": {},
+            "modelRef": "l2_sub",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  11004
+                ]
+              }
+            },
+            "solver": {
+              "engine": "cbc",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "M": {
+        "level": 1,
+        "metadata": {},
+        "role": "mid",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "l1_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  11002
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          },
+          "priceSubproblem": {
+            "dataRefs": [
+              "l0_ids"
+            ],
+            "metadata": {},
+            "modelRef": "l0_sub",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  11002
+                ]
+              }
+            },
+            "solver": {
+              "engine": "cbc",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "N": {
+        "level": 2,
+        "metadata": {},
+        "role": "mid",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "l2_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  11003
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          },
+          "priceSubproblem": {
+            "dataRefs": [
+              "l1_subprobs",
+              "l1_ids"
+            ],
+            "metadata": {},
+            "modelRef": "l1_sub",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  11003
+                ]
+              }
+            },
+            "solver": {
+              "engine": "cbc",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "R": {
+        "level": 0,
+        "metadata": {},
+        "role": "master",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "l0_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  11001
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      }
+    },
+    "rootNodeId": "R"
+  }
+}

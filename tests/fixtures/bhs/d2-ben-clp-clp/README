@@ -1,0 +1,2 @@
+d2-ben-clp-clp -- depth2 | resource_directed:benders | clp@resourceMaster@0, clp@resourceSubproblem@1 | explicit
+objective_dist: the cost of the published plan at its columns' bounds -- the executed plan's cost at the snapped allocation, the master's part and the children's part both

@@ -1,0 +1,64 @@
+# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0
+#
+# THE GOLDENS.  Tab-separated, one line per EXPECTATION:
+#
+#   mode   path (repository-relative)   deep   code   pointer
+#
+# EVERY golden is asserted twice, against BOTH gates, because a document has two
+# ways of being wrong and the two are checked by different code:
+#
+#   * THE CODEC.  `pf_App --problem <doc> --source-root <dir> --dry-run`, which is
+#     what `pf spec validate` execs and calls its authority.  Every golden here --
+#     including the query-placed one -- must pass this gate with exit 0.
+#   * THE REVIEWER.  The same command with `--deep`, which stages every compile
+#     unit the runtime would build and compiles it in process.  The `deep` column
+#     says which verdict is expected.
+#
+# THE `deep` COLUMN:
+#
+#   valid     exit 0.  `code` and `pointer` are `-`.
+#   refused   non-zero, and the run MUST report `code` at `pointer`.  One row per
+#             expected report item, so a document expecting three items has three
+#             rows and each pointer is named.  A refused row additionally asserts
+#             that NO `zimpl.` line appears: a refusal that named an authoring
+#             rule would mean the reviewer had compiled something, and the only
+#             deep refusal in this corpus is one it refuses WITHOUT compiling.
+#
+# THE GOLDENS ARE THE PACK'S OWN EXAMPLES, not copies of them.  That is the point:
+# a pack cannot ship an example document that fails validation, because the example
+# IS the golden and the lane runs it.  An examples directory that drifted from what
+# the validator accepts would teach a model to produce refused documents, which is
+# the most expensive kind of wrong a prompt pack can be.
+#
+# WHY ONE GOLDEN IS EXPECTED TO BE REFUSED.  flat_dw_query is the corpus's worked
+# example of the distinction between the two gates: query placement is executable
+# and resolves at submit, and a dry run cannot resolve it, so the reviewer refuses
+# to judge the document rather than compiling a graph whose service ids the author
+# never wrote.  Pinning that refusal here is what keeps the pack's own text about
+# it true.  It is pinned by CODE AND POINTER for the same reason the adversarials
+# are: a check on the code alone would pass if the refusal moved to another
+# binding.
+#
+# THE PATCH MODE.  Its base is the natural_language flat_dw document -- the same
+# file, not a copy -- so it appears once, in its own mode's row.  What is checked
+# for patch is the document the update PRODUCES: `applied.document.json`, a clean
+# definition in its own right.  A `pf.problem_update.v1` is not something
+# `pf spec validate` can validate, that verb takes a definition; the update
+# document's own well-formedness is checked by the codec's suite.
+# pf_PromptPackPatchRevision submits the base and applies this exact update through
+# pf_ProblemInput_Manager, then compares its committed canonical document with
+# the canonical applied fixture. It exercises the product's own patch applier
+# and revision checks.
+#
+natural_language	promptpack/examples/natural_language/flat_dw/document.json	valid	-	-
+mathematical_form	promptpack/examples/mathematical_form/flat_dw/document.json	valid	-	-
+natural_language	promptpack/examples/natural_language/nested_price/document.json	valid	-	-
+natural_language	promptpack/examples/natural_language/flat_benders/document.json	valid	-	-
+foreign_aml	promptpack/examples/foreign_aml/flat_benders/document.json	valid	-	-
+natural_language	promptpack/examples/natural_language/mixed/document.json	valid	-	-
+legacy_zimpl	promptpack/examples/legacy_zimpl/flat_dw/document.json	valid	-	-
+patch	promptpack/examples/patch/flat_dw_update/applied.document.json	valid	-	-
+natural_language	promptpack/examples/natural_language/flat_dw_engines/document.json	valid	-	-
+natural_language	promptpack/examples/natural_language/flat_dw_query/document.json	refused	placement.deep_requires_explicit	/topology/nodes/press_shop/services/priceMaster/placement
+natural_language	promptpack/examples/natural_language/flat_dw_query/document.json	refused	placement.deep_requires_explicit	/topology/nodes/line_east/services/priceSubproblem/placement
+natural_language	promptpack/examples/natural_language/flat_dw_query/document.json	refused	placement.deep_requires_explicit	/topology/nodes/line_west/services/priceSubproblem/placement

@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pp_night_schedule",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "The station's AMPL night-schedule model, translated to Zimpl. Each of two studios airs exactly one format, and the formats share one engineer's hours. The model is decomposed along the split the request's hint proposed: the Engineer row stays at a Dantzig-Wolfe priceMaster, and the OneFormat family splits by studio into one priceSubproblem per studio, each on its own service.",
+    "metadata": {
+      "expectedObjective": "7.0",
+      "oracle": "Hand-derived by enumerating every assignment the OneFormat rows permit -- one format per studio, four assignments in all -- and checking each against the Engineer row. The enumeration covers all four, so it is complete rather than a sample.",
+      "handEnumeration": "Over (studio_a, studio_b): (live, live) needs 4 + 4 = 8 engineer hours against 5, infeasible; (live, taped) needs 4 + 1 = 5 hours and costs 2 + 5 = 7; (taped, live) needs 2 + 4 = 6 hours, infeasible; (taped, taped) needs 2 + 1 = 3 hours and costs 6 + 5 = 11. Minimum 7.0 at studio_a live and studio_b taped. UNIQUE, the next best being 11.",
+      "lpRelaxation": "The LP relaxation is also 7.0. With x = air[studio_a,live] and y = air[studio_b,live], the cost is 11 - 4x - 2y and the Engineer row reads 3 + 2x + 3y <= 5; x = 1, y = 0 is optimal. Each block's own relaxation is integral (one assignment row over binaries), so the Dantzig-Wolfe master's root bound is this LP value, which already equals the integer optimum.",
+      "whyTheEngineerRowIsLoadBearing": "Without it each studio airs its cheapest format, live and live, for a total of 5. That is strictly BETTER than the true optimum of 7.0 and unreachable, because it needs 8 engineer hours and the station has 5. The Engineer row is the only row spanning both studios, which is what makes it the master's row and the split legitimate.",
+      "whatTheHintDecidedAndWhatItDidNot": "The request carried a decomposition hint naming paradigm price_directed, binding dantzig_wolfe, blockIndex s, masterRows Engineer, blockRows OneFormat, blocks studio_a and studio_b, and linking air -> air. Every one of those was checked and adopted, and every one is recorded in the response's assumptions, because a hint is a proposal rather than an instruction. The linking line is carried by the price authoring convention: the templates use the master's air columns, so no coupling declaration is emitted. What the hint did NOT settle: the service-id index on air and the studio_services map that supplies it. This build's block generator and per-block objective scoping force both; neither the source nor the hint asked for them.",
+      "sourceNameMap": "Engineer -> rmp_001 (master, between the constraint markers); OneFormat[studio_a] -> sub001_001 (template studio_a_block); OneFormat[studio_b] -> sub002_001 (template studio_b_block); air[s,f] -> air[i,s,f], with i the service id studio_services.data gives studio s; STUDIOS, FORMATS, cost, hours, engineer_hours and night_cost keep their names.",
+      "sourceModel": "set STUDIOS;\nset FORMATS;\n\nparam cost  {STUDIOS, FORMATS};\nparam hours {STUDIOS, FORMATS};\nparam engineer_hours;\n\nvar air {STUDIOS, FORMATS} binary;\n\nminimize night_cost:\n    sum {s in STUDIOS, f in FORMATS} cost[s,f] * air[s,f];\n\nsubject to Engineer:\n    sum {s in STUDIOS, f in FORMATS} hours[s,f] * air[s,f] <= engineer_hours;\n\nsubject to OneFormat {s in STUDIOS}:\n    sum {f in FORMATS} air[s,f] = 1;\n\ndata;\nset STUDIOS := studio_a studio_b;\nset FORMATS := live taped;\nparam cost :=\n  studio_a live 2   studio_a taped 6\n  studio_b live 3   studio_b taped 5;\nparam hours :=\n  studio_a live 4   studio_a taped 2\n  studio_b live 4   studio_b taped 1;\nparam engineer_hours := 5;\n\noption solver cbc;\nsolve;\n"
+    }
+  },
+  "resources": {
+    "models": {
+      "night_plan": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# THE NIGHT SCHEDULE -- the station's AMPL model, translated.  The PRICE MASTER.\n# Oracle 7.0.\n#\n# The source's Engineer row is the only row that spans both studios, so it is\n# the row that stays here.  Each studio's OneFormat row is that studio's block\n# and lives in that studio's own template, named at the bottom of this file.\n#\n# THE SOURCE'S MODEL/DATA SPLIT IS PRESERVED.  cost and hours are still tables\n# indexed by studio and format, read from a data resource exactly as the AMPL\n# data section gave them, and engineer_hours is read from its own resource.  Not\n# one number of the source is written in this model.\n#\n# WHAT CHANGED, AND WHY.  The source's air[s,f] gains a leading index: the\n# service id of the subproblem that plans studio s, read from\n# studio_services.data.  The block generator assigns compiled rows to blocks by\n# the service id their names carry, and the objective is scoped by it, so each\n# studio's columns carry their studio's id.  The cost and hours tables keep the\n# source's indices; only the variable's index grew.\n#\n# INLINE, so this compile unit is named Pf.zpl.  Three parts, in this order: the\n# declarations every studio's block also sees, the master's own row between the\n# constraint markers, and one line naming each studio's template.\n\n# The subproblem service ids.  Its bytes are replaced at distribution: this\n# master receives both studios' ids, and each studio's block only its own.\nset subprob_ids := { read \"subprobs.data\" as \"<1n>\" comment \"#\" };\n\n# The source's sets STUDIOS and FORMATS, as the (studio, format) pairs its cost\n# and hours tables span.\nset SF      := { read \"schedule.data\" as \"<1s,2s>\" comment \"#\" };\nset STUDIOS := proj(SF, <1>);\nset FORMATS := proj(SF, <2>);\n\n# The source's cost and hours tables, with the source's indices.\nparam cost [SF] := read \"schedule.data\" as \"<1s,2s> 3n\" comment \"#\";\nparam hours[SF] := read \"schedule.data\" as \"<1s,2s> 4n\" comment \"#\";\n\n# The source's engineer_hours scalar.\nparam engineer_hours := read \"engineer.data\" as \"1n\" use 1 comment \"#\";\n\n# Which subproblem service plans which studio.  Not in the source: it is the\n# decomposition's map, and it changes in step with the topology's service ids.\nset SID_STUDIO := { read \"studio_services.data\" as \"<1n,2s>\" comment \"#\" };\n\n# The source's air[s,f], each column carried under its studio's service id.\nset AIR := { <i,s,f> in SID_STUDIO * FORMATS with <s,f> in SF };\n\nvar air[AIR] binary;\n\n# The source's night_cost.  Scoped to this level's ids: a no-op at this master,\n# and what keeps a studio's block from seeing its sibling's columns.\nminimize night_cost:\n    sum <i,s,f> in AIR with <i> in subprob_ids do cost[s,f] * air[i,s,f];\n\n#@begin_constraints\n# THE SOURCE'S Engineer ROW, the row the hint named as the master's.  It is the\n# only row of the source that spans both studios, which is what makes the split\n# legitimate.\nsubto rmp_001:\n    sum <i,s,f> in AIR do hours[s,f] * air[i,s,f] <= engineer_hours;\n#@end_constraints\n\ninclude \"studio_a_block.zpl\";\ninclude \"studio_b_block.zpl\";\n"
+        },
+        "metadata": {
+          "note": "INLINE, named Pf.zpl. Declarations first; then the source's Engineer row as rmp_001, held between the constraint markers; then one include line per studio template, each naming the template by its own key: studio_a_block.zpl and studio_b_block.zpl."
+        }
+      },
+      "studio_a_block": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# STUDIO A'S BLOCK -- the source's OneFormat row for studio_a, translated.  A\n# PRICE SUBPROBLEM template: the s = studio_a member of the split the hint\n# named (blockIndex s, blockRows OneFormat).\n#\n# It declares nothing.  It is compiled after the master's declarations and uses\n# the master's sets, parameters and air columns; a declaration repeated here\n# would be a declaration made twice.\n#\n# The row is indexed over studio_a's service id, which puts that id in the row's\n# compiled name and so assigns the row to this block, and it is guarded so that\n# an id with no columns at this level generates no row.\nsubto sub001_001:\n    forall <i,s> in SID_STUDIO\n        with <i> in subprob_ids and s == \"studio_a\"\n         and card({ <j,t,g> in AIR with j == i }) > 0 do\n            sum <f> in FORMATS with <i,s,f> in AIR do air[i,s,f] == 1;\n"
+        },
+        "metadata": {
+          "note": "INLINE, named studio_a_block.zpl -- the name the master's include line uses. Declares nothing; it uses the master's declarations."
+        }
+      },
+      "studio_b_block": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# STUDIO B'S BLOCK -- the source's OneFormat row for studio_b, translated.  A\n# PRICE SUBPROBLEM template: the s = studio_b member of the split the hint\n# named (blockIndex s, blockRows OneFormat).\n#\n# It declares nothing, for the reason studio_a's template declares nothing, and\n# its row is indexed and guarded the same way.  Selecting the studio by name is\n# what keeps the master, which compiles both templates, from generating either\n# studio's row twice.\nsubto sub002_001:\n    forall <i,s> in SID_STUDIO\n        with <i> in subprob_ids and s == \"studio_b\"\n         and card({ <j,t,g> in AIR with j == i }) > 0 do\n            sum <f> in FORMATS with <i,s,f> in AIR do air[i,s,f] == 1;\n"
+        },
+        "metadata": {
+          "note": "INLINE, named studio_b_block.zpl."
+        }
+      }
+    },
+    "data": {
+      "schedule": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# studio    format  cost  hours\n#\n# The source's cost and hours tables, carried across unchanged.  The\n# (studio, format) pairs are the ones the AMPL data section's two sets span.\nstudio_a    live    2     4\nstudio_a    taped   6     2\nstudio_b    live    3     4\nstudio_b    taped   5     1\n"
+        },
+        "metadata": {
+          "note": "The source's STUDIOS x FORMATS pairs with its cost and hours tables. The model/data split the AMPL made is preserved: no number is inlined into a model."
+        }
+      },
+      "engineer": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# the source's engineer_hours scalar: engineer hours available for the night\n5\n"
+        },
+        "metadata": {
+          "note": "The source's engineer_hours scalar."
+        }
+      },
+      "studio_services": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# service_id  studio\n#\n# Which subproblem service plans which studio.  Not in the source: it is the\n# decomposition's map, and it must change in step with the explicit service\n# ids in the topology.\n10058         studio_a\n10048         studio_b\n"
+        },
+        "metadata": {
+          "note": "Not in the source. The decomposition's map from subproblem service id to studio, which gives air its service-id index."
+        }
+      },
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "inline": "10058\n10048\n"
+        },
+        "metadata": {
+          "note": "The per-child id collection a price master needs, declared on the master's children. Its content is replaced at distribution with the document's subproblem service ids, one per line, so it holds those ids in that layout and nothing else."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "station",
+    "nodes": {
+      "station": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "night_plan",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip, the only engine legal at a priceMaster. A master needs no dataRefs of its own: the distribution collects every data module attached to its children, subprobs.data among them, and hands the whole set to this compile."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "studio_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "studio_a_block",
+            "solver": {
+              "kind": "cpu",
+              "engine": "cbc",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "schedule",
+              "engineer",
+              "studio_services",
+              "subprobs"
+            ],
+            "metadata": {
+              "note": "cbc, carrying the source's option solver cbc to a role where this build runs it; the block's columns are binary. studio_a has a service of its own, so it is planned apart from studio_b."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "studio_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "studio_b_block",
+            "solver": {
+              "kind": "cpu",
+              "engine": "cbc",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "schedule",
+              "engineer",
+              "studio_services",
+              "subprobs"
+            ],
+            "metadata": {
+              "note": "cbc, as at studio_a. studio_b has a service of its own."
+            }
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "station_to_studio_a": {
+        "parentNodeId": "station",
+        "childNodeId": "studio_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention"
+        },
+        "options": {},
+        "metadata": {
+          "note": "A price boundary, coupled by authoring convention. The template uses the master's air columns directly, which is the hint's air -> air. No declaration is emitted because none is read on a price boundary."
+        }
+      },
+      "station_to_studio_b": {
+        "parentNodeId": "station",
+        "childNodeId": "studio_b",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention"
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

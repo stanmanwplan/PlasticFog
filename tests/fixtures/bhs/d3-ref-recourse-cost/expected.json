@@ -1,0 +1,18 @@
+{
+  "bottom": "benders",
+  "code": "boundary.recourse_cost_not_supported",
+  "configId": "d3-ref-recourse-cost",
+  "depth": 3,
+  "engines": [
+    "cbc@resourceMaster@1",
+    "clp@resourceSubproblem@2",
+    "dip@priceMaster@0",
+    "symphony@priceSubproblem@1"
+  ],
+  "gate": "codec",
+  "kind": "refuse",
+  "noteFragment": null,
+  "placement": "explicit",
+  "seed": 20260906,
+  "source": "docs/authoring/codes.md boundary.*; refusal inventory entry 11"
+}

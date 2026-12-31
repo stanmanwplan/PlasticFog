@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "pf.problem_update.v1",
+  "update": {
+    "id": "pf_003_update_c2_coefficients",
+    "problemId": "pf_003_nested",
+    "baseRevision": 1,
+    "mode": "json_patch",
+    "interrupt": "never",
+    "description": "Change C2's model coefficients only. inner_choices carries the per-child native inner costs; this replaces the file source with an inline copy in which ONLY the rows for child 10038 (C2) differ -- q1 moves from 0.0 to 7.0 and q2 from 0.0 to 4.0. C1's rows (10048 p1 10.0, 10048 p2 0.0) are byte-identical to revision 1. See docs/design/spot_updates_runtime.md for the walk-up this drives and for why the objective does not move: ruling D8 zeroes every native inner cost at pricing, and the monolithic oracle never reads this column at all, so oracle B is 5.0 by construction and the update's adoption is proven by the republish set and the revision attributes rather than by the answer."
+  },
+  "payload": [
+    {
+      "op": "remove",
+      "path": "/resources/data/inner_choices/source/file"
+    },
+    {
+      "op": "add",
+      "path": "/resources/data/inner_choices/source/inline",
+      "value": "# child_id  choice  native_cost\n10048       p1      10.0\n10048       p2      0.0\n10038       q1      7.0\n10038       q2      4.0\n"
+    }
+  ]
+}

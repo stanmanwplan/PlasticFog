@@ -1,0 +1,16 @@
+{
+  "bottom": "dw",
+  "configId": "d3-state-iterlimit",
+  "depth": 3,
+  "engines": [
+    "dip@priceMaster@0",
+    "dip@priceMaster@1",
+    "symphony@priceSubproblem@1",
+    "symphony@priceSubproblem@2"
+  ],
+  "kind": "state",
+  "placement": "explicit",
+  "seed": 20260906,
+  "status": "iteration_limit",
+  "why": "execution.maxIterations = 1 on a nested document whose root prices a six-option staircase leaf and so needs more pricing rounds than the cap allows. With nothing set (pf.oracle.placement=all) the root closes at its round zero on the fused MIP's certificate, before its first pricing round, and the answer is `optimal` (`proven_under_contract`, `shipped_models`); pf.oracle.placement=mids leaves the root unplaced, so it prices and the limit of rounds is met"
+}

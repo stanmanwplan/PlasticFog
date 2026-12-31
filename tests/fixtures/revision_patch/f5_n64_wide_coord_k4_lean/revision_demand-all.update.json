@@ -1,0 +1,28 @@
+{
+ "schemaVersion": "pf.problem_update.v1",
+ "update": {
+  "id": "perf_f5_n64_t96_wide_coord_k4_lean_demand-all_x0p95",
+  "problemId": "perf_f5_n64_t96_wide_coord_k4_lean",
+  "baseRevision": 1,
+  "mode": "json_patch",
+  "interrupt": "never",
+  "description": "The demand of 6 of the 64 devices (2 EVs, 2 battery homes, 2 flexible loads) scaled by 0.95: 3 data files."
+ },
+ "payload": [
+  {
+   "op": "replace",
+   "path": "/resources/data/m1048_bth/source/file",
+   "value": "upd_demand-all/m1048/m_bth.data"
+  },
+  {
+   "op": "replace",
+   "path": "/resources/data/m1048_evpar/source/file",
+   "value": "upd_demand-all/m1048/m_evpar.data"
+  },
+  {
+   "op": "replace",
+   "path": "/resources/data/m1048_flt/source/file",
+   "value": "upd_demand-all/m1048/m_flt.data"
+  }
+ ]
+}

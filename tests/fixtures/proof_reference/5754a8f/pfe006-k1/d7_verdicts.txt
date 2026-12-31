@@ -1,0 +1,12 @@
+PASS  app exit: 0
+PASS  results document: present at app/results.json
+PASS  envelope status: optimal
+PASS  envelope objective: -61.0 (ORACLE -61.0 +/-0.005)
+PASS  pricing rounds: 7 (ORACLE R1 = 7 -- the Phase-I start of 050c785)
+PASS  defaults off: zero farm stamps and zero farmed exchanges on a document with no speculation block
+PASS  envelope provenance: pricing = distributed
+PASS  participation: both children answered over the wire and answered equally (7 each)
+PASS  engine (sub1): highs performed 7 LP price-subproblem solve(s)
+PASS  engine (sub2): highs performed 7 LP price-subproblem solve(s)
+PASS  state machines: zero state.command_rejected records on any stream
+ASSERT PASS  (pfe006-k1) -- 11 check(s)

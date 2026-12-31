@@ -1,0 +1,18 @@
+zimpl	v       0	PICK$1@0	"PICK$1048$m1"
+zimpl	v       1	PICK$1@1	"PICK$1048$m2"
+zimpl	v       2	PICK$1@2	"PICK$1048$m3"
+zimpl	v       3	CPICK$@3	"CPICK$10048$p1"
+zimpl	v       4	CPICK$@4	"CPICK$10048$p2"
+zimpl	v       5	CPICK$@5	"CPICK$10038$q1"
+zimpl	v       6	CPICK$@6	"CPICK$10038$q2"
+zimpl	c       0	rmp_001_	"rmp_001_"	0.0000000000000000e+00
+zimpl	c       1	rmp_002_	"rmp_002_"	0.0000000000000000e+00
+zimpl	c       2	rmp_00@2	"rmp_003_;p1@10048@m1@1048;"	0.0000000000000000e+00
+zimpl	c       3	rmp_00@3	"rmp_003_;q2@10038@m1@1048;"	0.0000000000000000e+00
+zimpl	c       4	rmp_00@4	"rmp_003_;p2@10048@m2@1048;"	0.0000000000000000e+00
+zimpl	c       5	rmp_00@5	"rmp_003_;q1@10038@m2@1048;"	0.0000000000000000e+00
+zimpl	c       6	rmp_00@6	"rmp_003_;p2@10048@m3@1048;"	0.0000000000000000e+00
+zimpl	c       7	rmp_00@7	"rmp_003_;q2@10038@m3@1048;"	0.0000000000000000e+00
+zimpl	c       8	sub000@8	"sub000_001_;10038;"	0.0000000000000000e+00
+zimpl	c       9	sub000@9	"sub000_001_;10048;"	0.0000000000000000e+00
+zimpl	o       0	mid_in@0	"mid_inner"

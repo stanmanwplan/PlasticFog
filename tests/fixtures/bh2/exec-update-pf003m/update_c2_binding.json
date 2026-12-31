@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "pf.problem_update.v1",
+  "update": {
+    "id": "pf_003_update_c2_binding",
+    "problemId": "pf_003_nested",
+    "baseRevision": 1,
+    "mode": "merge_patch",
+    "interrupt": "never",
+    "description": "Change only cell_c2's binding: solver.limits.engineTimeLimitSeconds 30 on its priceSubproblem (limits2: the leaf's engine reads it itself, so the update republishes cell_c2, and line_m because its wait for cell_c2 is derived from that limit; cell_c1 is not named and stays ready under the campaign's token). The leaf's pricing solves take milliseconds, so the limit never stops one and the answer does not move (5.0). interrupt=never, so a running campaign is not halted: run_nested.sh --update-during-hold applies it while line_m holds campaign 2 (pf_e2e_pf003m_update_during_hold_mixed)."
+  },
+  "payload": {
+    "topology": {
+      "nodes": {
+        "cell_c2": {
+          "services": {
+            "priceSubproblem": {
+              "solver": {
+                "limits": {
+                  "engineTimeLimitSeconds": 30
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

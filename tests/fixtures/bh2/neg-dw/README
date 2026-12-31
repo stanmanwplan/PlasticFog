@@ -1,0 +1,1 @@
+neg-dw: all costs negated. Min = -5 + -4 = -9 (x3,y2; uses 0). Right answer -9. Watch bestBound/gap sign.

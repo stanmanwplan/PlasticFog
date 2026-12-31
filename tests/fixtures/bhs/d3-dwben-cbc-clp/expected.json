@@ -1,0 +1,23 @@
+{
+  "assignment": [
+    "x2",
+    "y2"
+  ],
+  "bottom": "benders",
+  "configId": "d3-dwben-cbc-clp",
+  "depth": 3,
+  "engines": [
+    "cbc@resourceMaster@1",
+    "clp@resourceSubproblem@2",
+    "dip@priceMaster@0",
+    "symphony@priceSubproblem@1"
+  ],
+  "kind": "solve",
+  "objective": 6.0,
+  "placement": "explicit",
+  "proofStatus": "proven",
+  "seed": 20260906,
+  "status": "optimal",
+  "tolerance": 0.005,
+  "why": "the bottom leaves the reachable set ['x2', 'x3'], so the root's cheap option x1 is unavailable and the optimum is 6 at ['x2', 'y2']. A composition that lost the deep subtree would report 5."
+}

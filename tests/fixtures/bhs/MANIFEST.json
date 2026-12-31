@@ -1,0 +1,1355 @@
+{
+  "configs": [
+    {
+      "covers": "depth2 | price_directed:dantzig_wolfe | symphony@priceSubproblem@1 | explicit",
+      "depth": 2,
+      "engines": [
+        "dip@priceMaster@0",
+        "symphony@priceSubproblem@1"
+      ],
+      "expect": 4.0,
+      "id": "d2-dw-leaf-symphony",
+      "kind": "solve",
+      "pairs": [
+        [
+          "(root)",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth2 | price_directed:dantzig_wolfe | highs@priceSubproblem@1 | explicit",
+      "depth": 2,
+      "engines": [
+        "dip@priceMaster@0",
+        "highs@priceSubproblem@1"
+      ],
+      "expect": 5.0,
+      "id": "d2-dw-leaf-highs",
+      "kind": "solve",
+      "pairs": [
+        [
+          "(root)",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth2 | price_directed:dantzig_wolfe | clp@priceSubproblem@1 | explicit",
+      "depth": 2,
+      "engines": [
+        "clp@priceSubproblem@1",
+        "dip@priceMaster@0"
+      ],
+      "expect": "solver.engine_mip_capability_required",
+      "id": "d2-dw-leaf-clp",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "(root)",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth2 | price_directed:dantzig_wolfe | cbc@priceSubproblem@1 | explicit",
+      "depth": 2,
+      "engines": [
+        "cbc@priceSubproblem@1",
+        "dip@priceMaster@0"
+      ],
+      "expect": 4.0,
+      "id": "d2-dw-leaf-cbc",
+      "kind": "solve",
+      "pairs": [
+        [
+          "(root)",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth2 | price_directed:dantzig_wolfe over THREE leaves | symphony@priceSubproblem@1 | explicit",
+      "depth": 2,
+      "engines": [
+        "dip@priceMaster@0",
+        "symphony@priceSubproblem@1"
+      ],
+      "expect": 10.0,
+      "id": "d2-dw-wide",
+      "kind": "solve",
+      "pairs": [
+        [
+          "(root)",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth2 | price_directed:dantzig_wolfe | highs@priceSubproblem@1 | MIXED placement: leaf A LOCAL (placement.local, priced in the master's process), leaf B REMOTE (placement.explicit)",
+      "depth": 2,
+      "engines": [
+        "dip@priceMaster@0",
+        "highs@priceSubproblem@1"
+      ],
+      "expect": 5.0,
+      "id": "d2-dw-mixed-local",
+      "kind": "solve",
+      "pairs": [
+        [
+          "(root)",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "mixed_local",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth2 | resource_directed:benders | cbc@resourceMaster@0, clp@resourceSubproblem@1 | explicit",
+      "depth": 2,
+      "engines": [
+        "cbc@resourceMaster@0",
+        "clp@resourceSubproblem@1"
+      ],
+      "expect": 40.0,
+      "id": "d2-ben-cbc-clp",
+      "kind": "solve",
+      "pairs": [
+        [
+          "(root)",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "resource_directed:benders"
+    },
+    {
+      "covers": "depth2 | resource_directed:benders | highs@resourceMaster@0, highs@resourceSubproblem@1 | explicit",
+      "depth": 2,
+      "engines": [
+        "highs@resourceMaster@0",
+        "highs@resourceSubproblem@1"
+      ],
+      "expect": 42.0,
+      "id": "d2-ben-highs-highs",
+      "kind": "solve",
+      "pairs": [
+        [
+          "(root)",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "resource_directed:benders"
+    },
+    {
+      "covers": "depth2 | resource_directed:benders | cbc@resourceMaster@0, highs@resourceSubproblem@1 | explicit",
+      "depth": 2,
+      "engines": [
+        "cbc@resourceMaster@0",
+        "highs@resourceSubproblem@1"
+      ],
+      "expect": 40.0,
+      "id": "d2-ben-cbc-highs",
+      "kind": "solve",
+      "pairs": [
+        [
+          "(root)",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "resource_directed:benders"
+    },
+    {
+      "covers": "depth2 | resource_directed:benders | clp@resourceMaster@0, clp@resourceSubproblem@1 | explicit",
+      "depth": 2,
+      "engines": [
+        "clp@resourceMaster@0",
+        "clp@resourceSubproblem@1"
+      ],
+      "expect": 42.0,
+      "id": "d2-ben-clp-clp",
+      "kind": "solve",
+      "pairs": [
+        [
+          "(root)",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "resource_directed:benders"
+    },
+    {
+      "covers": "depth2 | resource_directed:benders | highs@resourceMaster@0, clp@resourceSubproblem@1 | explicit",
+      "depth": 2,
+      "engines": [
+        "clp@resourceSubproblem@1",
+        "highs@resourceMaster@0"
+      ],
+      "expect": 40.0,
+      "id": "d2-ben-highs-clp",
+      "kind": "solve",
+      "pairs": [
+        [
+          "(root)",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "resource_directed:benders"
+    },
+    {
+      "covers": "depth2 | STATE infeasible | status propagation from a leaf",
+      "depth": 2,
+      "engines": [
+        "dip@priceMaster@0",
+        "symphony@priceSubproblem@1"
+      ],
+      "expect": "infeasible",
+      "expectExit": null,
+      "expectNote": null,
+      "id": "d2-state-infeasible",
+      "kind": "state",
+      "pairs": [
+        [
+          "(root)",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth2 | STATE unknown | resource master with a ray: the first cut master is unbounded, and the release does not tell an unbounded resource-directed model from this case",
+      "depth": 2,
+      "engines": [
+        "clp@resourceMaster@0",
+        "clp@resourceSubproblem@1"
+      ],
+      "expect": "unknown",
+      "expectExit": 7,
+      "expectNote": "the cut master was unbounded before its cuts bounded it",
+      "id": "d2-state-unbounded",
+      "kind": "state",
+      "pairs": [
+        [
+          "(root)",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "resource_directed:benders"
+    },
+    {
+      "covers": "depth2 | STATE iteration_limit | execution.maxIterations = 1, pf.oracle.placement=mids (with nothing set, pf.oracle.placement=all, the root closes at its round zero, before its first pricing round, and the answer is `optimal` 4.0, `proven`)",
+      "depth": 2,
+      "engines": [
+        "dip@priceMaster@0",
+        "symphony@priceSubproblem@1"
+      ],
+      "expect": "iteration_limit",
+      "expectExit": null,
+      "expectNote": null,
+      "id": "d2-state-iterlimit",
+      "keys": {
+        "pf.oracle.placement": "mids"
+      },
+      "kind": "state",
+      "pairs": [
+        [
+          "(root)",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "price_directed:dantzig_wolfe",
+      "withNothingSet": "the root closes at its round zero and the answer is `optimal` 4.0, `proven`"
+    },
+    {
+      "covers": "depth2 | REFUSED (engine,role) | cbc@priceMaster",
+      "depth": 2,
+      "engines": [
+        "cbc@priceMaster@0",
+        "symphony@priceSubproblem@1"
+      ],
+      "expect": "solver.engine_role_incompatible",
+      "id": "d2-ref-engrole-cbc-at-pricemaster",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "(root)",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth2 | REFUSED (engine,role) | symphony@resourceMaster",
+      "depth": 2,
+      "engines": [
+        "clp@resourceSubproblem@1",
+        "symphony@resourceMaster@0"
+      ],
+      "expect": "solver.engine_role_incompatible",
+      "id": "d2-ref-engrole-symphony-at-resmaster",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "(root)",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "resource_directed:benders"
+    },
+    {
+      "covers": "depth2 | REFUSED (engine,role) | dip@priceSubproblem",
+      "depth": 2,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceSubproblem@1"
+      ],
+      "expect": "solver.engine_role_incompatible",
+      "id": "d2-ref-engrole-dip-at-pricesub",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "(root)",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth2 | REFUSED (engine,role) | cbc@resourceSubproblem",
+      "depth": 2,
+      "engines": [
+        "cbc@resourceMaster@0",
+        "cbc@resourceSubproblem@1"
+      ],
+      "expect": "problem.integer_resource_recourse",
+      "id": "d2-ref-integer-recourse-cbc",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "(root)",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "resource_directed:benders"
+    },
+    {
+      "covers": "depth2 | REFUSED | substitute on a resource child",
+      "depth": 2,
+      "engines": [
+        "cbc@resourceMaster@0",
+        "clp@resourceSubproblem@1"
+      ],
+      "expect": "boundary.substitute_invalid_for_resource",
+      "id": "d2-ref-substitute-on-resource",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "(root)",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "resource_directed:benders"
+    },
+    {
+      "covers": "depth2 | REFUSED | returnScopes naming a non-master",
+      "depth": 2,
+      "engines": [
+        "dip@priceMaster@0",
+        "symphony@priceSubproblem@1"
+      ],
+      "expect": "results.scope_not_master",
+      "id": "d2-ref-scope-not-master",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "(root)",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth2 | REFUSED | a price binding on a resource boundary",
+      "depth": 2,
+      "engines": [
+        "cbc@resourceMaster@0",
+        "clp@resourceSubproblem@1"
+      ],
+      "expect": "boundary.binding_mismatch",
+      "id": "d2-ref-binding-mismatch",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "(root)",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "resource_directed:dantzig_wolfe>resource_directed:benders"
+    },
+    {
+      "covers": "depth2 | REFUSED (note) | lagrangian binding",
+      "depth": 2,
+      "engines": [
+        "dip@priceMaster@0",
+        "symphony@priceSubproblem@1"
+      ],
+      "expect": "does not execute this boundary binding",
+      "id": "d2-ref-lagrangian-note",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "(root)",
+          "lagrangian"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "price_directed:lagrangian"
+    },
+    {
+      "contract": "shipped_models",
+      "covers": "depth3 | DW>DW | symphony@priceSubproblem | explicit",
+      "depth": 3,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2"
+      ],
+      "expect": 6.0,
+      "id": "d3-dwdw-symphony",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven_under_contract",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "contract": "shipped_models",
+      "covers": "depth3 | DW>DW | highs@priceSubproblem | explicit",
+      "depth": 3,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "highs@priceSubproblem@1",
+        "highs@priceSubproblem@2"
+      ],
+      "expect": 6.0,
+      "id": "d3-dwdw-highs",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven_under_contract",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth3 | DW>Benders | cbc@resourceMaster@1, clp@resourceSubproblem@2 | explicit",
+      "depth": 3,
+      "engines": [
+        "cbc@resourceMaster@1",
+        "clp@resourceSubproblem@2",
+        "dip@priceMaster@0",
+        "symphony@priceSubproblem@1"
+      ],
+      "expect": 6.0,
+      "id": "d3-dwben-cbc-clp",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe>resource_directed:benders"
+    },
+    {
+      "covers": "depth3 | DW>Benders | highs@resourceMaster@1, highs@resourceSubproblem@2 | explicit",
+      "depth": 3,
+      "engines": [
+        "dip@priceMaster@0",
+        "highs@resourceMaster@1",
+        "highs@resourceSubproblem@2",
+        "symphony@priceSubproblem@1"
+      ],
+      "expect": 6.0,
+      "id": "d3-dwben-highs-highs",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe>resource_directed:benders"
+    },
+    {
+      "covers": "depth3 | DW>Benders | clp@resourceMaster@1, highs@resourceSubproblem@2 | explicit",
+      "depth": 3,
+      "engines": [
+        "clp@resourceMaster@1",
+        "dip@priceMaster@0",
+        "highs@resourceSubproblem@2",
+        "symphony@priceSubproblem@1"
+      ],
+      "expect": 7.0,
+      "id": "d3-dwben-clp-highs",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe>resource_directed:benders"
+    },
+    {
+      "covers": "depth3 | DW>Benders | cbc@resourceMaster@1, highs@resourceSubproblem@2 | explicit",
+      "depth": 3,
+      "engines": [
+        "cbc@resourceMaster@1",
+        "dip@priceMaster@0",
+        "highs@resourceSubproblem@2",
+        "symphony@priceSubproblem@1"
+      ],
+      "expect": 6.0,
+      "id": "d3-dwben-cbc-highs",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe>resource_directed:benders"
+    },
+    {
+      "covers": "depth3 | REFUSED PAIR | (Benders parent, DW child)",
+      "depth": 3,
+      "engines": [
+        "cbc@resourceMaster@0",
+        "clp@resourceSubproblem@1",
+        "dip@priceMaster@1",
+        "symphony@priceSubproblem@2"
+      ],
+      "expect": "The current OverallProblem listener implements only price-directed",
+      "id": "d3-ref-benders-over-dw",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "benders",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "resource_directed:benders>price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth3 | REFUSED PAIR | (Benders parent, Benders child)",
+      "depth": 3,
+      "engines": [
+        "cbc@resourceMaster@0",
+        "cbc@resourceMaster@1",
+        "clp@resourceSubproblem@1",
+        "clp@resourceSubproblem@2"
+      ],
+      "expect": "The current OverallProblem listener implements only price-directed",
+      "id": "d3-ref-benders-over-benders",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "benders",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "resource_directed:benders"
+    },
+    {
+      "covers": "depth3 | REFUSED | costed epigraph under a price parent",
+      "depth": 3,
+      "engines": [
+        "cbc@resourceMaster@1",
+        "clp@resourceSubproblem@2",
+        "dip@priceMaster@0",
+        "symphony@priceSubproblem@1"
+      ],
+      "expect": "boundary.recourse_cost_not_supported",
+      "id": "d3-ref-recourse-cost",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "price_directed:dantzig_wolfe>resource_directed:benders"
+    },
+    {
+      "covers": "depth3 | COHERENT Benders-over-Benders, CONTINUOUS-linked | clp@resourceMaster@0, clp@resourceMaster@1, clp@resourceSubproblem@2 | monolith 2.5 | SOLVES end to end: the mid answers its parent's allocations with a certificate read off its own converged master, and the root reaches the monolith optimum",
+      "depth": 3,
+      "engines": [
+        "clp@resourceMaster@0",
+        "clp@resourceMaster@1",
+        "clp@resourceSubproblem@1",
+        "clp@resourceSubproblem@2"
+      ],
+      "expect": 2.5,
+      "id": "d3-boben-clp-clp",
+      "kind": "solve",
+      "pairs": [
+        [
+          "benders",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "resource_directed:benders"
+    },
+    {
+      "covers": "depth3 | COHERENT Benders-over-Benders, BINARY root over a CONTINUOUS-linked mid | cbc@resourceMaster@0, clp@resourceMaster@1 | monolith 4.0 | SOLVES end to end. Integrality at the PARENT is never the problem: the root branches and the child master still certifies",
+      "depth": 3,
+      "engines": [
+        "cbc@resourceMaster@0",
+        "clp@resourceMaster@1",
+        "clp@resourceSubproblem@1",
+        "clp@resourceSubproblem@2"
+      ],
+      "expect": 4.0,
+      "id": "d3-boben-cbc-clp",
+      "kind": "solve",
+      "pairs": [
+        [
+          "benders",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "resource_directed:benders"
+    },
+    {
+      "covers": "depth3 | THE INTEGER TWIN, which must stay REFUSED FOREVER | the mid's option columns binary, so its linking column g1 is integer-valued and its value function is a MIP value function | monolith 4.0, relaxation 2.5 | REFUSED AT THE REVIEWER on zimpl.integer_recourse_column, and at runtime by canCertify() -- both on the COMPILED model's flags, never on the engine",
+      "depth": 3,
+      "engines": [
+        "clp@resourceMaster@0",
+        "clp@resourceMaster@1",
+        "clp@resourceSubproblem@1",
+        "clp@resourceSubproblem@2"
+      ],
+      "expect": "zimpl.integer_recourse_column",
+      "id": "d3-boben-int",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "benders",
+          "benders"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "resource_directed:benders"
+    },
+    {
+      "covers": "depth3 | REFUSED | one node mastering price and resource children",
+      "depth": 3,
+      "engines": [
+        "cbc@resourceMaster@1",
+        "clp@resourceSubproblem@2",
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2"
+      ],
+      "expect": "topology.mixed_downward_paradigms",
+      "id": "d3-ref-mixed-downward",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "benders"
+        ],
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "price_directed:dantzig_wolfe>resource_directed:benders"
+    },
+    {
+      "covers": "depth3 | STATE infeasible | status propagation through a mid",
+      "depth": 3,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2"
+      ],
+      "expect": "infeasible",
+      "expectExit": null,
+      "expectNote": null,
+      "id": "d3-state-infeasible-mid",
+      "kind": "state",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth3 | STATE iteration_limit | nested, staircase root, pf.oracle.placement=mids (with nothing set, pf.oracle.placement=all, the root closes at its round zero, before its first pricing round, and the answer is `optimal` 4.0, `proven_under_contract` (`shipped_models`))",
+      "depth": 3,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2"
+      ],
+      "expect": "iteration_limit",
+      "expectExit": null,
+      "expectNote": null,
+      "id": "d3-state-iterlimit",
+      "keys": {
+        "pf.oracle.placement": "mids"
+      },
+      "kind": "state",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "price_directed:dantzig_wolfe",
+      "withNothingSet": "the root closes at its round zero and the answer is `optimal` 4.0, `proven_under_contract` (`shipped_models`)"
+    },
+    {
+      "contract": "shipped_models",
+      "covers": "depth4 | DW>DW chain | symphony@priceSubproblem | explicit",
+      "depth": 4,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2",
+        "symphony@priceSubproblem@3"
+      ],
+      "expect": 7.0,
+      "id": "d4-dwdw-symphony",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven_under_contract",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "contract": "shipped_models",
+      "covers": "depth4 | DW>DW chain | highs@priceSubproblem | explicit",
+      "depth": 4,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "highs@priceSubproblem@1",
+        "highs@priceSubproblem@2",
+        "highs@priceSubproblem@3"
+      ],
+      "expect": 5.0,
+      "id": "d4-dwdw-highs",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven_under_contract",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth4 | DW>...>DW>Benders | cbc@resourceMaster@2, clp@resourceSubproblem@3 | explicit",
+      "depth": 4,
+      "engines": [
+        "cbc@resourceMaster@2",
+        "clp@resourceSubproblem@3",
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2"
+      ],
+      "expect": 6.0,
+      "id": "d4-dwben-cbc-clp",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "benders"
+        ],
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe>resource_directed:benders"
+    },
+    {
+      "covers": "depth4 | DW>...>DW>Benders | highs@resourceMaster@2, highs@resourceSubproblem@3 | explicit",
+      "depth": 4,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "highs@resourceMaster@2",
+        "highs@resourceSubproblem@3",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2"
+      ],
+      "expect": 5.0,
+      "id": "d4-dwben-highs-highs",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "benders"
+        ],
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe>resource_directed:benders"
+    },
+    {
+      "contract": "shipped_models",
+      "covers": "depth4 | DW>DW chain | engines differing by LEVEL (symphony at the mid's sub half, highs at the bottom leaves)",
+      "depth": 4,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "highs@priceSubproblem@3",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2"
+      ],
+      "expect": 7.0,
+      "id": "d4-dwdw-mixedleaf",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven_under_contract",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "contract": "shipped_models",
+      "covers": "depth5 | DW>DW chain | symphony@priceSubproblem | explicit",
+      "depth": 5,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "dip@priceMaster@3",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2",
+        "symphony@priceSubproblem@3",
+        "symphony@priceSubproblem@4"
+      ],
+      "expect": 6.0,
+      "id": "d5-dwdw-symphony",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven_under_contract",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "contract": "shipped_models",
+      "covers": "depth5 | DW>DW chain | highs@priceSubproblem | explicit",
+      "depth": 5,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "dip@priceMaster@3",
+        "highs@priceSubproblem@1",
+        "highs@priceSubproblem@2",
+        "highs@priceSubproblem@3",
+        "highs@priceSubproblem@4"
+      ],
+      "expect": 6.0,
+      "id": "d5-dwdw-highs",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven_under_contract",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth5 | DW>...>DW>Benders | cbc@resourceMaster@3, clp@resourceSubproblem@4 | explicit",
+      "depth": 5,
+      "engines": [
+        "cbc@resourceMaster@3",
+        "clp@resourceSubproblem@4",
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2",
+        "symphony@priceSubproblem@3"
+      ],
+      "expect": 6.0,
+      "id": "d5-dwben-cbc-clp",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "benders"
+        ],
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe>resource_directed:benders"
+    },
+    {
+      "covers": "depth5 | DW>...>DW>Benders | highs@resourceMaster@3, highs@resourceSubproblem@4 | explicit",
+      "depth": 5,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "highs@resourceMaster@3",
+        "highs@resourceSubproblem@4",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2",
+        "symphony@priceSubproblem@3"
+      ],
+      "expect": 6.0,
+      "id": "d5-dwben-highs-highs",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "benders"
+        ],
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe>resource_directed:benders"
+    },
+    {
+      "contract": "shipped_models",
+      "covers": "depth5 | DW>DW chain | engines differing by LEVEL (symphony at the mid's sub half, highs at the bottom leaves)",
+      "depth": 5,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "dip@priceMaster@3",
+        "highs@priceSubproblem@4",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2",
+        "symphony@priceSubproblem@3"
+      ],
+      "expect": 7.0,
+      "id": "d5-dwdw-mixedleaf",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven_under_contract",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "contract": "shipped_models",
+      "covers": "depth6 | DW>DW chain | symphony@priceSubproblem | explicit",
+      "depth": 6,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "dip@priceMaster@3",
+        "dip@priceMaster@4",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2",
+        "symphony@priceSubproblem@3",
+        "symphony@priceSubproblem@4",
+        "symphony@priceSubproblem@5"
+      ],
+      "expect": 5.0,
+      "id": "d6-dwdw-symphony",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven_under_contract",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "contract": "shipped_models",
+      "covers": "depth6 | DW>DW chain | highs@priceSubproblem | explicit",
+      "depth": 6,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "dip@priceMaster@3",
+        "dip@priceMaster@4",
+        "highs@priceSubproblem@1",
+        "highs@priceSubproblem@2",
+        "highs@priceSubproblem@3",
+        "highs@priceSubproblem@4",
+        "highs@priceSubproblem@5"
+      ],
+      "expect": 7.0,
+      "id": "d6-dwdw-highs",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven_under_contract",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth6 | DW>...>DW>Benders | cbc@resourceMaster@4, clp@resourceSubproblem@5 | explicit, pf.oracle.mid_warm=off, set so that the deepest mid runs more than 64 rounds (with nothing set, pf.oracle.mid_warm=auto, it runs 26, measured, to the same answer)",
+      "depth": 6,
+      "engines": [
+        "cbc@resourceMaster@4",
+        "clp@resourceSubproblem@5",
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "dip@priceMaster@3",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2",
+        "symphony@priceSubproblem@3",
+        "symphony@priceSubproblem@4"
+      ],
+      "expect": 7.0,
+      "id": "d6-dwben-cbc-clp",
+      "keys": {
+        "pf.oracle.mid_warm": "off"
+      },
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "benders"
+        ],
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe>resource_directed:benders",
+      "withNothingSet": "the deepest mid runs 26 rounds (measured), to the same answer"
+    },
+    {
+      "covers": "depth6 | DW>...>DW>Benders | highs@resourceMaster@4, highs@resourceSubproblem@5 | explicit, pf.oracle.mid_warm=off, set so that the deepest mid runs more than 64 rounds (with nothing set, pf.oracle.mid_warm=auto, it runs 20, measured, to the same answer)",
+      "depth": 6,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "dip@priceMaster@3",
+        "highs@resourceMaster@4",
+        "highs@resourceSubproblem@5",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2",
+        "symphony@priceSubproblem@3",
+        "symphony@priceSubproblem@4"
+      ],
+      "expect": 5.0,
+      "id": "d6-dwben-highs-highs",
+      "keys": {
+        "pf.oracle.mid_warm": "off"
+      },
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "benders"
+        ],
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe>resource_directed:benders",
+      "withNothingSet": "the deepest mid runs 20 rounds (measured), to the same answer"
+    },
+    {
+      "contract": "shipped_models",
+      "covers": "depth6 | DW>DW chain | engines differing by LEVEL (symphony at the mid's sub half, highs at the bottom leaves)",
+      "depth": 6,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "dip@priceMaster@3",
+        "dip@priceMaster@4",
+        "highs@priceSubproblem@5",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2",
+        "symphony@priceSubproblem@3",
+        "symphony@priceSubproblem@4"
+      ],
+      "expect": 7.0,
+      "id": "d6-dwdw-mixedleaf",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven_under_contract",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth4 | REFUSED PAIR | (Benders parent, DW child) at depth 4",
+      "depth": 4,
+      "engines": [
+        "cbc@resourceMaster@0",
+        "clp@resourceSubproblem@1",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "symphony@priceSubproblem@2",
+        "symphony@priceSubproblem@3"
+      ],
+      "expect": "The current OverallProblem listener implements only price-directed",
+      "id": "d4-ref-benders-over-dw",
+      "kind": "refuse",
+      "pairs": [
+        [
+          "benders",
+          "dantzig_wolfe"
+        ],
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "resource_directed:benders>price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth4 | STATE iteration_limit | depth 4, staircase root, pf.oracle.placement=mids (with nothing set, pf.oracle.placement=all, the root closes at its round zero, before its first pricing round, and the answer is `optimal` 4.0, `proven_under_contract` (`shipped_models`))",
+      "depth": 4,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2",
+        "symphony@priceSubproblem@3"
+      ],
+      "expect": "iteration_limit",
+      "expectExit": null,
+      "expectNote": null,
+      "id": "d4-state-iterlimit",
+      "keys": {
+        "pf.oracle.placement": "mids"
+      },
+      "kind": "state",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "shape": "price_directed:dantzig_wolfe",
+      "withNothingSet": "the root closes at its round zero and the answer is `optimal` 4.0, `proven_under_contract` (`shipped_models`)"
+    },
+    {
+      "covers": "depth2 | price_directed:dantzig_wolfe | SPAWN placement PROBE",
+      "depth": 2,
+      "engines": [
+        "dip@priceMaster@0",
+        "symphony@priceSubproblem@1"
+      ],
+      "expect": null,
+      "id": "d2-spawn-dw",
+      "kind": "probe",
+      "pairs": [
+        [
+          "(root)",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "spawn",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth3 | DW>DW | SPAWN placement PROBE (a nested topology cannot be spawned in this build)",
+      "depth": 3,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2"
+      ],
+      "expect": null,
+      "id": "d3-spawn-dwdw",
+      "kind": "probe",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "spawn",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth3 | DW>DW with a SINGLE-BLOCK mid over ONE LEAF | isolates 'one child block' from 'the child is a mid'",
+      "depth": 3,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2"
+      ],
+      "expect": 5.0,
+      "id": "probe-d3-narrow-bottom",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe"
+    },
+    {
+      "covers": "depth4 | DW>DW>DW with a SINGLE-BLOCK mid over ONE LEAF | the same isolation one level deeper",
+      "depth": 4,
+      "engines": [
+        "dip@priceMaster@0",
+        "dip@priceMaster@1",
+        "dip@priceMaster@2",
+        "symphony@priceSubproblem@1",
+        "symphony@priceSubproblem@2",
+        "symphony@priceSubproblem@3"
+      ],
+      "expect": 5.0,
+      "id": "probe-d4-narrow-bottom",
+      "kind": "solve",
+      "pairs": [
+        [
+          "dantzig_wolfe",
+          "dantzig_wolfe"
+        ]
+      ],
+      "placement": "explicit",
+      "proofStatus": "proven",
+      "shape": "price_directed:dantzig_wolfe"
+    }
+  ],
+  "seed": 20260906
+}

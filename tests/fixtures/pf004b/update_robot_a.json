@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "pf.problem_update.v1",
+  "update": {
+    "id": "pf_004b_update_robot_a_xa2",
+    "problemId": "pf_004b_robot_cell",
+    "baseRevision": 1,
+    "mode": "json_patch",
+    "interrupt": "never",
+    "description": "Robot A's xa2 costs 6 instead of 5: one coefficient of one child's model (TIDY-2, B68). The optimum moves from 40 to 42."
+  },
+  "payload": [
+    {
+      "op": "remove",
+      "path": "/resources/models/robot_a_model/source/file"
+    },
+    {
+      "op": "add",
+      "path": "/resources/models/robot_a_model/source/inline",
+      "value": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# pf004b -- robot A's RECOURSE model (a resource-directed SUBPROBLEM).\n#\n# CONTINUOUS BY RULE, NOT BY HABIT.  Every cut this model produces is derived\n# from LP duality (docs/design/benders_cut_algebra.md section 1).  An integer\n# column here would make the reported multipliers certify nothing about the\n# value function, so the cuts would be INVALID rather than weak -- and an\n# invalid cut is adopted by the master as a constraint and the answer reported\n# as optimal.  problem.integer_resource_recourse refuses that at validation and\n# again against the compiled model at setup.\n#\n# g1 and g2 are the LINKING columns.  They are the cell's slots seen from this\n# side, and they are named in this model's own vocabulary rather than the\n# master's -- the boundary's side_declaration entries pair g1<->y1 and g2<->y2,\n# and the subproblem service is what translates in both directions.  The two\n# vocabularies are deliberately DIFFERENT here so that the translation is\n# exercised rather than accidentally correct.\n#\n# They are declared continuous even though the master will only ever send 0 or\n# 1: their integrality lives in the MASTER's model, and an allocation fixes them\n# by equal bounds.\n\nvar xa1 real >= 0;\nvar xa2 real >= 0;\n\nvar g1 real >= 0;\nvar g2 real >= 0;\n\nminimize robot_a_cost: 3 * xa1 + 6 * xa2;\n\nsubto a_need_1: xa1 + 2 * g1 >= 4;\nsubto a_need_2: xa2 + g2 >= 3;\nsubto a_cap: xa1 + xa2 <= 5;\n"
+    }
+  ]
+}

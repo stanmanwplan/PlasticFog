@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pfe006_rider_fail",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "THE FARM FIXTURE. A flat price-directed root over two LP-RELAXED leaf subproblems contending for one shared resource, shaped so that K=1 column generation takes SIX pricing rounds and the two children exhaust their improving columns at different times. This is the RIDER-FAIL form: it carries a guarantee.certification policy (mode terminal_only, seed 20260816) AND a riderTimeout block (deadlineSeconds 5.0, retries 2, onExhaustion fail_run) on BOTH children, and NO solver.speculation block. It is derived from Pf_e006_debt.problem.json by pass FR3a with EXACTLY FOUR changes and nothing else: problem.id, this description, one metadata key, and a guarantee.certification.riderTimeout block added beside the policy on BOTH children. Every pinned design value of README.md section 1 is byte-identical to the debt document's. It is the shape ratchet entry T1 (solver.rider_timeout_not_executed, onExhaustion fail_run) refused at submit until pass FR3a retired that refusal. PASS FR3a PROVES ONLY THAT IT IS ACCEPTED AND THAT ITS BLOCK IS CARRIED -- struct, canonical JSON, contentHash, node attribute, runtime read-back. NO LANE RUNS IT: the detector, the retry loop, the fail_run response, the failure record and the evidence seam are all pass FR3b's, and lane pfe006-rider-fail is what will execute it.",
+    "metadata": {
+      "expectedObjective": "-61.0",
+      "oracle": "Pf_e006_mono.zpl, hand-flattened per the standing procedure and solved independently with the vendored clp (Optimal - objective value -61), cross-checked with the vendored cbc (Optimal objective -61) and the vendored SYMPHONY (Solution Cost -61.0000000000). All three report the same vertex: PICK$10058$a3 = 1, PICK$10048$b4 = 0.5, PICK$10048$b5 = 0.5. The optimum is FRACTIONAL, which is correct for an LP-relaxed fixture.",
+      "handSolution": "Direct hand solution of the full undecomposed LP by its Lagrangian dual: max over t >= 0 of [ m_A(t) + m_B(t) - cap*t ], where m_s(t) is child s's minimum folded cost. The maximiser is t* = 248, unique, and the value is 1 + 0 - 0.25*248 = -61. The full derivation is README.md section 3.",
+      "handTrace": "The Dantzig-Wolfe trace terminates at the same -61 by a completely different route, in SIX pricing rounds at K = 1. Round 1 is DIP's phase-I round; rounds 2 through 6 are phase II. Child A stops producing improving columns after round 2 and makes THREE INTERIOR emptiness claims (rounds 3, 4, 5) before the terminal claim at round 6. The full per-round table, with every dual, every folded reduced-cost vector and every admission test, is README.md section 4.",
+      "whyEveryVariableIsContinuous": "There is no integer declaration anywhere in this fixture. Both compiled models carry an EMPTY MARKER/INTORG..INTEND pair (measured: the two marker lines are adjacent, with zero columns between them), so getNumIntegers() is 0 and the E3c price dispatch at pf_SubprobService_Solver_Manager.cpp:510 takes the solveLp() arm. That is what makes the fixture cuopt-legal, because a farm perturbs a REDUCED-COST VECTOR and solves the perturbed view as an LP.",
+      "whyTheCostsSumToZero": "DIP's generateInitVars() perturbs the original cost vector by UtilURand(-aveC, aveC) with aveC the arithmetic MEAN of the objective coefficients over the core columns. The ten coefficients here sum to exactly 0, so aveC is exactly 0, every perturbation is exactly 0, and all three initialization attempts solve the UNPERTURBED problem. That is what makes the initial restricted master hand-derivable rather than dependent on rand(). README.md section 2.",
+      "pinnedDesignValues": "epsilon 0.2; perturbation.seed 20260815; policy.seed 20260816; speculation.columns K = 4; certification sampleRate p = 0.5; child module ids 10058 (child A, the EARLY child) and 10048 (child B, the LATE child) exactly as the placements below state them.",
+      "noLaneRunsThisYet": "SF1 authors, hand-solves and dry-run-validates this fixture and runs NO lane on it. Lane pfe006-farm is built by SF2; lanes pfe006-debt, pfe006-sampled and pfe006-escalate are built by SF3.",
+      "riderTimeoutForFR3b": "FOR PASS FR3b. deadlineSeconds 5.0, retries 2 -- THREE attempts in all (attempt 0, 1, 2; attempt == retries is the last, per docs/design/rider_timeouts.md section 4). This is the fixture for a rider that NEVER returns: every one of the three attempts expires, the retries are spent, and the run must fail loudly with the unsettled claim NAMED -- the block, the round and the child. The deadline is 5.0 seconds rather than the process-wide PF_SUBPROB_REPLY_TIMEOUT_SECONDS default of 600 so that the lane finishes in seconds; the composition FR3b must build is min(deadlineSeconds, replyTimeout), which shortens the wait and never extends it. Pass FR3a carries these values and reads NONE of them.",
+      "sourceRoot": "Run with --source-root pointing at the directory holding Pf.zpl (Pf_e006.zpl installed under that name), Sub_01.zpl and the .data files."
+    }
+  },
+  "resources": {
+    "models": {
+      "rmp_master": {
+        "language": "zimpl",
+        "source": {
+          "file": "Pf.zpl"
+        },
+        "metadata": {
+          "mustBeNamedPfZpl": "The RMP service hardcodes the Zimpl output basename and looks for Pf.tbl/Pf.mps, so the root model source must be installed as Pf.zpl. The harness installs Pf_e006.zpl under that name, which is why Pf.zpl is the one reference in this document that does not resolve offline -- the same known gap every pf00*/pfe00* fixture carries and pf_Catalog_Tests pins by name.",
+          "note": "Coupling constraints live between #@begin_constraints and #@end_constraints and are named rmp_*. genBlockFile() assigns those to block 0 and assigns every other row to the block of whichever child service id appears in the row name."
+        }
+      },
+      "subproblem_model": {
+        "language": "zimpl",
+        "source": {
+          "file": "Sub_01.zpl"
+        },
+        "metadata": {
+          "note": "The per-child block rows. Published to each child prefaced with the master's declaration stub, which is where `var PICK[choices] real >= 0 <= 1` lives -- so the child's compiled model inherits the relaxation rather than being relaxed at staging time."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "file": "subprobs.data"
+        },
+        "metadata": {
+          "note": "The service-IDs collection. Generated from the resolved placements rather than from the file, and narrowed to the recipient's own id when published to each subproblem service."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "rmp.data"
+        },
+        "metadata": {
+          "note": "The shared capacity, 0.25. It is strictly smaller than either child's cheapest option's usage, which is what makes the initial restricted master infeasible in the coupling row and sends DIP through exactly one phase-I pricing round."
+        }
+      },
+      "choices": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "file": "choices.data"
+        },
+        "metadata": {
+          "note": "The root's original-cost data. It stays parent-side in the arithmetic sense -- a child receives folded reduced costs and never the original costs -- but the file travels because the child's compiled model is indexed over the same choices set."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "root",
+    "nodes": {
+      "root": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "rmp_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip, and dip is the ONLY engine legal at a price master. Stated explicitly rather than defaulted, so the document says what the runtime will do."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "child_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "subproblem_model",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {},
+              "guarantee": {
+                "requirement": "exact_required",
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  },
+                  "riderTimeout": {
+                    "deadlineSeconds": 5.0,
+                    "retries": 2,
+                    "onExhaustion": "fail_run"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {
+              "note": "CHILD A, the EARLY child. Four options, three of them on its lower convex hull. In the K = 1 trace it produces its last improving column at round 2 and then claims EMPTY at rounds 3, 4, 5 (INTERIOR) and 6 (TERMINAL). Those three interior claims are what a terminal_only or sampled certification policy has to have in order to differ from always, and they are what lanes pfe006-debt and pfe006-sampled will assert."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "child_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "subproblem_model",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {},
+              "guarantee": {
+                "requirement": "exact_required",
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  },
+                  "riderTimeout": {
+                    "deadlineSeconds": 5.0,
+                    "retries": 2,
+                    "onExhaustion": "fail_run"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "choices"
+            ],
+            "metadata": {
+              "note": "CHILD B, the LATE child. Six options, all six on its lower convex hull, so it produces a new improving column at every one of rounds 2, 3, 4 and 5 and is the child that keeps the run going. It is also the child the (c) perturbation argument is made on: at round 2 the k = 3 and k = 4 perturbed views make option b3 optimal where the true view makes b2 optimal, which is what lets a farm of K = 4 converge in five rounds instead of six."
+            }
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "root_to_child_a": {
+        "parentNodeId": "root",
+        "childNodeId": "child_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {
+          "note": "authoring_convention: the interface is the PICK$<child>$<option> full-name contract the model already encodes, which is what the price path has always used."
+        }
+      },
+      "root_to_child_b": {
+        "parentNodeId": "root",
+        "childNodeId": "child_b",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 0.000001,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

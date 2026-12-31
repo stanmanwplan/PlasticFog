@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "pf.problem_update.v1",
+  "update": {
+    "id": "limits_engine_highs_reply10_engine_3",
+    "problemId": "limits_engine_highs_reply10",
+    "baseRevision": 1,
+    "mode": "merge_patch",
+    "interrupt": "never",
+    "description": "limits2 R5: the same change under highs_reply10.problem.json, whose declared reply limit (10) beats the derived bound: the leaf alone is republished, reason limits_changed."
+  },
+  "payload": {
+    "topology": {
+      "nodes": {
+        "nb_leaf_a": {
+          "services": {
+            "priceSubproblem": {
+              "solver": {
+                "limits": {
+                  "engineTimeLimitSeconds": 3
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

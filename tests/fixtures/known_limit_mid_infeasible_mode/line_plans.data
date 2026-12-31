@@ -1,0 +1,12 @@
+# line_id  plan  site_cost
+#
+# The 7.0 on line 10048's plan p2 is deliberately non-zero.  An inner campaign
+# must set its objective to the reduced costs arriving from HQ on matched
+# interface columns and 0.0 on every other column.  Every mode the site can
+# deliver (a and c) uses p2, so a run that left this native cost in place would
+# price every one of them 7.0 too high and HQ's answer would move: the number
+# makes that bug observable instead of invisible.
+10048      p1    0.0
+10048      p2    7.0
+10038      q1    0.0
+10038      q2    0.0

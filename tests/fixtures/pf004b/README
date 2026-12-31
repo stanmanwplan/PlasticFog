@@ -1,0 +1,105 @@
+pf004b: the robot cell, the resource-directed (Benders) fixture.
+
+A three-node robot cell (docs/design/benders_binding.md): a resource-directed
+cell master (node cell, RMP service 1038, cbc) buys capability slots for two
+robots and pays whatever recourse each robot then needs; each robot (robot_a,
+subproblem service 10058; robot_b, 10048; both clp) answers an allocation with
+its recourse LP and a cut. A shared-slot row lets only one of the two robots
+take its second slot, so the cell must coordinate them. tests/e2e/run_resource.sh
+is its harness (scenario pf004b); the cell master's model is installed as Pf.zpl.
+
+Files
+  Pf_004b.problem.json       the definition (problem id pf_004b_robot_cell,
+                             revision 0 in the document; committed as revision 1
+                             by the first submission). Optimum 40.0.
+  Pf_004b.zpl                the cell master's model (installed as Pf.zpl).
+  Robot_A.zpl, Robot_B.zpl   the two robots' recourse LPs.
+  Pf_004b_mono.zpl           the hand-flattened monolith; Pf_004b_mono.mps and
+                             Pf_004b_mono.tbl its compiled form. The oracle 40.0:
+                             vendored SYMPHONY (Solution Cost 40.0000000000),
+                             cross-checked with the vendored cbc.
+  Pf_004b_twin.problem.json  THE TWIN (admit3, AT-1 a), with Robot_A_twin.zpl.
+  Robot_A_twin.zpl           robot A's model with one coefficient changed.
+  update_robot_a.json        robot A's xa2 costs 6 instead of 5 (the update lane's revision).
+  update_robot_a_no_sides.json, update_robot_a_range_side.json,
+  update_robot_a_first_side.json
+                             robot A's model with no right-hand side (both needs
+                             >= 0, its capacity row ranged from 0: an MPS with an
+                             empty RHS section), and two revisions of that model
+                             that each move one side: the ranged row's upper side,
+                             and the first RHS line the model has. The patch of
+                             either is the compiled model
+                             (tests/unit/pf_PatchedRevision_Tests.py).
+
+The twin
+  The same constellation -- the same nodes, service ids and structure, the same
+  problem id (pf_004b_robot_cell) and the same document revision as
+  Pf_004b.problem.json -- so that, at a leaf, its module is another submission's
+  module of the same revision. It differs in robot A's objective by the update
+  lane's one coefficient (3 * xa1 + 5 * xa2 becomes 3 * xa1 + 6 * xa2, as
+  run_resource.sh --update-lane writes its revision) and in the name of that
+  model's file (robot_a_model names Robot_A_twin.zpl), and in its metadata,
+  which states the twin's own optimum (expectedObjective 42.0), its oracle --
+  the one below -- and its own hand enumeration (notify2, admit3 Q8).
+
+  Its optimum is 42.0, established twice: (1) by a campaign of its own,
+  tests/e2e/run_document.sh --problem Pf_004b_twin.problem.json with a source
+  root holding Pf.zpl (Pf_004b.zpl), Robot_A_twin.zpl and Robot_B.zpl ->
+  envelope optimal, objective 42.0; (2) by the monolith with the same one change
+  (Pf_004b_mono.zpl with 5 * xa2 -> 6 * xa2 in robot A's cost), compiled with
+  the vendored Zimpl and solved with the vendored cbc (Objective value
+  42.00000000) and SYMPHONY (Solution Cost 42.0000000000). By hand, robot A's
+  recourse becomes 18 at (y1,y2)=(1,1) and 24 at (1,0), robot B's unchanged, so
+  (y2,z2)=(1,0) costs 3+18+21 = 42.
+
+  It is used by the mixed burst, pf_e2e_pf004b_burst_mixed:
+  tests/e2e/run_resource.sh --extra-submissions 2
+    --extra-definition tests/fixtures/pf004b/Pf_004b_twin.problem.json
+    --extra-oracle 42.0
+  (campaigns 1 and 2 the base at 40.0, campaigns 3 and 4 the twin at 42.0).
+
+The later twin
+  Pf_004b_twin_r2.problem.json is the twin at revision 2 (admit4, AF-1 b): the
+  base's problem id (pf_004b_robot_cell) and the twin's models (Robot_A_twin.zpl
+  for robot A), one line apart from Pf_004b_twin.problem.json -- its line 6,
+  "revision": 2 where the twin has 0 -- and nothing else, so its metadata is the
+  twin's word for word and true of it. It is a submission of a LATER revision
+  queued behind a running campaign of revision 1 (B116): the lane
+  pf_e2e_pf004b_burst_later sends it twice behind the base,
+  tests/e2e/run_resource.sh --extra-submissions 2
+    --extra-definition tests/fixtures/pf004b/Pf_004b_twin_r2.problem.json
+    --extra-oracle 42.0
+  (campaigns 1 and 2 the base at 40.0, campaigns 3 and 4 the later twin at
+  42.0, each robot holding campaigns 3 and 4 to their release). A first
+  submission of it is committed as revision 2 (a non-zero document revision is
+  committed as given). Its optimum is the twin's, 42.0 (the account of the twin
+  above), and a campaign of its own -- tests/e2e/run_document.sh --problem
+  Pf_004b_twin_r2.problem.json with a source root holding Pf.zpl (Pf_004b.zpl),
+  Robot_A_twin.zpl and Robot_B.zpl -- ended optimal, objective 42.0, each
+  service adopting revision 2.
+
+The other problem
+  Pf_004b_other.problem.json is the base document under ANOTHER problem id
+  (admit6, AH-4 b): one line apart from Pf_004b.problem.json -- its line 4,
+  "id": "pf_004b_robot_cell_other" -- and nothing else, so it names the base's
+  models (Pf.zpl, Robot_A.zpl, Robot_B.zpl), its revision 0 is committed as 1,
+  and its metadata (expectedObjective 40.0) is the base's word for word and true
+  of it: a campaign of its own (tests/e2e/run_document.sh --problem
+  Pf_004b_other.problem.json --source-root tests/fixtures/pf004b --install-as
+  Pf.zpl=Pf_004b.zpl) ended optimal, objective 40.0. It is problem B of the lane
+  pf_e2e_two_problems: after Pf_004b_twin_r2.problem.json (problem A at revision
+  2, 42.0) on the same running services it is SERVED at 40.0, not refused stale
+  -- a revision is compared within one problem id (admit5, B120).
+
+The update document
+  update_robot_a.json is the pf.problem_update.v1 document run_resource.sh
+  --update-lane builds in its workdir (robot A's cost 5 * xa2 -> 6 * xa2, an
+  inline copy of the revised Robot_A.zpl, baseRevision 1, interrupt never),
+  tracked byte for byte as that recipe writes it (admit6, AH-4 b: compared with
+  the recipe's output, identical). It is named update_*.json, not
+  *.problem.json, because it is not a problem definition: the catalog unit's
+  glob never meets it. It is the update of the lane
+  pf_e2e_pf004b_update_during_burst, applied while the root holds campaign 2
+  and campaign 3 waits behind it: the root and robot A refuse it
+  (PF_UPDATE refused ... reason=queued_submissions), no service adopts revision
+  2, and campaigns 1 to 3 answer 40.0 (B124, the owner's refusal of 2026-10-09).

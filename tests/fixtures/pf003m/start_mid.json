@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "pf.problem_command.v1",
+  "command": {
+    "id": "pf_003_start_mid",
+    "problemId": "pf_003_nested",
+    "verb": "start",
+    "targets": {
+      "nodeIds": ["line_m"]
+    },
+    "applyToChildren": false
+  }
+}

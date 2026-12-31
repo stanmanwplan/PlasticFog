@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "pf.problem_update.v1",
+  "update": {
+    "id": "update_path_advisory_leaf_options",
+    "problemId": "d2_dw_leaf_highs",
+    "baseRevision": 1,
+    "mode": "merge_patch",
+    "interrupt": "never",
+    "description": "Give one leaf's solver binding an options block, which no engine in this build reads."
+  },
+  "payload": {
+    "topology": {
+      "nodes": {
+        "nb_leaf_a": {
+          "services": {
+            "priceSubproblem": {
+              "solver": {
+                "options": {
+                  "presolve": "on"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

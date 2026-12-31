@@ -1,0 +1,5 @@
+allocation_outside_child_domain: capbound-ben with the leaf's linking column g authored in [0, 1] while the master's y
+spans [0, 10]. Round 1 allocates y = 0, inside the leaf's domain: the leaf is infeasible there and its certificate
+supports the cut y >= 5 - 3 = 2. Round 2 allocates y = 2, outside the leaf's domain. A leaf that replaced g's bounds
+by the allocation would solve x + 2 >= 5 with x = 3 and the campaign would end optimal at 3.5, a point the leaf's own
+model does not allow; this leaf refuses the allocation by name and the campaign ends in error, saying so.

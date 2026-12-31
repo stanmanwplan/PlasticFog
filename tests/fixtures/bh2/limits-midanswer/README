@@ -1,0 +1,40 @@
+limits-midanswer (lane pf_e2e_limits-innertime-truncated): the mid's answers under a TIME
+cap, measured live. midtrunc-d3's tree -- a root price master (1038) over ONE Dantzig-Wolfe mid (1048) over ONE
+price leaf (nb_leaf_a, 20048), beside the root's own leaf (20058) -- with three changes:
+
+  - execution.innerSolvePolicy converged (was bounded_iterations 1), so no iteration cap is armed;
+  - the leaf's block gains a SLOW PART of its own: a dense equality LP coupled to nothing (300 rows x 600
+    columns, costless; L1_master.zpl declares it, L1_sub.zpl's sub000_002 rows) and the leaf's engine is highs
+    (was symphony), so every pricing solve of the leaf takes about 2.5 s (2540-2550 ms measured) while the
+    hand optimum stays midtrunc-d3's 3 (x3 + y1);
+  - solver.limits.innerTimeLimitSeconds 1 on the mid's priceMaster binding (definition.problem.json).
+
+L1_master.zpl and L1_sub.zpl are hand-edited copies of midtrunc-d3's generated files (marked in their headers);
+W is indexed by the leaves lv1_ch names, not by lv1_ids, which reads the mid's own id at the mid.
+
+Why this shape: midtrunc-d3's single-block mid holds a feasible incumbent after ITS FIRST inner round (its inner
+LP is integral at the root node), and the slow leaf makes that first round longer than the 1 s cap, so
+DIP's between-round wall-clock check stops every inner campaign after round 1 WITH an incumbent in hand -- the
+case the other time-limit fixtures do not reach (their incumbents come as the gap closes).
+
+Measured:
+- WITHOUT the key (the control): optimal 3, inner campaigns of 2, 2 and 3 pricing rounds, innerTruncated=0, no cap
+  field, about 23 s.
+- definition.problem.json (innerTimeLimitSeconds 1): every inner campaign stops after round 1 with an incumbent.
+  Outer iteration 2: `PF_MID_TRUNCATED_ANSWER iter=2 priced=0 alpha_floor=1 answers=0 cause=time_limit` (improving;
+  the round filed inexact at the root, the campaign continuing); iterations 4 and 6:
+  `PF_MID_TIME_LIMITED_ANSWER iter=4 priced=1 alpha_floor=1 answers=1 cause=time_limit token=best_effort` (and
+  iter=6, priced=5); each `PF_MID_INNER_END ... innerTruncated=1 inner_time_limit_seconds=1
+  inner_time_limit_source=binding inner_status=time_limit`. The root's census: `event=closing_claim_best_effort;
+  round=3; block=1; subproblem_service_id=1048; claims=1; token=best_effort`; the campaign `feasible` 6.0
+  (x2 + y2, a feasible point; the optimum 3 is not proven), the diagnostics ending `unsettled=1048@3: best_effort`,
+  exit 10, about 12 s. 3 of 3 under ctest.
+- innerTimeLimitSeconds 3 (tried): only the three-round campaign is capped (after round 2), unimproving:
+  `PF_MID_TIME_LIMITED_ANSWER iter=6 ...`, feasible 3.0, exit 10.
+
+The mid's time-limited best_effort answer (lane pf_e2e_limits-innertime-besteffort): the same document with the mid's
+warm start off (pf.oracle.mid_warm=off). Every inner campaign starts cold and the 1 s cap cuts it after its first round:
+outer iteration 2 answers PF_MID_TRUNCATED_ANSWER (priced=0 below alpha's floor 1, improving); iterations 4, 7 and 9
+answer `PF_MID_TIME_LIMITED_ANSWER ... priced=1 (then 5) alpha_floor=1 ... cause=time_limit token=best_effort`; the
+root's census `event=closing_claim_best_effort; round=3; block=0; subproblem_service_id=1048; claims=1;
+token=best_effort`; the campaign feasible 6.0, proof unproven, no bound published. Two runs, the same records.

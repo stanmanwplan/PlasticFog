@@ -1,0 +1,1 @@
+d3-boben-clp-clp -- depth3 | COHERENT Benders-over-Benders, CONTINUOUS-linked | clp@resourceMaster@0, clp@resourceMaster@1, clp@resourceSubproblem@2 | monolith 2.5 | SOLVES end to end: the mid answers its parent's allocations with a certificate read off its own converged master, and the root reaches the monolith optimum

@@ -1,0 +1,52 @@
+A flat Benders master over TWO resource children, at a round where each child's
+own recourse lies within the master's epigraph and their SUM exceeds it.
+
+This is a byte copy of promptpack/examples/natural_language/flat_benders's
+document, pinned here as a fixture of its own. The golden's document is unedited:
+its arithmetic is right.
+
+THE INDEPENDENT OBJECTIVE IS 17.0, and it is a solver's printed answer, not a
+derivation. monolith.zpl beside this README is the golden's whole problem
+assembled into one model -- the master's Zimpl plus both regions' constraints and
+objectives, with pf_theta dropped and each region's linking columns renamed to
+the master's spellings through that boundary's side_declaration. Compiled with
+zimpl 3.8 and solved twice:
+
+    CBC 2.10.13     Result - Optimal solution found
+                    Objective value:                17.00000000
+                    north_base 0  north_extra 0  south_base 1  south_extra 1
+    HiGHS 1.15.1    Status            Optimal
+                    Primal bound      17
+
+which is exactly the hand oracle in the golden's own problem.metadata, and
+exactly its stated argmin.
+
+THE CASE IT HOLDS. The master carries ONE epigraph standing for the TOTAL
+recourse of all children (docs/design/benders_binding.md s2.1, "The single-cut
+aggregation, which is a CORRECTNESS rule"). At round 2 the master's theta is 12,
+the north region's own recourse is 12 and the south's is 10: each is
+individually no greater than theta, while the SUM they jointly stand for, 22,
+exceeds it by 10. A child comparing its OWN recourse against an epigraph that
+stands for the SUM cannot decide whether the aggregate cut is violated -- under
+max_k z_k(y) <= theta < sum_k z_k(y), a child up to 1e-9 above theta included, a
+per-child decision would send no cut from either, and the loop would stop with
+the optimum strictly between its bounds (15.0 < 17.0 < 25.0).
+
+WHAT THE RUNTIME DOES. A child decides nothing against the master's bound
+(pf_BendersMaster.cpp says so where it fills thetaUpperBound): at round 2 both
+children send their cuts, the master installs the aggregate, and the next round
+closes the gap. Through tests/e2e/run_document.sh --expect 17.0 the campaign ends
+`optimal` at 17.0 in about five seconds.
+
+THE SHAPE IS CONTROLLED. tests/fixtures/pf004b -- the same shape, an integer
+master with four binaries, the same unbounded-above `pf_theta real >= 0`, the
+same one coupling row, the same two clp children -- runs through the SAME
+document lane to its own independent oracle:
+
+    objective=40.0   oracle=40.0   agree=yes   status=optimal   gap=0   3s
+
+EXPECTED VERDICT: rc 0 through tests/e2e/run_document.sh --expect 17.0, status
+`optimal`, objective 17.0. A run that ended `feasible` with objective 25.0 and
+bestBound 15.0 would be the per-child decision back.
+
+NOT A MATRIX LANE. tests/tools/lanes.txt does not list this fixture.

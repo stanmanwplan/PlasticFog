@@ -1,0 +1,192 @@
+{
+  "depth": 3,
+  "innerIterationCap": "none on every mid",
+  "kind": "solve",
+  "legacyHarnessScope": "kind/status/objective are the mathematical integer target for run_config.sh. Its comparison does not classify the mode predictions and is not by itself a proof check.",
+  "objective": 1.0,
+  "oracleValues": {
+    "z_DW_int": "1",
+    "z_DW_rel": "1",
+    "z_IP": "1",
+    "z_LP": "1"
+  },
+  "predictionScope": "PlasticFog results envelope only; predictions are inference, not observed runs or DIP accessor forecasts.",
+  "predictions": {
+    "default_subproblem": {
+      "alternatives": [
+        {
+          "classification": "refusal",
+          "envelope": {
+            "objectiveValue": null,
+            "status": "error"
+          },
+          "objectiveValueExact": null,
+          "reason": "A failed or unsettled exact claim can end the run with no objective."
+        },
+        {
+          "classification": "no_termination",
+          "envelope": {
+            "objectiveValue": null,
+            "status": null
+          },
+          "objectiveValueExact": null,
+          "reason": "No terminal envelope before the run timeout; a pricing ceiling may instead produce status error with null objective."
+        }
+      ],
+      "basis": "The exact certificates show an integer-feasible optimum at every relevant relaxation, and no branch is mathematically needed. CBC leaf pricing must still respect the enumerated integer hull. Objective equality is a control expectation, not evidence that an arbitrary runtime proof is valid.",
+      "classification": "optimum",
+      "confidence": "medium",
+      "envelope": {
+        "objectiveValue": 1.0,
+        "status": "optimal"
+      },
+      "mathematicalReference": {
+        "integerOptimum": "1",
+        "oracleValues": {
+          "z_DW_int": "1",
+          "z_DW_rel": "1",
+          "z_IP": "1",
+          "z_LP": "1"
+        },
+        "proofRule": "An optimum requires an integer-feasible whole-tree witness and a valid proof, not just objective equality."
+      },
+      "objectiveValue": 1.0,
+      "objectiveValueExact": "1",
+      "observedOnThisFixture": false,
+      "scope": "Results envelope only; no DIP accessor value is predicted.",
+      "scoreIfObserved": "CORRECT only if feasibility and the claimed status are supported; equality of the four numbers alone is insufficient.",
+      "sourceBasis": [
+        "pf_DecompApp.h:447-463 and docs/design/mid_node_runtime.md:498-519 (documented remote branch enforcement defect)",
+        "pf_RmpService_Solver_Manager.cpp:9380-9381,9408-9424 (envelope objective source and ALPS-status mapping)",
+        "pf_NoBranch.h and the exact-round rule in pf_DecompApp.cpp (switch semantics)",
+        "This instance's exhaustive enumeration and exact primal/dual certificates (mathematical values; no runtime observation)"
+      ],
+      "status": "optimal"
+    },
+    "master_enforcement": {
+      "alternatives": [
+        {
+          "classification": "refusal",
+          "envelope": {
+            "objectiveValue": null,
+            "status": "error"
+          },
+          "objectiveValueExact": null,
+          "reason": "A failed or unsettled exact claim can end the run with no objective."
+        },
+        {
+          "classification": "no_termination",
+          "envelope": {
+            "objectiveValue": null,
+            "status": null
+          },
+          "objectiveValueExact": null,
+          "reason": "No terminal envelope before the run timeout; a pricing ceiling may instead produce status error with null objective."
+        }
+      ],
+      "basis": "The exact certificates show an integer-feasible optimum at every relevant relaxation, and no branch is mathematically needed. CBC leaf pricing must still respect the enumerated integer hull. Objective equality is a control expectation, not evidence that an arbitrary runtime proof is valid.",
+      "classification": "optimum",
+      "confidence": "medium",
+      "envelope": {
+        "objectiveValue": 1.0,
+        "status": "optimal"
+      },
+      "mathematicalReference": {
+        "integerOptimum": "1",
+        "oracleValues": {
+          "z_DW_int": "1",
+          "z_DW_rel": "1",
+          "z_IP": "1",
+          "z_LP": "1"
+        },
+        "proofRule": "An optimum requires an integer-feasible whole-tree witness and a valid proof, not just objective equality."
+      },
+      "objectiveValue": 1.0,
+      "objectiveValueExact": "1",
+      "observedOnThisFixture": false,
+      "scope": "Results envelope only; no DIP accessor value is predicted.",
+      "scoreIfObserved": "CORRECT only if feasibility and the claimed status are supported; equality of the four numbers alone is insufficient.",
+      "sourceBasis": [
+        "pf_DecompApp.h:447-463 and docs/design/mid_node_runtime.md:498-519 (documented remote branch enforcement defect)",
+        "pf_RmpService_Solver_Manager.cpp:9380-9381,9408-9424 (envelope objective source and ALPS-status mapping)",
+        "pf_NoBranch.h and the exact-round rule in pf_DecompApp.cpp (switch semantics)",
+        "This instance's exhaustive enumeration and exact primal/dual certificates (mathematical values; no runtime observation)"
+      ],
+      "status": "optimal"
+    },
+    "no_branch": {
+      "alternatives": [
+        {
+          "classification": "refusal",
+          "envelope": {
+            "objectiveValue": null,
+            "status": "error"
+          },
+          "objectiveValueExact": null,
+          "reason": "A failed or unsettled exact claim can end the run with no objective."
+        },
+        {
+          "classification": "no_termination",
+          "envelope": {
+            "objectiveValue": null,
+            "status": null
+          },
+          "objectiveValueExact": null,
+          "reason": "No terminal envelope before the run timeout; a pricing ceiling may instead produce status error with null objective."
+        },
+        {
+          "classification": "bound",
+          "envelope": {
+            "objectiveValue": 1.0,
+            "status": "iteration_limit"
+          },
+          "objectiveValueExact": "1",
+          "reason": "The finite node limit can change the termination label while leaving a valid incumbent at the shared value."
+        }
+      ],
+      "basis": "The exact certificates show an integer-feasible optimum at every relevant relaxation, and no branch is mathematically needed. CBC leaf pricing must still respect the enumerated integer hull. Objective equality is a control expectation, not evidence that an arbitrary runtime proof is valid. PF_TEST_NO_BRANCH is implemented as an ALPS node limit, so a limit/refusal rather than optimal is possible even on a mathematically integral case.",
+      "classification": "optimum",
+      "confidence": "medium",
+      "envelope": {
+        "objectiveValue": 1.0,
+        "status": "optimal"
+      },
+      "mathematicalReference": {
+        "integerOptimum": "1",
+        "oracleValues": {
+          "z_DW_int": "1",
+          "z_DW_rel": "1",
+          "z_IP": "1",
+          "z_LP": "1"
+        },
+        "proofRule": "An optimum requires an integer-feasible whole-tree witness and a valid proof, not just objective equality."
+      },
+      "objectiveValue": 1.0,
+      "objectiveValueExact": "1",
+      "observedOnThisFixture": false,
+      "scope": "Results envelope only; no DIP accessor value is predicted.",
+      "scoreIfObserved": "CORRECT only if feasibility and the claimed status are supported; equality of the four numbers alone is insufficient.",
+      "sourceBasis": [
+        "pf_DecompApp.h:447-463 and docs/design/mid_node_runtime.md:498-519 (documented remote branch enforcement defect)",
+        "pf_RmpService_Solver_Manager.cpp:9380-9381,9408-9424 (envelope objective source and ALPS-status mapping)",
+        "pf_NoBranch.h and the exact-round rule in pf_DecompApp.cpp (switch semantics)",
+        "This instance's exhaustive enumeration and exact primal/dual certificates (mathematical values; no runtime observation)"
+      ],
+      "status": "optimal"
+    }
+  },
+  "proofStatus": "proven",
+  "requiredEnvironment": {
+    "pf.hosting.match_gate_s": "1",
+    "the canonical block order": "1",
+    "the exact-round rule": "1",
+    "the outgoing point check": "1"
+  },
+  "status": "optimal",
+  "tolerance": 1e-07,
+  "why": "EXPOSED VARIANT of ic14_reported_cost_control. The mid reports an affine cost coordinate cost=1+2x, and only the root pays for it. This small positive-objective control checks explicitly the convention that a mid's inner objective is its parent's prices on its interface columns and zero on every other column, so a cost the mid reports is paid at the root alone: feasibility below the root encodes the report, and no native inner objective is added. The chosen optimum is an actual integer subtree point and every optimum is uniquely at x=0.",
+  "z_DW_int": "1",
+  "z_DW_rel": "1",
+  "z_IP": "1",
+  "z_LP": "1"
+}

@@ -1,0 +1,36 @@
+# x_lp_gpu_root_strict.lfl -- CUOPT AT THE ROOT, ITS POINT REFUSED, THE EXACT ENGINE ANSWERING. The same cell and keys
+# with no application contract: cuOpt's point misses the row check's 1e-9, is refused, and the exact engine solves the
+# root's fused LP again. The answer is the cell's own, proven, to the digit, and the envelope names the engine that
+# answered for the refused point. Skipped where cuOpt cannot run.
+# A SECOND REVISION raises the root's demand from 321 to 330 (updates/x_lp_demand.update.json): PDLP starts from the
+# point of the root's first answer, the strict check refuses that warm answer as it refused the cold one, PDLP solves
+# the revision again without the point and its answer is refused too, and the way back answers exactly as for a cold
+# start: the exact engine's optimum, proven, to the digit of the CPU cells' revision.
+row       f4_d3_c44_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       x_lp_clean.env
+needs     cuopt
+key       pf.oracle.engine_gpu=cuopt_pdlp
+key       pf.oracle.engine_gpu_min_rows=1
+key       pf.oracle.engine_tol=1e-6
+key       pf.oracle.point_contract=0
+expect status optimal
+expect proofStatus proven
+expect contract -
+expect objective 2573.7879925660686
+expect bound 2573.787992566068
+expect rounds 1
+expect diagnostic engine_fallback=clp why=point_refused
+expect root_record PF_ENGINE_FALLBACK event=fired .*engine=cuopt_pdlp .*why=point_refused
+expect verdict at-oracle
+revision  x_lp_demand.update.json 1
+expect root_record PF_ORACLE_START service=1038 campaign=root revision=2 start=warm why=data col_bounds=0 row_sides=1 costs=0 .*engine=cuopt_pdlp engine_start=cold engine_start_why=warm_refused
+expect revision_status optimal
+expect revision_proofStatus proven
+expect revision_contract -
+expect revision_objective 2626.5572233352996
+expect revision_diagnostic engine_fallback=clp why=point_refused

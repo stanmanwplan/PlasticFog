@@ -1,0 +1,34 @@
+big-ben-frac: big-ben's shape (d2-ben: the resource ROOT over two
+resource leaves contending for one slot) at order 1e7 with NON-INTEGRAL data, so each
+leaf's recourse is of order 1e8 and fractional. Leaves bound to clp, the master to
+highs as big-ben's. Every number has at most six significant
+digits: Zimpl's MPS writer keeps six (%12g), so 43000000.123 would reach the solver as
+4.3e+07 (measured on a first draft of this fixture).
+
+DATA
+ master  min 13e6 y1 + 11e6 y2 + 7e6 z1 + 19e6 z2 + theta,  y2 + z2 <= 1, all binary.
+ leaf A  min 3.71234 xa1 + 6.30917 xa2
+         xa1 + 21357900 g1 >= 43123400 ;  xa2 + 13085700 g2 >= 31057100 ;  xa1 + xa2 <= 61000000
+ leaf B  min 2.91357 xb1 + 5.10229 xb2
+         xb1 + 23012300 g1 >= 41098700 ;  xb2 +  9012340 g2 >= 27034500 ;  xb1 + xb2 <= 59000000
+
+HAND DERIVATION (each leaf's optimum is at the lower bounds of its own columns,
+x_i = max(0, rhs_i - coefficient_i g_i), feasible iff the cap holds; exact rationals):
+ leaf A at (g1,g2) = (1,1): xa1 = 21765500, xa2 = 17971400 -> 194185554.008
+        at (1,0): xa1 = 21765500, xa2 = 31057100 -> 276745459.877
+        at (0,*): xa1 = 43123400 and xa1 + xa2 > 61000000 -> INFEASIBLE
+ leaf B at (1,0): xb1 = 18086400, xb2 = 27034500 -> 190633851.453
+        at (1,1): xb1 = 18086400, xb2 = 18022160 -> 144650279.1944
+        at (0,*): xb1 = 41098700 and xb1 + xb2 > 59000000 -> INFEASIBLE
+ enumeration (y2 + z2 <= 1; y1 = z1 = 1 forced):
+        (1,1,1,0): 13e6 + 11e6 + 7e6 + 194185554.008 + 190633851.453 = 415819405.461  <- optimum
+        (1,0,1,0): 20e6 + 276745459.877 + 190633851.453                = 487379311.33
+        (1,0,1,1): 39e6 + 276745459.877 + 144650279.1944               = 460395739.0714
+ RIGHT ANSWER  optimal 415819405.461 at (1,1,1,0). Monolith: 415819405.461.
+THE IDENTITY: each optimality cut must reproduce a recourse of order 1e8. The engines
+solve to a relative tolerance (clp's primal and dual tolerances are 1e-7), so the
+absolute 1e-6 identity could miss by more than it allows; the identity is
+relative, |implied - recourse| <= 1e-6 * max(1, |recourse|).
+MEASURED at 4f09d38: PASS optimal 415819405.461, agree=yes -- the identity held at
+1e-6 absolute (the basis is exact at these vertices), so the absolute check's miss is
+NOT shown here; the relative check is proven by its unit case.

@@ -1,0 +1,26 @@
+XX-R2 (HiGHS arm)  the resource child bound to highs (pf004b shape, one child,
+engine "highs" at resourceSubproblem, cbc or clp at the master; maxIterations 5 to
+bound the spin).
+
+HAND DERIVATION:
+ round 1  master min -y + theta -> y=10, theta=0, LB -10.
+          child at g=10: x1 >= 2 (a_r1) and x1 <= 1 (a_e2 with x2>=0): INFEASIBLE.
+          Certificate (>= convention, E row free in sign): r = (r_G, r_E) with
+          r_G*1 + r_E*0.1 <= 0 (col x1), r_E*0.1 <= 0 (col x2), r_G*2 + r_E*0.1 > 0
+          => r_G > 0 and -20 r_G <= r_E < -10 r_G: |r_E| >= 10 r_G in EVERY valid ray.
+          Correct cut: (r'B) y >= r'b with r=(1,-10): -y >= -8-1 = -9  i.e. y <= 9.
+          pf_Engine_Highs::orientRayWholeSign: HiGHS ray (1,-10)k -> negativePart 10 > 1 -> FLIPPED
+          to (-1,10); HiGHS ray (-1,10)k -> no flip. Either convention delivers (-1,10):
+          cut y >= 9, violation at y-hat=10 is 9-10 = -1 <= tol -> NOT installed
+          (pf_BendersMaster.cpp:1138-1141). Nothing installed, child infeasible: no
+          convergence, no stall (everyChildFeasible false) -> identical rounds to the cap.
+          -> status iteration_limit, objective 0.0 (no incumbent), bestBound -10, gap 0.0
+             (pf_RelativeGap: no incumbent -> 0.0), exit 10.
+ RIGHT ANSWER  y=9: z(9) = x1 = 1 -> -9 + 1 = -8, optimal (the clp child gets it:
+          pf_FarkasRayFromSolver orients by the G row's SIGN, not by magnitude).
+ Monolith: -8 -> agree=no.
+Expected wrong (highs child): iteration_limit, objective 0.0, exit 10.  Expected right: optimal -8.
+Clp arm (a second copy, engine clp at the child): with a certificate supported ONLY
+on equality rows (e.g. a_r1 replaced by an == row) pf_FarkasRayFromSolver has no
+inequality multiplier to vote and takes Clp's sign as it comes: MEASURE, either the
+same spin or the right answer.

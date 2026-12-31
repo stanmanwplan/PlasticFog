@@ -1,0 +1,1 @@
+xxb6-global: a costed master variable G (cost 1, no child id) replaces cap0: sum use*P0 <= G. Each leaf picks one option. Optimum: x1+y1 uses 2 -> G=2 -> 1+1+2 = 4.0 (x1+y2: 5+1=6; x3+y1: 6+1=7; x3+y2: 9). The hazard: G broadcast into every block as a global column.

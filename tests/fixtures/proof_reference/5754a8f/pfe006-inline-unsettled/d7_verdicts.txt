@@ -1,0 +1,18 @@
+PASS  hook: PF_PRICING_FORCE_RIDER_STALL=10048 -- the HONEST child withholds its rider reply
+PASS  hook: PF_PRICING_FORCE_FALSE_EMPTY=10058 -- the escalate lane's own lie, which is what provokes the ESCALATION that certifies inline
+PASS  hook: PF_PRICING_FORCE_UNPROVEN=10058,10048
+PASS  audit failures: 3 -- the run escalated, so later claims are certified INLINE
+PASS  child B certified_inline at round(s) 6-- the state F4b is about
+PASS  rider_reply timeout rounds for child B: 6-- R DERIVED as the FIRST, 6 (never pinned)
+PASS  T1 NO terminal_settle stamp at R=6 -- the stamp does not describe a round holding a claim nobody answered
+PASS  T2 event=inline_unsettled for child B at R=6 -- the claim was DEMOTED to named residual debt, not silently un-counted
+PASS  T2b the demotion names the cause -- cause=timeout
+PASS  T2c the demotion records the resulting proof_debt -- 1
+PASS  T3a envelope status: error
+PASS  T3b app exit: 9 (ORACLE 9 = exit_ServiceFailure)
+PASS  T3c envelope: carries the NAMED error solver.terminal_claim_unsettled
+PASS  T3d the error NAMES the claim -- claim=10048@6
+PASS  T3e claim_kind=inline_certify -- the claim is named as WHAT IT WAS, not relabelled by the demotion
+PASS  a terminal_unsettled record exists -- the arm fired
+PASS  state machines: zero state.command_rejected records on any stream -- every rider is an ORDINARY reduced-costs cycle
+ASSERT PASS  (pfe006-inline-unsettled) -- 17 check(s)

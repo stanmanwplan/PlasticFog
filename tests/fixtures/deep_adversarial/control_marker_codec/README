@@ -1,0 +1,4 @@
+The master opens #@begin_constraints and never closes it. The codec refuses the
+document with zimpl.marker_pairing before --deep is reached, which is what this
+case controls for. Nothing else is wrong.
+The objective is minimize, not maximize (a maximise objective is refused at staging, zimpl.maximize_unsupported); the defect above is the same under either sense.

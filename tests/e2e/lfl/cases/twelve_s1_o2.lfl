@@ -1,0 +1,18 @@
+# twelve_s1_o2.lfl -- THE TWELVE: f4_d3_c44_plan_p16_n100_int_s1_ub_xp, block order seed 2.
+row       f4_d3_c44_plan_p16_n100_int_s1_ub_xp
+instance  generate
+engine    cbc
+columns   1
+timeout   1800
+discovery repository
+env       twelve_o2.env
+expect status optimal
+expect proofStatus proven_under_contract
+expect contract shipped_models
+expect objective 136990.2500000007
+expect proof certified_mip
+expect rounds 0
+expect verdict at-oracle
+# the row's own shuffled order: the distributor staged the blocks under seed 2
+expect ovr_record PF_BLOCK_ORDER master_service=[0-9]+ .* seed=2 declared=1
+expect root_record PF_CONTRACT_PROOF_WORD event=envelope service=[0-9]+ status=optimal proof_status=proven_under_contract contract=shipped_models trust_round=complete why=the_live_bound_does_not_close live_bound=open

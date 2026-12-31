@@ -1,0 +1,10 @@
+The leaf template writes ">>=" where Zimpl wants ">=" (Child.zpl line 3).
+Nothing else in this document is wrong.
+
+TWO UNITS REPORT IT, and that is the price decomposition rather than a second
+defect. The leaf compiles the master's stub followed by its own template, so the
+error lands at line 14 of the staged 10058.zpl; and the master INCLUDES
+Child.zpl, so the master's own compile reads the same bad line at Child.zpl
+line 3. EXPECTED pins the LEAF item, because the leaf's template is the file a
+repair would edit -- but the harness prints both, and a reader should see both.
+The objective is minimize, not maximize (a maximise objective is refused at staging, zimpl.maximize_unsupported); the defect above is the same under either sense.

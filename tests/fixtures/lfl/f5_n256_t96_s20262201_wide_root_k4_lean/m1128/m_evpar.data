@@ -1,0 +1,10 @@
+# device_id  emax  energy
+#
+# Each EV: its energy per slot at full rate (kWh) and the energy it must take over the day (kWh).
+200129     1.85       6.70642
+200133     0.925      32.1122
+200134     1.85       9.61163
+200135     1.85       7.52946
+200136     1.85       28.5886
+200140     1.85       12.3728
+200141     1.85       10.215

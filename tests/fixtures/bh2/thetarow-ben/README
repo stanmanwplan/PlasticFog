@@ -1,0 +1,1 @@
+thetarow-ben: d2-ben-highs-highs plus an authored master row `pf_theta <= 38.5`. Q_A=30-6y1-6y2 (y1 must be 1), Q_B=27-6z1-5z2 (z1 must be 1); recourse totals: (y2,z2)=(1,0) 39, (0,1) 40, (0,0) 45 -- all > 38.5, so the problem is INFEASIBLE. The monolith drops every row mentioning pf_theta (assembler :836-842) and says 42 (XX-O4).

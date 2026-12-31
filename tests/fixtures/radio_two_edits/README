@@ -1,0 +1,6 @@
+The radio station (examples/radio_station) with two edits: a studio may stay dark (its row reads <= 1 format, not
+== 1), and a station row asks for at least one studio on air. Priced with no oracle placed
+(pf.oracle.placement=none), each studio's SYMPHONY container is solved round after round with new costs: a round
+that needs branch and bound is followed by one that SYMPHONY's preprocessor alone would finish. The optimum is 2.
+
+The lane pf_e2e_radio_two_edits_symphony runs it.

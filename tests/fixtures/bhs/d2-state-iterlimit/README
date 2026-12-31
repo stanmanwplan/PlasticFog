@@ -1,0 +1,2 @@
+d2-state-iterlimit -- depth2 | STATE iteration_limit | execution.maxIterations = 1, pf.oracle.placement=mids (with nothing set, pf.oracle.placement=all, the root closes at its round zero, before its first pricing round, and the answer is `optimal` 4.0, `proven`)
+rounds: DIP does not compare execution.maxIterations in its phase I and always runs one phase-II round, so a cap of N stops the root after max(N, phase-I rounds + 1) pricing rounds; measured here, 2 rounds against the cap of 1

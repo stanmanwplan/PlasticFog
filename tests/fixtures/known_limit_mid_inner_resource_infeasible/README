@@ -1,0 +1,73 @@
+KNOWN LIMIT -- in the MIXED shape, a mid's master half refuses its own inner
+RESOURCE campaign's solve when the recourse is infeasible for a mode the parent
+prices, and the campaign never returns.
+
+A byte copy of promptpack/examples/natural_language/mixed's document AS REPAIRED.
+Two defects were measured on this document and only the first was
+the document's:
+
+  1. leaf_l named `clp` at a priceSubproblem. RUN, that leaf answered
+     `engine=clp; role=price_subproblem_mip; status=not_solved` and never
+     answered at all -- the exact triple the coverage advisory had flagged
+     EXECUTABLE and UNPROVEN before any run existed. The golden was repaired to
+     `symphony` under T0's UNPROVEN-PLACEMENT class, and the repair is proven by
+     the next run: leaf_l answered TWICE where it had answered zero times.
+     Today leaf_l binds `symphony`, and a leaf_l bound to `clp` is refused by
+     the deep review as solver.engine_mip_capability_required, since its
+     block is integral and `clp` has no MIP solve, and in a campaign run
+     without that review has its block priced by substitution.
+  2. What the repair then exposed, and it is this fixture's subject.
+
+THE INDEPENDENT OBJECTIVE IS 7.0, printed by a solver. monolith.zpl beside this
+README is the whole problem in one model: the plant's master with its child
+template expanded over the document's ids, the mid's resource-master half, and
+both robot cells' recourse merged in with pf_theta DROPPED -- correct here
+because a price parent over a resource child is composed only with PURE
+FEASIBILITY recourse, so the cells contribute feasibility and no cost. Solved
+twice:
+
+    CBC 2.10.13     Result - Optimal solution found
+                    Objective value:                 7.00000000
+                    RUN$1048$m2 1  RUN$10058$l1 1  g_r1 1  g_r2 1
+    HiGHS 1.15.1    Status            Optimal
+                    Primal bound      7
+
+which is the hand oracle in the golden's own problem.metadata, at the mode and
+option that metadata names.
+
+WHAT THE RUNTIME DOES INSTEAD, quoted from the mid's own stream:
+
+    error [state.invalid]
+      "A mid node's master half refused the inner resource campaign's solve."
+      machine_state=st_RUNNING_SOLVER; iteration=3
+    error [solver.failed]
+      "A mid node's inner pricing campaign failed; its upward face has returned
+       to idle."
+      subprob_service_id=1048; iteration=3
+
+and then the outer campaign waits out its window: `app exit: '3' (timed out
+waiting for results)`, 303s, no objective. BOTH CELLS ANSWERED THREE TIMES EACH,
+so the resource half below the mid was working; what failed is the mid handing
+that result upward.
+
+WHY IT HAPPENS, and it is the same shape of limit as
+tests/fixtures/known_limit_mid_infeasible_mode: the golden's cells make mode m1
+UNDELIVERABLE (cell R1 needs x1 >= 3 - 2*g_r1 with x1 <= 1, so g_r1 = 0 is
+infeasible; the mid's linking rows set both g to 1 exactly when it advertises
+m2). The plant's own arithmetic prefers m1 at 5.0. So the plant prices m1, the
+mid's inner Benders campaign has no feasible recourse for it, and the mid has no
+way to say so upward. The golden's metadata states that gap as its teaching
+point -- "Read at the plant's level alone the optimum is (m1,l2) at 5.0 ... A mid
+that ignored its cells would return m1 and the plant would report 5.0" -- which
+is precisely the capability the runtime is missing.
+
+THE SISTER FIXTURE is the same limit on the NESTED PRICE shape, where the inner
+campaign is a pricing campaign rather than a Benders one and the symptom is 59
+inner rounds and a transport write timeout. Two shapes, two code paths, one
+missing capability: A MID CANNOT REPORT AN INFEASIBLE INNER PROBLEM UPWARD.
+
+EXPECTED VERDICT, until the limit is fixed: rc non-zero through
+tests/e2e/run_document.sh --expect 7.0, no objective, and the two diagnostics
+above at the mid.
+
+NOT A MATRIX LANE. tests/tools/lanes.txt lists 61 lanes and this fixture is not in it.

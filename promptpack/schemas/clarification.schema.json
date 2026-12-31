@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plasticfog.com/promptpack/clarification.schema.json",
+  "title": "PlasticFog prompt-pack clarification question",
+  "description": "Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0. One question inside a clarification_request payload. At most five per round, and a question is only legal when the unresolved issue is one the core clarification policy names.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "question_id",
+    "question",
+    "why_it_matters",
+    "suggested_default",
+    "blocking"
+  ],
+  "properties": {
+    "question_id": {
+      "description": "Stable within one round, so the caller's answer can be matched back without positional guessing.",
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "question": {
+      "description": "One question, answerable as asked. Two questions joined by 'and' are two questions and consume two of the five.",
+      "type": "string",
+      "minLength": 1
+    },
+    "why_it_matters": {
+      "description": "Which of the core policy's categories this falls under and what changes in the document depending on the answer. A question whose why_it_matters cannot name a concrete difference should not have been asked.",
+      "type": "string",
+      "minLength": 1
+    },
+    "choices": {
+      "description": "Present when the answer space is closed. Absent when it is open, for example a numeric bound or a unit.",
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "meaning"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$",
+            "minLength": 1
+          },
+          "meaning": {
+            "description": "What choosing this does to the document. Not a restatement of the label.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "suggested_default": {
+      "description": "What will be assumed under assumption mode defaults_allowed. When choices are present this is one of their ids. Always present: a question with no default cannot be answered by a caller that is not asking.",
+      "type": "string",
+      "minLength": 1
+    },
+    "blocking": {
+      "description": "true when no useful document can be produced without an answer. false when the suggested_default yields a document the user can inspect and correct. A blocking question under fail_on_ambiguity becomes an unsupported response instead.",
+      "type": "boolean"
+    }
+  }
+}

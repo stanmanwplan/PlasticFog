@@ -1,0 +1,34 @@
+A flat price/DW campaign over FOUR leaves, run to its independent objective.
+
+A byte copy of promptpack/examples/natural_language/flat_dw_engines's document. Its
+four leaves bind symphony (tank_1, tank_2), cbc (tank_3) and highs (tank_4), under
+dip. cbc solves its binary block and is proven at a priceSubproblem by a lane; a
+tank bound to `clp` would be refused by the deep review as
+solver.engine_mip_capability_required and, in a campaign run without that review,
+would have its block priced by substitution.
+
+THE INDEPENDENT OBJECTIVE IS 19.0, printed by a solver. monolith.zpl beside this
+README is the flat problem in one model -- the master's own Zimpl with the child
+template expanded over the document's four ids, which is the whole problem
+because every leaf's model IS that template. Solved twice:
+
+    CBC 2.10.13     Result - Optimal solution found
+                    Objective value:                19.00000000
+                    tanks 10058 and 10048 closed, 10038 and 10028 open
+    HiGHS 1.15.1    Status            Optimal
+                    Primal bound      19
+
+which is the hand oracle in the golden's own problem.metadata, at the argmin that
+metadata names.
+
+WHAT THE RUNTIME DOES. The pricing loop closes: through tests/e2e/run_document.sh
+--expect 19.0 the campaign ends `optimal` at 19.0 in about six seconds, every leaf
+answering. A flat price campaign over four leaves finishes as the one- and
+two-leaf flat-price goldens do -- natural_language/flat_dw (11.0),
+mathematical_form/flat_dw (9.0), legacy_zimpl/flat_dw (14.0) -- and as the 35
+Zimpl-feature documents of docs/design/zimpl_feature_support.md (2.0) do.
+
+EXPECTED VERDICT: rc 0 through tests/e2e/run_document.sh --expect 19.0, status
+`optimal`, objective 19.0, all four leaves participating.
+
+NOT A MATRIX LANE. tests/tools/lanes.txt does not list this fixture.

@@ -1,0 +1,1 @@
+d2-ben-cbc-highs -- depth2 | resource_directed:benders | cbc@resourceMaster@0, highs@resourceSubproblem@1 | explicit

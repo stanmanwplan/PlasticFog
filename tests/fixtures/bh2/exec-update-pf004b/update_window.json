@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "pf.problem_update.v1",
+  "update": {
+    "id": "update_execution_window_0002",
+    "problemId": "pf_004b_robot_cell",
+    "baseRevision": 1,
+    "mode": "merge_patch",
+    "interrupt": "auto",
+    "description": "Change only the results window (pf.results.waitSeconds on every master)."
+  },
+  "payload": {
+    "execution": {
+      "results": {
+        "waitSeconds": 600
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+PASS  hook: PF_PRICING_FORCE_RIDER_STALL=10058 -- child A withholds every rider reply; child B is the control
+PASS  hook: PF_PRICING_FORCE_UNPROVEN=10058,10048 -- both children's claims are ledgerable at all
+PASS  READ-BACK deadline_seconds: 5 (fixture 5.0) -- the reader returns what the document wrote
+PASS  READ-BACK retries: 2 (fixture 2)
+PASS  READ-BACK on_exhaustion: fail_run (fixture fail_run)
+PASS  wait_seconds: 5 (ORACLE min(5, 600) = 5) -- the composition s9 left for FR3 to state
+PASS  attempts on child A: 3 (ORACLE 3 = the first issue plus retries 2)
+PASS  attempt numbering: '0 1 2' (ORACLE '0 1 2' -- 0-based, so attempt == retries is the last)
+PASS  response sequence: 'retried retried fail_run' (ORACLE 'retried retried fail_run')
+PASS  rider re-issues: 2 (ORACLE 2 -- one per retry)
+PASS  re-issue iterations: '9 10' -- 2 DISTINCT exchanges, not a re-ask at one iterCount
+PASS  failure record: carries every s4 field (Tier-0 exact facts, then peer_state and its provenance)
+PASS  claim_kind: terminal_skip -- the debt this rider was issued to settle was a terminal_only skip
+PASS  others_answered: 1/1 -- the round's OTHER child answered, so this is one silent peer and not a dead round
+PASS  failure record: no transport API name anywhere in it -- the record is transport-neutral
+PASS  peer_state: process_alive -- inside the four-value neutral vocabulary of s5
+PASS  provenance: peer_state=process_alive is stated with evidence_source=endpoint_presence -- 'a peerState with no stated provenance is an opinion'
+PASS  app exit: 9 (ORACLE 9 = exit_ServiceFailure -- the framework knows what went wrong and said so)
+PASS  envelope: carries the NAMED error solver.rider_timeout_exhausted
+PASS  envelope: the error NAMES the child -- scope subproblem:10058
+PASS  envelope: the error NAMES the block and the round -- a loud failure that says what went unproven
+PASS  envelope: the error says claim=unsettled -- it concludes NOTHING about the emptiness claim
+PASS  envelope status: error
+PASS  FAIL-LOUD: NO terminal_settle stamp -- a round holding a timed-out claim cannot be a settled terminal
+PASS  FAIL-LOUD: child A's claim is NOT certified_at_terminal -- silence settled nothing
+PASS  FAIL-LOUD: child A's claim is NOT certified_inline either -- terminal_only certifies nothing inline
+PASS  control child B: ZERO rider_timeout records -- the detector fires for the stalled child and no other
+PASS  control child B: certified_at_terminal -- its rider answered inside the SAME 5-second deadline
+PASS  state machines: zero state.command_rejected records on any stream -- a re-issued rider is an ORDINARY cycle
+ASSERT PASS  (pfe006-rider-fail) -- 29 check(s)

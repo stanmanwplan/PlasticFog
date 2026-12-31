@@ -1,0 +1,47 @@
+THE ONE DEFECT: the MID's children declare no all_nodes `subprobs.data`.
+
+Z34. genBlockFile() opens a file of the literal name "subprobs.data"
+(pf_RmpService_Solver_Manager.cpp:2064) and matches variable full names against
+the ids in it. A MASTER receives a per_service_id collection WHOLE (Z17), so the
+document-wide collection reaching this mid carries the mid's OWN sub-half id --
+and the mid's interface columns carry that id in their names, so the mid's block
+generator would demand a block for the mid itself and fail Z23 with "The RMP does
+not contain a block assignment", which names neither the file nor the fix.
+
+The repair is the one pf003m and the nested_price golden both carry: a SECOND,
+all_nodes data resource at a distinct path -- "inner/subprobs.data" is the
+convention -- holding THIS mid's own children's ids, declared on the mid's
+CHILDREN.
+
+THE DEFECT IS ISOLATED TO ONE CODE, and the isolation is the instructive part.
+cell_c1 declares the DOCUMENT-WIDE per_service_id collection, so a file DOES
+arrive at the mid under the bare name subprobs.data -- zimpl.data_unreachable is
+satisfied and does not fire -- and what is wrong is its DISTRIBUTION. That is
+Z34's real trap rather than a missing file: a master receives a per_service_id
+collection WHOLE, so the ids the mid's block generator reads include the mid's
+own. Declaring neither would fire zimpl.data_unreachable beside this code and
+pin neither cleanly.
+
+GATED TO THE PRICE PATH, and that is not a detail: a RESOURCE master runs no
+block generator, so pf005x has no inner/ directory and needs none. Applying this
+rule to a resource mid would refuse a correct document for lacking a file it is
+right not to have.
+
+THE POINTER IS THE MID'S priceMaster dataRefs, which is Z34's own proposed
+pointer: the repair adds a data resource and declares it, and this binding is the
+node the author starts from.
+
+A DEEP RULE, THOUGH IT IS DOCUMENT-DECIDABLE. A rule decidable from the document
+would sit in the codec, and the fixture and golden documents allow it: 11
+price-master mids across the 59 fixture and golden documents, all 11 satisfying
+the rule. pf_ProblemInput_Tests and pf_ProblemInput_Adversarial_Tests, though,
+BUILD nested documents IN C++ to exercise topology rules, declare no data at all,
+and both targets fail with the rule in the codec. The fallback is `--deep`, so
+that is where it lives. THE CASE'S FLAG-OFF RUN IS rc=0, which is what that
+placement means.
+
+A trap for the arrival map: collecting the MID'S OWN sub half's dataRefs
+alongside its children's refuses pf003m for a file it does have. Z18 is the rule
+that forbids it, and it is why the arrival map is built from the master's own
+binding plus its CHILDREN's, and why it holds a SET of distributions per bare
+name rather than the first one inserted.

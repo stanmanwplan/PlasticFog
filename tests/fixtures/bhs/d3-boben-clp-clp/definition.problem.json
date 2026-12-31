@@ -1,0 +1,271 @@
+{
+  "execution": {
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "maxIterations": 0,
+    "metadata": {},
+    "results": {
+      "interimProgress": false,
+      "output": "results.json",
+      "return": "overall",
+      "returnScopes": [
+        "overall"
+      ],
+      "variableFilter": [],
+      "waitSeconds": 900
+    },
+    "timeLimitSeconds": 0.0
+  },
+  "problem": {
+    "description": "depth3 | COHERENT Benders-over-Benders, CONTINUOUS-linked | clp@resourceMaster@0, clp@resourceMaster@1, clp@resourceSubproblem@2 | monolith 2.5 | SOLVES end to end: the mid answers its parent's allocations with a certificate read off its own converged master, and the root reaches the monolith optimum",
+    "id": "d3_boben_clp_clp",
+    "metadata": {
+      "bhsBottom": "boben",
+      "bhsConfigId": "d3-boben-clp-clp",
+      "bhsDepth": "3",
+      "bhsKind": "solve",
+      "generator": "tests/tools/bhs/generate.py",
+      "generatorSeed": "20260906"
+    },
+    "revision": 0,
+    "version": "1.0.0"
+  },
+  "resources": {
+    "data": {},
+    "models": {
+      "leaf_a_model": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Leaf_A.zpl"
+        }
+      },
+      "leaf_b_model": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Leaf_B.zpl"
+        }
+      },
+      "mid_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "B1_master.zpl"
+        }
+      },
+      "root_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Pf.zpl"
+        }
+      }
+    }
+  },
+  "schemaVersion": "pf.problem_definition.v1",
+  "topology": {
+    "boundaries": {
+      "b_mid_to_a": {
+        "binding": "benders",
+        "childNodeId": "nb_leaf_a",
+        "coupling": {
+          "declarations": [
+            {
+              "childSymbol": "g1",
+              "couplingKey": "capacity_1",
+              "kind": "variable",
+              "metadata": {},
+              "ownerNodeId": "n1_mid",
+              "parentSymbol": "g1",
+              "valueType": "continuous"
+            },
+            {
+              "childSymbol": "pf_theta",
+              "couplingKey": "epigraph",
+              "kind": "variable",
+              "metadata": {},
+              "ownerNodeId": "n1_mid",
+              "parentSymbol": "pf_theta",
+              "valueType": "continuous"
+            }
+          ],
+          "mode": "side_declaration"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "resource_directed",
+        "parentNodeId": "n1_mid"
+      },
+      "b_mid_to_b": {
+        "binding": "benders",
+        "childNodeId": "nb_leaf_b",
+        "coupling": {
+          "declarations": [
+            {
+              "childSymbol": "g2",
+              "couplingKey": "capacity_2",
+              "kind": "variable",
+              "metadata": {},
+              "ownerNodeId": "n1_mid",
+              "parentSymbol": "g2",
+              "valueType": "continuous"
+            }
+          ],
+          "mode": "side_declaration"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "resource_directed",
+        "parentNodeId": "n1_mid"
+      },
+      "b_root_to_mid": {
+        "binding": "benders",
+        "childNodeId": "n1_mid",
+        "coupling": {
+          "declarations": [
+            {
+              "childSymbol": "g1",
+              "couplingKey": "capacity_1",
+              "kind": "variable",
+              "metadata": {},
+              "ownerNodeId": "n0_root",
+              "parentSymbol": "g1",
+              "valueType": "continuous"
+            },
+            {
+              "childSymbol": "pf_theta",
+              "couplingKey": "epigraph",
+              "kind": "variable",
+              "metadata": {},
+              "ownerNodeId": "n0_root",
+              "parentSymbol": "pf_theta",
+              "valueType": "continuous"
+            }
+          ],
+          "mode": "side_declaration"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "resource_directed",
+        "parentNodeId": "n0_root"
+      }
+    },
+    "nodes": {
+      "n0_root": {
+        "level": 0,
+        "metadata": {},
+        "role": "master",
+        "services": {
+          "resourceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "root_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "solver": {
+              "engine": "clp",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "n1_mid": {
+        "level": 1,
+        "metadata": {},
+        "role": "mid",
+        "services": {
+          "resourceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "mid_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1048
+                ]
+              }
+            },
+            "solver": {
+              "engine": "clp",
+              "kind": "cpu",
+              "options": {}
+            }
+          },
+          "resourceSubproblem": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "mid_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1048
+                ]
+              }
+            },
+            "solver": {
+              "engine": "clp",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "nb_leaf_a": {
+        "level": 2,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "resourceSubproblem": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "leaf_a_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  20048
+                ]
+              }
+            },
+            "solver": {
+              "engine": "clp",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "nb_leaf_b": {
+        "level": 2,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "resourceSubproblem": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "leaf_b_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  20038
+                ]
+              }
+            },
+            "solver": {
+              "engine": "clp",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      }
+    },
+    "rootNodeId": "n0_root"
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pp_night_schedule",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "The station's night-scheduling formulation, transcribed: two studios each select exactly one format (live or taped), subject to one shared allowance of night-engineer hours. The engineer row is the only row spanning both studios, so the matrix is block-angular and the decomposition is the author's own structure: price_directed / dantzig_wolfe with the engineer row at the master.",
+    "metadata": {
+      "expectedObjective": "7.0",
+      "oracle": "Hand-derived by exhaustive enumeration of the four (A format, B format) combinations against H = 5. There are only four combinations, so the enumeration is complete rather than a sample.",
+      "handEnumeration": "(A live, B live): c = 2+3 = 5 but h = 4+4 = 8 > 5, INFEASIBLE. (A live, B taped): c = 2+5 = 7, h = 4+1 = 5 <= 5, feasible. (A taped, B live): c = 6+3 = 9 but h = 2+4 = 6 > 5, INFEASIBLE. (A taped, B taped): c = 6+5 = 11, h = 2+1 = 3, feasible. Minimum 7.0 at (A live, B taped), UNIQUE.",
+      "whyCoordinationIsRequired": "Each studio's own cheapest format is live (A: 2, B: 3). Solving each studio alone yields the pair (live, live), which costs 5, strictly below the true optimum of 7.0, but draws 8 engineer hours against an allowance of 5. That pair is infeasible, so the engineer row has to coordinate the studios.",
+      "transcription": "The author's names are preserved: set S, index pairs (s,f) with f in F_s (held as the pair set SF), parameters c, h and H, variable x. The substitutions are recorded in the response envelope's assumptions: S's elements A and B become the service ids 10058 and 10048, the row engineer becomes rmp_001, and the row one_format becomes sub000_001. F_A and F_B share the labels live and taped, but x is indexed by the (s,f) pair, so x[10058,live] and x[10048,live] are distinct columns with the author's distinct coefficients.",
+      "sourceFormulation": "minimize sum_{s in S} sum_{f in F_s} c_{s,f} x_{s,f}; subject to sum_{s in S} sum_{f in F_s} h_{s,f} x_{s,f} <= H (engineer); sum_{f in F_s} x_{s,f} = 1 for all s in S (one_format); x_{s,f} in {0,1}. S = {A, B}; F_A = {live, taped}; F_B = {live, taped}; H = 5; c = {(A,live) 2, (A,taped) 6, (B,live) 3, (B,taped) 5}; h = {(A,live) 4, (A,taped) 2, (B,live) 4, (B,taped) 1}."
+    }
+  },
+  "resources": {
+    "models": {
+      "station_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# THE STATION MASTER -- the linking row of the author's night-scheduling\n# formulation, transcribed.  Oracle 7.0.\n#\n# THE AUTHOR'S NAMES ARE PRESERVED.  The formulation's set S, its parameters\n# c, h and H and its variable x are spelled here as the author wrote them, so\n# the source and this model can be read side by side.  The substitutions are\n# the ones recorded in the response's assumptions: S's elements A and B become\n# the service ids 10058 and 10048, because a block's identity in a PlasticFog\n# document IS its service id; the family F_s is held as the pair set SF; and\n# the author's row engineer is named rmp_001.\n#\n# INLINE, so this compile unit is named Pf.zpl.\n\n# S -- the author's studio set, as service ids.  The block generator opens\n# this same file to partition the compiled model.\nset S := {read \"subprobs.data\" as \"<1s>\"};\n\n# H -- the night engineer's hours, the allowance for the night.\nparam H := read \"rmp.data\" as \"1n\" use 1 comment \"#\";\n\n# SF -- the (s,f) index pairs of the author's double sum: F_s is the set of\n# f with <s,f> in SF.  The coefficients c and h are indexed over them.\nset SF := {read \"coefficients.data\" as \"<1s,2s>\" comment \"#\"};\n\nparam c[SF] := read \"coefficients.data\" as \"<1s,2s> 3n\" comment \"#\";\nparam h[SF] := read \"coefficients.data\" as \"<1s,2s> 4n\" comment \"#\";\n\n# x -- the author's binary format selector.  The full names x$<s>$<f> are the\n# interface between the station and each studio.\nvar x[SF] binary;\n\n# The author's objective.  The `with <s> in S` guard is a DISTRIBUTION\n# REQUIREMENT and is not part of the source formulation: the objective travels\n# into every studio's compiled model, and without the guard one studio's model\n# would carry the other's columns as free binaries at zero cost.  It is a no-op\n# at the master, where S is the whole document.\nminimize total_cost:\n  sum <s,f> in SF with <s> in S do (c[s,f] * x[s,f]);\n\n#@begin_constraints\n# THE AUTHOR'S engineer ROW.  It is the only row that spans both studios, which\n# is what makes the matrix block-angular and this decomposition a transcription\n# of the author's own structure rather than a partition by guesswork.\nsubto rmp_001: sum <s,f> in SF: (h[s,f] * x[s,f]) <= H;\n#@end_constraints\n\n# The child template, included by its model id.\ninclude \"studio_rows.zpl\";\n"
+        },
+        "metadata": {
+          "note": "INLINE, so this compile unit is named Pf.zpl. The author's engineer row is the coupling row, named rmp_001 and held between the constraint markers."
+        }
+      },
+      "studio_rows": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# THE AUTHOR'S PER-BLOCK ROW one_format: \"sum over f in F_s of x[s,f] = 1\n# for all s in S\".  Included by the master as \"studio_rows.zpl\" -- this\n# model's own id.\n#\n# The row is named sub000_001 rather than the author's one_format, because the\n# block generator reads the owning service id out of a row's full name, and a\n# row that carried neither the rmp prefix nor a known service id would fail the\n# setup.  The author's own name for the row is recorded in the response's\n# assumptions.\n#\n# THE `with card(...) > 0` GUARD is required because subprobs.data is a\n# per_service_id resource carrying every subproblem service id in the whole\n# document; an id with no (s,f) pairs at this level would compile to a sum over\n# an empty set, which Zimpl refuses with\n#\n#   *** Error 106: Empty LHS, constraint trivially violated\n\nsubto sub000_001: forall <s> in S with card({<s,f> in SF}) > 0 do\n  sum <s,f> in SF: x[s,f] == 1;\n"
+        },
+        "metadata": {
+          "note": "INLINE, so this template is staged into the master's compile as studio_rows.zpl."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "inline": "10058\n10048\n"
+        },
+        "metadata": {
+          "note": "S, as service ids (A = 10058, B = 10048). A per_service_id resource: the authored bytes are replaced by the document's resolved subproblem service ids."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# H -- the night engineer's hours, the allowance for the night\n5\n"
+        },
+        "metadata": {
+          "note": "H, the night engineer's hours."
+        }
+      },
+      "coefficients": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# s        f       c[s,f]   h[s,f]\n#\n# The author's coefficient tables, transcribed unchanged.  s is the studio\n# (A = 10058, B = 10048); f is the format.\n10058      live    2        4\n10058      taped   6        2\n10048      live    3        4\n10048      taped   5        1\n"
+        },
+        "metadata": {
+          "note": "c and h, the author's coefficient tables, keyed by (studio service id, format)."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "station",
+    "nodes": {
+      "station": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "station_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip is the only engine legal at a priceMaster. The master's data arrives through its children's dataRefs."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "studio_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "studio_rows",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "coefficients"
+            ],
+            "metadata": {
+              "note": "The author's studio A. Its dataRefs put the coefficient tables and H into the master's compile as well as its own."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "studio_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "studio_rows",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "coefficients"
+            ],
+            "metadata": {
+              "note": "The author's studio B."
+            }
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "station_to_studio_a": {
+        "parentNodeId": "station",
+        "childNodeId": "studio_a",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {
+          "note": "authoring_convention: the interface is the x$<s>$<f> full-name contract the transcribed model already encodes."
+        }
+      },
+      "station_to_studio_b": {
+        "parentNodeId": "station",
+        "childNodeId": "studio_b",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

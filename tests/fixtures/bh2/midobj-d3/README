@@ -1,0 +1,8 @@
+midobj-d3: d3-dwdw-highs with the MID's own cost lv1_cost p2 = 100 (x2 and x3 need p2). Authored optimum: x2(3)+p2(100)+y2(3) = 106. The D8 rule zeroes a mid's objective: the tree and the oracle both say 6.0.
+
+Expectation: the document as authored also sets `lv1_use p2 = 100`
+(cap1 1), so p2 -- and with it x2 and x3 -- is unusable and x1 already was: the MID's block is empty
+and the whole problem is INFEASIBLE (monolith=infeasible). The mid's inner campaign ends Infeasible
+(DIP's Phase I) over exact children -- every inner closing claim proven, no truncated column -- so
+the mid replies the CONFIRMED claim (termination=primal_infeasible, proof=confirmed) and the root
+takes it: `infeasible`, exit 2, null numbers, proofStatus none, agree=yes.

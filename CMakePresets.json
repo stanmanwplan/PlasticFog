@@ -1,0 +1,71 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21
+  },
+  "configurePresets": [
+    {
+      "name": "ubuntu-cli-debug",
+      "displayName": "Ubuntu CLI Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "OpenDDS_DIR": "$env{OPENDDS_INSTALL_DIR}/share/cmake/OpenDDS",
+        "COIN_OR_ROOT": "$env{COIN_OR_INSTALL_DIR}"
+      },
+      "environment": {
+        "COIN_OR_ROOT": "$env{COIN_OR_INSTALL_DIR}"
+      }
+    },
+    {
+      "name": "ubuntu-tests",
+      "displayName": "Ubuntu CLI Debug + tests (build-tests)",
+      "inherits": "ubuntu-cli-debug",
+      "binaryDir": "${sourceDir}/build-tests",
+      "cacheVariables": {
+        "PF_BUILD_UNIT_TESTS": "ON",
+        "PF_BUILD_PROBLEM_INPUT_TESTS": "ON",
+        "PF_BUILD_REGDB_TESTS": "ON",
+        "PF_BUILD_TEST_TOOLS": "ON"
+      }
+    },
+    {
+      "name": "ubuntu-asan",
+      "displayName": "Ubuntu Debug + AddressSanitizer/UBSan",
+      "inherits": "ubuntu-cli-debug",
+      "binaryDir": "${sourceDir}/build-asan",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "PF_BUILD_UNIT_TESTS": "ON",
+        "PF_BUILD_PROBLEM_INPUT_TESTS": "ON",
+        "PF_BUILD_REGDB_TESTS": "ON",
+        "PF_BUILD_TEST_TOOLS": "ON",
+        "CMAKE_C_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer -fsanitize-recover=address,undefined -g",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer -fsanitize-recover=address,undefined -g",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined -Wl,--copy-dt-needed-entries",
+        "CMAKE_SHARED_LINKER_FLAGS": "-fsanitize=address,undefined -Wl,--copy-dt-needed-entries",
+        "CMAKE_MODULE_LINKER_FLAGS": "-fsanitize=address,undefined -Wl,--copy-dt-needed-entries"
+      }
+    },
+    {
+      "name": "ubuntu-tsan",
+      "displayName": "Ubuntu Debug + ThreadSanitizer",
+      "inherits": "ubuntu-cli-debug",
+      "binaryDir": "${sourceDir}/build-tsan",
+      "cacheVariables": {
+        "HIGHS_LIBRARY": "$env{HIGHS_TSAN_INSTALL_DIR}/lib/libhighs.a",
+        "PF_BUILD_UNIT_TESTS": "ON",
+        "PF_BUILD_PROBLEM_INPUT_TESTS": "ON",
+        "PF_BUILD_REGDB_TESTS": "ON",
+        "PF_BUILD_TEST_TOOLS": "ON",
+        "CMAKE_C_FLAGS": "-fsanitize=thread -fno-omit-frame-pointer -g",
+        "CMAKE_CXX_FLAGS": "-fsanitize=thread -fno-omit-frame-pointer -g",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=thread -Wl,--copy-dt-needed-entries",
+        "CMAKE_SHARED_LINKER_FLAGS": "-fsanitize=thread -Wl,--copy-dt-needed-entries",
+        "CMAKE_MODULE_LINKER_FLAGS": "-fsanitize=thread -Wl,--copy-dt-needed-entries"
+      }
+    }
+  ]
+}

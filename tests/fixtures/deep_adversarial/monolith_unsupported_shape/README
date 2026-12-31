@@ -1,0 +1,28 @@
+monolith_unsupported_shape -- the assembler's refusal of a shape it cannot express.
+
+WHAT IT IS. deep_adversarial/coverage_unproven_engine_level with `binding`
+changed from dantzig_wolfe to lagrangian on all four boundaries and NOTHING
+else changed. Same models, same data, same topology, same engines.
+
+WHY THAT DOCUMENT IS LEGAL. `price_directed` + `lagrangian` is permitted by
+pf_problem_input.schema.json's own conditional, and nothing refuses it: the
+graph builder carries a runtime-compatibility note for it
+(pf_ProblemGraph_Builder.cpp:458, "Lagrangian has no implementation at all and
+keeps its note"). The document compiles and `--deep` passes.
+
+WHY THE ASSEMBLER REFUSES IT ANYWAY. A Lagrangian decomposition dualizes the
+coupling rows into the objective, so the master's staged model is NOT the
+problem that binding solves and no single Zimpl model can be claimed equivalent
+to it. The assembler has no assembly rule for it, and a shape it cannot express
+is REFUSED with the boundary's own pointer rather than approximated. See
+docs/design/monolith_oracle.md s3(d).
+
+WHAT MAKES IT RUN. case.flags carries `--monolith monolith.zpl`. Without the
+flag the assembler is never invoked, so this case is also the only one in this
+directory whose expectation depends on a flag rather than only on a document.
+The refusal happens BEFORE anything is written, so no monolith.zpl is ever
+produced in the harness's working directory.
+
+EXPECTED names line_m_to_cell_c1 because the assembler walks the document's
+boundaries in map order and reports EVERY unsupported one; that id is the first
+of the four. All four appear in the report.

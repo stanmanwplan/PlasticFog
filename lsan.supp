@@ -1,0 +1,37 @@
+# lsan.supp -- LeakSanitizer suppressions, Column 0 of the BH campaign.
+#
+# THE RULE THIS FILE OBEYS. A suppression here may name ONLY a frame that is
+# entirely vendor -- OpenDDS, ACE, TAO, COIN-OR, HiGHS, ZIMPL, libc, libstdc++
+# -- AND that frame must not occur in the allocation stack of any leak whose
+# stack also carries a frame from this repository's own sources. A leak with
+# a PlasticFog frame anywhere is SIGNAL: it is recorded as a Column-0 entry,
+# never silenced here.
+#
+# HOW THESE TWO WERE CHOSEN. Every leak block from a full
+# `ctest --test-dir build-asan -V` run is parsed and split into pf-touching and
+# vendor-only. Each candidate pattern is then matched against BOTH sets; only
+# patterns with a vendor hit count > 0 and a PlasticFog hit count of exactly 0
+# were kept. Run with malloc_context_size=96: at LSan's default depth several
+# stacks truncate inside OpenDDS and look vendor-only when they are not, and two
+# candidates that passed at the default depth were withdrawn once the full stack
+# showed a PlasticFog frame below the cut.
+#
+# WHAT IS DELIBERATELY NOT HERE. OpenDDS's DomainParticipantImpl handle maps
+# (std::map<int, GUID_t> and std::map<GUID_t, pair<int,unsigned>>, allocated in
+# DomainParticipantImpl::assign_handle) leak 26 blocks / ~5.4 kB per DDS-using
+# test on an ACE worker thread with no PlasticFog frame in sight. They are
+# vendor noise, but every pattern that names them -- the function, the allocated
+# node type, the ACE thread entry -- ALSO matches at least one leak whose stack
+# does reach PlasticFog code, because the same OpenDDS map is filled from the
+# reader/writer creation path too. LSan matches one frame at a time and cannot
+# express "this frame but only in a stack with no pf_ frame", so suppressing
+# them would break the rule above. They are left visible and recorded in the
+# report as known vendor noise instead.
+
+# COIN-OR Alps: the search sub-tree a knowledge broker allocates and never
+# reclaims. Whole stack is libAlps; PlasticFog never sees the pointer.
+leak:AlpsSubTree::AlpsSubTree
+
+# COIN-OR Dip: the model objects DecompApp::createModels allocates. Whole stack
+# is libDecomp.
+leak:DecompApp::createModels

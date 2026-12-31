@@ -1,0 +1,16 @@
+{
+  "bottom": "dw",
+  "code": null,
+  "configId": "d2-ref-lagrangian-note",
+  "depth": 2,
+  "engines": [
+    "dip@priceMaster@0",
+    "symphony@priceSubproblem@1"
+  ],
+  "gate": "note",
+  "kind": "refuse",
+  "noteFragment": "does not execute this boundary binding",
+  "placement": "explicit",
+  "seed": 20260906,
+  "source": "refusal inventory entry 2 (NOTE): tests/unit/pf_RefusalInventory_Tests.cpp:588"
+}

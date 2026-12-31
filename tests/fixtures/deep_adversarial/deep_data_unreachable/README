@@ -1,0 +1,35 @@
+THE ONE DEFECT: the master reads "tariffs.data" and no child declares it.
+
+Z18. A master's data files are declared on its CHILDREN's service bindings
+(pf_OpService_OverallProblem_Listener.cpp:609,623), which is why every master in
+this tree has an EMPTY dataRefs. Nothing anywhere reads a master model's `read`
+statements and checks that the named files will reach it, so a master whose
+children do not between them declare every file it reads fails at the MASTER'S
+OWN compile with a Zimpl file-not-found, inside a live RMP service and three
+files away from the declaration that is missing.
+
+The other two files this master reads -- subprobs.data and rmp.data -- ARE
+declared on the child, so this case isolates the unreachable one.
+
+THE POINTER IS THE SERVICE BINDING, not the model source, and that is Z18's own
+proposed pointer: the repair is a dataRefs entry on a CHILD, so the smallest node
+a repair would edit is the binding rather than the text.
+
+A DEEP RULE, THOUGH IT IS DOCUMENT-DECIDABLE. A rule decidable from the document
+would sit in the codec, and 73 master model bindings across 59 documents, resolved
+the way a lane resolves them, show zero violations. A WIDER SWEEP FINDS ONE. All
+133 documents in this tree satisfy the rule except the prompt pack's
+`a08_data_unresolved`, which exists to BE an unresolved data reference and which
+tests/promptpack/EXPECTED.tsv pins as a DEEP refusal (zimpl.compile_failed,
+cause=data_unresolved). The rule in the codec would refuse that document above the
+deep stage, turn its pin red and break the conformance suite's own
+order-of-authority check. The fallback is `--deep`, so that is where it lives.
+
+THE CASE PINS NO NEGATIVE EXPECTATION, and that is a real
+consequence rather than a loosening. As a CODEC rule this case could pin
+`!zimpl.compile_failed` -- the order of authority, the codec refusing above the
+deep stage. As a DEEP rule the compile runs, and it fails: the master really does
+read a file that never arrives, which is the whole point of the case. So the case
+pins its own code at its own pointer and asserts nothing about a compile that
+is EXPECTED to fail beside it.
+The objective is minimize, not maximize (a maximise objective is refused at staging, zimpl.maximize_unsupported); the defect above is the same under either sense.

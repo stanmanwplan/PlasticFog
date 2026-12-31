@@ -1,0 +1,1 @@
+inf-dw: every use 1, each child picks exactly one option, root demands sum use >= 3: two children supply at most 2. INFEASIBLE by coupling; every block feasible. Right answer: status infeasible.

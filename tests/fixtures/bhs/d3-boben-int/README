@@ -1,0 +1,1 @@
+d3-boben-int -- depth3 | THE INTEGER TWIN, which must stay REFUSED FOREVER | the mid's option columns binary, so its linking column g1 is integer-valued and its value function is a MIP value function | monolith 4.0, relaxation 2.5 | REFUSED AT THE REVIEWER on zimpl.integer_recourse_column, and at runtime by canCertify() -- both on the COMPILED model's flags, never on the engine

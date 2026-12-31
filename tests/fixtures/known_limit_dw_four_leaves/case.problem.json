@@ -1,0 +1,292 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pp_plating_engines",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "Flat price/DW over four plating tanks contending for one rinse-water allowance. The shape is the flat price shape; what this document exists to show is the engine table -- each tank names a priceSubproblem engine a lane proves at that role, symphony at two tanks, cbc at one and highs at one, and dip at the master because nothing else is legal there.",
+    "metadata": {
+      "expectedObjective": "19.0",
+      "oracle": "Hand-derived in closed form over the sixteen open/closed combinations, and the closed form is exact rather than a shortcut: every tank runs exactly one cycle, so the total is the all-open cost plus the premium of each tank that closes.",
+      "handEnumeration": "All-open costs 1+2+3+4 = 10 and uses 8 rinse units, which exceeds the allowance of 5. Two rinse units per open cycle means at most TWO tanks may run open, so at least two must close. Closing tank t adds its premium: 4 for 10058, 5 for 10048, 6 for 10038, 7 for 10028. The minimum is achieved by closing the two CHEAPEST premiums, 4 and 5, for a total of 10 + 9 = 19.0 -- tanks 10058 and 10048 closed, 10038 and 10028 open, rinse use 4 of 5. UNIQUE: the next best pairing, closing 10058 and 10038, costs 20.0.",
+      "whyCoordinationIsRequired": "Every tank's own cheapest cycle is the open one, so independent solves return all-open at 10.0, using 8 rinse units against an allowance of 5 -- INFEASIBLE, and 10.0 is strictly better than the true optimum of 19.0 and unreachable.",
+      "whyFourLeaves": "Four leaves, and they name the three priceSubproblem engines that are PROVEN at that role, symphony, cbc and highs, rather than every engine the snapshot lists as executable there. clp is listed there too and is not named: each tank's block is binary and clp has no MIP solve, so the deep review refuses clp at a tank as solver.engine_mip_capability_required, and a campaign that is not reviewed prices that tank's block by substitution. EXECUTABLE is a statement about the snapshot; PROVEN is a statement about a lane, and only the second is what a corpus may teach. See docs/design/zimpl_feature_support.md and tests/e2e/coverage.tsv.",
+      "whyTheMasterIsNotVaried": "It cannot be. The snapshot lists dip and nothing else at priceMaster, and everything else is refused as solver.engine_role_incompatible. DIP is a coordinator that selects its own IP solver, so an accepted-but-rerouted engine would be a silent lie.",
+      "cuoptIsAbsentDeliberately": "cuopt appears in the snapshot at priceSubproblem; whether a build can run it is its probe's answer (the library and a GPU). It cannot price these tanks on any machine: its caps report no proof status, so a tank bound to it without a certifier or best_effort is refused as solver.price_engine_cannot_prove, and each tank's block is binary while cuopt has no MIP solve in this build. No golden in this corpus names it."
+    }
+  },
+  "resources": {
+    "models": {
+      "plating_master": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# THE PLATING SHOP MASTER -- flat price/DW over FOUR tanks contending for one\n# rinse-water allowance.  Oracle 19.0.\n#\n# The shape is the flat price shape and nothing about it is new; what this golden\n# exists to show is the ENGINE TABLE.  The tanks name symphony, cbc and highs,\n# the priceSubproblem engines a lane proves at that role; the snapshot lists\n# more as executable there.  The master names dip, which is the only engine the\n# snapshot lists at a price master at all.\n#\n# INLINE, so this compile unit is named Pf.zpl.\n\nset subprob_ids := {read \"subprobs.data\" as \"<1s>\"};\n\n# THE SHARED RESOURCE: rinse water the shop may discharge per shift.\nparam rinse_allowance := read \"rmp.data\" as \"1n\" use 1 comment \"#\";\n\nset cycles := {read \"cycles.data\" as \"<1s,2s>\" comment \"#\"};\n\nparam cycle_cost [cycles] := read \"cycles.data\" as \"<1s,2s> 3n\" comment \"#\";\nparam cycle_rinse[cycles] := read \"cycles.data\" as \"<1s,2s> 4n\" comment \"#\";\n\nvar CYCLE[cycles] binary;\n\nminimize plating_cost:\n  sum <s,c> in cycles with <s> in subprob_ids do (cycle_cost[s,c] * CYCLE[s,c]);\n\n#@begin_constraints\n# The one coupling row.  Two rinse units per open cycle and an allowance of five\n# means at most TWO tanks may run open; the other two must close their loops and\n# pay the closed-loop premium.\nsubto rmp_001:\n  sum <s,c> in cycles: (cycle_rinse[s,c] * CYCLE[s,c]) <= rinse_allowance;\n#@end_constraints\n\ninclude \"plating_tank.zpl\";\n"
+        },
+        "metadata": {
+          "note": "INLINE, named Pf.zpl."
+        }
+      },
+      "plating_tank": {
+        "language": "zimpl",
+        "source": {
+          "inline": "# Copyright (c) 2026 by Stan Stringfellow. SPDX-License-Identifier: EPL-2.0\n#\n# The per-tank block rows.  Included by the master as \"plating_tank.zpl\".\n#\n# One template serves all four tanks across three engines, symphony, cbc and\n# highs.  The model text knows nothing about that and must not: the engine is a\n# document field on the service binding, and the same compiled block is handed to\n# whichever engine the binding names.\n\nsubto sub000_001: forall <s> in subprob_ids with card({<s,c> in cycles}) > 0 do\n  sum <s,c> in cycles: CYCLE[s,c] == 1;\n"
+        },
+        "metadata": {
+          "note": "INLINE, staged into the master's compile as plating_tank.zpl. One template for all four tanks: the engine is a property of the service binding, not of the model."
+        }
+      }
+    },
+    "data": {
+      "subprobs": {
+        "format": "zimpl_data",
+        "distribution": "per_service_id",
+        "source": {
+          "inline": "10058\n10048\n10038\n10028\n"
+        },
+        "metadata": {
+          "note": "The service-id collection, four ids."
+        }
+      },
+      "rmp": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# rinse water the shop may discharge per shift\n5\n"
+        },
+        "metadata": {
+          "note": "The rinse allowance, five units."
+        }
+      },
+      "cycles": {
+        "format": "zimpl_data",
+        "distribution": "all_nodes",
+        "source": {
+          "inline": "# tank_id  cycle   cost   rinse_units\n#\n# Every tank may run OPEN (cheap, two rinse units) or CLOSED (dearer, none).  The\n# closed-loop premium differs per tank -- 4, 5, 6 and 7 -- and that is what makes\n# the optimum unique: with an allowance of five, at most two tanks may run open,\n# so exactly two must pay a premium, and the two cheapest premiums are the ones to\n# pay.\n10058     open     1.0    2\n10058     closed   5.0    0\n10048     open     2.0    2\n10048     closed   7.0    0\n10038     open     3.0    2\n10038     closed   9.0    0\n10028     open     4.0    2\n10028     closed  11.0    0\n"
+        },
+        "metadata": {
+          "note": "Cost and rinse use per tank and cycle."
+        }
+      }
+    }
+  },
+  "topology": {
+    "rootNodeId": "plating_shop",
+    "nodes": {
+      "plating_shop": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "priceMaster": {
+            "modelRef": "plating_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "dip",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip, and it is the ONLY choice: the snapshot lists dip alone at priceMaster and everything else is solver.engine_role_incompatible."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "tank_1": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "plating_tank",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "cycles"
+            ],
+            "metadata": {
+              "note": "symphony -- the role default, and the only one of the four that is priceSubproblem-only in the snapshot's role list."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "tank_2": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "plating_tank",
+            "solver": {
+              "kind": "cpu",
+              "engine": "symphony",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "cycles"
+            ],
+            "metadata": {
+              "note": "symphony. clp at this tank is refused by the deep review (pf_App --dry-run --deep) as solver.engine_mip_capability_required: the tank's block is binary and clp has no MIP solve. A campaign submitted without that review sends the tank a pricing request that fails with \"Engine 'clp' does not solve a MIP.\" and the log line 'The clp engine refused the subproblem solve.', and the master then prices the tank's block by substitution (dip_cbc_fallback) and the campaign completes degraded. clp is EXECUTABLE at this role in the snapshot, and the reviewer's proven table has no row for it there; the corpus names only placements a lane has run."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "tank_3": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "plating_tank",
+            "solver": {
+              "kind": "cpu",
+              "engine": "cbc",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10038
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "cycles"
+            ],
+            "metadata": {
+              "note": "cbc. The deep review accepts it here, and it solves the tank's binary block: it reads the leaf's container and solves a copy of it, integrality included. cbc@priceSubproblem@1 is PROVEN by a lane (tests/e2e/coverage.tsv), so the coverage advisory does not flag this binding."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "tank_4": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "priceSubproblem": {
+            "modelRef": "plating_tank",
+            "solver": {
+              "kind": "cpu",
+              "engine": "highs",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10028
+                ]
+              }
+            },
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "cycles"
+            ],
+            "metadata": {
+              "note": "highs -- listed at the same three roles, and the one mip-capable engine that is NOT additionally refused at resourceSubproblem."
+            }
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "shop_to_tank_1": {
+        "parentNodeId": "plating_shop",
+        "childNodeId": "tank_1",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {
+          "note": "Four boundaries, one paradigm. All of a node's child boundaries must carry the same paradigm; varying the engine per child does not vary the paradigm."
+        }
+      },
+      "shop_to_tank_2": {
+        "parentNodeId": "plating_shop",
+        "childNodeId": "tank_2",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      },
+      "shop_to_tank_3": {
+        "parentNodeId": "plating_shop",
+        "childNodeId": "tank_3",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      },
+      "shop_to_tank_4": {
+        "parentNodeId": "plating_shop",
+        "childNodeId": "tank_4",
+        "paradigm": "price_directed",
+        "binding": "dantzig_wolfe",
+        "coupling": {
+          "mode": "authoring_convention",
+          "declarations": []
+        },
+        "options": {},
+        "metadata": {}
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 0,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

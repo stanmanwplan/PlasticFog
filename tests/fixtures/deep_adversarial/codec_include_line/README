@@ -1,0 +1,14 @@
+THE ONE DEFECT: the master's include carries no quotes.
+
+Z11. The listener takes the filename from the NEXT TWO DOUBLE QUOTES, wherever
+they are (pf_OpService_OverallProblem_Listener.cpp:497-499), and nothing checks
+that they are on the include's own line. An include written any other way adopts
+quoted text from further down the file. The convention is stated in that file's
+own comment and enforced nowhere: "Each include statement must specify a file
+name delimited by double quotes, and nothing else."
+
+The include is NOT on line 1 and it names the real child template, so this case
+isolates the line-shape rule from zimpl.include_first_line beside it.
+
+Enforced in the CODEC, on the measurement recorded in the sibling case.
+The objective is minimize, not maximize (a maximise objective is refused at staging, zimpl.maximize_unsupported); the defect above is the same under either sense.

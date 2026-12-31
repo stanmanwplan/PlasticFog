@@ -1,0 +1,98 @@
+{
+  "format": "pf-nested-integer-v1",
+  "id": "ic10_identical_siblings",
+  "meta": {
+    "argument": "Each leaf is the binary interval. The root feasible polygon has vertices (0,0), (1,0), (0,1), all integral, and the minimum is -1. The optimal face also contains fractional convex combinations; this case is symmetry coverage, not the unique-solution control.",
+    "depth": 2,
+    "hand_values": {
+      "z_DW_int": "-1",
+      "z_DW_rel": "-1",
+      "z_IP": "-1",
+      "z_LP": "-1"
+    },
+    "inner_iteration_caps": "none on every mid",
+    "intent": "Two isomorphic sibling blocks have identical domains, rows, objective coefficients and coupling coefficients. Their service identities remain distinct. Swapping the siblings preserves the mathematical problem and all four values, while still requiring one convexity equation and provenance record per sibling. The optimum has symmetric alternative integer witnesses.",
+    "tags": [
+      "identical_siblings",
+      "symmetry",
+      "integral_polytope"
+    ]
+  },
+  "nodes": [
+    {
+      "children": [
+        "A",
+        "B"
+      ],
+      "id": "R",
+      "interface": [],
+      "rows": [
+        {
+          "coeffs": {
+            "A.x": 1,
+            "B.x": 1
+          },
+          "name": "capacity",
+          "rhs": 1,
+          "sense": "<="
+        }
+      ],
+      "variables": {}
+    },
+    {
+      "children": [],
+      "id": "A",
+      "interface": [
+        "x"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "A.x": 1
+          },
+          "name": "bit_cap",
+          "rhs": 1,
+          "sense": "<="
+        }
+      ],
+      "variables": {
+        "x": {
+          "lb": 0,
+          "ub": 1
+        }
+      }
+    },
+    {
+      "children": [],
+      "id": "B",
+      "interface": [
+        "x"
+      ],
+      "rows": [
+        {
+          "coeffs": {
+            "B.x": 1
+          },
+          "name": "bit_cap",
+          "rhs": 1,
+          "sense": "<="
+        }
+      ],
+      "variables": {
+        "x": {
+          "lb": 0,
+          "ub": 1
+        }
+      }
+    }
+  ],
+  "objective": {
+    "coeffs": {
+      "A.x": -1,
+      "B.x": -1
+    },
+    "constant": 0
+  },
+  "root": "R",
+  "seed": 1601
+}

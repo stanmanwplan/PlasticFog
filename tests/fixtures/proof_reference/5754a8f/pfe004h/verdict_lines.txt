@@ -1,0 +1,2 @@
+ASSERT PASS  (pfe004h) -- 20 check(s)
+RESULT: PASS (pfe004h, Ns)

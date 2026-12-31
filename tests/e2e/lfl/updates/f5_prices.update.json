@@ -1,0 +1,23 @@
+{
+ "schemaVersion": "pf.problem_update.v1",
+ "update": {
+  "id": "f5_prices_095",
+  "problemId": "perf_f5_n1024_t96_s20262201_wide_coord_k16_lean",
+  "baseRevision": 1,
+  "mode": "json_patch",
+  "interrupt": "never",
+  "description": "The energy price per slot and the peak price x 0.95: two data files."
+ },
+ "payload": [
+  {
+   "op": "replace",
+   "path": "/resources/data/r_peak/source/file",
+   "value": "upd_prices/r_peak.data"
+  },
+  {
+   "op": "replace",
+   "path": "/resources/data/r_price/source/file",
+   "value": "upd_prices/r_price.data"
+  }
+ ]
+}

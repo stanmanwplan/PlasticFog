@@ -1,0 +1,512 @@
+{
+  "execution": {
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "maxIterations": 0,
+    "metadata": {},
+    "results": {
+      "interimProgress": false,
+      "output": "results.json",
+      "return": "overall",
+      "returnScopes": [
+        "overall"
+      ],
+      "variableFilter": [],
+      "waitSeconds": 900
+    },
+    "timeLimitSeconds": 0.0
+  },
+  "problem": {
+    "description": "depth6 | DW>DW chain | engines differing by LEVEL (symphony at the mid's sub half, highs at the bottom leaves)",
+    "id": "d6_dwdw_mixedleaf",
+    "metadata": {
+      "bhsBottom": "dw",
+      "bhsConfigId": "d6-dwdw-mixedleaf",
+      "bhsDepth": "6",
+      "bhsKind": "solve",
+      "generator": "tests/tools/bhs/generate.py",
+      "generatorSeed": "20260906"
+    },
+    "revision": 0,
+    "version": "1.0.0"
+  },
+  "resources": {
+    "data": {
+      "lev0_subprobs": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "subprobs.data"
+        }
+      },
+      "lev1_ids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "l1_ids.data"
+        }
+      },
+      "lev1_subprobs": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "l1/subprobs.data"
+        }
+      },
+      "lev2_ids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "l2_ids.data"
+        }
+      },
+      "lev2_subprobs": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "l2/subprobs.data"
+        }
+      },
+      "lev3_ids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "l3_ids.data"
+        }
+      },
+      "lev3_subprobs": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "l3/subprobs.data"
+        }
+      },
+      "lev4_ids": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "l4_ids.data"
+        }
+      },
+      "lev4_subprobs": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "l4/subprobs.data"
+        }
+      }
+    },
+    "models": {
+      "master_l1": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L1_master.zpl"
+        }
+      },
+      "master_l2": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L2_master.zpl"
+        }
+      },
+      "master_l3": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L3_master.zpl"
+        }
+      },
+      "master_l4": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L4_master.zpl"
+        }
+      },
+      "root_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Pf.zpl"
+        }
+      },
+      "tmpl_l0": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L0_sub.zpl"
+        }
+      },
+      "tmpl_l1": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L1_sub.zpl"
+        }
+      },
+      "tmpl_l2": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L2_sub.zpl"
+        }
+      },
+      "tmpl_l3": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L3_sub.zpl"
+        }
+      },
+      "tmpl_l4": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "L4_sub.zpl"
+        }
+      }
+    }
+  },
+  "schemaVersion": "pf.problem_definition.v1",
+  "topology": {
+    "boundaries": {
+      "b_l0_to_mid": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "n1_mid",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "n0_root"
+      },
+      "b_l1_to_mid": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "n2_mid",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "n1_mid"
+      },
+      "b_l2_to_mid": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "n3_mid",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "n2_mid"
+      },
+      "b_l3_to_mid": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "n4_mid",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "n3_mid"
+      },
+      "b_mid_to_a": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "nb_leaf_a",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "n4_mid"
+      },
+      "b_mid_to_b": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "nb_leaf_b",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "n4_mid"
+      },
+      "b_root_to_leaf": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "n1_leaf",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "n0_root"
+      }
+    },
+    "nodes": {
+      "n0_root": {
+        "level": 0,
+        "metadata": {},
+        "role": "master",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "root_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            }
+          }
+        }
+      },
+      "n1_leaf": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "lev0_subprobs"
+            ],
+            "metadata": {},
+            "modelRef": "tmpl_l0",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  20058
+                ]
+              }
+            },
+            "solver": {
+              "engine": "symphony",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "n1_mid": {
+        "level": 1,
+        "metadata": {},
+        "role": "mid",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "master_l1",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1048
+                ]
+              }
+            }
+          },
+          "priceSubproblem": {
+            "dataRefs": [
+              "lev0_subprobs"
+            ],
+            "metadata": {},
+            "modelRef": "tmpl_l0",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1048
+                ]
+              }
+            },
+            "solver": {
+              "engine": "symphony",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "n2_mid": {
+        "level": 2,
+        "metadata": {},
+        "role": "mid",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "master_l2",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1058
+                ]
+              }
+            }
+          },
+          "priceSubproblem": {
+            "dataRefs": [
+              "lev1_subprobs",
+              "lev1_ids"
+            ],
+            "metadata": {},
+            "modelRef": "tmpl_l1",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1058
+                ]
+              }
+            }
+          }
+        }
+      },
+      "n3_mid": {
+        "level": 3,
+        "metadata": {},
+        "role": "mid",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "master_l3",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1068
+                ]
+              }
+            }
+          },
+          "priceSubproblem": {
+            "dataRefs": [
+              "lev2_subprobs",
+              "lev2_ids"
+            ],
+            "metadata": {},
+            "modelRef": "tmpl_l2",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1068
+                ]
+              }
+            }
+          }
+        }
+      },
+      "n4_mid": {
+        "level": 4,
+        "metadata": {},
+        "role": "mid",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {},
+            "modelRef": "master_l4",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1078
+                ]
+              }
+            }
+          },
+          "priceSubproblem": {
+            "dataRefs": [
+              "lev3_subprobs",
+              "lev3_ids"
+            ],
+            "metadata": {},
+            "modelRef": "tmpl_l3",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1078
+                ]
+              }
+            }
+          }
+        }
+      },
+      "nb_leaf_a": {
+        "level": 5,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "lev4_subprobs",
+              "lev4_ids"
+            ],
+            "metadata": {},
+            "modelRef": "tmpl_l4",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  20048
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "nb_leaf_b": {
+        "level": 5,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "lev4_subprobs",
+              "lev4_ids"
+            ],
+            "metadata": {},
+            "modelRef": "tmpl_l4",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  20038
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      }
+    },
+    "rootNodeId": "n0_root"
+  }
+}

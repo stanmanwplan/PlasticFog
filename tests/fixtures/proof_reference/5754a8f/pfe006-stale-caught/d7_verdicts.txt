@@ -1,0 +1,19 @@
+PASS  hook: PF_PRICING_FORCE_FALSE_EMPTY=10048:from=5:stale -- the identical lie pfe006-rider-unsettled-false tells
+PASS  hook: PF_PRICING_FORCE_RIDER_STALL is NOT set -- the certifier is free to answer, and that absence IS this lane
+PASS  hook: PF_PRICING_FORCE_UNPROVEN=10058,10048
+PASS  the STALE lie fired: 8 record(s) on child B -- a non-improving POINT, the only lie F3 says can move the answer
+PASS  audit_fail events: 2 (>= 1) -- a certification FOUND an improving column where the claim said there was none
+PASS  the audit failures are child B's, at round(s) 5 6-- the LYING child, and it is named
+PASS  control child A: ZERO audit failures -- it tells the truth and is not accused
+PASS  a settlement stamp exists -- the run reached a TRUE terminal
+PASS  escalated: 1 -- the run's remainder moved to rider-on-every-claim, with no further draws
+PASS  audit_failures in the stamp: 2 (>= 1)
+PASS  envelope status: feasible
+PASS  document proofStatus: unproven -- the answer is published and no proof of it is claimed
+PASS  envelope bestBound: absent, and the envelope says so (absent=bestBound)
+PASS  envelope objective: -61.0 (ORACLE -61.0 +/-0.005) -- THE WITHHELD COLUMN CAME BACK THROUGH THE CERTIFIER
+PASS  app exit: 10 -- the run completes; its proof is withheld, because the leaves' own answers stay unproven
+PASS  envelope: ZERO serviceErrors -- a caught lie is not a failed run
+PASS  NO terminal_unsettled record -- the arm has nothing to fire on when every rider answers
+PASS  state machines: zero state.command_rejected records on any stream -- every rider is an ORDINARY reduced-costs cycle
+ASSERT PASS  (pfe006-stale-caught) -- 18 check(s)

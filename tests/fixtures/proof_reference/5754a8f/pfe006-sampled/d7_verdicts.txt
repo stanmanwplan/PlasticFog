@@ -1,0 +1,40 @@
+PASS  app exit: 10 -- the document that ratchet entry S3 refused is ACCEPTED and EXECUTED (feasible: its proof withheld)
+PASS  results document: present at app/results.json
+PASS  envelope status: feasible
+PASS  envelope bestBound: absent, and the envelope says so (absent=bestBound)
+PASS  envelope objective: -61.0 (ORACLE -61.0 +/-0.005, the SAME optimum pfe006-k1 reaches)
+PASS  pricing rounds: 8 (ORACLE 8 -- the K = 1 trace's seven, and the round its unproven close costs)
+PASS  draw: child 10058 round 4 = 0.87150164279795583 (SKIP) -- ORACLE exact at 17 significant digits
+PASS  draw: child 10058 round 5 = 0.042528866282615985 (CERTIFY) -- ORACLE exact at 17 significant digits
+PASS  draw: child 10058 round 6 = 0.56627762073313936 (SKIP) -- ORACLE exact at 17 significant digits
+PASS  draw: child 10058 round 7 = 0.60551957115715138 (SKIP) -- ORACLE exact at 17 significant digits
+PASS  draw: child 10048 round 7 = 0.43680814135176171 (CERTIFY) -- ORACLE exact at 17 significant digits
+PASS  decision: child 10058 round 5 -- certified_inline (draw < 0.5)
+PASS  decision: child 10048 round 7 -- certified_inline (draw < 0.5)
+PASS  decision: child 10058 round 4 -- sampled_skip (draw >= 0.5)
+PASS  decision: child 10058 round 6 -- sampled_skip (draw >= 0.5)
+PASS  decision: child 10058 round 7 -- sampled_skip (draw >= 0.5)
+PASS  no claim at round 1 child 10058 -- ORACLE: alpha admits its column, so no draw is taken
+PASS  no claim at round 1 child 10048 -- ORACLE: alpha admits its column, so no draw is taken
+PASS  no claim at round 2 child 10058 -- ORACLE: alpha admits its column, so no draw is taken
+PASS  no claim at round 2 child 10048 -- ORACLE: alpha admits its column, so no draw is taken
+PASS  no claim at round 3 child 10058 -- ORACLE: alpha admits its column, so no draw is taken
+PASS  no claim at round 3 child 10048 -- ORACLE: alpha admits its column, so no draw is taken
+PASS  TERMINAL OVERRIDE: child A (10058) round 7 certified_at_terminal -- its draw 0.60551957115715138 said SKIP and the invariant overrode it
+PASS  child B (10048) round 7: certified inline, so it does NOT reach the interception
+PASS  settlement claims: 5 (ORACLE 5)
+PASS  settlement certified_inline: 2 (ORACLE 2)
+PASS  settlement skipped: 3 (ORACLE 3)
+PASS  settlement certified_at_terminal: 1 (ORACLE 1)
+PASS  settlement audit_failures: 0 (ORACLE 0)
+PASS  settlement audit_settled: 0 (ORACLE 0)
+PASS  settlement escalated: 0 (ORACLE 0)
+PASS  settlement residual_debt: 2 (ORACLE 2)
+PASS  residual debt NAMES the two unsettled interior claims: 10058@4,10058@6 (child A, rounds 4 and 6)
+PASS  D7 identity 1: claims (5) == certified_clean (2) + audit_settled (0) + skipped (3)
+PASS  D7 identity 2: skipped (3) >= certified_at_terminal (1)
+PASS  D7 identity 3: audit_settled (0) <= certified_inline (2) + certified_at_terminal (1), and 0 unless audit_failures (0) >= 1 with escalated (0)
+PASS  rider exchanges: 5 published (ORACLE 5 -- two inline, one terminal at round 7, two terminal at round 8)
+PASS  defaults off: ZERO farm stamps -- this document carries no speculation block
+PASS  state machines: zero state.command_rejected records on any stream -- a rider is an ORDINARY reduced-costs cycle
+ASSERT PASS  (pfe006-sampled) -- 39 check(s)

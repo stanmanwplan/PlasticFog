@@ -1,0 +1,18 @@
+{
+  "bottom": "dw",
+  "configId": "d4-state-iterlimit",
+  "depth": 4,
+  "engines": [
+    "dip@priceMaster@0",
+    "dip@priceMaster@1",
+    "dip@priceMaster@2",
+    "symphony@priceSubproblem@1",
+    "symphony@priceSubproblem@2",
+    "symphony@priceSubproblem@3"
+  ],
+  "kind": "state",
+  "placement": "explicit",
+  "seed": 20260906,
+  "status": "iteration_limit",
+  "why": "execution.maxIterations = 2 at depth 4, on a root that prices a six-option staircase leaf and so needs more pricing rounds than the cap allows. With nothing set (pf.oracle.placement=all) the root closes at its round zero on the fused MIP's certificate, before its first pricing round, and the answer is `optimal` (`proven_under_contract`, `shipped_models`); pf.oracle.placement=mids leaves the root unplaced, so it prices and the limit of rounds is met"
+}

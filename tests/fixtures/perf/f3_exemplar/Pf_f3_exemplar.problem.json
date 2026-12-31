@@ -1,0 +1,292 @@
+{
+  "execution": {
+    "convergenceTolerance": 1e-06,
+    "innerSolvePolicy": "converged",
+    "maxIterations": 0,
+    "metadata": {},
+    "results": {
+      "interimProgress": false,
+      "output": "results.json",
+      "return": "overall",
+      "returnScopes": [
+        "overall"
+      ],
+      "variableFilter": [],
+      "waitSeconds": 3600
+    },
+    "timeLimitSeconds": 0.0
+  },
+  "problem": {
+    "description": "Performance instance f3_exemplar, family f3 (portfolio): a flat price-directed root over 3 sites, each taking a convex mix of 3 candidate plans over 6 items under one shared budget.",
+    "id": "perf_f3_exemplar",
+    "metadata": {
+      "generator": "tests/tools/perf/gen_perf.py",
+      "generatorSeed": "20261030",
+      "perfFamily": "f3",
+      "perfInstance": "f3_exemplar",
+      "perfIntegral": "no: every variable is continuous",
+      "perfParameters": "sites=3 plans-per-site=3 childsize=6",
+      "sourceRoot": "Run with --source-root at a directory holding Pf.zpl (Pf_f3_exemplar.zpl installed under that name) and every other file of this instance directory."
+    },
+    "revision": 0,
+    "version": "1.0.0"
+  },
+  "resources": {
+    "data": {
+      "demand": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "demand.data"
+        }
+      },
+      "items": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "items.data"
+        }
+      },
+      "plans": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "plans.data"
+        }
+      },
+      "rmp": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "rmp.data"
+        }
+      },
+      "subprobs": {
+        "distribution": "per_service_id",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "subprobs.data"
+        }
+      },
+      "supply": {
+        "distribution": "all_nodes",
+        "format": "zimpl_data",
+        "metadata": {},
+        "source": {
+          "file": "supply.data"
+        }
+      }
+    },
+    "models": {
+      "rmp_master": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Pf.zpl"
+        }
+      },
+      "subproblem_model": {
+        "language": "zimpl",
+        "metadata": {},
+        "source": {
+          "file": "Sub_01.zpl"
+        }
+      }
+    }
+  },
+  "schemaVersion": "pf.problem_definition.v1",
+  "topology": {
+    "boundaries": {
+      "root_to_site_10038": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "site_10038",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "root"
+      },
+      "root_to_site_10048": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "site_10048",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "root"
+      },
+      "root_to_site_10058": {
+        "binding": "dantzig_wolfe",
+        "childNodeId": "site_10058",
+        "coupling": {
+          "declarations": [],
+          "mode": "authoring_convention"
+        },
+        "metadata": {},
+        "options": {},
+        "paradigm": "price_directed",
+        "parentNodeId": "root"
+      }
+    },
+    "nodes": {
+      "root": {
+        "level": 0,
+        "metadata": {},
+        "role": "master",
+        "services": {
+          "priceMaster": {
+            "dataRefs": [],
+            "metadata": {
+              "note": "dip, the only engine legal at a price master."
+            },
+            "modelRef": "rmp_master",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "solver": {
+              "engine": "dip",
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "site_10038": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "plans",
+              "items",
+              "supply",
+              "demand"
+            ],
+            "metadata": {},
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10038
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "site_10048": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "plans",
+              "items",
+              "supply",
+              "demand"
+            ],
+            "metadata": {},
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      },
+      "site_10058": {
+        "level": 1,
+        "metadata": {},
+        "role": "subproblem",
+        "services": {
+          "priceSubproblem": {
+            "dataRefs": [
+              "subprobs",
+              "rmp",
+              "plans",
+              "items",
+              "supply",
+              "demand"
+            ],
+            "metadata": {},
+            "modelRef": "subproblem_model",
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "solver": {
+              "engine": "highs",
+              "guarantee": {
+                "certification": {
+                  "policy": {
+                    "mode": "terminal_only",
+                    "seed": 20260816
+                  }
+                },
+                "requirement": "exact_required"
+              },
+              "kind": "cpu",
+              "options": {}
+            }
+          }
+        }
+      }
+    },
+    "rootNodeId": "root"
+  }
+}

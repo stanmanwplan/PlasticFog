@@ -1,0 +1,22 @@
+limits-innerbound: midres-cap (tests/fixtures/bh2/midres-cap: a price
+root 1038 over ONE resource mid 1048, a Benders master, over ONE resource leaf 20048; hand optimum 1.0
+at y = 1) with the document's execution.innerSolvePolicy converged (was bounded_iterations,
+innerIterationBound 1, both document-global) and ONE added key, solver.limits.innerIterationBound 1,
+on the MID's master binding (n1_mid, resourceMaster 1048); the window 120 (was 900). Every .zpl and
+.data file is midres-cap's, byte for byte.
+
+A fixture where the per-binding bound bites. Measured: the builder stamps
+pf.limits.innerIterationBound=1 (innerIterationBoundSource=binding) on the mid's master module beside
+pf.inner_solve_policy=converged; the mid's PF_MID line reads `innerSolvePolicy=bounded_iterations ...
+bound=1 limit_source=binding`; its first inner campaign ends on the cap, `PF_MID_TRUNCATED_ANSWER
+iter=1` and `PF_MID_INNER_END iter=1 ... innerTruncated=1`; its second lifts the cap
+(`PF_MID_CAP_LIFTED iter=2 reason=not_proven_improving ... policy=bounded_iterations bound=1`); the
+campaign ends optimal 1.0, monolith 1 agree=yes -- what midres-cap measures with its document-global
+bound.
+
+Without the key (the control): the converged mid, PF_MID_INNER_END innerTruncated=0 at iter 1 and 2,
+optimal 1.0.
+
+Why not midtrunc-d3 (tried first): its single-block mid, under the per-binding bound 1 or under its
+own document-global bound 1 alike, arms the cap and lifts it (not_proven_improving) and never ends an
+inner campaign truncated; the two runs have the same shape.

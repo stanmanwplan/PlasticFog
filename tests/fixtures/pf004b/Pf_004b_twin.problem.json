@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "pf.problem_definition.v1",
+  "problem": {
+    "id": "pf_004b_robot_cell",
+    "version": "1.0.0",
+    "revision": 0,
+    "description": "The robot cell. A resource-directed cell master buys capability slots for two robots and pays whatever recourse each robot then needs; a shared-slot row lets only one of the two robots take its second slot. This is the first fixture whose boundaries are resource_directed/benders rather than price_directed/dantzig_wolfe: the master publishes ALLOCATIONS downward and the robots answer with CUTS, and the master's whole picture of recourse is one epigraph variable plus the cuts it has been sent.",
+    "metadata": {
+      "expectedObjective": "42.0",
+      "oracle": "THE TWIN'S OWN (tests/fixtures/pf004b/README, \"The twin\"): Pf_004b_mono.zpl with robot A's cost 5 * xa2 changed to 6 * xa2, the one change of Robot_A_twin.zpl, compiled with the vendored Zimpl and solved with the vendored cbc (Objective value 42.00000000) and SYMPHONY (Solution Cost 42.0000000000), cross-checked by a campaign of the twin's own (tests/e2e/run_document.sh: envelope optimal, objective 42.0, y1=1, y2=1, z1=1, z2=0).",
+      "handEnumeration": "Robot A needs xa1 >= 4-2*y1 and xa2 >= 3-y2 with xa1+xa2 <= 5, so y1=0 is infeasible (needs 7 > 5); with the twin's cost 3*xa1 + 6*xa2 its recourse is 18 at (y1,y2)=(1,1) and 24 at (1,0). Robot B is the base's: 16 at (z1,z2)=(1,1) and 21 at (1,0). With y1=z1=1 forced and shared_slot allowing at most one of y2,z2: (0,0) -> 2 + 24 + 21 = 47; (1,0) -> 3 + 18 + 21 = 42; (0,1) -> 3 + 24 + 16 = 43; (1,1) refused. Minimum 42, attained once, at (y2,z2)=(1,0) -- the twin is not symmetric in the two robots.",
+      "whyCoordinationIsRequired": "Each robot alone would take BOTH its slots (robot A's recourse 18 against 24, a saving of 24 - 18 = 6 for a cost of 1; robot B's 16 against 21, a saving of 21 - 16 = 5), so the uncoordinated pair costs 4 + 18 + 16 = 38 and violates shared_slot. 38 is unreachable; 42 is the price of the contention. As in pf003m, the optimum is strictly worse than the sum of the independent minima, which is what makes this a decomposition test rather than an arithmetic one.",
+      "whyBothCutFamiliesFire": "y1=0 (or z1=0) makes that robot's recourse INFEASIBLE, and the master's first round -- with no cuts installed and pf_theta free at its lower bound -- minimizes to the all-zero allocation. So the first round necessarily produces a FEASIBILITY cut from each robot. Once y1=z1=1 is forced, both robots are feasible and answer with OPTIMALITY cuts, which is what lifts pf_theta off zero and moves the master from 2 to 42. A run that reached 42 with either family missing would not be this fixture converging.",
+      "couplingVocabulariesDiffer": "The master names the slots y1,y2 (robot A) and z1,z2 (robot B); BOTH robot models name their own linking columns g1,g2. That is deliberate: an allocation is published in the master's vocabulary, the columns are fixed in the child's, and the cut has to come back in the master's or it would install a row over columns the master does not carry. Naming them alike would make the translation accidentally correct and untested.",
+      "epigraphPrecedence": "Pf_004b.zpl DECLARES pf_theta, and each boundary ALSO carries a side_declaration entry keyed \"epigraph\". Both routes are supported and the model declaration wins, per pf_BendersMaster::setup. The fixture carries both so the precedence is exercised rather than asserted.",
+      "sourceRoot": "Run with --source-root pointing at the directory holding Pf.zpl (Pf_004b.zpl installed under that name), Robot_A_twin.zpl and Robot_B.zpl."
+    }
+  },
+  "resources": {
+    "models": {
+      "cell_master": {
+        "language": "zimpl",
+        "source": {
+          "file": "Pf.zpl"
+        },
+        "metadata": {
+          "mustBeNamedPfZpl": "The RMP service hardcodes the Zimpl output basename and looks for Pf.tbl/Pf.mps, so the root model source must be installed as Pf.zpl. The harness installs Pf_004b.zpl under that name.",
+          "note": "No .block file is generated for this model and none is needed: genBlockFile() partitions a model into DIP pricing blocks, and a Benders master has no blocks -- it grows by ROWS over the linking variables plus pf_theta. The RMP manager's paradigm branch skips block generation entirely for a resource master."
+        }
+      },
+      "robot_a_model": {
+        "language": "zimpl",
+        "source": {
+          "file": "Robot_A_twin.zpl"
+        },
+        "metadata": {
+          "note": "Robot A's recourse LP. Continuous by rule: every cut is derived from LP duality, so an integer column here would make the cuts invalid rather than weak. problem.integer_resource_recourse refuses that at validation, and the subproblem service refuses it again against the compiled model."
+        }
+      },
+      "robot_b_model": {
+        "language": "zimpl",
+        "source": {
+          "file": "Robot_B.zpl"
+        },
+        "metadata": {
+          "note": "Robot B. A separate resource rather than a shared template, because each robot's linking columns pair with DIFFERENT master variables and the pairing lives on the boundary, not in the model."
+        }
+      }
+    },
+    "data": {}
+  },
+  "topology": {
+    "rootNodeId": "cell",
+    "nodes": {
+      "cell": {
+        "role": "master",
+        "level": 0,
+        "services": {
+          "resourceMaster": {
+            "modelRef": "cell_master",
+            "solver": {
+              "kind": "cpu",
+              "engine": "cbc",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  1038
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "The cell master, on the RMP service. cbc because the slot variables are binary: the loop holds the master in Clp and constructs a FRESH CbcModel over it per round, because OsiCbcSolverInterface does not see rows added after its first solve and a Benders master grows by rows every round."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "robot_a": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "robot_a_model",
+            "solver": {
+              "kind": "cpu",
+              "engine": "clp",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10058
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {
+              "note": "clp, and only clp: an integer-capable engine on a resource subproblem is the document declaring an integer recourse, and problem.integer_resource_recourse refuses it."
+            }
+          }
+        },
+        "metadata": {}
+      },
+      "robot_b": {
+        "role": "subproblem",
+        "level": 1,
+        "services": {
+          "resourceSubproblem": {
+            "modelRef": "robot_b_model",
+            "solver": {
+              "kind": "cpu",
+              "engine": "clp",
+              "options": {}
+            },
+            "placement": {
+              "explicit": {
+                "serviceIds": [
+                  10048
+                ]
+              }
+            },
+            "dataRefs": [],
+            "metadata": {}
+          }
+        },
+        "metadata": {}
+      }
+    },
+    "boundaries": {
+      "cell_to_robot_a": {
+        "parentNodeId": "cell",
+        "childNodeId": "robot_a",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "slot_1",
+              "kind": "variable",
+              "parentSymbol": "y1",
+              "childSymbol": "g1",
+              "ownerNodeId": "cell",
+              "valueType": "binary",
+              "metadata": {}
+            },
+            {
+              "couplingKey": "slot_2",
+              "kind": "variable",
+              "parentSymbol": "y2",
+              "childSymbol": "g2",
+              "ownerNodeId": "cell",
+              "valueType": "binary",
+              "metadata": {}
+            },
+            {
+              "couplingKey": "epigraph",
+              "kind": "variable",
+              "parentSymbol": "pf_theta",
+              "childSymbol": "pf_theta",
+              "ownerNodeId": "cell",
+              "valueType": "continuous",
+              "metadata": {
+                "note": "The epigraph BINDING, not a shared column: no child fixes pf_theta. It is separated from the coupling proper so that it can never be published inside an allocation, which would fix the master's own recourse variable in a model that does not declare it. Pf_004b.zpl declares pf_theta itself, and that declaration wins."
+              }
+            }
+          ]
+        },
+        "options": {},
+        "metadata": {
+          "note": "The missing-subproblem policy is NOT set in this document: no path carries such a key from the definition to the runtime. It is resolved from PF_SUBPROB_POLICY_<serviceId>, then PF_MISSING_SUBPROB_POLICY, then the resource-child default -- see docs/design/DESIGN_FAILURE_POLICY.md. A document that asked for substitute on a resource child would still be refused at the codec as boundary.substitute_invalid_for_resource; there is no surrogate for a cut."
+        }
+      },
+      "cell_to_robot_b": {
+        "parentNodeId": "cell",
+        "childNodeId": "robot_b",
+        "paradigm": "resource_directed",
+        "binding": "benders",
+        "coupling": {
+          "mode": "side_declaration",
+          "declarations": [
+            {
+              "couplingKey": "slot_1",
+              "kind": "variable",
+              "parentSymbol": "z1",
+              "childSymbol": "g1",
+              "ownerNodeId": "cell",
+              "valueType": "binary",
+              "metadata": {}
+            },
+            {
+              "couplingKey": "slot_2",
+              "kind": "variable",
+              "parentSymbol": "z2",
+              "childSymbol": "g2",
+              "ownerNodeId": "cell",
+              "valueType": "binary",
+              "metadata": {}
+            }
+          ]
+        },
+        "options": {},
+        "metadata": {
+          "note": "Deliberately carries NO epigraph declaration, unlike cell_to_robot_a. The epigraph is the master's own variable and one binding is enough; a second would be a second place to disagree."
+        }
+      }
+    }
+  },
+  "execution": {
+    "maxIterations": 50,
+    "timeLimitSeconds": 0.0,
+    "convergenceTolerance": 0.000001,
+    "innerSolvePolicy": "converged",
+    "results": {
+      "return": "overall",
+      "output": "results.json",
+      "waitSeconds": 900,
+      "variableFilter": [],
+      "interimProgress": false,
+      "returnScopes": [
+        "overall"
+      ]
+    },
+    "metadata": {}
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "commands": true,
+  "coordinationMethods": [
+    "dantzig_wolfe",
+    "benders"
+  ],
+  "deepValidator": true,
+  "deferredVerbPrefixes": [],
+  "deployProviders": [
+    "local",
+    "launch",
+    "ssh"
+  ],
+  "engineBackendView": "registry",
+  "engines": [
+    {
+      "backend": {
+        "caps": {
+          "deterministic": true,
+          "dualRays": false,
+          "duals": false,
+          "executable": true,
+          "gpu": false,
+          "lp": true,
+          "mip": true,
+          "mipStarts": false,
+          "proofStatuses": true,
+          "reducedCosts": false,
+          "warmStartDual": false,
+          "warmStartPrimal": false
+        },
+        "registered": true
+      },
+      "executable": true,
+      "name": "symphony",
+      "roles": [
+        "priceSubproblem"
+      ]
+    },
+    {
+      "backend": {
+        "registered": false
+      },
+      "executable": true,
+      "name": "dip",
+      "roles": [
+        "priceMaster"
+      ]
+    },
+    {
+      "backend": {
+        "caps": {
+          "deterministic": true,
+          "dualRays": true,
+          "duals": true,
+          "executable": true,
+          "gpu": false,
+          "lp": true,
+          "mip": false,
+          "mipStarts": false,
+          "proofStatuses": true,
+          "reducedCosts": true,
+          "warmStartDual": true,
+          "warmStartPrimal": true
+        },
+        "registered": true
+      },
+      "executable": true,
+      "name": "clp",
+      "roles": [
+        "priceSubproblem",
+        "resourceMaster",
+        "resourceSubproblem"
+      ]
+    },
+    {
+      "backend": {
+        "caps": {
+          "deterministic": true,
+          "dualRays": false,
+          "duals": false,
+          "executable": true,
+          "gpu": false,
+          "lp": false,
+          "mip": true,
+          "mipStarts": false,
+          "proofStatuses": true,
+          "reducedCosts": false,
+          "warmStartDual": false,
+          "warmStartPrimal": false
+        },
+        "registered": true
+      },
+      "executable": true,
+      "name": "cbc",
+      "roles": [
+        "priceSubproblem",
+        "resourceMaster",
+        "resourceSubproblem"
+      ]
+    },
+    {
+      "backend": {
+        "caps": {
+          "deterministic": true,
+          "dualRays": true,
+          "duals": true,
+          "executable": true,
+          "gpu": false,
+          "lp": true,
+          "mip": true,
+          "mipStarts": false,
+          "proofStatuses": true,
+          "reducedCosts": true,
+          "warmStartDual": false,
+          "warmStartPrimal": false
+        },
+        "registered": true
+      },
+      "executable": true,
+      "name": "highs",
+      "roles": [
+        "priceSubproblem",
+        "resourceMaster",
+        "resourceSubproblem"
+      ]
+    },
+    {
+      "backend": {
+        "caps": {
+          "deterministic": false,
+          "dualRays": false,
+          "duals": true,
+          "executable": true,
+          "gpu": true,
+          "lp": true,
+          "mip": false,
+          "mipStarts": false,
+          "proofStatuses": false,
+          "reducedCosts": true,
+          "warmStartDual": false,
+          "warmStartPrimal": false
+        },
+        "registered": true
+      },
+      "executable": true,
+      "name": "cuopt",
+      "roles": [
+        "priceSubproblem",
+        "resourceSubproblem"
+      ]
+    }
+  ],
+  "frontends": [
+    "zimpl"
+  ],
+  "logDisplayModes": {
+    "executable": [
+      "none",
+      "fanin",
+      "per_service",
+      "tmux"
+    ],
+    "refused": []
+  },
+  "placementModes": {
+    "executable": [
+      "explicit",
+      "query",
+      "spawn",
+      "auto"
+    ],
+    "refused": []
+  },
+  "protocolVersion": 1,
+  "runSpecModes": {
+    "executable": [
+      "once",
+      "counted",
+      "continuous",
+      "interval"
+    ],
+    "refused": []
+  },
+  "runSpecOverlap": {
+    "executable": [
+      "skip",
+      "queue"
+    ],
+    "refused": []
+  },
+  "schema": "pf.problem_definition.v1",
+  "solverKinds": {
+    "executable": [
+      "cpu"
+    ],
+    "refused": [
+      "gpu"
+    ]
+  },
+  "updates": true,
+  "verbs": [
+    "ping",
+    "conductor.stop",
+    "capabilities",
+    "spec.import",
+    "spec.show",
+    "spec.search",
+    "spec.validate",
+    "spec.diff",
+    "spec.export",
+    "run.submit",
+    "run.command",
+    "run.status",
+    "deploy.plan",
+    "deploy.start",
+    "deploy.status",
+    "deploy.stop",
+    "deploy.restart",
+    "campaign.start",
+    "campaign.status",
+    "results.query",
+    "results.follow",
+    "logs.tail",
+    "promptpack.build"
+  ]
+}

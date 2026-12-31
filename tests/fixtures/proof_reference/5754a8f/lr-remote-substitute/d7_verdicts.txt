@@ -1,0 +1,18 @@
+PASS  env: PF_SUBPROB_POLICY_10058 unset -- the default policy
+PASS  env: PF_SUBPROB_REPLY_TIMEOUT_SECONDS=15
+PASS  app exit: 10
+PASS  results document: present at app/results.json
+PASS  envelope status: feasible
+PASS  envelope bestBound: absent, and the envelope says so (absent=bestBound) -- no bound stood before the first stand-in round
+PASS  envelope objective: 8.0 (tolerance 0.005)
+PASS  provenance.pricing: mixed -- one block was priced locally
+PASS  serviceErrors: none -- a substituted block is not an error
+PASS  substitutedBlocks: exactly one entry
+PASS  substitutedBlocks[0].subproblemServiceId: 10058
+PASS  substitutedBlocks[0].mechanism: dip_cbc_fallback
+PASS  substitutedBlocks[0].policy: substitute
+PASS  substitutedBlocks[0].firstRound: 1
+PASS  substitutedBlocks[0].roundsSkipped: 1
+PASS  substitutedBlocks[0].cause: reported_failure
+PASS  degradedBlocks[0]: 10058 reason reported_failure
+ASSERT PASS  (lr-remote-substitute) -- 17 check(s)

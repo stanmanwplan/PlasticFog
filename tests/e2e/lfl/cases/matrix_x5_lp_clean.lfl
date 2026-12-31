@@ -1,0 +1,13 @@
+# matrix_x5_lp_clean.lfl -- THE FAULT MATRIX, row x5_lp_clean: fault=none. Held to the row's recorded outcome.
+row       f4_d3_c44_choose_n200_s20261901_ib50
+instance  generate
+engine    highs
+columns   1
+timeout   600
+discovery rtps
+env       matrix_01.env
+expect status optimal
+expect proofStatus proven
+expect objective 2573.7879925660686
+expect bound 2573.787992566068
+expect envelope_rounds 1

@@ -1,0 +1,1 @@
+opt-comma: solver.options {note: 'a b, c', gap: {rel: 0.1}} on leaf A. XX-D3: the graph-map CSV tokenizer truncates at ',' and whitespace; an object value pretty-prints with newlines.
