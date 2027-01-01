@@ -1,0 +1,4339 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A distributed framework for nested, mixed-paradigm decomposition optimization">
+      
+      
+      
+        <link rel="canonical" href="https://stanmanwplan.github.io/PlasticFog/model-gathering/">
+      
+      
+        <link rel="prev" href="../architecture/hard-problems/">
+      
+      
+        <link rel="next" href="../speculative-farming/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Overview - PlasticFog</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#model-gathering" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="PlasticFog" class="md-header__button md-logo" aria-label="PlasticFog" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PlasticFog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Overview
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="PlasticFog" class="md-nav__button md-logo" aria-label="PlasticFog" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    PlasticFog
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurements
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Measurements
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../measurements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../measurements/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The measured problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../measurements/method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the measurements were made
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-issues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known issues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and startup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running the tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/what-fits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Currently implemented decomposition architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/first-problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring a Problem
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Authoring a Problem
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/problem-definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/four-ways/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem definitions, four ways
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/authoring-route/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The authoring route
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/llm-authoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring with a language model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/nested-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A nested problem, created and run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/zimpl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/zimpl-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl language reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compilation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Operating
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Running and Operating
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/workbench-tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/workbench/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/re-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Re-optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/pause-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pause, resume, stop, and related commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/reading-an-answer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading an answer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The GPU in the solution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/app-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services & control plane
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/state-machine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decomposition paradigms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/hard-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The hard problems, briefly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Gathering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model Gathering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-masters-use-model-gathering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which masters use model gathering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-model-gathering-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How model gathering works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-steps-in-one-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The steps in one run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-the-answer-is-proven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the answer is proven
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why the answer is proven">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if-a-childs-model-has-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If a child's model has changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-an-integer-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        At an integer node
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-model-gathering-applies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where model gathering applies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-engine-of-the-solve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The engine of the solve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-answer-states-about-model-gathering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the answer states about model gathering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#revisions-and-spot-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revisions and spot updates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Revisions and spot updates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-happens-at-a-revision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens at a revision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-time-goes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the time goes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-spot-update-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a spot update does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-later-release-should-do-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a later release should do (design)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-this-asks-of-the-gpu-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this asks of the GPU engine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings and limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-model-gathering-is-measured-and-tested" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where model gathering is measured and tested
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Farming
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Speculative Farming
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/using/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using speculative farming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_4" id="__nav_11_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Theory topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/column-generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Column generation & pricing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/first-order-lp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-order LP & inexactness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/proof-debt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proof debt & certification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/k-exchange/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    K-exchange farming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Competitive analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_6" id="__nav_11_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Approaches
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Approaches
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/plasmo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plasmo.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/coluna/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coluna.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/sddp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDDP.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/scenario-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenario decomposition frameworks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/gpu-first/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU-first solvers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/monolithic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monolithic solvers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_2" id="__nav_12_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/data/schemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/data/artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files & artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_3" id="__nav_12_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedding the libraries
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Embedding the libraries
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/problem-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality & Testing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality & Testing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Philosophy & methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/tests/harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test harness & fixtures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/why/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why these tests are meaningful
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/tests/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The fast suite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/tests/lanes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The lanes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/claims/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the tests hold
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upcoming features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/gpu-cpu-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU-CPU methods: ideas for exploration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-masters-use-model-gathering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which masters use model gathering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-model-gathering-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How model gathering works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-steps-in-one-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The steps in one run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-the-answer-is-proven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the answer is proven
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why the answer is proven">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if-a-childs-model-has-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If a child's model has changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-an-integer-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        At an integer node
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-model-gathering-applies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where model gathering applies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-engine-of-the-solve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The engine of the solve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-answer-states-about-model-gathering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the answer states about model gathering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#revisions-and-spot-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revisions and spot updates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Revisions and spot updates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-happens-at-a-revision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens at a revision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-time-goes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the time goes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-spot-update-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a spot update does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-later-release-should-do-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a later release should do (design)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-this-asks-of-the-gpu-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this asks of the GPU engine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings and limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-model-gathering-is-measured-and-tested" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where model gathering is measured and tested
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="model-gathering">Model gathering<a class="headerlink" href="#model-gathering" title="Permanent link">&para;</a></h1>
+<p>PlasticFog's model gathering feature is an approach to solving deeply nested
+problems more quickly. Its innovations are primarily at the system level, and
+less so in its mathematics.</p>
+<p>In nested column generation, every round of a
+<a href="../glossary/#master">master</a> involves a complete solve by each master
+below it, so the work multiplies as the hierarchy deepens. With model
+gathering, a master gathers the models of the nodes below it, with their
+variables and constraints, and solves them together as one model, the
+<a href="../glossary/#the-gathered-model">gathered model</a>, under its own objective.
+The resulting solution serves as a warm start for the full nested solve. The
+solution of the gathered model may in fact be the solution of the overall
+problem. It may also be inexact, where a graphics processing unit (GPU)
+<a href="../glossary/#engine">engine</a> produced it, or out of date, where a child's
+model has changed since it was gathered.</p>
+<p>In any case, the full nested solve verifies the result. It starts from the
+gathered solution. Each child checks its part of that solution against its
+own current model, and then prices exactly at the gathered solution's prices.
+In a linear problem, if the bound from those prices meets the gathered
+solution's value, then one exchange with the children establishes optimality;
+if it does not, the nested solve continues from that starting point. A
+problem with integer variables is handled differently. (See
+<a href="#at-an-integer-node">At an integer node</a>.)</p>
+<p>The gathered model at the <a href="../glossary/#root">root</a> may be large. A GPU
+engine at the root can shorten the time to an answer, and the more so the
+larger the problem. NVIDIA cuOpt's first-order method, the primal-dual hybrid
+gradient for linear programming (PDLP), runs this solve on the GPU, where an
+exact engine on a processor is slow at this size. A first-order method
+satisfies the constraints within a small tolerance, and not exactly.
+PlasticFog therefore checks the solution itself, admits it only within a
+tolerance that the application sets, and still takes the bound from the
+children's exact pricing. (See
+<a href="#the-engine-of-the-solve">The engine of the solve</a> and
+<a href="../gpu/">The GPU in the solution</a>.)</p>
+<p>By default, masters below the root gather and solve the models of their own
+subtrees in the same way, which speeds up the overall solve. In the software,
+model gathering is called the <a href="../glossary/#the-oracle">oracle</a>. The name
+appears in the <a href="../glossary/#configuration-key">configuration keys</a> that
+control the approach, such as <code>pf.oracle.placement</code>, and in the
+<a href="../glossary/#record">records</a> that the services write as they carry it
+out, such as <code>PF_ORACLE_STEP</code>.</p>
+<p>It is not always possible to gather a model, for business, legal, or
+technical reasons. For example, two microfactories owned by different parties
+may be unwilling to send sensitive internal data to a root that they do not
+own. The masters above such a boundary then solve through ordinary pricing
+rounds, without the warm start that a gathered solve provides. (See
+<a href="#where-model-gathering-applies">Where model gathering applies</a>.)</p>
+<p>Model gathering provides value beyond simply solving the problem at a central
+node. Every node keeps its own model. For example, a factory cell controller,
+or a robot within that cell, holds the model of its own part of the problem
+and solves that part itself. After a <a href="../glossary/#revision">revision</a> that
+changes only costs, bounds, or right-hand sides of one or more models within
+the hierarchy, each affected node writes the new values into the model it
+holds, without compiling the model again. By default, the root then starts
+its solve from its previous answer. A revised answer can then arrive much
+sooner than the original answer. (See <a href="#revisions-and-spot-updates">Revisions and spot updates</a> for what happens
+when a problem changes, where the time goes, and what a later release should
+do differently. See
+<a href="../measurements/#initial-submissions-and-revisions">Initial submissions and revisions</a>
+for the measured times.)</p>
+<p>In this pre-release, every change reaches a node as a document sent to the
+deployment. The next planned addition lets a program at a node change that
+node's data directly, so that data arriving at the edge of a system is
+applied where it arrives. (See
+<a href="../roadmap/#local-data-updates-at-a-node">Local data updates at a node</a>.)</p>
+<h2 id="which-masters-use-model-gathering">Which masters use model gathering<a class="headerlink" href="#which-masters-use-model-gathering" title="Permanent link">&para;</a></h2>
+<p>The key <code>pf.oracle.placement</code> selects the masters that use model gathering
+(<a href="../getting-started/what-fits/#how-a-configuration-key-is-set">How a configuration key is set</a>).
+The table uses two terms. A <a href="../glossary/#mid">mid</a> is a master that is
+itself a child, also called a coordinator. A
+<a href="../glossary/#campaign">campaign</a> is one solve by one master, from its
+start to its answer.</p>
+<table>
+<thead>
+<tr>
+<th><code>pf.oracle.placement</code></th>
+<th>The masters that gather and solve their gathered model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>all</code>, the default</td>
+<td>every mid and the root</td>
+</tr>
+<tr>
+<td><code>mids</code></td>
+<td>every mid; where <a href="../glossary/#the-dual-step">the dual step</a> is on, its default, only the mids none of whose children is a mid, the same masters as <code>frontier</code></td>
+</tr>
+<tr>
+<td><code>frontier</code></td>
+<td>the mids none of whose children is a mid</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>none: every campaign is column generation from its master's own duals</td>
+</tr>
+</tbody>
+</table>
+<p>A <a href="../glossary/#leaf">leaf</a> is not a master, so the key never selects one.
+A master that the key selects, and that holds the models of its mid children,
+is called a placed master in the sections that follow.</p>
+<p>Two more names recur in those sections. The records call the gathered model
+the fused model: the fused linear program (LP), or the fused mixed-integer
+program (MIP). A price-directed master runs its column generation in
+COIN-OR's Decomposition for Integer Programming framework (DIP).</p>
+<h2 id="how-model-gathering-works">How model gathering works<a class="headerlink" href="#how-model-gathering-works" title="Permanent link">&para;</a></h2>
+<p>A root whose problem is linear and whose engine
+is exact follows the steps below. In cases where a root that solves on
+a GPU does something different, the step states the difference. A problem
+with integer variables differs in the ways described under
+<a href="#at-an-integer-node">At an integer node</a>. Each step names the service that
+acts, what is sent between services, and the
+<a href="../glossary/#record">record</a> that the acting service writes.</p>
+<ol>
+<li><strong>The children ship their models.</strong> At the start of a submission's first
+   campaign, a placed master asks each mid child for its model. A mid first asks
+   its own mid children for theirs, so the gathering recurses to the leaves,
+   and then ships its own model to its parent as text. A long textual model travels in pieces, called chunks, whose size is set by the key <code>pf.hosting.gather_chunk_bytes</code>. A leaf ships
+   nothing: the master's copy of a leaf's block is the leaf's model, since the
+   leaf compiles exactly those rows. A mid that has not received the model of
+   one of its own mid children, for example because that child did not answer
+   in time, does not ship an incomplete model: it ships nothing, and declines
+   its parent's request. (See
+   <a href="#where-model-gathering-applies">Where model gathering applies</a>.) A mid that
+   ships its model writes the record <code>PF_SUBTREE_MODEL event=ship</code>, which gives
+   the model's size in rows, columns, and nonzeros, and the size of its text in
+   bytes and chunks. The master writes one record
+   <code>PF_SUBTREE_MODEL event=gathered</code> for each model that it receives, which
+   names the child and gives the model's size.</li>
+<li><strong>The master assembles the gathered model:</strong> its own rows over its children's
+   models, in an extended column space where each child's private columns stay
+   its own. A fused LP of more than 10,000,000 nonzeros seeds nothing, and the
+   record states why. The model is kept for the submission's campaigns, and
+   assembled again where a child's model has changed (<a href="#if-a-childs-model-has-changed">If a child's model has
+   changed</a>). Record:
+   <code>PF_SUBTREE_MODEL event=fused</code>, with its size and its blocks from gathered
+   models (<code>gathered_blocks</code>) and from copies of leaves (<code>copy_blocks</code>).</li>
+<li><strong>It solves that model once,</strong> under the campaign's objective, with the
+   engine the planner chooses (<a href="#the-engine-of-the-solve">The engine of the
+   solve</a>). The record <code>PF_ORACLE_STEP event=seed</code>,
+   written when the seeds are entered, gives the solve's <code>status</code>, its value
+   <code>fused_obj</code>, and the engine.</li>
+<li><strong>It checks the point.</strong> Each child's part of the optimum, its
+   <a href="../glossary/#slice">slice</a>, is checked against the master's own rows and
+   bounds of that block, within 1e-7 x max(1, max|x|). The GPU engine's point is
+   inexact, and is seeded only where the <a href="../glossary/#the-contract">application
+   contract</a> admits it: every row and bound of the
+   fused LP within the contract's tolerance times the larger of 1 and the side,
+   by PlasticFog's own arithmetic (record <code>PF_ENGINE_POINT event=admitted</code>).</li>
+<li><strong>The children confirm their parts.</strong> With <code>pf.contract.model_probe</code> on, the
+   master first asks each mid child for its exact price at the gathered model's
+   prices and compares it, within 1e-6 on their scale, with the shipped model
+   solved at the same prices (<a href="../glossary/#model-probe">model probe</a>; record
+   <code>PF_PROBE_FIRST event=probed</code>). Then each mid child checks its slice against
+   its own live model (<code>pf.oracle.confirm</code>): its own rows, and its own children
+   in turn; a leaf makes one <a href="../glossary/#point-check">point check</a> against
+   the model it prices with (<a href="../glossary/#confirmation">confirmation</a>). A
+   declined slice is not seeded. Records: <code>PF_ORACLE_CONFIRM event=reply</code> on the
+   master's stream, <code>event=asked_together</code> on a mid's, <code>event=leaf_check</code> on a
+   leaf's.</li>
+<li><strong>It starts its campaign from the parts of that optimum.</strong> Each slice that
+   passed, and was confirmed, is the first column of its block in the master's
+   campaign: its <a href="../glossary/#seed">seed</a>. Each child confirms its part of
+   the point the first master solve makes of the seeds before that point is the
+   incumbent. Records: <code>PF_ORACLE_STEP event=seed</code>, <code>PF_POINT_ACCEPT
+   event=incumbent_accepted</code>.</li>
+<li><strong>It prices each child once at the solve's prices.</strong> The fused optimum's
+   duals give one price vector, u*. With the dual step on, the first pricing
+   round after the seeds is priced at u*: every child is asked, exactly, all
+   together, and the bound L(u*) is formed from their answers (<a href="#why-the-answer-is-proven">Why the answer
+   is proven</a>); a mid the probe priced is asked
+   again. Records: <code>PF_ORACLE_STEP event=dual_override</code>, then <code>event=dual_step</code>.
+   Where the engine is inexact, each child's plan at u*, its own exact optimum
+   at those prices, is asked instead, before the first pricing round, and
+   entered as a column of its block; L(u*) is filed at <a href="../glossary/#round-zero">round
+   zero</a>, and no child is asked twice.</li>
+<li><strong>The answer closes, or the pricing rounds go on;</strong> the campaign's one record
+   of the oracle's work and its outcome is <code>PF_ORACLE_STEP event=campaign</code>.<ul>
+<li>At a linear root whose engine is exact, the dual step's round is the first
+  pricing round: where the master's value and L(u*) meet within the <a href="../guide/reading-an-answer/#the-stop-tolerance">stop
+  tolerance</a>, the campaign
+  ends there, and the answer reads <code>rounds</code> 1.</li>
+<li>Where the bound was filed before the first pricing round, by the plans at
+  u* or by a fused MIP's point, the node may close at round zero: with a
+  bound held, where the master's value lies within <code>pf.contract.stop_tol</code>
+  (1e-6) of it relative to max(1, |value|) and within the absolute
+  tolerance of it, either way, and an incumbent is held no higher than the
+  master's value plus that tolerance. The absolute tolerance is 1e-6 at the
+  root and 1e-5 at a mid, or, under the application contract, the larger of
+  that and the contract's tolerance times max(1, |master|) (record
+  <code>PF_ORACLE_INTEGER event=round_zero</code> with <code>closed=1</code>; <code>rounds</code> 0).</li>
+<li>At a linear root under the application contract whose round zero did not
+  close, <a href="../glossary/#the-step-after-round-zero">the step after round
+  zero</a> offers the root's exact
+  point and then the admitted point, and closes where the incumbent lies
+  within the close's tolerance of the bound from the children's prices
+  (record <code>PF_SEEDS_CLOSE</code>).</li>
+<li>Otherwise column generation goes on from the master's own duals, from
+  whatever was seeded, as after a model that has not arrived, a slice
+  declined or rejected, or a gap beyond the stop tolerance.</li>
+</ul>
+</li>
+</ol>
+<h2 id="the-steps-in-one-run">The steps in one run<a class="headerlink" href="#the-steps-in-one-run" title="Permanent link">&para;</a></h2>
+<p>The smallest run on these pages whose master gathers and whose answer closes
+through the oracle is the nested problem of <a href="../guide/nested-example/">A nested
+example</a>: a root over 16 mids, each over four
+leaves of four devices, 256 devices in all. The radio station of
+<a href="../getting-started/installation/#startup-the-first-run">Installation</a> is
+smaller, but its master is over two leaves, so it gathers nothing. The command
+is that page's, run once in a clean installation of the tag:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/dev/repos/resolvium_foundational_framework<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">F</span><span class="o">=</span>tests/fixtures/lfl/f5_n256_t96_s20262201_wide_root_k4_lean<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>tests/e2e/run_document.sh<span class="w"> </span>--problem<span class="w"> </span><span class="nv">$F</span>/Pf_f5_n256_t96_s20262201_wide_root_k4_lean.problem.json<span class="w"> </span>--source-root<span class="w"> </span><span class="nv">$F</span><span class="w"> </span>--install-as<span class="w"> </span>Pf.zpl<span class="o">=</span>Pf_f5_n256_t96_s20262201_wide_root_k4_lean.zpl<span class="w"> </span>--expect<span class="w"> </span><span class="m">310</span>.88128624947217<span class="w"> </span>--domain<span class="w"> </span><span class="m">440</span><span class="w"> </span>--inforepo-port<span class="w"> </span><span class="m">12540</span><span class="w"> </span>--timeout<span class="w"> </span><span class="m">900</span><span class="w"> </span>--keep
+</code></pre></div>
+<p>The block gives the count of rounds, the status, and the <a href="../guide/reading-an-answer/#the-proof-word">proof
+word</a> from the <a href="../glossary/#results-document">results
+document</a>, <code>app/results.json</code> in the kept
+run's directory, and then the records, each the first of its kind on its stream: step 1 on mid 1048's stream and on the
+root's (service 1038), which wrote 16; step 2; step 5 at the root, at mid 1048,
+and at one of its leaves; steps 3, 4, and 6 in the seed's record, where CLP
+solved the model because its 18,708 rows are below 50,000; and steps 6 to 8.
+<code>...</code> marks what is left out.</p>
+<div class="highlight"><pre><span></span><code>    "rounds": 1,
+...
+    "status": "optimal",
+...
+  "proofStatus": "proven",
+...
+PF_SUBTREE_MODEL event=ship service=1048 parent_service=1038 ... rows=1545 cols=3012 nnz=7000 bytes=273225 chunks=1 ... children_gathered=0 missing=0 ...
+PF_SUBTREE_MODEL event=gathered service=1038 block=0 child=1048 ... rows=1545 cols=3012 nnz=7000 bytes=273225 ...
+PF_SUBTREE_MODEL event=fused service=1038 campaign=root rows=18708 cols=36478 ... nnz=90782 gathered_blocks=16 copy_blocks=0 ...
+PF_PROBE_FIRST event=probed service=1038 campaign=root mid_children=16 compared=16 mismatches=0 ...
+PF_ORACLE_CONFIRM event=reply service=1038 campaign=root block=0 child=1048 verdict=confirmed token=confirmed;resid=0;depth=1;asked=4 ...
+PF_ORACLE_CONFIRM event=asked_together service=1048 ... leaves=4 blocks=0,1,2,3 children=10028,10038,10048,10058 ...
+PF_ORACLE_CONFIRM event=leaf_check service=10028 parent_service=1048 ... verdict=confirmed ...
+PF_ORACLE_STEP event=seed service=1038 campaign=root lp_rows=18708 lp_cols=36478 lp_nnz=90782 ... status=optimal fused_obj=310.88128624947217 slices=16 validated=16 rejected=0 ... seeded=16 ... confirm_sent=16 confirmed=16 declined=0 ... engine=clp engine_chosen=auto_exact_clp engine_rows=18708 engine_threshold=50000 ...
+PF_POINT_ACCEPT event=incumbent_accepted service=1038 role=root campaign=root ... round=0 node=0 ... value=310.88128624947217 ...
+PF_ORACLE_STEP event=dual_override service=1038 campaign=root node=0 ...
+PF_ORACLE_STEP event=dual_step service=1038 campaign=root round=1 node=0 blocks=16 answered=16 exact_blocks=16 ... master_obj=310.88128624937633 ... l_ustar=310.88128624947217 gap=-9.5838004199322313e-11 ...
+PF_ORACLE_STEP event=campaign role=root service=1038 campaign=root ... pricing_rounds=1 ... one_round=1 ...
+</code></pre></div>
+<p>In the dual step's record, <code>l_ustar</code> is the bound L(u*), <code>master_obj</code> the
+master's value over the seeds, and <code>gap</code> the second less the first. <a href="../guide/nested-example/#the-proof-in-the-roots-records">A nested
+example</a> reads the
+same records step by step.</p>
+<h2 id="why-the-answer-is-proven">Why the answer is proven<a class="headerlink" href="#why-the-answer-is-proven" title="Permanent link">&para;</a></h2>
+<p>The argument is weak duality. Let u* = (pi*, alpha*), where pi* holds the
+fused optimum's duals on the master's own rows, and for each block b let v(b)
+be child b's own exact minimum of (c(b) − pi* A(b)) x. Then</p>
+<div class="highlight"><pre><span></span><code>L(u*) = pi* . (the rows' sides) + (the master-only columns' term) + sum over blocks of v(b)
+</code></pre></div>
+<p>is a lower bound on the optimum, valid for any price vector whose entries have
+the signs that the rows' senses allow. A block's term is the lower of its
+reply's bound and point where the reply carries a bound, else the child's exact
+minimum where the reply is <code>proven</code> or the block is the master's own; a reply
+with neither leaves the bound unformed, and a feasible column is never a term.
+L(u*) is filed as the node's bound, and DIP's own bound for that round is kept
+from standing above it.</p>
+<p>The seeded master stands at the fused optimum, so where its value and L(u*)
+meet within the stop tolerance, the campaign ends proven in that round: the
+search stops at 1e-6 at the root and 1e-5 at a mid, absolute, and the rules
+that decide the word compare at <code>pf.contract.stop_tol</code>, 1e-6, times max(1,
+|value|).</p>
+<p>The gathered model only steers. Every column a child returns is admitted at
+its true reduced cost, and L(u*) is formed from the children's own exact
+prices, so the proof does not rest on what was gathered. The children's
+confirmation checks the master's solution against their own live models, since
+the gathered model is their models as they were shipped. Every point an answer
+publishes passes PlasticFog's own point check, within <code>pf.contract.row_tol</code>
+(1e-9) times the larger of 1 and the side. What a proof still takes on trust is
+listed under <a href="../guide/reading-an-answer/#what-a-proof-takes-on-trust">Reading an
+answer</a>.</p>
+<h3 id="if-a-childs-model-has-changed">If a child's model has changed<a class="headerlink" href="#if-a-childs-model-has-changed" title="Permanent link">&para;</a></h3>
+<p>A mid ships its model with a stamp: the document's revision, with a count of
+its own. The stamp moves whenever the mid's model moves, for example when the
+mid adopts an <a href="../glossary/#revision">update document</a> during a campaign. Every
+confirmation that a master asks of a mid carries the stamp of the model that
+the master holds for it.</p>
+<p>A mid that is asked over a stamp that is not its own declines without
+checking, and names its own stamp (<code>declined;stale;rev=&lt;n&gt;</code>). A mid that
+receives that answer from one of its own children forgets that child's model
+and declines in the same way.</p>
+<p>What the master does next depends on what it asked about:</p>
+<ul>
+<li><strong>A slice or a plan.</strong> The master takes back the seeds it has entered,
+  forgets that child's model, and gathers it again. It then assembles, solves,
+  checks, and has the parts confirmed again, over the models its children then
+  hold. It does this at most once in a campaign (record <code>PF_MODEL_REVISION
+  event=regather_retry</code>). Any other decline of a slice or a plan, including a
+  later stale one, leaves it unseeded while pricing goes on.</li>
+<li><strong>A candidate incumbent.</strong> The master gathers that child's model again, once
+  for each child in a campaign, and asks about the same part again. It
+  withholds every bound formed so far, so the campaign prices on and earns its
+  bound again (records <code>PF_CAMPAIGN_REVISION event=asked_again</code> and
+  <code>event=bounds_withheld</code>). At a node of the search other than the first, the
+  search's bound is withheld to the end of the campaign, and the answer is not
+  proven.</li>
+</ul>
+<p>A leaf ships no model, so it is asked over no stamp. It declines only by its
+own rows.</p>
+<p>A price reply carries no stamp. A child's model that changes after the
+campaign's last confirmation is therefore not noticed by that campaign. (See
+<a href="../known-issues/#what-a-proof-takes-on-trust">What a proof takes on trust</a> on
+the Known issues page.)</p>
+<h3 id="at-an-integer-node">At an integer node<a class="headerlink" href="#at-an-integer-node" title="Permanent link">&para;</a></h3>
+<p>On these pages, an integer node is a master whose subtree holds an integer
+column; it is not a node of the branch-and-price search. At a placed node whose
+subtree holds an integer column (<code>pf.oracle.integer</code>), the master solves its
+gathered model with its integer columns, the fused MIP, within
+<code>pf.oracle.mip_s</code>: with CBC, or at the root with NVIDIA cuOpt under
+<code>pf.oracle.engine_gpu_mip</code>, whose point is checked and admitted as the
+incumbent with no certificate, CBC answering where it is refused. Each child
+confirms its plan exactly, at <code>pf.contract.row_tol</code> with every integer
+integral. What is proven is a <a href="../glossary/#certificate">certificate</a>: the
+gathered model solved with its integer columns, every child's plan confirmed,
+and the master's value equal to that solve's, before the first pricing round
+(<code>rounds</code> 0). It is a proof over the models the children shipped; what is not
+proven is that each is its child's model, since a shipped model can agree with
+its child at every price the model probe asks at and differ elsewhere. Beside
+it the master prices every child once more, exactly, at the duals of its
+gathered model without its integer marks (the <a href="../glossary/#trust-round">trust
+round</a>), a bound valid whatever was shipped. Where
+that bound comes within the stop tolerance of the certificate's value, the word
+is <code>proven</code>; where it does not, or a child could not be priced exactly, it is
+<code>proven_under_contract</code> with the contract <code>shipped_models</code>, and a mid answers
+its parent with that word on the same two conditions. Where the fused MIP does
+not close, the root runs DIP's branch-and-price search, pricing each node of
+that search through its children.</p>
+<h2 id="where-model-gathering-applies">Where model gathering applies<a class="headerlink" href="#where-model-gathering-applies" title="Permanent link">&para;</a></h2>
+<p>Whether model gathering applies depends on the decomposition architecture of
+the problem. (See
+<a href="../getting-started/what-fits/#the-decomposition-architectures-that-run">Currently implemented decomposition architectures</a>.)
+Where it applies, the key <code>pf.oracle.placement</code> selects the masters that use
+it. (See <a href="#which-masters-use-model-gathering">Which masters use model gathering</a>.)</p>
+<ul>
+<li><strong>Price-directed, flat or nested.</strong> Model gathering applies at every master
+  that the key selects. A master whose children are all leaves has nothing to
+  gather, because it already holds each leaf's model.</li>
+<li><strong>Resource-directed, flat or nested.</strong> Model gathering does not apply. A
+  resource-directed (Benders) master runs its own loop, which has no blocks
+  and no column generation.</li>
+<li><strong>Mixed, with price-directed masters above a resource-directed mid.</strong> Model
+  gathering does not apply. The resource-directed mid runs no column
+  generation, and it declines its parent's request for its model, so no master
+  above it can use model gathering.</li>
+<li><strong>Integer variables in a price-directed subtree.</strong> Model gathering applies,
+  with the differences described under
+  <a href="#at-an-integer-node">At an integer node</a>.</li>
+</ul>
+<p><strong>Where a model is not gathered.</strong> To use model gathering, a master needs the
+model of each child that is itself a master. A master that lacks one of these
+models prices its children by ordinary column generation instead. It also
+declines its own parent's request for its model, so no master above it can
+use model gathering either. Its answer is checked in the same way as every
+other answer. On a large hierarchy, however, pricing rounds alone may not
+reach an answer. (See
+<a href="../known-issues/#a-coordinator-that-lacks-a-childs-model">A coordinator that lacks a child's model</a>
+on the Known issues page. A design for this case is described under
+<a href="../roadmap/#coordinators-that-ship-no-model">Coordinators that ship no model</a>.)</p>
+<h2 id="the-engine-of-the-solve">The engine of the solve<a class="headerlink" href="#the-engine-of-the-solve" title="Permanent link">&para;</a></h2>
+<p>The planner's first rule, <code>pf.oracle.engine</code> at <code>auto</code>, at a placed node whose
+fused LP has a given count of rows: at the root, where a GPU engine is named in
+<code>pf.oracle.engine_gpu</code> and the rows are at least <code>pf.oracle.engine_gpu_min_rows</code>
+(250,000), that engine; else, at <code>pf.oracle.engine_exact_min_rows</code> (50,000) rows
+or more, HiGHS; else CLP. A mid never takes the GPU. Behind a GPU engine stands
+the way back: where its solve fails, or PlasticFog's own check refuses its
+point, the exact <a href="../glossary/#engine">engine</a> solves the model again, always.
+A GPU solve that started from the last answer's point (<a href="#revisions-and-spot-updates">Revisions and spot updates</a>)
+is first solved once more on the GPU from nothing, where it was refused or did
+not end optimal. A fused MIP is solved by CBC, or at the root by cuOpt under
+<code>pf.oracle.engine_gpu_mip</code>.</p>
+<p><strong>The time limit.</strong> <code>pf.oracle.engine_s</code> at 0, its default, is the rule: the
+exact engine's limit is max(300, 2 x 236 x (rows / 266,964)^2.768) s, and a
+GPU engine's is 300 s at every size. Any other value is the limit of an engine
+solve, in seconds.</p>
+<p><strong>The GPU lock.</strong> Every GPU solve, of the fused LP or of the fused MIP, holds an
+exclusive lock on one file for each host, <code>pf.oracle.gpu_lock</code>, so the GPU
+solves of a host run one at a time. The lock waits with no deadline, and where
+the file cannot be opened the solve goes ahead without it.</p>
+<h2 id="what-the-answer-states-about-model-gathering">What the answer states about model gathering<a class="headerlink" href="#what-the-answer-states-about-model-gathering" title="Permanent link">&para;</a></h2>
+<p>The results document gives the status and the proof word: <code>optimal</code> with
+<code>proven</code>, proved on the children's own answers, by exact pricing or by a
+certificate that the bound from the children's exact prices closes; or <code>optimal</code>
+with <code>proven_under_contract</code>, proved under the conditions that the <code>contract</code>
+field names. <code>app&lt;tol&gt;</code> is the application contract, which admitted an inexact
+engine's point, named with two keys always together, <code>pf.oracle.point_contract</code>
+and <code>pf.contract.row_tol</code>; at a linear root the bound still comes from every
+child's own exact price, and the admitted point decides only where the search
+starts. <code>shipped_models</code> is an integer node's, or that of a node above a mid
+that answered with it.</p>
+<p><code>rounds</code> counts the pricing rounds the root ran: an answer that closes before
+the first pricing round reads 0, and a linear root whose answer closes on its
+first pricing round reads 1. The diagnostics: <code>proof=at-oracle;contract=app&lt;tol&gt;</code>,
+where the root closed in one exchange with its children under the application
+contract; <code>proof=certified_mip</code>; <code>trust=shipped_models</code>; <code>bound_lagrangian=&lt;v&gt;</code>;
+<code>seeds_close=&lt;way&gt;</code>; <code>engine_fallback=&lt;engine&gt;</code>, where the exact engine
+answered in the GPU engine's place, with its own word and no contract; and
+<code>mip_engine_fallback=cbc</code>. <a href="../guide/reading-an-answer/">Reading an answer</a>
+gives each in full.</p>
+<h2 id="revisions-and-spot-updates">Revisions and spot updates<a class="headerlink" href="#revisions-and-spot-updates" title="Permanent link">&para;</a></h2>
+<p>A deployment that stays running answers a changed problem without starting
+over. This section states what happens in this release when a problem
+changes, where the time goes, and what a later release should do differently.</p>
+<h3 id="what-happens-at-a-revision">What happens at a revision<a class="headerlink" href="#what-happens-at-a-revision" title="Permanent link">&para;</a></h3>
+<p>A <a href="../glossary/#revision">revision</a> is a changed problem definition,
+submitted to a running deployment. In this release, every solve after a
+change begins by gathering again:</p>
+<ol>
+<li><strong>Every service receives the revision.</strong> A node writes a change of costs,
+   bounds, or right-hand sides into the model it holds, without compiling it
+   again. Any other change is compiled again. (See
+   <a href="../guide/re-optimization/#what-each-node-does-with-a-revision">What each node does with a revision</a>.)</li>
+<li><strong>Every master drops the models that it gathered, and gathers them
+   again.</strong> The release treats each revision as a new model. No node tells
+   its parent that its own model is unchanged, and the stamp on a shipped
+   model changes with every revision.</li>
+<li><strong>The root compares the newly gathered model with the one it kept</strong> from
+   its last solve, position by position. Where the rows, the columns, and the
+   coefficients are the same, the root starts its solve from its last answer.
+   Where they differ, it starts from nothing. Where nothing changed at all,
+   it solves nothing and carries its last answer forward.</li>
+<li><strong>The answer is proven as a first answer is.</strong> The children confirm their
+   parts and price at the answer's prices. Where its parent's engine is exact,
+   a master below the root is asked for its price twice: by the model probe,
+   and in the first pricing round. A carried answer goes through the same
+   exchange.</li>
+</ol>
+<p>Between solves, the root keeps its gathered model, its exact engine with that
+engine's basis, and its last answer, in memory. A master below the root keeps
+only its compiled model. The key <code>pf.oracle.root_warm</code> selects what the root
+starts from: <code>on</code>, the default, starts the exact engine from its last basis
+and the GPU engine from its last answer; <code>exact</code> does so for the exact engine
+alone; <code>off</code> keeps nothing. (See
+<a href="../guide/re-optimization/#what-the-root-keeps-from-one-solve-to-the-next">What the root keeps from one solve to the next</a>.)</p>
+<h3 id="where-the-time-goes">Where the time goes<a class="headerlink" href="#where-the-time-goes" title="Permanent link">&para;</a></h3>
+<p>The table gives the parts of two kinds of answer, at both measured sizes, with
+NVIDIA cuOpt at the root: a revision that changed the demand of a tenth of the
+devices, and a submission that changed nothing (measured on the release commit,
+the median run of three). The initial submission took 313.80 s at 4,096 devices
+and 547.93 s at 8,192.</p>
+<table>
+<thead>
+<tr>
+<th>Part, in seconds</th>
+<th>Revision, 4,096 devices</th>
+<th>Nothing changed, 4,096 devices</th>
+<th>Revision, 8,192 devices</th>
+<th>Nothing changed, 8,192 devices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>From the client's start to the root's start</td>
+<td>1.237</td>
+<td>2.255</td>
+<td>1.468</td>
+<td>2.832</td>
+</tr>
+<tr>
+<td>Every service takes in the revision</td>
+<td>0.674</td>
+<td>0.564</td>
+<td>1.233</td>
+<td>0.999</td>
+</tr>
+<tr>
+<td>The masters below the root ship their models</td>
+<td>1.285</td>
+<td>1.260</td>
+<td>2.753</td>
+<td>3.187</td>
+</tr>
+<tr>
+<td>The root assembles its model and compares it</td>
+<td>0.249</td>
+<td>0.209</td>
+<td>0.600</td>
+<td>0.521</td>
+</tr>
+<tr>
+<td>The root's solve</td>
+<td>10.502</td>
+<td>0.048</td>
+<td>45.605</td>
+<td>0.098</td>
+</tr>
+<tr>
+<td>After the solve, before the pricing</td>
+<td>0.770</td>
+<td>0.740</td>
+<td>1.569</td>
+<td>1.608</td>
+</tr>
+<tr>
+<td>Every child prices once</td>
+<td>6.575</td>
+<td>6.207</td>
+<td>14.445</td>
+<td>14.310</td>
+</tr>
+<tr>
+<td>The children confirm their parts</td>
+<td>1.322</td>
+<td>1.369</td>
+<td>3.136</td>
+<td>3.386</td>
+</tr>
+<tr>
+<td>The rest, up to the answer at the client</td>
+<td>0.284</td>
+<td>0.405</td>
+<td>0.588</td>
+<td>0.695</td>
+</tr>
+<tr>
+<td>The whole</td>
+<td>22.898</td>
+<td>13.057</td>
+<td>71.397</td>
+<td>27.637</td>
+</tr>
+</tbody>
+</table>
+<p>Each column is of the run that holds that submission's median. The whole of a
+submission that changed nothing is the sum of its parts; by the client's
+clock, which the Results page uses, the same two submissions took 13.05 s and
+27.63 s.</p>
+<p>Three things stand out:</p>
+<ul>
+<li><strong>Gathering again is the small part:</strong> 1.3 s at 4,096 devices, and about
+  3 s at 8,192.</li>
+<li><strong>Where nothing changed, the root runs no engine, and about half of the time is the
+  one pricing by every child,</strong> in which each master below the root solves its
+  own model again. The answer is still proven anew.</li>
+<li><strong>The root's solve is the largest part of a revision,</strong> and the start from
+  the last answer decides how large. At 4,096 devices the solve took 10.502 s
+  from the last answer, against 15.958 s from nothing in the initial
+  submission. At 8,192 devices the start from the last answer did not help: the
+  GPU engine ended after 22.6 s with one constraint outside the tolerance, and
+  the root solved again from nothing. (See <a href="../measurements/#when-a-warm-start-fails">When a warm start
+  fails</a>.)</li>
+</ul>
+<h3 id="what-a-spot-update-does">What a spot update does<a class="headerlink" href="#what-a-spot-update-does" title="Permanent link">&para;</a></h3>
+<p>A <a href="../glossary/#spot-update">spot update</a> changes one model or one data
+resource of a definition that is already submitted. In this release:</p>
+<ul>
+<li><strong>It is delivered locally.</strong> It reaches the services bound to the changed
+  resource, and each master above them whose own text changes. An update of
+  one leaf's data reaches that leaf and its master, and not the root.</li>
+<li><strong>It solves nothing.</strong> A master below the root that it reaches takes in the
+  new revision at once when it is idle, and otherwise between two of its
+  rounds. The root, where the update reaches it, takes it in only when its
+  solve has ended. Each drops the models that it gathered. A leaf that it
+  reaches holds the update.</li>
+<li><strong>The answer comes from the submission that follows,</strong> and that submission
+  is a whole one: every service takes in the revision, every master gathers
+  again, and the root compares and solves as it does at any revision. A
+  master that took the update in finds its own model unchanged at that
+  submission; a leaf takes its change in then.</li>
+</ul>
+<p>No timed run on these pages sent an update document, so its time to an answer
+is not measured (open). An update that adds or removes a node, or moves one to
+another parent, changes the root's model, so the root starts from nothing at
+the next submission. No test of this release solves after such an update.</p>
+<h3 id="what-a-later-release-should-do-design">What a later release should do (design)<a class="headerlink" href="#what-a-later-release-should-do-design" title="Permanent link">&para;</a></h3>
+<p>A system that takes in data continuously revises its problem often, and each
+revision is small. For such a system, the first gathered solve should be the
+only complete one, and every later solve should move only what changed. The
+release does not work that way yet, for one reason above all: a master cannot
+tell whether a model below it has changed without gathering it and comparing
+it.</p>
+<p>The steps, the first of which the others need:</p>
+<ol>
+<li><strong>A checksum of each model's content,</strong> carried with every shipped model
+   and with every reply to a pricing request. The stamp of this release names
+   a revision, and not a content.</li>
+<li><strong>Masters keep the models that they gathered,</strong> and ask again only for a
+   model whose checksum has moved. Only the models on the path from a changed
+   node up to the root then travel again.</li>
+<li><strong>The root replaces the changed part of the model it kept,</strong> matched by
+   name and not by position, and starts from its last answer. A change of
+   structure in one child then no longer forces a solve from nothing.</li>
+<li><strong>Where the root's prices are unchanged, only a changed child prices
+   again.</strong> The bound of the proof is a sum of one term for each child, and
+   an unchanged child's last exact price still stands.</li>
+<li><strong>A master below the root keeps its columns across a revision,</strong> each one
+   checked against its block's current model before it is used.</li>
+</ol>
+<p>One part stays global by its nature. Where a change moves the root's prices,
+every child prices once at the new prices, because the proof needs each
+child's exact price there.</p>
+<h3 id="what-this-asks-of-the-gpu-engine">What this asks of the GPU engine<a class="headerlink" href="#what-this-asks-of-the-gpu-engine" title="Permanent link">&para;</a></h3>
+<p>Today PlasticFog hands the GPU engine the whole gathered model at every
+revision that moves a number, with the last answer as its start. In the
+direction above, the engine would see the same large model again and again,
+with a few bounds and right-hand sides moved each time. Two properties of an
+engine then decide the time to an answer:</p>
+<ul>
+<li><strong>A start from the last answer that holds.</strong> After a small change, the
+  answer must still meet the application's tolerance, 1e-9 in the timed runs.
+  In the timed revision at 8,192 devices it did not, and the failed start
+  cost 22.6 s before the solve from nothing began (measured on the release
+  commit).</li>
+<li><strong>A model that stays loaded.</strong> Only the moved numbers should have to reach
+  the engine. PlasticFog does this today for an exact engine: the solver that
+  the root kept takes the moved bounds and right-hand sides in place.</li>
+</ul>
+<p>The planned addition that lets a node change its own data rests on the same
+steps. (See
+<a href="../roadmap/#local-data-updates-at-a-node">Local data updates at a node</a>.)</p>
+<h2 id="settings-and-limits">Settings and limits<a class="headerlink" href="#settings-and-limits" title="Permanent link">&para;</a></h2>
+<p>Every key that begins <code>pf.oracle.</code>, and the other keys that bound the approach,
+with each default and what it does, as the source's table of keys gives them:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pf.oracle.placement</code></td>
+<td><code>all</code></td>
+<td>which masters solve the fused model of their subtree before a campaign (the table under <a href="#which-masters-use-model-gathering">Which masters use model gathering</a>)</td>
+</tr>
+<tr>
+<td><code>pf.oracle.dual_step</code></td>
+<td><code>on</code></td>
+<td>the first round after the seeds is priced at the fused optimum's duals, and its bound filed</td>
+</tr>
+<tr>
+<td><code>pf.oracle.confirm</code></td>
+<td><code>recursive</code></td>
+<td>a slice is seeded only once its child has confirmed it; <code>recursive</code>: a mid also asks its leaf and mid children; <code>one_level</code>: a mid checks its leaf children's parts by its copies and declines where its children include mids; <code>off</code>: slices are seeded unconfirmed</td>
+</tr>
+<tr>
+<td><code>pf.oracle.confirm_wait_ms</code></td>
+<td><code>5000</code></td>
+<td>how long a mid waits for a mid child's answer to a confirmation, in milliseconds</td>
+</tr>
+<tr>
+<td><code>pf.oracle.confirm_route</code></td>
+<td><code>auto</code></td>
+<td>how a candidate incumbent's part is confirmed at a mid whose children include mids: <code>hull</code>, it must lie in the convex hull of the points that mid replied with, and nothing is asked below; <code>recursive</code>, each mid child is asked in turn; <code>auto</code>, <code>recursive</code> where that mid's children's models are gathered, <code>hull</code> otherwise</td>
+</tr>
+<tr>
+<td><code>pf.oracle.subtree_model</code></td>
+<td><code>gather</code></td>
+<td>the fused model from the children's own models (<code>gather</code>) or from the document's local copies of them (<code>copy</code>)</td>
+</tr>
+<tr>
+<td><code>pf.oracle.dump_dir</code></td>
+<td>none</td>
+<td>the directory the root's fused LP is written to, once for each process; none: no file</td>
+</tr>
+<tr>
+<td><code>pf.oracle.mid_full_point</code></td>
+<td><code>off</code></td>
+<td>a mid's reply carries every column of its recomposed point, not its interface columns alone</td>
+</tr>
+<tr>
+<td><code>pf.oracle.mid_warm</code></td>
+<td><code>auto</code></td>
+<td>each new campaign of a mid is seeded with the best pooled points of its children; <code>auto</code>: at a node whose subtree holds an integer column</td>
+</tr>
+<tr>
+<td><code>pf.oracle.mid_warm_topk</code></td>
+<td><code>4</code></td>
+<td>how many pooled points of a block that seed takes; 0 is every one</td>
+</tr>
+<tr>
+<td><code>pf.oracle.mid_compress</code></td>
+<td><code>auto</code></td>
+<td>DIP's column compression at a mid; <code>auto</code>: off at a node whose subtree holds an integer column, DIP's own elsewhere</td>
+</tr>
+<tr>
+<td><code>pf.oracle.mid_budget</code></td>
+<td><code>auto</code></td>
+<td>a mid campaign's budget: <code>adaptive</code>, from its own history and a third of its parent's wait, or <code>window</code>, its window alone; <code>auto</code>: adaptive at an integer node</td>
+</tr>
+<tr>
+<td><code>pf.oracle.integer</code></td>
+<td><code>mip_nodes</code></td>
+<td>the fused MIP at a placed node whose subtree holds an integer column (<code>mip_nodes</code>), or at every placed node (<code>mip</code>)</td>
+</tr>
+<tr>
+<td><code>pf.oracle.mip_s</code></td>
+<td><code>10</code></td>
+<td>the fused MIP's time limit at a node, in seconds</td>
+</tr>
+<tr>
+<td><code>pf.oracle.mip_gap</code></td>
+<td><code>0</code></td>
+<td>the relative gap at which the fused MIP may stop</td>
+</tr>
+<tr>
+<td><code>pf.oracle.mip_s_mid</code></td>
+<td><code>0</code></td>
+<td>the fused MIP's time limit at a mid, in seconds; 0 is <code>pf.oracle.mip_s</code></td>
+</tr>
+<tr>
+<td><code>pf.oracle.mip_no_point</code></td>
+<td><code>warm</code></td>
+<td>where the fused MIP leaves no point within its limit, the campaign starts as one without the integer oracle does (<code>warm</code>), or from the seeded plans (<code>plan</code>)</td>
+</tr>
+<tr>
+<td><code>pf.oracle.root_exact</code></td>
+<td><code>on</code></td>
+<td>the root of a tree that holds an oracle prices every node of its search to its end; <code>node0</code>: node 0 alone; <code>off</code>: DIP's own tail-off and gap limit</td>
+</tr>
+<tr>
+<td><code>pf.oracle.root_compress</code></td>
+<td><code>off</code></td>
+<td>DIP's column compression at the root of a tree that holds an oracle: <code>off</code> sets it to 0, <code>on</code> leaves DIP's own</td>
+</tr>
+<tr>
+<td><code>pf.oracle.root_margin_s</code></td>
+<td><code>0</code></td>
+<td>the root's budget is the campaign's window less this, in seconds; 0 is the mids' own margin, 2 x max(W/10, 5) for a window of W seconds</td>
+</tr>
+<tr>
+<td><code>pf.oracle.root_budget_guard_s</code></td>
+<td><code>60</code></td>
+<td>the least slack, in seconds, that the root's stop rule leaves before its budget</td>
+</tr>
+<tr>
+<td><code>pf.oracle.root_round_budget</code></td>
+<td><code>0</code></td>
+<td>the root's search reaches its <a href="../glossary/#the-honest-end">honest end</a> after this many pricing rounds; 0 is no limit</td>
+</tr>
+<tr>
+<td><code>pf.oracle.engine</code></td>
+<td><code>auto</code></td>
+<td>the engine of a placed node's fused LP: the planner's first rule, or that exact engine (<code>clp</code>, <code>highs</code>) at every placed node</td>
+</tr>
+<tr>
+<td><code>pf.oracle.engine_exact</code></td>
+<td><code>auto</code></td>
+<td>the exact engine that <code>auto</code> takes and the way back solves with; <code>auto</code>: CLP below <code>pf.oracle.engine_exact_min_rows</code>, HiGHS at or above it</td>
+</tr>
+<tr>
+<td><code>pf.oracle.engine_exact_min_rows</code></td>
+<td><code>50000</code></td>
+<td>the fused LP's rows at or above which the exact engine is HiGHS</td>
+</tr>
+<tr>
+<td><code>pf.oracle.engine_gpu</code></td>
+<td><code>none</code></td>
+<td>the GPU engine <code>auto</code> may take at the root, <code>cuopt_pdlp</code> or <code>cuopt_barrier</code>; <code>none</code>: no GPU is used</td>
+</tr>
+<tr>
+<td><code>pf.oracle.engine_gpu_min_rows</code></td>
+<td><code>250000</code></td>
+<td>the fused LP's rows at or above which <code>auto</code> takes the GPU engine</td>
+</tr>
+<tr>
+<td><code>pf.oracle.engine_gpu_mip</code></td>
+<td><code>none</code></td>
+<td>the engine of the root's fused MIP: <code>none</code>, CBC; <code>cuopt</code>, cuOpt's mixed-integer solve, its point checked, with CBC answering where it is refused or none comes (<code>mip_engine_fallback=cbc</code>); <code>cuopt_heuristics</code>, the same with cuOpt's primal heuristics alone</td>
+</tr>
+<tr>
+<td><code>pf.oracle.engine_tol</code></td>
+<td><code>1e-9</code></td>
+<td>the GPU engine's six optimality tolerances</td>
+</tr>
+<tr>
+<td><code>pf.oracle.engine_pcr</code></td>
+<td><code>on</code></td>
+<td>the GPU engine's first-order method stops on each constraint's own residual</td>
+</tr>
+<tr>
+<td><code>pf.oracle.engine_s</code></td>
+<td><code>0</code></td>
+<td>the time limit of an engine solve, in seconds; 0 is the rule under <a href="#the-engine-of-the-solve">The engine of the solve</a></td>
+</tr>
+<tr>
+<td><code>pf.oracle.point_contract</code></td>
+<td><code>0</code></td>
+<td>the application contract's tolerance: an inexact engine's point is admitted where every row and bound holds within it times max(1, |side|); 0 is strict; named with <code>pf.contract.row_tol</code></td>
+</tr>
+<tr>
+<td><code>pf.oracle.gpu_lock</code></td>
+<td><code>/tmp/pf_gpu.lock</code></td>
+<td>the host's GPU lock: every GPU solve holds an exclusive lock on this file</td>
+</tr>
+<tr>
+<td><code>pf.oracle.dual_zero</code></td>
+<td><code>1e-7</code></td>
+<td>up to this, relative to max(1, max|c|), the reduced cost of a master-only column with no bound is repaired by moving one dual of its support</td>
+</tr>
+<tr>
+<td><code>pf.oracle.root_warm</code></td>
+<td><code>on</code></td>
+<td>what the root starts a revision's solve from where the revision changed its fused LP's data alone (<a href="#revisions-and-spot-updates">Revisions and spot updates</a>)</td>
+</tr>
+<tr>
+<td><code>pf.hosting.gather_chunk_bytes</code></td>
+<td><code>2097152</code></td>
+<td>the size, in bytes, of the chunks a shipped model's text travels in</td>
+</tr>
+<tr>
+<td><code>pf.hosting.model_wait_s</code></td>
+<td><code>900</code></td>
+<td>a parent's wait, in seconds, for a child's model before its first campaign; a child whose model does not come in that time leaves its parent unplaced</td>
+</tr>
+<tr>
+<td><code>pf.contract.row_tol</code></td>
+<td><code>1e-9</code></td>
+<td>the row tolerance of the checks: a row's violation in its own units against this times max(1, |side|)</td>
+</tr>
+<tr>
+<td><code>pf.contract.stop_tol</code></td>
+<td><code>1e-6</code></td>
+<td>the rules' stop tolerance, relative to max(1, |value|)</td>
+</tr>
+<tr>
+<td><code>pf.contract.model_probe</code></td>
+<td><code>on</code></td>
+<td>the model probe: a mid child's shipped model against its own exact price, a detector and not a proof of the model</td>
+</tr>
+<tr>
+<td><code>pf.contract.model_probe_tol</code></td>
+<td><code>1e-6</code></td>
+<td>the model probe's tolerance, relative to max(1, |shipped_min|, |value|)</td>
+</tr>
+<tr>
+<td><code>pf.contract.model_probe_cap_s</code></td>
+<td><code>0</code></td>
+<td>the time limit, in seconds, of the probe's solve of a shipped integer model; 0 is the oracle's limit at the node</td>
+</tr>
+<tr>
+<td><code>pf.contract.window_bound_source</code></td>
+<td><code>gathered</code></td>
+<td>what stands behind a root's kept bound at a limit: the gathered relaxation (<code>gathered</code>), the relaxation of the document's copies (<code>copies</code>), <code>both</code>, or <code>none</code></td>
+</tr>
+<tr>
+<td><code>pf.contract.copies_are_relaxations</code></td>
+<td><code>0</code></td>
+<td><code>1</code>: the document declares its copies of its mid children to be relaxations of them</td>
+</tr>
+</tbody>
+</table>
+<p>No key bounds a gathered model's total bytes: a shipped model's chunks are
+joined with no cap. The bounds that hold are the chunk's size, above, and the
+fused LP's 10,000,000 nonzeros, which no key sets.</p>
+<p>The limits that a reader meets are entries of <a href="../known-issues/">Known
+issues</a>: <a href="../known-issues/#a-coordinator-that-lacks-a-childs-model">a coordinator that lacks a child's
+model</a>, <a href="../known-issues/#pricing-rounds-alone-reach-no-answer">pricing
+rounds alone reach no answer</a>,
+<a href="../known-issues/#integer-nodes-at-round-zero">integer nodes at round zero</a>,
+<a href="../known-issues/#an-integer-document-under-the-application-contract">an integer document under the application
+contract</a>,
+<a href="../known-issues/#a-cap-on-pricing-rounds">a cap on pricing rounds</a>, <a href="../known-issues/#after-a-close-a-poor-starting-point">after a
+close, a poor starting point</a>,
+<a href="../known-issues/#a-gpu-point-refused-or-a-gpu-solve-too-slow">a GPU point refused, or a GPU solve too
+slow</a>, and
+<a href="../known-issues/#what-a-proof-takes-on-trust">what a proof takes on trust</a>.</p>
+<h2 id="where-model-gathering-is-measured-and-tested">Where model gathering is measured and tested<a class="headerlink" href="#where-model-gathering-is-measured-and-tested" title="Permanent link">&para;</a></h2>
+<p>In each timed run of <a href="../measurements/">Results</a> in which the root gathers a
+model, the root solves it, prices its children at that solve's prices, and has
+them confirm its point; <a href="../measurements/problems/">The measured problems</a>
+gives the models, and <a href="../measurements/method/">How the measurements were
+made</a> the runs, one of them under <a href="../measurements/method/#what-a-run-does">What a run
+does</a>. <a href="../gpu/">The GPU in the
+solution</a> states how gathering and <a href="../speculative-farming/">speculative
+farming</a> divide a tree: gathering where a
+master can hold the models beneath it, farming where gathering stops (<a href="../gpu/#where-gathering-leaves-the-gpu">Where
+gathering leaves the GPU</a>).</p>
+<p>The tests that hold the approach, each linked to its row:
+<a href="../quality/tests/fast/#pf_Oracle"><code>pf_Oracle</code></a> and
+<a href="../quality/tests/fast/#pf_Oracle_Gpu"><code>pf_Oracle_Gpu</code></a>, the keys and the
+planner; <a href="../quality/tests/fast/#pf_GatherKeepsSiblingPrivateColumnsApart"><code>pf_GatherKeepsSiblingPrivateColumnsApart</code></a>,
+the gathered model; <a href="../quality/tests/fast/#pf_LeafConfirmsThePointAsSent"><code>pf_LeafConfirmsThePointAsSent</code></a>,
+the confirmation; and <a href="../quality/tests/fast/#pf_SeedsCloseOnIncumbentAndBound"><code>pf_SeedsCloseOnIncumbentAndBound</code></a>
+and <a href="../quality/tests/fast/#pf_CertificateNeedsTrustRound"><code>pf_CertificateNeedsTrustRound</code></a>,
+the close and the words. The <a href="../glossary/#lane">lanes</a> that run it end to
+end: the example's tree, <a href="../quality/tests/lanes/#pf_e2e_lfl_k4_wide_root_cpu"><code>pf_e2e_lfl_k4_wide_root_cpu</code></a>;
+an integer tree, <a href="../quality/tests/lanes/#pf_e2e_lfl_x_int_clean"><code>pf_e2e_lfl_x_int_clean</code></a>;
+the GPU root under the application contract,
+<a href="../quality/tests/lanes/#pf_e2e_lfl_f5_gpu_root_incumbent_closes"><code>pf_e2e_lfl_f5_gpu_root_incumbent_closes</code></a>;
+the root's fused MIP sent to cuOpt,
+<a href="../quality/tests/lanes/#pf_e2e_lfl_x_int_clean_gpu_mip"><code>pf_e2e_lfl_x_int_clean_gpu_mip</code></a>;
+and an engine limit that ends every solve of the oracle,
+<a href="../quality/tests/lanes/#pf_e2e_lfl_engine_limit_clp"><code>pf_e2e_lfl_engine_limit_clp</code></a>.</p>
+<p>Every key, default, tolerance, and rule on this page is read in the source
+(design). The outputs of the example are of one run of the tag's files
+(measured on the tag). (See <a href="../measurements/#labels-on-other-pages">Labels on other
+pages</a>.)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Stan Stringfellow · PlasticFog v0.2.0 (pre-release) — December 2026 · License: Eclipse Public License 2.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

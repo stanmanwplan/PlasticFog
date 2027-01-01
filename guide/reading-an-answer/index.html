@@ -1,0 +1,3673 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A distributed framework for nested, mixed-paradigm decomposition optimization">
+      
+      
+      
+        <link rel="canonical" href="https://stanmanwplan.github.io/PlasticFog/guide/reading-an-answer/">
+      
+      
+        <link rel="prev" href="../pause-resume/">
+      
+      
+        <link rel="next" href="../../gpu/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Reading an answer - PlasticFog</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#reading-an-answer" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="PlasticFog" class="md-header__button md-logo" aria-label="PlasticFog" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PlasticFog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Reading an answer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PlasticFog" class="md-nav__button md-logo" aria-label="PlasticFog" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    PlasticFog
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurements
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Measurements
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../measurements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../measurements/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The measured problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../measurements/method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the measurements were made
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../known-issues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known issues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and startup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running the tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/what-fits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Currently implemented decomposition architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring a Problem
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Authoring a Problem
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../problem-definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../four-ways/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem definitions, four ways
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authoring-route/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The authoring route
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-authoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring with a language model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nested-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A nested problem, created and run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zimpl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zimpl-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl language reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compilation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Operating
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Running and Operating
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workbench-tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workbench/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../re-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Re-optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pause-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pause, resume, stop, and related commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading an answer
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading an answer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-proof-word" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The proof word
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The proof word">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-contracts-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The contract's terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-diagnostics-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the diagnostics name
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-proof-takes-on-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a proof takes on trust
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rounds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-stop-tolerance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The stop tolerance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-exit-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The exit status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-stand-in-and-a-block-that-did-not-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A stand-in, and a block that did not answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-whole-model-check-and-where-it-does-not-reach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The whole-model check, and where it does not reach
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The GPU in the solution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/app-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services & control plane
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/state-machine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decomposition paradigms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/hard-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The hard problems, briefly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Gathering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model Gathering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-gathering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Farming
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Speculative Farming
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/using/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using speculative farming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_4" id="__nav_11_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Theory topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/column-generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Column generation & pricing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/first-order-lp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-order LP & inexactness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/proof-debt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proof debt & certification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/k-exchange/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    K-exchange farming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Competitive analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_6" id="__nav_11_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Approaches
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Approaches
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/plasmo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plasmo.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/coluna/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coluna.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/sddp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDDP.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/scenario-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenario decomposition frameworks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/gpu-first/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU-first solvers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/monolithic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monolithic solvers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_2" id="__nav_12_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data/schemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data/artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files & artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_3" id="__nav_12_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedding the libraries
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Embedding the libraries
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/problem-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality & Testing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality & Testing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Philosophy & methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test harness & fixtures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/why/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why these tests are meaningful
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The fast suite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/lanes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The lanes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/claims/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the tests hold
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upcoming features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/gpu-cpu-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU-CPU methods: ideas for exploration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-proof-word" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The proof word
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The proof word">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-contracts-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The contract's terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-diagnostics-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the diagnostics name
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-proof-takes-on-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a proof takes on trust
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rounds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-stop-tolerance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The stop tolerance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-exit-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The exit status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-stand-in-and-a-block-that-did-not-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A stand-in, and a block that did not answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-whole-model-check-and-where-it-does-not-reach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The whole-model check, and where it does not reach
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="reading-an-answer">Reading an answer<a class="headerlink" href="#reading-an-answer" title="Permanent link">&para;</a></h1>
+<p>A run ends with its <a href="../../glossary/#results-document">results document</a>, <code>results.json</code> unless the <a href="../../glossary/#problem-definition">problem
+definition</a> names another file. Two words at its head say what the run
+concluded: a <strong>status</strong>, which says how the search ended, and a <strong>proof
+word</strong>, which says what was proved. The envelope beside them gives the
+objective, the bound, the gap, the number of rounds, and the diagnostics that
+say what the answer rests on. This page defines each of them once, and the
+other pages use them in this sense. <a href="../workbench/#what-an-answer-says">What an answer
+says</a> reads three answers of the release
+with them, and the <a href="../../glossary/#what-an-answer-says">glossary</a> gives each
+word in a line.</p>
+<h2 id="the-status">The status<a class="headerlink" href="#the-status" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>What it says</th>
+<th style="text-align: right;">The application exits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>optimal</code></td>
+<td>The search ended with an incumbent it proved optimal, and no rule took the word back.</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>feasible</code></td>
+<td>There is a checked incumbent and no proof that it is optimal.</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><code>time_limit</code></td>
+<td>A window ended the search. The bound published, if any, is valid and says what it stands on.</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><code>iteration_limit</code></td>
+<td>A count or a budget other than a window ended the search. The bound published, if any, is valid.</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><code>infeasible</code></td>
+<td>The problem was proved empty.</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><code>unbounded</code></td>
+<td>The problem was proved unbounded.</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><code>halted</code></td>
+<td>A stop ended the <a href="../../glossary/#campaign">campaign</a>: a stop command reached the root, or reached a child whose <a href="../../glossary/#failure-policy">failure policy</a> is <code>abort</code>.</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td><code>unknown</code></td>
+<td>The search stopped without a conclusion. It carries a valid bound where it holds one, and nothing else.</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>The run failed. The failure is named in the diagnostics or the service errors.</td>
+<td style="text-align: right;">7</td>
+</tr>
+</tbody>
+</table>
+<p>Rules take <code>optimal</code> back to <code>feasible</code> where the answer cannot carry it:
+where the objective lies above the bound by more than the <a href="#the-stop-tolerance">stop
+tolerance</a> (the diagnostics say <code>status_by=gap</code>), where
+part of the answer was priced on a <a href="#a-stand-in-and-a-block-that-did-not-answer">stand-in</a>,
+and where a close rested on something that was not exact (a reply from below
+that was inexact, a decision made without its guard, or a close the rules
+refused). An incumbent that a valid bound refutes is not published: the
+status is <code>unknown</code>, and the diagnostics say <code>refuted_by=bound:&lt;v&gt;</code>. An
+<code>unknown</code> says why in <code>why_unknown=</code>.</p>
+<p>A resource-directed root never answers <code>unbounded</code>. Where its first cut
+master is unbounded, whether or not the problem is, it ends <code>unknown</code>, exit 7,
+and the diagnostics say that the cut master was unbounded before its cuts
+bounded it (<a href="../../known-issues/#the-resource-directed-path">Known issues</a>).</p>
+<h2 id="the-proof-word">The proof word<a class="headerlink" href="#the-proof-word" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Proof word</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proven</code></td>
+<td>The answer is optimal and was proved so on the children's own answers: by exact pricing, or by a certificate that the bound from the children's exact prices closes.</td>
+</tr>
+<tr>
+<td><code>proven_under_contract</code></td>
+<td>The answer is optimal and was proved so under the conditions the envelope's <code>contract</code> field names.</td>
+</tr>
+<tr>
+<td><code>unproven</code></td>
+<td>There is an answer and no proof of it: <code>feasible</code>, a limit, or an <code>optimal</code> answer with a node that says <code>unproven</code>.</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>There is no answer that could be a proof: no final result, a refusal, <code>infeasible</code>, <code>unbounded</code>, <code>halted</code>, <code>error</code>, or <code>unknown</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The document's word is always one of these four. A block whose binding asks
+<code>best_effort</code> (<code>solver.guarantee.requirement</code>), or whose engine stopped at the
+leaf's own time limit, marks a claim it could not prove <code>best_effort</code> instead
+of <code>unproven</code> (<a href="../../glossary/#proof-token">proof token</a>). That mark is never read as a proof: a
+campaign that closes on such a claim settles <code>feasible</code>, and the document's
+word is <code>unproven</code>.</p>
+<p>The results document also keeps a record for each node of the tree, and a
+node's own <code>proofStatus</code> there has words of its own: <code>proved</code> where that
+node's solve ended optimal, <code>unproven</code> where it ended otherwise. The two
+vocabularies differ in spelling (a <a href="../../known-issues/#two-vocabularies-of-proof">known issue</a>).</p>
+<h3 id="the-contracts-terms">The contract's terms<a class="headerlink" href="#the-contracts-terms" title="Permanent link">&para;</a></h3>
+<p><code>contract</code> names every condition a <code>proven_under_contract</code> answer rests on.
+Where there are two, they are separated by a semicolon, and both apply.</p>
+<ul>
+<li><strong><code>app&lt;tol&gt;</code></strong>, the application contract at the tolerance <code>tol</code>, as in
+  <code>app1e-9</code>. A root whose engine is inexact, NVIDIA cuOpt's first-order solver
+  on a GPU, admits the engine's point only where every row and every bound of
+  its model holds within <code>tol</code> times the larger of 1 and the row's side or the
+  bound's magnitude. The check is PlasticFog's own, never the engine's status.
+  A deployment names the tolerance with two keys, always together:
+  <code>pf.oracle.point_contract</code> and <code>pf.contract.row_tol</code> (<a href="../../getting-started/what-fits/#how-a-configuration-key-is-set">How a configuration
+  key is set</a>).
+  At a linear root the term is <code>app&lt;tol&gt;</code> alone: the bound comes from every
+  child's own exact price, and the admitted point decides only where the
+  search starts.</li>
+<li><strong><code>shipped_models</code></strong>, at an integer node, the root or a <a href="../../glossary/#mid">mid</a> below it, whose
+  certificate is not closed by the bound from its children's exact prices, or
+  above a mid that answered a price it used with <code>proven_under_contract</code>. A
+  <strong>certificate</strong> is the node's <a href="../../glossary/#the-gathered-model">gathered model</a>
+  solved with its integer columns, every child's plan confirmed by that child,
+  and the node's value equal to that solve's. It is a proof over the models the
+  children shipped. Beside it the node prices every child once more, exactly,
+  at the duals of its gathered model solved without its integer marks, and the
+  bound those answers give, the model's constant plus each child's exact
+  minimum, is valid whatever was shipped. Where that bound comes within the
+  stop tolerance of the certificate's value, the word is <code>proven</code>. Where it
+  does not, or where a child could not be priced exactly, the word is
+  <code>proven_under_contract</code>, with <code>shipped_models</code>. A mid answers its parent
+  with that word on the same two conditions, so the condition reaches the
+  root. A resource-directed root names no contract.</li>
+<li><strong><code>app&lt;tol&gt;;shipped_models</code></strong>, where both apply.</li>
+</ul>
+<h3 id="what-the-diagnostics-name">What the diagnostics name<a class="headerlink" href="#what-the-diagnostics-name" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Diagnostic</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proof=certified_mip</code></td>
+<td>A certificate settled the answer before the first pricing round.</td>
+</tr>
+<tr>
+<td><code>trust=shipped_models</code></td>
+<td>The certificate rests on the models the children shipped.</td>
+</tr>
+<tr>
+<td><code>bound_lagrangian=&lt;v&gt;</code></td>
+<td>The bound from every child's exact price at the duals of the gathered model solved without its integer marks, valid whatever was shipped.</td>
+</tr>
+<tr>
+<td><code>proof=at-oracle;contract=app&lt;tol&gt;</code></td>
+<td>The root closed in one exchange with its children under the application contract.</td>
+</tr>
+<tr>
+<td><code>seeds_close=&lt;way&gt;</code></td>
+<td>At a linear root under the application contract, the first close, on the master's value, did not close, and the step after it closed on an incumbent within the close's tolerance of the bound from the children's prices: <code>incumbent</code>, the search's own; <code>exact_point</code>, the root's exact point, checked at the first node; or <code>admitted_point</code>, the engine's admitted point.</td>
+</tr>
+<tr>
+<td><code>engine_fallback=&lt;engine&gt;</code></td>
+<td>The inexact engine's point was refused, or its solve failed, and the named exact engine answered. The word is that engine's, with no contract.</td>
+</tr>
+<tr>
+<td><code>mip_engine_fallback=cbc</code></td>
+<td>cuOpt's point for the root's integer model was refused, or it gave none, and CBC answered the same model.</td>
+</tr>
+<tr>
+<td><code>stand_in=&lt;service&gt;,...</code></td>
+<td>These services' blocks were priced on their master's own copy, a <a href="#a-stand-in-and-a-block-that-did-not-answer">stand-in</a>.</td>
+</tr>
+<tr>
+<td><code>absent=&lt;field&gt;</code></td>
+<td>That field holds no value. The results document writes it <code>null</code>, never a number.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-a-proof-takes-on-trust">What a proof takes on trust<a class="headerlink" href="#what-a-proof-takes-on-trust" title="Permanent link">&para;</a></h2>
+<p>PlasticFog checks every point it publishes itself, at the contract's
+tolerance, and an engine's status word is never the test (<a href="../../glossary/#point-check">Point
+check</a>). Four things a proof uses are taken as
+their source declares them and are not checked again:</p>
+<ul>
+<li><strong>Each child's block minimum, as its engine reports it.</strong> An exact engine is
+  a complete floating-point algorithm run to its own tolerance. The bound's
+  block terms are those minima, summed in double precision. A bound made safe
+  against rounding is an open direction.</li>
+<li><strong>A completed search on a gathered integer model.</strong> Where CBC reports its
+  search complete, the certificate takes the optimum as proved.</li>
+<li><strong>The integer resource master's bound.</strong> A resource-directed master with
+  integer columns takes its engine's search bound, and the word's test adds to
+  the gap what that bound can be off by: the engine's stated optimality
+  tolerance (<code>bound_error_at_most</code> in the master's record). The engines hand
+  out no duals at the nodes of their search, so no bound is made on the dual
+  side there. A linear resource master's bound is made on the dual side of
+  its solve.</li>
+<li><strong>The bounds a proof takes from a child's rows.</strong> A column that only the
+  master holds, that is free, and whose reduced cost is not exactly zero has
+  no bound of its own to take its term at. A term of the bound that
+  uses a column's bound implied by a child's rows, as the parent holds them,
+  rests on the child's true feasible set lying inside the model it shipped.
+  Such a bound is not confirmed when the plan executes. Where no row bounds
+  the column, the bound step is not taken at all and the record names the
+  column.</li>
+</ul>
+<p>A shipped model that agrees with its child at the prices where it is probed
+and differs elsewhere is not seen.</p>
+<p>This list is a reading of the source (design).</p>
+<h2 id="rounds">Rounds<a class="headerlink" href="#rounds" title="Permanent link">&para;</a></h2>
+<p><code>rounds</code> counts the pricing rounds the root ran. A root that holds its
+children's models starts from its gathered model's optimum, and an answer that
+closes there, before the first pricing round, reads 0: the exchange in which
+each child confirmed its part and was priced once at that optimum's prices
+came first, and settled it. A linear root whose answer closes on its first
+pricing round reads 1.</p>
+<p>The campaign records count otherwise, and say which they mean. On a linear
+node's record (<code>PF_ORACLE_STEP event=campaign</code>), <code>one_round=1</code> says the node
+closed on its first pricing round. On an integer node's record
+(<code>PF_ORACLE_INTEGER event=campaign</code>), it says the node closed before its
+first.</p>
+<h2 id="the-stop-tolerance">The stop tolerance<a class="headerlink" href="#the-stop-tolerance" title="Permanent link">&para;</a></h2>
+<p>Two tests decide whether an answer may close, and they differ in kind.</p>
+<ul>
+<li><strong>The search's stop is absolute.</strong> A node's search ends where its bound and
+  its incumbent lie within 1e-6 of each other at the root, and within 1e-5 at
+  a mid, whose objective is in units of reduced cost. The answer's
+  diagnostics name the root's: <code>tolerance=absolute=9.9999999999999995e-07,relative=none</code>.</li>
+<li><strong>The rules' stop tolerance is relative.</strong> The rules that decide the word
+  compare at <code>pf.contract.stop_tol</code>, 1e-6 by default, times the larger of 1
+  and the value's magnitude. <code>optimal</code> is taken back where the objective lies
+  above the bound by more than that, and a certificate's bound closes it within
+  that.</li>
+</ul>
+<p>At the root the absolute test is at least as strict as the relative one, for
+any objective. A third number is no stop at all: the point check holds each
+row to <code>pf.contract.row_tol</code>, 1e-9 by default, times the larger of 1 and the
+row's side. Under an application contract it holds each row to the larger of
+that and <code>pf.oracle.point_contract</code>.</p>
+<p>Each child's rows are held to the tolerance the child confirmed its part at:
+<code>1e-9 x max(1, |side|)</code> for an integer plan, and for a linear plan
+<code>1e-7 x max(1, |side|)</code>, the band an exact engine's own point keeps. The point
+the root publishes is held to a mid's rows through the point the mid
+confirmed: where each coordinate the root sends lies within the request's
+scale of its own magnitude (<code>1e-9 x max(1, |x|)</code> with no application
+contract), the mid judges its stored point in the sent point's place. So a
+point moved after the confirmation by less than that band is published, its
+value below the optimum by the move's cost (a lane moves one coordinate of
+cost 1 by 4.5e-8 and holds the answer, 4.5e-8 below), and a move past the
+band that leaves one of the mid's rows is declined: the campaign then ends
+<code>unknown</code>, with the bound it holds carried (a second lane moves the
+coordinate by 1e-6).</p>
+<h2 id="the-exit-status">The exit status<a class="headerlink" href="#the-exit-status" title="Permanent link">&para;</a></h2>
+<p>The application, <code>pf_App</code>, exits with one of these:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Exit</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td><code>optimal</code>, with no block of the answer priced in its service's place</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>not an outcome of a submission: the application's built-in demonstration, <code>pf_App --demo</code>, could not start</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>infeasible</code> or <code>unbounded</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>no result arrived within the <a href="../../glossary/#results-window">results window</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>the problem definition is invalid or unsupported, or the command line is wrong; <code>pf_App</code> with no arguments prints its usage and exits 4</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>a placement could not be resolved</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>a transport or publish error</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>a solver reported an error, or the search stopped without a conclusion (<code>unknown</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>the services the definition needs are not available</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>a service reported a failure that ended the solve, or the root refused the submission</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>the solve ended without a proof: <code>feasible</code>, or a limit (<code>time_limit</code>, <code>iteration_limit</code>) with its point and bound</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><code>optimal</code>, with a block priced in its service's place. No run reaches it: an answer over a stand-in is never <code>optimal</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><code>halted</code>: a stop command ended the campaign</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>the submission's own check of its connections to the services stayed unmatched</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>the work is done, and a file that records it could not be written (in place of 0 only)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What exit 0 promises.</strong> The final answer arrived, its status is <code>optimal</code>,
+no block of it was priced in its service's place, no service reported a
+failure, and the files asked for were written. It does not say which proof
+word the answer carries: read <code>proofStatus</code>. At this release an <code>optimal</code>
+answer with a node that says <code>unproven</code> exits 0 while its document says
+<code>unproven</code> (a <a href="../../known-issues/#the-exit-status-and-the-proof-word">known issue</a>). Nor does exit 0 say that the
+problem solved is the one you meant to state: the <a href="../../glossary/#agreement">agreement</a> check and your
+own solve of the source model say that (<a href="../authoring-route/#what-the-agreement-check-compares-and-what-only-your-solve-catches">The authoring
+route</a>).</p>
+<p><strong><code>pf run</code></strong> prints the answer's status and proof word, as <code>optimal / proven</code>,
+and passes two of the application's exits through: 0 for an <code>optimal</code> answer,
+and 10 for an answer without a proof, with the reason beside it. Every other
+exit of the application is a failed run for <code>pf</code>: it prints the reason, as
+<code>pf: run_failed: pf_App exited 12 (halted)</code>, and exits 1.</p>
+<h2 id="a-stand-in-and-a-block-that-did-not-answer">A stand-in, and a block that did not answer<a class="headerlink" href="#a-stand-in-and-a-block-that-did-not-answer" title="Permanent link">&para;</a></h2>
+<p>When a child does not answer and its failure policy is <code>substitute</code>, its
+master prices the child's block on the master's own copy of it, the
+<strong>stand-in</strong>. That copy is the problem definition's statement of the block,
+not the child's model, so a campaign that finishes over it has solved the
+definition with the copy in the block's place, and its answer claims no proof
+of the original problem. Where the search would say <code>optimal</code>, the answer says
+<code>feasible</code> and <code>unproven</code>, and the application exits 10. Where the search said
+<code>infeasible</code> or <code>unbounded</code> over a stand-in, the answer says <code>unknown</code>. The
+bound it carries is one that stood before the first round priced on a
+stand-in, or none, and the diagnostics name the services stood in for
+(<code>stand_in=</code>).</p>
+<p>A <strong>degraded block</strong> is one whose child gave no usable answer in a round. The
+envelope lists it in <code>degradedBlocks</code> with the reason, and the diagnostics say
+what became of it: it was priced on a stand-in; it stayed on the columns its
+master already held; or the failure policy ended the campaign. A block that
+stayed on the master's columns leaves the word as the rest of the answer
+earns it.</p>
+<h2 id="the-whole-model-check-and-where-it-does-not-reach">The whole-model check, and where it does not reach<a class="headerlink" href="#the-whole-model-check-and-where-it-does-not-reach" title="Permanent link">&para;</a></h2>
+<p>The application can write a problem definition's tree as one model, <code>pf_App
+--dry-run --deep --monolith &lt;file&gt;</code>, for a solver of your own, and the
+agreement check solves that model beside the run (<a href="../workflow/">Workflow
+overview</a>). Where two pieces of a tree share a column, the one
+model keeps one declaration of it. A tree in which a piece gives such a column
+a tighter domain than the piece above it cannot be written that way, and is
+refused (<code>monolith.unsupported_shape</code>). The trees of the generated grid family
+of these pages are such trees. The release refuses the suite's 256-device tree,
+and on an earlier build the route refused every size measured, from 64 to 4,096
+devices (at 64 devices an earlier check of the root's own model stopped it
+first). The whole-model check therefore does not reach those trees. What stands
+in for it there is a one-file model of the same problem, written by the models'
+own generator. At 4,096 devices that model matched the root's gathered model in
+its sizes; in its costs, bounds, sides, and coefficients, compared as sorted
+lists; and in its optimum within 2e-15 (measured on an earlier build).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Stan Stringfellow · PlasticFog v0.2.0 (pre-release) — December 2026 · License: Eclipse Public License 2.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

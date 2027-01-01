@@ -1,0 +1,4629 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A distributed framework for nested, mixed-paradigm decomposition optimization">
+      
+      
+      
+        <link rel="canonical" href="https://stanmanwplan.github.io/PlasticFog/measurements/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="problems/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Results - PlasticFog</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#measurements" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="PlasticFog" class="md-header__button md-logo" aria-label="PlasticFog" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PlasticFog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Results
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="PlasticFog" class="md-nav__button md-logo" aria-label="PlasticFog" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    PlasticFog
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurements
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Measurements
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#main-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-labels-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the labels mean
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-times-are-stated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the times are stated
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Test setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#initial-submissions-and-revisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial submissions and revisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hosts-and-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hosts and discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-to-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time to answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-solvers-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the solvers proved
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-time-went" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the time went
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-a-warm-start-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a warm start fails
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tree-depth-and-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tree depth and discovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depth-size-and-the-engine-at-the-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Depth, size, and the engine at the root
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Depth, size, and the engine at the root">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#four-service-levels-at-4096-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four service levels at 4,096 devices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#three-to-five-service-levels-on-smaller-trees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three to five service levels on smaller trees
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integer-trees-cbc-cuopt-and-symphony" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integer trees: CBC, cuOpt, and SYMPHONY
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-gathering-against-pricing-rounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model gathering against pricing rounds
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Model gathering against pricing rounds">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-second-submission-by-pricing-rounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A second submission by pricing rounds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#first-and-later-rounds-within-one-solve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First and later rounds within one solve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#columns-retained-from-earlier-solves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Columns retained from earlier solves
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope-of-the-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope of the measurements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-release-commit-and-the-tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The release commit and the tag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labels-on-other-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Labels on other pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The measured problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the measurements were made
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-issues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known issues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and startup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running the tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/what-fits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Currently implemented decomposition architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/first-problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring a Problem
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Authoring a Problem
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/problem-definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/four-ways/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem definitions, four ways
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/authoring-route/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The authoring route
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/llm-authoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring with a language model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/nested-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A nested problem, created and run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/zimpl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/zimpl-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl language reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compilation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Operating
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Running and Operating
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/workbench-tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/workbench/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/re-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Re-optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/pause-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pause, resume, stop, and related commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/reading-an-answer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading an answer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The GPU in the solution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/app-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services & control plane
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/state-machine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decomposition paradigms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/hard-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The hard problems, briefly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Gathering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model Gathering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model-gathering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Farming
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Speculative Farming
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/using/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using speculative farming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_4" id="__nav_11_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Theory topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/column-generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Column generation & pricing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/first-order-lp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-order LP & inexactness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/proof-debt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proof debt & certification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/k-exchange/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    K-exchange farming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Competitive analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_6" id="__nav_11_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Approaches
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Approaches
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/plasmo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plasmo.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/coluna/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coluna.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/sddp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDDP.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/scenario-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenario decomposition frameworks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/gpu-first/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU-first solvers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/monolithic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monolithic solvers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_2" id="__nav_12_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/data/schemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/data/artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files & artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_3" id="__nav_12_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedding the libraries
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Embedding the libraries
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/problem-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality & Testing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality & Testing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Philosophy & methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/tests/harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test harness & fixtures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/why/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why these tests are meaningful
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/tests/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The fast suite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/tests/lanes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The lanes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/claims/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the tests hold
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upcoming features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/gpu-cpu-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU-CPU methods: ideas for exploration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#main-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-labels-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the labels mean
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-times-are-stated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the times are stated
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Test setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#initial-submissions-and-revisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial submissions and revisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hosts-and-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hosts and discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-to-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time to answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-solvers-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the solvers proved
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-time-went" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the time went
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-a-warm-start-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a warm start fails
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tree-depth-and-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tree depth and discovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depth-size-and-the-engine-at-the-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Depth, size, and the engine at the root
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Depth, size, and the engine at the root">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#four-service-levels-at-4096-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four service levels at 4,096 devices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#three-to-five-service-levels-on-smaller-trees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three to five service levels on smaller trees
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integer-trees-cbc-cuopt-and-symphony" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integer trees: CBC, cuOpt, and SYMPHONY
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-gathering-against-pricing-rounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model gathering against pricing rounds
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Model gathering against pricing rounds">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-second-submission-by-pricing-rounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A second submission by pricing rounds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#first-and-later-rounds-within-one-solve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First and later rounds within one solve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#columns-retained-from-earlier-solves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Columns retained from earlier solves
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope-of-the-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope of the measurements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-release-commit-and-the-tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The release commit and the tag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labels-on-other-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Labels on other pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="measurements">Measurements<a class="headerlink" href="#measurements" title="Permanent link">&para;</a></h1>
+<p>This page provides the measured performance results for PlasticFog. Most of
+the runs solve one family of generated problems, consisting of an electricity
+distribution grid of 64 to 8,192 devices, on trees of three, four, or five
+<a href="../glossary/#service-level">service levels</a>. The others solve small problems
+with linear and integer models. Each run sends an initial submission, and most
+then send a second: a <a href="../glossary/#revision">revision</a>, or the same submission
+again.</p>
+<p>Every run on this page is a nested solve: a <a href="../glossary/#master">master</a> that
+its parent prices runs a solve of its own, and prices its own children in
+turn, at every service level of its tree.</p>
+<p>In most of the runs, PlasticFog uses the <a href="../model-gathering/">model
+gathering</a> method: the <a href="../glossary/#root">root</a>
+gathers the models of the masters below it and solves them as one model, with
+NVIDIA cuOpt on a GPU or with one of the exact engines HiGHS, CLP, or CBC on a
+CPU. It then prices its children at that solve's prices, and each master below
+it solves its own model and confirms the root's solution. In the other runs,
+masters solve by <a href="../glossary/#round">rounds</a>, with no gathered model above
+them. Among them, two test trees at a depth of six service levels were solved
+by rounds alone, and both finished with a proof.</p>
+<p>Model gathering at the root requires one node that can gather and solve the
+whole problem. At a larger scale, that is not always possible or desired, and
+PlasticFog is designed for that case: masters lower in the tree gather, and
+the masters above them solve by nested pricing rounds. In this pre-release,
+runs of that kind finished with a proof on four of the seven trees measured,
+and on the two larger of them, model gathering was far faster (<a href="#model-gathering-against-pricing-rounds">Model
+gathering against pricing rounds</a>).
+How nested pricing rounds perform at a scale that requires them is open.
+Further testing with larger infrastructure will determine this.</p>
+<p>The page provides the following data:</p>
+<ul>
+<li><a href="#time-to-answer">Time to answer</a>: the time to answer an initial submission
+  and a revision, by the engine at the root, at 4,096 and 8,192 devices.</li>
+<li><a href="#what-the-solvers-proved">What the solvers proved</a>: what each answer
+  proved.</li>
+<li><a href="#where-the-time-went">Where the time went</a>: the parts of the time of an
+  initial submission and of a revision.</li>
+<li><a href="#when-a-warm-start-fails">When a warm start fails</a>: what happens when the
+  GPU's starting point for a revision is refused.</li>
+<li><a href="#tree-depth-and-discovery">Tree depth and discovery</a>: what a deeper tree
+  costs, and what each form of network <a href="../glossary/#discovery">discovery</a>
+  costs.</li>
+<li><a href="#depth-size-and-the-engine-at-the-root">Depth, size, and the engine at the
+  root</a>: the times on trees of three
+  to five service levels, from 64 to 4,096 devices, by the engine at the root,
+  and on two integer trees.</li>
+<li><a href="#model-gathering-against-pricing-rounds">Model gathering against pricing
+  rounds</a>: how model gathering
+  compares with pricing rounds on the smaller trees, and how pricing rounds
+  fare on a second submission, in later rounds, and with columns retained from
+  earlier solves.</li>
+</ul>
+<p><a href="#test-setup">Test setup</a> describes the problems, the submissions of a run,
+and the hosts.</p>
+<h2 id="main-results">Main results<a class="headerlink" href="#main-results" title="Permanent link">&para;</a></h2>
+<p>These are the main results, all measured on the release commit:</p>
+<ul>
+<li><strong>The time to a first answer.</strong> At 8,192 devices on two hosts, the initial
+  submission required 547.93 s with cuOpt at the root, a median of three runs,
+  and 1,952.39 s with HiGHS at the root, one run: 3.563 times as long.</li>
+<li><strong>The time to answer a revision.</strong> At 4,096 devices on one host with cuOpt
+  at the root, the median time fell from 313.80 s for the initial submission
+  to 22.90 s for a revision that changed the demand of a tenth of the devices
+  (the energy that they need). Most of the difference is compilation, which
+  the revision did not need. In an initial submission, every node first
+  compiles its own model from its <a href="../guide/zimpl/">Zimpl</a> source into
+  Mathematical Programming System (MPS) format. (See <a href="#where-the-time-went">Where the time
+  went</a>.)</li>
+<li><strong>Deeper trees.</strong> On trees of three, four, and five service levels from 64
+  to 4,096 devices, every run with model gathering ended <code>optimal</code> with a
+  proof. (See <a href="#depth-size-and-the-engine-at-the-root">Depth, size, and the engine at the
+  root</a>.)</li>
+<li><strong>Model gathering against pricing rounds.</strong> Model gathering answered 22
+  times faster than pricing rounds above the lowest masters on a grid tree of
+  256 devices (6.86 s, against 151.76 s in one run), and 230 times faster on
+  an integer tree of four service levels (0.92 s against 212.05 s). On the
+  grid trees of 64 devices, only model gathering answered. (See <a href="#model-gathering-against-pricing-rounds">Model
+  gathering against pricing rounds</a>.)</li>
+</ul>
+<p>For scale, <a href="../gpu/#against-solving-the-whole-problem-directly">The GPU in the
+solution</a> gives the problems
+of 4,096 and 8,192 devices solved directly, each as one linear program: 257.93
+s at 4,096 devices and 1,385.12 s at 8,192, a median of three runs each
+(measured on an earlier build). Those two times are of HiGHS outside
+PlasticFog, and neither compiling nor assembling the model is counted in them.
+Written as one file, the model of 4,096 devices took Zimpl 12,349 s to compile
+(measured on an earlier build, one run). The nodes compiled the same model in
+pieces in 283.35 s (measured on the release commit, the median of three runs).
+(See <a href="../guide/compilation/#compiling-in-pieces">Compiling in pieces</a>.) Each
+time of the main results runs from the sending of a submission to its answer at
+the client, so it includes the work around the engine, and an initial
+submission's time includes the compilation.</p>
+<p><a href="../gpu/">The GPU in the solution</a> assesses these measurements in order to
+determine where a GPU pays, where it does not, and what is open.
+<a href="../guide/re-optimization/">Re-optimization</a> states what each kind of revision
+costs, and <a href="../guide/compilation/">Compilation</a> describes what an initial
+submission costs and where its time goes.</p>
+<h2 id="what-the-labels-mean">What the labels mean<a class="headerlink" href="#what-the-labels-mean" title="Permanent link">&para;</a></h2>
+<p>Every measured number on this page carries one of two labels:</p>
+<ul>
+<li><strong>Measured on the release commit.</strong> The number comes from a run of
+  PlasticFog built from the release commit, the commit whose product code this
+  pre-release ships. The runs used <a href="method/#the-release-build">the release build</a>, not the debug builds
+  that the installation page makes.</li>
+<li><strong>Measured on an earlier build.</strong> The number comes from a run of an earlier
+  version of PlasticFog. It is given only where that quantity was not measured
+  again on the release commit.</li>
+</ul>
+<p>A setting of the runs, such as a tolerance or the structure of a tree, is
+labeled "design": it was chosen, not measured.</p>
+<p>Each section of measurements states its label at its start. That label applies
+to every number of the section, unless a sentence states another label.</p>
+<p>The section <a href="#the-release-commit-and-the-tag">The release commit and the tag</a>
+provides the id of the release commit, and lists how the files of the tag
+differ from it. The section <a href="#labels-on-other-pages">Labels on other pages</a>
+explains two more labels that other pages use, and the other uses of the label
+"design".</p>
+<h2 id="how-the-times-are-stated">How the times are stated<a class="headerlink" href="#how-the-times-are-stated" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A time runs from the sending of a submission to its answer at the client,
+  unless the sentence names another clock. The time of C, which a second client
+  sends, runs from that client's start to its exit. (See
+  <a href="method/#clocks">Clocks</a>.)</li>
+<li>A time with a range is the median of three runs, with the least and the most
+  in brackets. A time of one run states so.</li>
+<li>Every time with HiGHS at the root at 4,096 or 8,192 devices on the release
+  commit is one run.</li>
+</ul>
+<h2 id="test-setup">Test setup<a class="headerlink" href="#test-setup" title="Permanent link">&para;</a></h2>
+<p><a href="problems/">The measured problems</a> describes the problems'
+model, source, data, and sizes. <a href="method/">How the measurements were
+made</a> describes what a run does, the engines'
+settings, the clocks, and the commands. How to check a result or repeat a
+measurement is in <a href="method/#repeating-a-measurement">Repeating a
+measurement</a>.</p>
+<h3 id="models">Models<a class="headerlink" href="#models" title="Permanent link">&para;</a></h3>
+<p>Most of the runs solve problems of one family: a distribution grid of
+batteries, vehicle chargers, and flexible loads under transformers, feeders,
+and substations, over 96 quarter-hour slots, as a linear program (design).
+Every node above the devices has a capacity in each slot on the load below it.
+The system buys energy at each slot's price, and pays a charge on its highest
+load of the day. The model schedules every device so that each node stays
+within its capacity and the system's cost is least.</p>
+<p>The trees of this family have three service levels: a root, masters below the
+root, and <a href="../glossary/#leaf">leaves</a>. The deeper trees have four service
+levels, or five at 64 devices. The largest runs use two trees of three service
+levels, at 4,096 and 8,192 devices (design; the size of the root's <a href="../glossary/#the-gathered-model">gathered
+model</a> was measured on the release commit, in
+the root's record of the initial submission):</p>
+<table>
+<thead>
+<tr>
+<th>tree</th>
+<th>root</th>
+<th>masters below the root</th>
+<th>leaves</th>
+<th>devices per leaf</th>
+<th>services that solve</th>
+<th>the root's gathered model, rows by columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4,096 devices</td>
+<td>1</td>
+<td>16</td>
+<td>64</td>
+<td>64</td>
+<td>81</td>
+<td>266,964 by 558,640</td>
+</tr>
+<tr>
+<td>8,192 devices</td>
+<td>1</td>
+<td>32</td>
+<td>64</td>
+<td>128</td>
+<td>97</td>
+<td>533,638 by 1,118,689</td>
+</tr>
+</tbody>
+</table>
+<p>The other problems are small plan-selection problems of the test suite, one
+linear and two integer. The linear tree and the three-level integer tree each
+have a root, 4 masters, and 16 leaves. The four-level integer tree has a root,
+2 masters, 4 masters, and 16 leaves. In each integer tree, 16 leaves each
+choose one of 16 plans. The integer trees are the rows s3 and d4 of <a href="problems/#the-plan-selection-family">the
+plan-selection family</a>.
+Two more trees, of six service levels, are test trees of <a href="../quality/tests/#the-configuration-ladder">the configuration
+ladder</a>.</p>
+<p><a href="problems/">The measured problems</a> describes the trees of both
+families and their sizes.</p>
+<h3 id="initial-submissions-and-revisions">Initial submissions and revisions<a class="headerlink" href="#initial-submissions-and-revisions" title="Permanent link">&para;</a></h3>
+<p>The timed runs of the grid family send up to three submissions in turn to one
+running <a href="../glossary/#constellation">constellation</a>, the services that hold the
+problem's models. This page names them A, B, and C:</p>
+<table>
+<thead>
+<tr>
+<th>submission</th>
+<th>what the client sends</th>
+<th>what PlasticFog does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A, the initial submission</td>
+<td>the whole definition, to a constellation that has just started</td>
+<td>distributes and compiles the models, then solves</td>
+</tr>
+<tr>
+<td>B, a <a href="../glossary/#revision">revision</a></td>
+<td>the whole definition again, with the demand of a tenth of the devices changed</td>
+<td>each node whose model the change touches writes the changed numbers into the model it holds, and nothing is compiled again</td>
+</tr>
+<tr>
+<td>C, B sent again</td>
+<td>B's definition, whole</td>
+<td>it moves nothing, so the root <a href="../glossary/#revision">carries</a> its last answer and runs no engine; each master below the root solves its own model again</td>
+</tr>
+</tbody>
+</table>
+<p>B was sent as the whole revised definition, submitted again at the next
+revision number by the client that sent A. No timed run sent a <a href="../glossary/#spot-update">spot
+update</a> with <code>pf_App --update</code>. C is B's definition
+sent again, whole, by a second client at B's revision number (measured on the
+release commit, in the retained records of the eight runs of <a href="#time-to-answer">Time to
+answer</a>). <a href="../guide/re-optimization/">Re-optimization</a> states
+what a spot update does.</p>
+<p>The runs of the plan-selection problems send an initial submission and then a
+second, which the section of each run describes.</p>
+<h3 id="hosts-and-discovery">Hosts and discovery<a class="headerlink" href="#hosts-and-discovery" title="Permanent link">&para;</a></h3>
+<p>The runs were made on one host, or across two hosts on one wired network. Host
+A has an AMD Ryzen 7 9800X3D processor and an NVIDIA GeForce RTX 5090. It runs
+the root in every run, and a GPU at the root is always host A's. Host B has an
+NVIDIA RTX 5070 Laptop GPU, and runs leaves in the runs across two hosts. Each
+host runs Ubuntu 24.04 on Windows 11, in the Windows Subsystem for Linux
+(WSL2). (See <a href="method/#hosts-and-placement">Hosts and
+placement</a>.)</p>
+<p>The services of a run find one another by one of two forms of
+<a href="../glossary/#discovery">discovery</a>: the repository form, in which one extra
+process introduces the services to each other, or Real-Time Publish-Subscribe
+(RTPS), in which the services find each other themselves. (See
+<a href="method/#discovery">Discovery</a>.)</p>
+<h2 id="time-to-answer">Time to answer<a class="headerlink" href="#time-to-answer" title="Permanent link">&para;</a></h2>
+<p>This section provides the time to answer an initial submission and a revision,
+by the engine at the root, on the two trees of three service levels, at 4,096
+and 8,192 devices.</p>
+<p>The numbers of this section were measured on the release commit. The tree of
+4,096 devices ran on one host under the repository form of discovery, and the
+tree of 8,192 devices ran across two hosts under RTPS with unicast peers. Each
+cuOpt time is the median of three runs, and each HiGHS time is one run. The
+table has a time for C with each engine at the root.</p>
+<table>
+<thead>
+<tr>
+<th>devices</th>
+<th>hosts and discovery</th>
+<th>the engine at the root</th>
+<th>A (initial submission), s</th>
+<th>B (revision), s</th>
+<th>C (B sent again), s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4,096</td>
+<td>one host, repository</td>
+<td>cuOpt</td>
+<td>313.80 (313.17 to 318.58)</td>
+<td>22.90 (22.71 to 23.40)</td>
+<td>13.05 (12.54 to 13.85)</td>
+</tr>
+<tr>
+<td>4,096</td>
+<td>one host, repository</td>
+<td>HiGHS, one run</td>
+<td>539.33</td>
+<td>45.88</td>
+<td>15.60</td>
+</tr>
+<tr>
+<td>8,192</td>
+<td>two hosts, RTPS with unicast peers</td>
+<td>cuOpt</td>
+<td>547.93 (544.51 to 548.55)</td>
+<td>71.40 (71.36 to 71.79)</td>
+<td>27.63 (26.96 to 27.74)</td>
+</tr>
+<tr>
+<td>8,192</td>
+<td>two hosts, RTPS with unicast peers</td>
+<td>HiGHS, one run</td>
+<td>1,952.39</td>
+<td>227.98</td>
+<td>29.58</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The GPU at the root answers faster, and the more so the larger the tree.</strong>
+  On the initial submission, HiGHS's one run took 1.719 times cuOpt's median
+  at 4,096 devices, and 3.563 times at 8,192. Between the two trees, the
+  model's size, the count of hosts, and the form of discovery all change.</li>
+<li><strong>A revision costs a small part of the initial submission.</strong> B compiles
+  nothing, and in C the root runs no engine. (See <a href="#where-the-time-went">Where the time
+  went</a>.)</li>
+</ul>
+<h2 id="what-the-solvers-proved">What the solvers proved<a class="headerlink" href="#what-the-solvers-proved" title="Permanent link">&para;</a></h2>
+<p>This section states what each answer of the runs of <a href="#time-to-answer">Time to
+answer</a> proved, and how closely the objectives agree.</p>
+<p>The numbers of this section were measured on the release commit.</p>
+<ul>
+<li><strong>Every answer carries a proof.</strong> Every answer with cuOpt at the root reads
+  <code>optimal</code> / <code>proven_under_contract</code>, with the
+  <a href="../glossary/#the-contract">contract</a> <code>app1e-9</code>, and every answer with HiGHS
+  at the root reads <code>optimal</code> / <code>proven</code>. cuOpt at the root runs under the
+  application contract, <code>pf.oracle.point_contract</code> with <code>pf.contract.row_tol</code>,
+  both at 1e-9 (design). <a href="../guide/reading-an-answer/#the-proof-word">Reading an
+  answer</a> states what each word
+  promises.</li>
+<li><strong>The objectives agree.</strong> Each of the 53 answers with a proof in these runs,
+  in the runs of <a href="#tree-depth-and-discovery">Tree depth and discovery</a>, in one
+  run at 8,192 devices with the GPU engine started cold, and in the two runs
+  that wrote the models of the direct solve, was compared with an exact solve
+  of its own submission. The largest relative difference of objective was
+  1.769e-10, with cuOpt at the root. With HiGHS at the root there was none.</li>
+<li><strong>With cuOpt at the root, every answer closed at <a href="../glossary/#round-zero">round
+  zero</a>.</strong> In each of these runs, the root solves its
+  <a href="../model-gathering/">gathered model</a>, prices its children at that
+  solve's prices, and has them confirm its point. With HiGHS at the root, each
+  answer took one pricing round. (See <a href="method/#what-a-run-does">What a run
+  does</a>.)</li>
+</ul>
+<h2 id="where-the-time-went">Where the time went<a class="headerlink" href="#where-the-time-went" title="Permanent link">&para;</a></h2>
+<p>This section shows where the time of A and of B went, part by part, at 4,096
+devices on one host with cuOpt at the root.</p>
+<p>The numbers of this section were measured on the release commit. The table is
+of one run, the median run of the three of <a href="#time-to-answer">Time to answer</a>:
+both medians, A's and B's, come from that run. Each part is the difference of
+two clock readings in that run's own records, or a duration that a record
+states, so the parts add up to the whole.</p>
+<table>
+<thead>
+<tr>
+<th>part</th>
+<th>A, s</th>
+<th>B, s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>from the client's start to the root's start</td>
+<td>3.794</td>
+<td>1.237</td>
+</tr>
+<tr>
+<td>every service takes its <a href="../glossary/#module">module</a>: in A every model is compiled, in B the change is written into the models held</td>
+<td>283.352</td>
+<td>0.674</td>
+</tr>
+<tr>
+<td>the root asks the 16 masters below it for their models, and each ships its own</td>
+<td>1.415</td>
+<td>1.285</td>
+</tr>
+<tr>
+<td>the root assembles its model, and in B compares it with the one that it retained</td>
+<td>0.353</td>
+<td>0.249</td>
+</tr>
+<tr>
+<td>the root's solve</td>
+<td>15.958, from nothing</td>
+<td>10.502, from its last answer's point</td>
+</tr>
+<tr>
+<td>after the solve, before the pricing</td>
+<td>0.727</td>
+<td>0.770</td>
+</tr>
+<tr>
+<td>the pricing of all 16 children once, at the solve's prices</td>
+<td>6.506</td>
+<td>6.575</td>
+</tr>
+<tr>
+<td>the confirmation by the children</td>
+<td>1.402</td>
+<td>1.322</td>
+</tr>
+<tr>
+<td>the rest, up to the answer at the client</td>
+<td>0.293</td>
+<td>0.284</td>
+</tr>
+<tr>
+<td>the whole</td>
+<td>313.800</td>
+<td>22.898</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Most of an initial submission is compilation.</strong> Compiling is about nine
+  tenths of the initial submission's time: 283.352 s of 313.800 s in this run.
+  Over the initial submissions with cuOpt at the root, 14 at 4,096 devices and
+  9 at 8,192, its share was 0.902 and 0.886, by the records of each run's
+  phases. That cost is the same whichever engine solves the root. (See
+  <a href="../guide/compilation/#what-the-initial-submission-costs">Compilation</a>.)</li>
+<li><strong>A revision that moves only costs, bounds, or right-hand sides compiles
+  nothing.</strong> In that run, B wrote its change into the models held in 0.674 s,
+  where A compiled every model in 283.352 s. For B, 13 of the 81 services
+  wrote the change into the models that they held, and the other 68 left
+  theirs unchanged, by each service's record of the revision.</li>
+<li><strong>The root still gathers every model below it.</strong> It gathered 59,774,618
+  bytes in A and 59,779,786 in B. The pricing and the confirmation took about
+  the same time in both.</li>
+</ul>
+<h2 id="when-a-warm-start-fails">When a warm start fails<a class="headerlink" href="#when-a-warm-start-fails" title="Permanent link">&para;</a></h2>
+<p>The root starts its solve of a revision from the point of its last answer, a
+warm start, and the point that it reaches must still pass the contract's
+check.</p>
+<p>The numbers of this section were measured on the release commit, unless a
+sentence states an earlier build. The runs on the release commit were at 8,192
+devices.</p>
+<ul>
+<li><strong>After A, the warm start of B was refused every time.</strong> The point that
+  cuOpt reached for B from the last answer's point did not pass the contract's
+  check in any of the 5 submissions of B made after A. The root solved again
+  from cold and admitted that point. (See <a href="../gpu/#the-contract-did-its-job">The GPU in the
+  solution</a>.)</li>
+<li><strong>A refused warm start costs a second solve.</strong> In the median run of B, the
+  check refused the warm point after 22.57 s, and the root's solve took 45.61
+  s in all, against 34.51 s for A in that run.</li>
+<li><strong>The GPU's point is not admitted every time.</strong> Over the revisions that the
+  nodes wrote into their models with no compile, the warm point was admitted in
+  5 of the 10 submissions of <a href="../glossary/#consistent-document">consistent
+  documents</a> and refused in 5, and each
+  refused point was solved again from cold. (See
+  <a href="../guide/re-optimization/#what-the-root-keeps-from-one-solve-to-the-next">Re-optimization</a>.)</li>
+<li><strong>Two results of an earlier build stand beside these counts.</strong> Of thirteen
+  GPU solves of the root's model, one ran to its time limit while the other
+  twelve converged; it was neither reproduced nor explained, and the exact
+  engine answered in its place (measured on an earlier build). Asked for a
+  tolerance of 1e-10 in place of 1e-9, the GPU engine converged on the initial
+  submission at 8,192 devices and not at 4,096 (measured on an earlier build).</li>
+</ul>
+<h2 id="tree-depth-and-discovery">Tree depth and discovery<a class="headerlink" href="#tree-depth-and-discovery" title="Permanent link">&para;</a></h2>
+<p>This section shows what a fourth service level costs on an initial submission
+at 4,096 devices, under each form of discovery.</p>
+<p>The numbers of this section were measured on the release commit, on one host.
+Under RTPS on one host, the services found each other by multicast. The
+three-level runs of this table are separate from those of <a href="#time-to-answer">Time to
+answer</a>: each sent A and then B, and no C. The four-level
+runs are separate from those of <a href="#four-service-levels-at-4096-devices">Four service levels at 4,096
+devices</a>. The table shows the times of
+the initial submissions. Each cuOpt time is the median of three runs, and each
+HiGHS time is one run.</p>
+<table>
+<thead>
+<tr>
+<th>the engine at the root</th>
+<th>discovery</th>
+<th>three service levels, s</th>
+<th>four service levels, s</th>
+<th>four over three</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cuOpt</td>
+<td>repository</td>
+<td>311.26 (309.12 to 312.84)</td>
+<td>374.56 (373.75 to 375.66)</td>
+<td>1.203</td>
+</tr>
+<tr>
+<td>cuOpt</td>
+<td>RTPS</td>
+<td>334.00 (327.60 to 339.08)</td>
+<td>399.57 (399.39 to 400.90)</td>
+<td>1.196</td>
+</tr>
+<tr>
+<td>HiGHS, one run</td>
+<td>repository</td>
+<td>536.66</td>
+<td>663.31</td>
+<td>1.236</td>
+</tr>
+<tr>
+<td>HiGHS, one run</td>
+<td>RTPS</td>
+<td>563.39</td>
+<td>696.17</td>
+<td>1.236</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A deeper tree takes longer on an initial submission.</strong> With a fourth
+  service level, the initial submission took 1.203 and 1.196 times as long
+  with cuOpt at the root, under the repository form and under RTPS, and 1.236
+  times as long with HiGHS under each form, its one run over its one run.</li>
+<li><strong>On one host, each time under RTPS was longer than the same time under the
+  repository form.</strong></li>
+</ul>
+<h2 id="depth-size-and-the-engine-at-the-root">Depth, size, and the engine at the root<a class="headerlink" href="#depth-size-and-the-engine-at-the-root" title="Permanent link">&para;</a></h2>
+<p>This section provides the times of A, B, and C on trees of three to five
+service levels, from 64 to 4,096 devices, by the engine at the root, and the
+times on two integer trees.</p>
+<p>The numbers of this section were measured on the release commit, on one host,
+under the repository form of discovery. Each time is the median of three runs,
+unless the row states one run. The first table gives the least and the most in
+brackets, and the other two give the median alone.</p>
+<h3 id="four-service-levels-at-4096-devices">Four service levels at 4,096 devices<a class="headerlink" href="#four-service-levels-at-4096-devices" title="Permanent link">&para;</a></h3>
+<p>These runs solve the tree of 4,096 devices at four service levels. They are
+separate from the four-level runs of <a href="#tree-depth-and-discovery">Tree depth and
+discovery</a>.</p>
+<table>
+<thead>
+<tr>
+<th>the engine at the root</th>
+<th>A (initial submission), s</th>
+<th>B (revision), s</th>
+<th>C (B sent again), s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cuOpt</td>
+<td>375.32 (373.07 to 378.03)</td>
+<td>71.68 (71.61 to 72.97)</td>
+<td>64.01 (63.72 to 64.23)</td>
+</tr>
+<tr>
+<td>HiGHS, one run</td>
+<td>658.66</td>
+<td>114.00</td>
+<td>103.62</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The root's solve is where the GPU pays.</strong> In A, the root's solve of its
+  gathered model of 267,348 rows took 16.87 s with cuOpt (16.63 to 17.09) and
+  253.36 s with HiGHS. (See <a href="../gpu/#where-the-gpu-pays-the-roots-solve">The GPU in the
+  solution</a>.)</li>
+<li><strong>A revision takes about a sixth to a fifth of the initial submission's
+  time.</strong> That is more than at three service levels, where B and C took 22.90
+  s and 13.05 s with cuOpt at the root (<a href="#time-to-answer">Time to answer</a>).</li>
+<li><strong>The masters below the root account for the difference.</strong> At four levels,
+  each of the four masters under the root has a gathered model of 64,473 to
+  70,585 rows. In this pre-release, every submission is a new start for a
+  master below the root. In B and in C, each of the four therefore solves its
+  model again with HiGHS, from nothing, when the root prices it. With cuOpt at
+  the root, the slowest of those solves takes 40 s. With HiGHS at the root,
+  each of the four solves twice, and the slowest takes 75 s in all. At three
+  levels, each of the 16 masters solves a smaller model in 2.3 to 5.5 s. (See
+  the section <a href="../model-gathering/#revisions-and-spot-updates">Revisions and spot
+  updates</a>.)</li>
+</ul>
+<h3 id="three-to-five-service-levels-on-smaller-trees">Three to five service levels on smaller trees<a class="headerlink" href="#three-to-five-service-levels-on-smaller-trees" title="Permanent link">&para;</a></h3>
+<p>These runs solve the grid trees of 64, 256, and 1,024 devices. Where a row
+states "by default", PlasticFog chose the root's engine by the size of the
+root's model: CLP below 50,000 rows, and HiGHS from there. In the other rows,
+a key set the engine: <code>pf.oracle.engine_exact_min_rows</code> for CLP or HiGHS, and
+<code>pf.oracle.engine_gpu</code> with <code>pf.oracle.engine_gpu_min_rows</code> for cuOpt.</p>
+<table>
+<thead>
+<tr>
+<th>devices</th>
+<th>service levels</th>
+<th>the engine at the root</th>
+<th>A (initial submission), s</th>
+<th>B (revision), s</th>
+<th>C (B sent again), s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>64</td>
+<td>3</td>
+<td>CLP, by default</td>
+<td>6.42</td>
+<td>0.83</td>
+<td>2.26</td>
+</tr>
+<tr>
+<td>64</td>
+<td>4</td>
+<td>CLP, by default</td>
+<td>8.27</td>
+<td>1.20</td>
+<td>2.69</td>
+</tr>
+<tr>
+<td>64</td>
+<td>5</td>
+<td>CLP, by default</td>
+<td>9.41</td>
+<td>2.22</td>
+<td>4.49</td>
+</tr>
+<tr>
+<td>256</td>
+<td>3</td>
+<td>CLP, by default</td>
+<td>6.86</td>
+<td>1.17</td>
+<td>2.21</td>
+</tr>
+<tr>
+<td>256</td>
+<td>3</td>
+<td>HiGHS</td>
+<td>6.31</td>
+<td>1.08</td>
+<td>3.25</td>
+</tr>
+<tr>
+<td>256</td>
+<td>3</td>
+<td>cuOpt</td>
+<td>15.52</td>
+<td>2.24</td>
+<td>3.65</td>
+</tr>
+<tr>
+<td>1,024</td>
+<td>3</td>
+<td>HiGHS, by default</td>
+<td>32.16</td>
+<td>4.18</td>
+<td>4.92</td>
+</tr>
+<tr>
+<td>1,024</td>
+<td>3</td>
+<td>CLP</td>
+<td>42.75</td>
+<td>5.83</td>
+<td>3.12</td>
+</tr>
+<tr>
+<td>1,024</td>
+<td>3</td>
+<td>cuOpt</td>
+<td>41.68</td>
+<td>12.86</td>
+<td>4.16</td>
+</tr>
+<tr>
+<td>1,024</td>
+<td>4</td>
+<td>HiGHS, by default</td>
+<td>36.90</td>
+<td>8.24</td>
+<td>9.47</td>
+</tr>
+<tr>
+<td>1,024</td>
+<td>4</td>
+<td>CLP</td>
+<td>55.61</td>
+<td>10.32</td>
+<td>9.17</td>
+</tr>
+<tr>
+<td>1,024</td>
+<td>4</td>
+<td>cuOpt</td>
+<td>52.70</td>
+<td>16.07</td>
+<td>7.97</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Every run ended <code>optimal</code> with a proof,</strong> at three, four, and five service
+  levels.</li>
+<li><strong>A revision (B) took between an eighth and a third of the initial
+  submission's time.</strong></li>
+<li><strong>At 1,024 devices, HiGHS at the root was the fastest in A and in B.</strong> At
+  256 devices, CLP and HiGHS were alike. There the root's model has fewer than
+  20,000 rows, and the root checks its first solve by HiGHS or by cuOpt
+  against a CLP solve of the same model. That solve takes 2.2 s and is part of
+  A.</li>
+<li><strong>At these sizes, cuOpt at the root was slower than HiGHS in A and in B.</strong>
+  Its advantage appears at 4,096 devices and above (<a href="#time-to-answer">Time to
+  answer</a>). For three of its nine times in the table, cuOpt's
+  point did not pass the contract's check at 1e-9 in any of the three runs: A
+  at 256 devices, and B on both trees of 1,024 devices. The exact engine then
+  answered, the answer reads <code>proven</code>, and the time includes the refused
+  solves.</li>
+<li><strong>C includes the start of a second client,</strong> about 0.5 to 3.1 s on these
+  trees. C can therefore exceed B, although the root runs no engine in C.</li>
+</ul>
+<h3 id="integer-trees-cbc-cuopt-and-symphony">Integer trees: CBC, cuOpt, and SYMPHONY<a class="headerlink" href="#integer-trees-cbc-cuopt-and-symphony" title="Permanent link">&para;</a></h3>
+<p>These runs solve the two integer trees of <a href="#models">Models</a>: the row s3, of
+three service levels, and the row d4, of four. In each run, the initial
+submission was sent a second time.</p>
+<table>
+<thead>
+<tr>
+<th>service levels</th>
+<th>the engine for the root's integer model</th>
+<th>initial submission, s</th>
+<th>sent again, s</th>
+<th>pricing rounds at the root</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>CBC</td>
+<td>0.71</td>
+<td>0.40</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>cuOpt</td>
+<td>2.98</td>
+<td>1.59</td>
+<td>18</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CBC</td>
+<td>0.92</td>
+<td>0.53</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>cuOpt</td>
+<td>32.41</td>
+<td>29.99</td>
+<td>64</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>With CBC, the root certifies its gathered integer model before any pricing
+  round,</strong> and the solve ends there.</li>
+<li><strong>cuOpt returns a solution and no bound, so pricing rounds follow.</strong> The key
+  is <code>pf.oracle.engine_gpu_mip=cuopt</code>. (See <a href="../gpu/#cuopt-at-an-integer-root">cuOpt at an integer
+  root</a>.)</li>
+<li><strong>Every run ended <code>optimal</code> / <code>proven_under_contract</code>, with the contract
+  <code>shipped_models</code>.</strong> The proof rests on the models that the masters below the
+  root shipped. (See <a href="../model-gathering/#at-an-integer-node">At an integer
+  node</a>.)</li>
+<li><strong>With the exact engine SYMPHONY in place of CBC at the leaves,</strong> the
+  three-level tree took 0.69 s and 0.42 s.</li>
+</ul>
+<h2 id="model-gathering-against-pricing-rounds">Model gathering against pricing rounds<a class="headerlink" href="#model-gathering-against-pricing-rounds" title="Permanent link">&para;</a></h2>
+<p>PlasticFog can also solve a tree by pricing rounds, as column generation does.
+The key <code>pf.oracle.placement</code> selects where. (See <a href="../model-gathering/#which-masters-use-model-gathering">Which masters use model
+gathering</a>.) With
+<code>all</code>, the default, every master gathers. With <code>mids</code>, the root and every
+master that has a master among its children price by rounds, and the other
+masters gather. With <code>none</code>, no master gathers.</p>
+<p>The numbers of this section were measured on the release commit, on one host.
+Each time is that of the initial submission, the median of three runs unless
+the cell states one run, and each count of rounds is the root's. Each
+submission was allowed 600 s. A root that has not finished ends its search
+before that time is up, and answers with what it has. <a href="#models">Models</a>
+describes the plan-selection trees.</p>
+<p>A time with no remark belongs to runs that ended <code>optimal</code> with a proof. On the
+two integer trees, the answers under <code>all</code> and <code>mids</code> read
+<code>proven_under_contract</code>, with the contract <code>shipped_models</code>, and the answers
+under <code>none</code> read <code>proven</code>. Every other answer with a proof in this table reads
+<code>proven</code>. In the last column, each master starts its solves as it does by
+default: from retained columns on the integer trees, and without them on the
+others (<a href="#columns-retained-from-earlier-solves">Columns retained from earlier
+solves</a>).</p>
+<table>
+<thead>
+<tr>
+<th>tree</th>
+<th>model gathering at every master (<code>all</code>, the default)</th>
+<th>pricing rounds above the lowest masters (<code>mids</code>)</th>
+<th>pricing rounds at every master (<code>none</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>linear plan selection, 3 service levels</td>
+<td>0.60 s</td>
+<td>0.53 s, 8 rounds</td>
+<td>0.68 s, 8 rounds</td>
+</tr>
+<tr>
+<td>integer plan selection, 3 service levels</td>
+<td>0.71 s</td>
+<td>2.35 s, 28 rounds</td>
+<td>2.70 s, 37 rounds</td>
+</tr>
+<tr>
+<td>integer plan selection, 4 service levels</td>
+<td>0.92 s</td>
+<td>212.05 s, 78 rounds</td>
+<td>259.81 s, 25 rounds: <code>feasible</code> / <code>unproven</code>, a solution of the optimal value, and no proof</td>
+</tr>
+<tr>
+<td>grid, 256 devices, 3 service levels</td>
+<td>6.86 s</td>
+<td>151.76 s, 287 rounds (one run)</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>grid, 64 devices, 3 service levels</td>
+<td>6.42 s</td>
+<td><code>unknown</code> after 70.05 s (one run)</td>
+<td>no solution in the time allowed: 450.72 s (one run)</td>
+</tr>
+<tr>
+<td>grid, 64 devices, 4 service levels</td>
+<td>8.27 s</td>
+<td><code>error</code> after 10.15 s (one run)</td>
+<td>no solution in the time allowed: 422.79 s (one run)</td>
+</tr>
+<tr>
+<td>grid, 64 devices, 5 service levels</td>
+<td>9.41 s</td>
+<td><code>error</code> after 9.46 s (one run)</td>
+<td><code>error</code> after 362.19 s (one run)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>On the larger trees, model gathering is faster than <code>mids</code> by a wide
+  margin:</strong> 22 times at 256 devices, and 230 times on the four-level integer
+  tree. On the two smallest trees, each of the three settings answered within
+  three seconds.</li>
+<li><strong>The leaves' work shows the difference.</strong> On the four-level integer tree,
+  in one run of each, the leaves answered 64 pricing requests under model
+  gathering, 73,872 with <code>mids</code>, and 229,364 with <code>none</code>.</li>
+<li><strong>On the grid trees of 64 devices, only model gathering answered.</strong> With
+  <code>none</code>, the three-level and four-level runs used the time allowed and ended
+  with a bound and no solution, and the five-level run ended <code>error</code>. With
+  <code>mids</code>, the three-level run ended <code>unknown</code> with a valid bound, and the
+  deeper runs ended <code>error</code> in their first round.</li>
+</ul>
+<h3 id="a-second-submission-by-pricing-rounds">A second submission by pricing rounds<a class="headerlink" href="#a-second-submission-by-pricing-rounds" title="Permanent link">&para;</a></h3>
+<p>The second submission is a revision on the linear tree (the root's demand) and
+on the grid tree (the demand of a tenth of the devices). On the integer trees,
+it is the initial submission sent again. It compiles nothing.</p>
+<table>
+<thead>
+<tr>
+<th>tree</th>
+<th>setting</th>
+<th>initial submission, s</th>
+<th>second submission, s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>linear plan selection, 3 service levels</td>
+<td><code>mids</code></td>
+<td>0.53</td>
+<td>0.32</td>
+</tr>
+<tr>
+<td>linear plan selection, 3 service levels</td>
+<td><code>none</code></td>
+<td>0.68</td>
+<td>0.54</td>
+</tr>
+<tr>
+<td>integer plan selection, 3 service levels</td>
+<td><code>mids</code></td>
+<td>2.35</td>
+<td>2.11</td>
+</tr>
+<tr>
+<td>integer plan selection, 3 service levels</td>
+<td><code>none</code></td>
+<td>2.70</td>
+<td>1.98</td>
+</tr>
+<tr>
+<td>integer plan selection, 4 service levels</td>
+<td><code>mids</code></td>
+<td>212.05</td>
+<td>213.57</td>
+</tr>
+<tr>
+<td>integer plan selection, 4 service levels</td>
+<td><code>none</code></td>
+<td>259.81, no proof</td>
+<td>253.20</td>
+</tr>
+<tr>
+<td>grid, 256 devices, 3 service levels</td>
+<td><code>mids</code></td>
+<td>151.76, one run</td>
+<td>149.06, one run</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>By pricing rounds, a second submission runs the rounds again.</strong> In this
+  pre-release, no master retains its columns when a new submission arrives.</li>
+<li><strong>Under model gathering, the same second submissions took less time:</strong> 0.17
+  s on the linear tree, 0.40 s and 0.53 s on the integer trees, and 1.17 s on
+  the grid tree.</li>
+</ul>
+<h3 id="first-and-later-rounds-within-one-solve">First and later rounds within one solve<a class="headerlink" href="#first-and-later-rounds-within-one-solve" title="Permanent link">&para;</a></h3>
+<p>A master below the root is priced once in each round of its parent, and each
+time it runs a solve of its own. Four examples compare the first of those
+solves, or the root's first round, with the later ones.</p>
+<ul>
+<li><strong>A master that prices by rounds.</strong> On the three-level integer tree with
+  <code>none</code> and no retained columns, the median of the four masters' first solves
+  was 48 pricing rounds, and the median of their later solves was 5 (one run).</li>
+<li><strong>The root.</strong> On the four-level integer tree with <code>none</code>, the root's first
+  round took 51 s (one run). Its later rounds took a median of 4.6 s without
+  retained columns, in the same run, and 2.2 s with them, the median of three
+  runs.</li>
+<li><strong>A master that gathers.</strong> At 256 devices with <code>mids</code>, the median of the 16
+  masters' first solves of their gathered models was 1,114 simplex iterations.
+  Each later solve starts from the one before, and the median was 167 (one
+  run).</li>
+<li><strong>A tree that reached no solution.</strong> On the grid tree of 64 devices at three
+  levels, which reached no solution with <code>none</code>, the later solves were not
+  shorter than the first: a median of 66.5 pricing rounds at first, and 100
+  later, with single solves of more than 2,400 rounds (one run).</li>
+</ul>
+<h3 id="columns-retained-from-earlier-solves">Columns retained from earlier solves<a class="headerlink" href="#columns-retained-from-earlier-solves" title="Permanent link">&para;</a></h3>
+<p>A master can start each new solve of its own from the columns that its
+children returned earlier in the same submission (<code>pf.oracle.mid_warm</code>). By
+default it does so where its subtree has an integer column.</p>
+<ul>
+<li><strong>Two six-level test trees</strong> of <a href="../quality/tests/#the-configuration-ladder">the configuration
+  ladder</a>, which mix
+  price-directed and resource-directed masters and gather no model: 0.25 s and
+  0.26 s with retained columns, and 0.45 s each without, each the median of
+  three runs. Their deepest master ran 26 and 20 rounds in place of 110 and 83.</li>
+<li><strong>The three-level integer tree with <code>none</code>:</strong> 2.70 s with retained columns,
+  and 3.05 s without.</li>
+<li><strong>The four-level integer tree with <code>none</code>:</strong> 259.81 s with retained columns.
+  That answer reads <code>feasible</code> / <code>unproven</code>: at the root's last round, one
+  master below it had ended a solve of its own at its budget, so the root
+  withheld the proof and stated the bound that holds, 1.2e-5 below the
+  solution's value, relative. Without retained columns, the run used the time
+  allowed and ended <code>time_limit</code> / <code>unproven</code> at 419.34 s (one run). Each ended
+  with a solution of the optimal value. With retained columns, the same
+  submission sent again ended <code>optimal</code> / <code>proven</code> in 253.20 s.</li>
+</ul>
+<h2 id="scope-of-the-measurements">Scope of the measurements<a class="headerlink" href="#scope-of-the-measurements" title="Permanent link">&para;</a></h2>
+<p>Measured on an earlier build, <a href="../gpu/#b-measured-on-earlier-builds">The GPU in the
+solution</a> gives the whole problem solved
+directly, as one linear program, and the tree of 4,096 devices on one host and
+across two. The tree of 1,024 devices, where the exact engine at the root is
+faster, is measured on the release commit under <a href="#depth-size-and-the-engine-at-the-root">Depth, size, and the engine
+at the root</a>.</p>
+<p>What was not measured: a tree of more than 8,192 devices, more than two hosts,
+a GPU at the root on host B, pricing rounds at every master on a grid tree of
+256 devices or more on the release commit, and any run on a native Linux
+install. Every run at 4,096 and 8,192 devices on this page used model gathering
+at the root. Where an answer at those sizes had to come from pricing rounds
+alone, no run reached one (measured on the release commit in one run at each
+size, and on an earlier build). (See <a href="../known-issues/#pricing-rounds-alone-reach-no-answer">Known
+issues</a>.)</p>
+<h2 id="the-release-commit-and-the-tag">The release commit and the tag<a class="headerlink" href="#the-release-commit-and-the-tag" title="Permanent link">&para;</a></h2>
+<p>The release commit is the commit of the development repository on which the
+runs with the label "measured on the release commit" were made, <code>f0658f79</code> (in
+full, <code>f0658f79e582f25fbb0284c9c57adeb6310319ed</code>). The public repository
+begins with this pre-release as a single commit, so that id is not found in
+it.</p>
+<p>This pre-release is the tag <code>v0.2.0-pre</code>. The files of the tag differ from the
+files of the release commit as follows (compared with <code>git diff</code> in the
+development repository, which holds both):</p>
+<ul>
+<li>the documentation: the pages under <code>docs/</code>, the README files, the release
+  notes, and the notices of the parts that come from other projects
+  (<code>THIRD_PARTY_NOTICES.md</code>);</li>
+<li>the license: its text, <code>LICENSE</code>, and the texts in <code>LICENSES/</code>;</li>
+<li>test files under <code>tests/</code>: the configuration ladder's fixtures and tools,
+  the proof tools of <code>tests/tools/proof/</code>, the lists of digests that follow
+  the fixtures they list, the staging requests whose recorded sizes follow
+  their models, the tool <code>tests/tools/perf/perf_run.sh</code>, in a word that it
+  prints and reads, and six tests: <code>pf_RoundZeroPagesSayWhatHolds_Tests.py</code>, a
+  test of a page's text; <code>pf_TreeContents_Tests.py</code>, a test of the tree's
+  contents; <code>pf_Oracle_Tests.cpp</code>, in the message of one check; and
+  <code>pf_Config_Tests.cpp</code>, <code>pf_Conductor_DeployProfile_Tests.cpp</code>, and
+  <code>pf_PeerLiveness_Tests.cpp</code>, in the names of hosts and the network addresses
+  that they use as test values;</li>
+<li>the notices: every other file differs only in the lines of its copyright
+  notice, which names the license, apart from a comment line in each of
+  <code>CMakeLists.txt</code>, the headers <code>pf_Config.h</code> and <code>pf_ReplyDelay.h</code>, and the
+  test <code>pf_Conductor_Supervisor_Tests.cpp</code>, and
+  the line with which the tool <code>tools/authoring_eval/score.sh</code> writes the
+  notice into the summary that it makes.</li>
+</ul>
+<p>No source file of the product's programs differs in more than its comment
+lines.</p>
+<h2 id="labels-on-other-pages">Labels on other pages<a class="headerlink" href="#labels-on-other-pages" title="Permanent link">&para;</a></h2>
+<p>Two more labels are used on other pages:</p>
+<ul>
+<li><strong>Measured on the release's code.</strong> The configuration ladder's figures carry
+  this label. Each comes from a run of the programs built from the release
+  commit, with the ladder's test files as the tag carries them, which differ
+  from that commit's (<a href="../quality/tests/#the-configuration-ladder">Test
+  index</a>). The tag's copies
+  of those files differ from the run's in the lines of their copyright
+  notices, and the ladder's tools <code>run_ladder.sh</code> and <code>run_config.sh</code> also in
+  the lines that make them sort under the C locale.</li>
+<li><strong>Measured on the tag.</strong> Some pages state this label for the outputs under
+  their commands. Each such output comes from one run of the files of the tag
+  <code>v0.2.0-pre</code>, in the clean installation that
+  <a href="../getting-started/installation/">Installation</a> describes, with the tag's
+  files cloned and built there as that page states, or on host A, from the same
+  files, for the commands that need a GPU and the runs that the measurement
+  pages state. (See <a href="method/#hosts-and-placement">Hosts and
+  placement</a>.) The outputs under
+  the other pages' commands were made on the release commit. Each was made
+  again on the tag's files, apart from the outputs of the timed runs and of the
+  <a href="../glossary/#lane">lanes</a>, and differed in nothing that the pages show but
+  times and the identifiers of a run. The results of the tests on the tag's
+  files carry this label too. (See <a href="../getting-started/tests/#the-full-suite">Running the
+  tests</a>.) The tag's files differ from
+  the release commit's as <a href="#the-release-commit-and-the-tag">The release commit and the
+  tag</a> states.</li>
+</ul>
+<p>The label "design" is also used on other pages. On this page, it marks a
+setting of the runs that was chosen, not measured. On <a href="../known-issues/">Known
+issues</a>, and on the pages that describe what the release does,
+it marks a statement that was read in the release's source and not shown by a
+run. On <a href="../roadmap/">Upcoming features</a>, and in part C of <a href="../gpu/">The GPU in the
+solution</a>, it marks work that is designed and not built.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Stan Stringfellow · PlasticFog v0.2.0 (pre-release) — December 2026 · License: Eclipse Public License 2.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4344 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A distributed framework for nested, mixed-paradigm decomposition optimization">
+      
+      
+      
+        <link rel="canonical" href="https://stanmanwplan.github.io/PlasticFog/measurements/problems/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../method/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>The measured problems - PlasticFog</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-measured-problems" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="PlasticFog" class="md-header__button md-logo" aria-label="PlasticFog" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PlasticFog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The measured problems
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PlasticFog" class="md-nav__button md-logo" aria-label="PlasticFog" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    PlasticFog
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurements
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Measurements
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The measured problems
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The measured problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-grid-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The grid family
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-tree-of-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The tree of services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sizes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-revision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A revision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-plan-selection-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The plan-selection family
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-the-source-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the source tree
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#making-the-large-problems-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Making the large problems again
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the measurements were made
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../known-issues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known issues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and startup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running the tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/what-fits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Currently implemented decomposition architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring a Problem
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Authoring a Problem
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/problem-definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/four-ways/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem definitions, four ways
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/authoring-route/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The authoring route
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/llm-authoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring with a language model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/nested-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A nested problem, created and run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/zimpl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/zimpl-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl language reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compilation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Operating
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Running and Operating
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/workbench-tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/workbench/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/re-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Re-optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/pause-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pause, resume, stop, and related commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/reading-an-answer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading an answer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The GPU in the solution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/app-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services & control plane
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/state-machine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decomposition paradigms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/hard-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The hard problems, briefly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Gathering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model Gathering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-gathering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Farming
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Speculative Farming
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/using/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using speculative farming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_4" id="__nav_11_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Theory topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/column-generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Column generation & pricing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/first-order-lp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-order LP & inexactness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/proof-debt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proof debt & certification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/k-exchange/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    K-exchange farming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Competitive analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_6" id="__nav_11_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Approaches
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Approaches
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/plasmo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plasmo.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/coluna/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coluna.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/sddp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDDP.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/scenario-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenario decomposition frameworks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/gpu-first/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU-first solvers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/monolithic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monolithic solvers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_2" id="__nav_12_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data/schemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data/artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files & artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_3" id="__nav_12_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedding the libraries
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Embedding the libraries
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/problem-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality & Testing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality & Testing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Philosophy & methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test harness & fixtures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/why/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why these tests are meaningful
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The fast suite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/lanes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The lanes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/claims/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the tests hold
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upcoming features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/gpu-cpu-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU-CPU methods: ideas for exploration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-grid-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The grid family
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-tree-of-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The tree of services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sizes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-revision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A revision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-plan-selection-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The plan-selection family
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-the-source-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the source tree
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#making-the-large-problems-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Making the large problems again
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="the-measured-problems">The measured problems<a class="headerlink" href="#the-measured-problems" title="Permanent link">&para;</a></h1>
+<p>The timed runs on the <a href="../">results page</a> solve problems of two
+families, a distribution grid over one day as a linear program and the
+selection of plans, and two trees of the configuration ladder. This page gives
+the grid family's logic, its model, its source, its data, and the size of each
+model, and then the problems of <a href="#the-plan-selection-family">the plan-selection
+family</a>. <a href="../../guide/nested-example/">A nested problem, created and
+run</a> runs the grid's problem of 256 devices from
+its files to its proved answer.</p>
+<h2 id="the-grid-family">The grid family<a class="headerlink" href="#the-grid-family" title="Permanent link">&para;</a></h2>
+<p>A grid plans one day of 96 quarter-hour slots for the devices on it. Each
+device is one of three kinds: a vehicle charger, a flexible load, or a home
+with a battery. The devices hang from transformers, the transformers from
+feeders, the feeders from substations, and the substations from the system.
+The system buys energy for each slot at that slot's price, and pays a charge
+on its highest load of the day. Every node above the devices has a capacity
+in each slot on the load of the devices below it, beside a base load it
+cannot move. The model decides when each charger charges, when each flexible
+load runs, and when each battery charges and discharges, so that every node
+keeps its capacity and the system's cost is least (design).</p>
+<ul>
+<li>A <strong>vehicle charger</strong> is plugged in from its arrival to its departure. It
+  must take a set energy in that window, and in no slot more than its rate
+  allows.</li>
+<li>A <strong>flexible load</strong> runs a set schedule, a washing machine's cycle or a
+  heater's run, and may start at one of up to 16 times in its window. The
+  model takes a weighted mix of its start times, the convex hull of its
+  schedules, so that the problem stays a linear program.</li>
+<li>A <strong>battery home</strong> has a household consumption less its solar production,
+  which it cannot move, and a battery. The battery charges and discharges
+  within its power, loses energy each way, and keeps its stored energy between
+  a least and a most; its stored energy at the end of the day is its stored
+  energy at the start.</li>
+</ul>
+<p>The devices meet only in the nodes above them: a transformer's capacity binds
+the devices below it, a feeder's the transformers below it, and the system's
+purchase and peak bind them all. The tree of services follows that: each
+<a href="../../glossary/#master">master</a> holds the rows of the nodes it covers, and
+each <a href="../../glossary/#leaf">leaf</a> the rows of its own devices.</p>
+<h2 id="the-model">The model<a class="headerlink" href="#the-model" title="Permanent link">&para;</a></h2>
+<p>The model of the problem of 256 devices, as its three models write it: the
+leaf template, the model of one coordinator (<a href="../../glossary/#mid">mid</a>), and
+the root's model with the file it includes (<a href="#the-source">The source</a>). Every
+energy is in kilowatt-hours (kWh) per slot (design).</p>
+<p><strong>Sets.</strong></p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>what it is</th>
+<th>in the source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\( T = \{0, \dots, 95\} \)</span></td>
+<td>the slots; slot 0 follows slot 95</td>
+<td><code>TT</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( E \)</span>, <span class="arithmatex">\( F \)</span>, <span class="arithmatex">\( B \)</span></td>
+<td>the vehicle chargers, the flexible loads, the battery homes</td>
+<td><code>DEVE</code>, <code>DEVF</code>, <code>DEVB</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( W_d \subseteq T \)</span></td>
+<td>the slots of charger <span class="arithmatex">\( d \)</span>'s window</td>
+<td><code>EVSL</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( K_d \)</span></td>
+<td>the start times of flexible load <span class="arithmatex">\( d \)</span>, at most 16</td>
+<td><code>FLK</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( D_m \)</span></td>
+<td>the devices below master <span class="arithmatex">\( m \)</span></td>
+<td><code>KA</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( C \)</span></td>
+<td>the root's children, the coordinators</td>
+<td><code>STUB</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( N \)</span></td>
+<td>the substations and feeders, which hold no service of their own</td>
+<td><code>RNN</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( C_n \)</span></td>
+<td>the coordinators below node <span class="arithmatex">\( n \)</span> of <span class="arithmatex">\( N \)</span></td>
+<td><code>RNF</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameters.</strong></p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>what it is</th>
+<th>in the source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\( \bar{x}_d \)</span></td>
+<td>the most energy charger <span class="arithmatex">\( d \)</span> takes in one slot: its rate times a quarter hour</td>
+<td><code>emax</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( e_d \)</span></td>
+<td>the energy charger <span class="arithmatex">\( d \)</span> must take in its window</td>
+<td><code>ed</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( f_{d,k,t} \)</span></td>
+<td>the energy flexible load <span class="arithmatex">\( d \)</span> uses in slot <span class="arithmatex">\( t \)</span> if it starts at <span class="arithmatex">\( k \)</span></td>
+<td><code>fl</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( h_{d,t} \)</span></td>
+<td>battery home <span class="arithmatex">\( d \)</span>'s consumption less its solar production in slot <span class="arithmatex">\( t \)</span></td>
+<td><code>bth</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( \bar{p}_d \)</span></td>
+<td>the most its battery charges or discharges in one slot</td>
+<td><code>pdt</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( \underline{s}_d \)</span>, <span class="arithmatex">\( \bar{s}_d \)</span></td>
+<td>its least and its most stored energy</td>
+<td><code>smin</code>, <code>smax</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( \eta_c \)</span>, <span class="arithmatex">\( \eta_d \)</span></td>
+<td>the charging efficiency, 0.95, and the inverse of the discharging efficiency, 1.05263, both read as data</td>
+<td><code>etac</code>, <code>etad</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( \kappa_{m,t} \)</span></td>
+<td>node <span class="arithmatex">\( m \)</span>'s capacity in slot <span class="arithmatex">\( t \)</span>: its rating less its base load</td>
+<td><code>cap</code>, <code>rncap</code>, <code>scap</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( b_t \)</span></td>
+<td>the system's base load in slot <span class="arithmatex">\( t \)</span></td>
+<td><code>base</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( \pi_t \)</span></td>
+<td>the price of energy in slot <span class="arithmatex">\( t \)</span>, in euros per kWh</td>
+<td><code>price</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( \pi^{\mathrm{pk}} \)</span></td>
+<td>the price of the day's peak: 0.25 euros per kilowatt, divided by the slot's quarter hour, so 1 on a peak in kWh per slot</td>
+<td><code>peakp</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Variables.</strong></p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>what it is</th>
+<th>bounds</th>
+<th>in the source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\( x_{t,d} \)</span></td>
+<td>charger <span class="arithmatex">\( d \)</span>'s energy in slot <span class="arithmatex">\( t \)</span>, on its window's slots only</td>
+<td><span class="arithmatex">\( 0 \le x_{t,d} \le \bar{x}_d \)</span></td>
+<td><code>EVX</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( \lambda_{k,d} \)</span></td>
+<td>the weight of start time <span class="arithmatex">\( k \)</span> of flexible load <span class="arithmatex">\( d \)</span></td>
+<td><span class="arithmatex">\( 0 \le \lambda_{k,d} \le 1 \)</span></td>
+<td><code>FLL</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( c_{t,d} \)</span>, <span class="arithmatex">\( g_{t,d} \)</span></td>
+<td>battery <span class="arithmatex">\( d \)</span>'s charge and discharge in slot <span class="arithmatex">\( t \)</span></td>
+<td><span class="arithmatex">\( 0 \le c_{t,d}, g_{t,d} \le \bar{p}_d \)</span></td>
+<td><code>BTC</code>, <code>BTD</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( s_{t,d} \)</span></td>
+<td>its stored energy at the end of slot <span class="arithmatex">\( t \)</span></td>
+<td><span class="arithmatex">\( \underline{s}_d \le s_{t,d} \le \bar{s}_d \)</span></td>
+<td><code>BTS</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( n_{t,d} \)</span></td>
+<td>battery home <span class="arithmatex">\( d \)</span>'s net load in slot <span class="arithmatex">\( t \)</span></td>
+<td>free</td>
+<td><code>BTN</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( a_{t,m} \)</span></td>
+<td>master <span class="arithmatex">\( m \)</span>'s load in slot <span class="arithmatex">\( t \)</span>, the load of the devices below it</td>
+<td>free</td>
+<td><code>AGG</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( y_t \)</span></td>
+<td>the system's purchase in slot <span class="arithmatex">\( t \)</span></td>
+<td>free</td>
+<td><code>BUY</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( P \)</span></td>
+<td>the system's peak load</td>
+<td><span class="arithmatex">\( P \ge 0 \)</span></td>
+<td><code>PEAK</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Constraints.</strong> Each row family by its name in the source, the model that
+holds it, and the set it runs over. The coordinator's rows are written for one
+coordinator <span class="arithmatex">\( m \)</span>; <span class="arithmatex">\( t - 1 \)</span> at slot 0 is slot 95.</p>
+<table>
+<thead>
+<tr>
+<th>row</th>
+<th>model</th>
+<th>constraint</th>
+<th>for each</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sub_eve</code></td>
+<td>leaf template</td>
+<td><span class="arithmatex">\( \sum_{t \in W_d} x_{t,d} = e_d \)</span></td>
+<td>charger <span class="arithmatex">\( d \)</span></td>
+</tr>
+<tr>
+<td><code>sub_flc</code></td>
+<td>leaf template</td>
+<td><span class="arithmatex">\( \sum_{k \in K_d} \lambda_{k,d} = 1 \)</span></td>
+<td>flexible load <span class="arithmatex">\( d \)</span></td>
+</tr>
+<tr>
+<td><code>sub_soc</code></td>
+<td>leaf template</td>
+<td><span class="arithmatex">\( s_{t,d} - s_{t-1,d} - \eta_c \, c_{t,d} + \eta_d \, g_{t,d} = 0 \)</span></td>
+<td>battery home <span class="arithmatex">\( d \)</span>, slot <span class="arithmatex">\( t \)</span></td>
+</tr>
+<tr>
+<td><code>sub_net</code></td>
+<td>leaf template</td>
+<td><span class="arithmatex">\( n_{t,d} - c_{t,d} + g_{t,d} = h_{d,t} \)</span></td>
+<td>battery home <span class="arithmatex">\( d \)</span>, slot <span class="arithmatex">\( t \)</span></td>
+</tr>
+<tr>
+<td><code>rmp_bal</code></td>
+<td>coordinator</td>
+<td><span class="arithmatex">\( a_{t,m} - \sum_{d \in D_m \cap E} x_{t,d} - \sum_{d \in D_m \cap F} \sum_{k \in K_d} f_{d,k,t} \, \lambda_{k,d} - \sum_{d \in D_m \cap B} n_{t,d} = 0 \)</span>, a charger's term only where <span class="arithmatex">\( t \in W_d \)</span></td>
+<td>slot <span class="arithmatex">\( t \)</span></td>
+</tr>
+<tr>
+<td><code>rmp_cap</code></td>
+<td>coordinator</td>
+<td><span class="arithmatex">\( a_{t,m} \le \kappa_{m,t} \)</span></td>
+<td>slot <span class="arithmatex">\( t \)</span></td>
+</tr>
+<tr>
+<td><code>rmp_bal</code></td>
+<td>root</td>
+<td><span class="arithmatex">\( y_t - \sum_{c \in C} a_{t,c} = 0 \)</span></td>
+<td>slot <span class="arithmatex">\( t \)</span></td>
+</tr>
+<tr>
+<td><code>rmp_cap</code></td>
+<td>root</td>
+<td><span class="arithmatex">\( y_t \le \kappa_{\mathrm{sys},t} \)</span></td>
+<td>slot <span class="arithmatex">\( t \)</span></td>
+</tr>
+<tr>
+<td><code>rmp_ncap</code></td>
+<td>root</td>
+<td><span class="arithmatex">\( \sum_{c \in C_n} a_{t,c} \le \kappa_{n,t} \)</span></td>
+<td>node <span class="arithmatex">\( n \)</span> of <span class="arithmatex">\( N \)</span>, slot <span class="arithmatex">\( t \)</span></td>
+</tr>
+<tr>
+<td><code>rmp_pkr</code></td>
+<td>root</td>
+<td><span class="arithmatex">\( P - y_t \ge b_t \)</span></td>
+<td>slot <span class="arithmatex">\( t \)</span></td>
+</tr>
+<tr>
+<td><code>sub_stub</code></td>
+<td>root, in <code>Sub_01.zpl</code></td>
+<td><span class="arithmatex">\( a_{t,c} \le \kappa_{c,t} \)</span></td>
+<td>coordinator <span class="arithmatex">\( c \)</span>, slot <span class="arithmatex">\( t \)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The last row is what the root holds of each coordinator before it gathers:
+the coordinator's load columns and its own capacity over them. The
+<a href="../../glossary/#the-gathered-model">gathered model</a> puts the coordinator's
+whole model in its place. In the larger trees a leaf holds whole transformers,
+and with them their capacity rows, <code>sub_ncap</code>, of the form of <code>rmp_ncap</code> over
+the devices of each transformer.</p>
+<p><strong>Objective.</strong> The root minimizes the cost of energy and of the peak,</p>
+<div class="arithmatex">\[ \min \; \sum_{t \in T} \pi_t \, y_t \; + \; \pi^{\mathrm{pk}} P , \]</div>
+<p>the row <code>cost</code>. A coordinator's objective, <code>obj</code>, is zero, and so is a leaf's,
+which compiles the coordinator's declarations with it: when a parent prices a
+child, the child's objective is made from the parent's prices.</p>
+<h2 id="the-source">The source<a class="headerlink" href="#the-source" title="Permanent link">&para;</a></h2>
+<p>The four files of the problem of 256 devices that hold the model above, from
+<code>tests/fixtures/lfl/f5_n256_t96_s20262201_wide_root_k4_lean/</code>, each from the
+line after the notice at its head.</p>
+<p>The leaf template: the rows of the four leaves of coordinator 1048. Every row
+carries its leaf's <a href="../../glossary/#service-id">service id</a> as its first index,
+<code>&lt;c&gt; in kids</code>; a leaf compiles the file after its coordinator's declarations,
+with <code>kids</code> narrowed to its own id.</p>
+<p><code>tests/fixtures/lfl/f5_n256_t96_s20262201_wide_root_k4_lean/L_1048.zpl</code>:</p>
+<div class="highlight"><pre><span></span><code>#
+# f5_n256_t96_s20262201_wide_root_k4_lean -- mid 1048's per-child block rows: each child's whole subtree.
+# Generated by tests/tools/perf/gen_perf.py; regenerate rather than edit.
+#
+# One group per child, routed by the child's service id (the first index of
+# every row name under -n cf): the child's whole subtree. The `with &lt;c&gt; in kids`
+# guard is the distribution requirement: kids is a per_service_id collection,
+# whole at the master and narrowed to the one child at a subproblem.
+#   sub_bal   a master's load column equals the loads of its nesting children
+#   sub_mcap  a master's capacity per slot
+#   sub_ncap  a non-master node's capacity per slot over its frontier
+#   sub_eve   an EV takes its energy inside its window
+#   sub_flc   a flexible load is a convex combination of its start times
+#   sub_soc   a battery's cyclic state of charge (eta and 1/eta as data)
+#   sub_net   a battery home's net load
+
+subto sub_eve: forall &lt;c,d&gt; in DEVEC with &lt;c&gt; in kids do
+  (sum &lt;t&gt; in TT with &lt;t,d&gt; in EVSL: EVX[t,d]) == ed[d];
+subto sub_flc: forall &lt;c,d&gt; in DEVFC with &lt;c&gt; in kids do
+  (sum &lt;k,dd&gt; in FLK with dd == d: FLL[k,dd]) == 1;
+subto sub_soc: forall &lt;c,d,t&gt; in DEVBC*TT with &lt;c&gt; in kids do
+  BTS[t,d] - BTS[(t + 95) mod 96, d] - etac * BTC[t,d] + etad * BTD[t,d] == 0;
+subto sub_net: forall &lt;c,d,t&gt; in DEVBC*TT with &lt;c&gt; in kids do
+  BTN[t,d] - BTC[t,d] + BTD[t,d] == bth[d,t];
+</code></pre></div>
+<p>One coordinator's model: the declarations of every column kind of the family,
+kinds its subtree lacks included, its own two rows between
+<code>#@begin_constraints</code> and <code>#@end_constraints</code>, and the leaf template it
+includes. Its objective is zero.</p>
+<p><code>tests/fixtures/lfl/f5_n256_t96_s20262201_wide_root_k4_lean/M_1048.zpl</code>:</p>
+<div class="highlight"><pre><span></span><code>#
+# f5_n256_t96_s20262201_wide_root_k4_lean -- the price master of mid 1048 (a transformer, nesting level 1).
+# Generated by tests/tools/perf/gen_perf.py; regenerate rather than edit.
+#
+# f5 (… distribution-grid family): one periodic day of 96 slots. This
+# master's OWN rows (rmp_*, block 0) are its balance row (its load column equals
+# the sum of its children's loads), its own capacity row and the capacity rows of
+# the non-master physical nodes it owns; the per-child rows in L_1048.zpl are each
+# child's WHOLE SUBTREE, routed to the child by its service id (first index).
+# The load of a frontier member is its AGG column (a master), its window slot
+# column (an EV), its start options' profile values times FLL (a flexible load)
+# or its net-load column (a battery). Written for THIS master's subtree: a
+# construct over a set Zimpl cannot size (an empty read) is left out.
+# The inner cost is 0 (…: the parent's reduced costs replace it).
+
+set TT := {0 .. 95};
+set kids := {read "m_kids.data" as "&lt;1n&gt;" comment "#"};
+set KA := {read "m_kall.data" as "&lt;1n&gt;" comment "#"};
+set me := {read "m_self.data" as "&lt;1n&gt;"};
+set ALLM := me;
+set DEVE := {read "m_dev_ev.data" as "&lt;1n&gt;" comment "#"};
+set DEVEC := {read "m_devc_ev.data" as "&lt;1n,2n&gt;" comment "#"};
+set DEVF := {read "m_dev_flex.data" as "&lt;1n&gt;" comment "#"};
+set DEVFC := {read "m_devc_flex.data" as "&lt;1n,2n&gt;" comment "#"};
+set DEVB := {read "m_dev_batt.data" as "&lt;1n&gt;" comment "#"};
+set DEVBC := {read "m_devc_batt.data" as "&lt;1n,2n&gt;" comment "#"};
+set EVSL := {read "m_evsl.data" as "&lt;1n,2n&gt;" comment "#"};
+param emax[DEVE] := read "m_evpar.data" as "&lt;1n&gt; 2n" comment "#";
+param ed[DEVE] := read "m_evpar.data" as "&lt;1n&gt; 3n" comment "#";
+set FLK := {read "m_flk.data" as "&lt;1n,2n&gt;" comment "#"};
+set FLT := {read "m_flt.data" as "&lt;1n,2n,3n&gt;" comment "#"};
+param fl[FLT] := read "m_flt.data" as "&lt;1n,2n,3n&gt; 4n" comment "#";
+param bth[DEVB*TT] := read "m_bth.data" as "&lt;1n,2n&gt; 3n" comment "#";
+param pdt[DEVB] := read "m_btpar.data" as "&lt;1n&gt; 2n" comment "#";
+param smin[DEVB] := read "m_btpar.data" as "&lt;1n&gt; 3n" comment "#";
+param smax[DEVB] := read "m_btpar.data" as "&lt;1n&gt; 4n" comment "#";
+param etac := read "m_eta.data" as "1n" use 1 comment "#";
+param etad := read "m_eta.data" as "2n" use 1 comment "#";
+param cap[TT] := read "m_cap.data" as "&lt;1n&gt; 2n" comment "#";
+param zero := read "m_zero.data" as "1n" use 1 comment "#";
+
+# THE COLUMNS. All nine base names, declared in every master model (the
+# interface-closure rule compares declared base names); a kind absent from
+# this subtree is declared over an empty set. BUY, AGG and BTN are FREE.
+var BUY[TT] real &gt;= -infinity &lt;= infinity;
+var PEAK real &gt;= 0;
+var AGG[TT * ALLM] real &gt;= -infinity &lt;= infinity;
+var EVX[&lt;t,d&gt; in EVSL] real &gt;= 0 &lt;= emax[d];
+var FLL[&lt;k,d&gt; in FLK] real &gt;= 0 &lt;= 1;
+var BTC[&lt;t,d&gt; in TT*DEVB] real &gt;= 0 &lt;= pdt[d];
+var BTD[&lt;t,d&gt; in TT*DEVB] real &gt;= 0 &lt;= pdt[d];
+var BTS[&lt;t,d&gt; in TT*DEVB] real &gt;= smin[d] &lt;= smax[d];
+var BTN[&lt;t,d&gt; in TT*DEVB] real &gt;= -infinity &lt;= infinity;
+
+minimize obj:
+  sum &lt;m&gt; in me: (sum &lt;t&gt; in TT: zero * AGG[t,m]);
+
+#@begin_constraints
+subto rmp_bal: forall &lt;m,t&gt; in me*TT do
+  AGG[t,m] - ((sum &lt;f&gt; in KA with &lt;f&gt; in DEVE and &lt;t,f&gt; in EVSL: EVX[t,f]) + (sum &lt;f&gt; in KA with &lt;f&gt; in DEVF: (sum &lt;ff,k,tt&gt; in FLT with ff == f and tt == t: fl[ff,k,tt] * FLL[k,ff])) + (sum &lt;f&gt; in KA with &lt;f&gt; in DEVB: BTN[t,f])) == 0;
+subto rmp_cap: forall &lt;m,t&gt; in me*TT do
+  AGG[t,m] &lt;= cap[t];
+#@end_constraints
+
+include "L_1048.zpl";
+</code></pre></div>
+<p>The root's model: the system's balance and capacity, the capacities of the
+substations and feeders, and the peak. Its objective is the only one in the
+tree that is not zero.</p>
+<p><code>tests/fixtures/lfl/f5_n256_t96_s20262201_wide_root_k4_lean/Pf_f5_n256_t96_s20262201_wide_root_k4_lean.zpl</code>:</p>
+<div class="highlight"><pre><span></span><code>#
+# f5_n256_t96_s20262201_wide_root_k4_lean -- the ROOT price master of an f5 (distribution grid) instance.
+# Generated by tests/tools/perf/gen_perf.py; regenerate rather than edit.
+#
+# f5 (… distribution-grid family): one periodic day of 96 slots. This
+# master's OWN rows (rmp_*, block 0) are its balance row (its load column equals
+# the sum of its children's loads), its own capacity row and the capacity rows of
+# the non-master physical nodes it owns; the per-child rows in Sub_01.zpl are each
+# child's WHOLE SUBTREE, routed to the child by its service id (first index).
+# The load of a frontier member is its AGG column (a master), its window slot
+# column (an EV), its start options' profile values times FLL (a flexible load)
+# or its net-load column (a battery). Written for THIS master's subtree: a
+# construct over a set Zimpl cannot size (an empty read) is left out.
+# The objective is the document's: energy at the slot price plus the peak charge.
+
+set TT := {0 .. 95};
+set subprob_ids := {read "r_kids.data" as "&lt;1n&gt;" comment "#"};
+set KA := {read "r_kall.data" as "&lt;1n&gt;" comment "#"};
+set me := {read "r_self.data" as "&lt;1n&gt;"};
+set STUB := {read "r_stubs.data" as "&lt;1n&gt;" comment "#"};
+param scap[STUB*TT] := read "r_scap.data" as "&lt;1n,2n&gt; 3n" comment "#";
+set ALLM := STUB;
+set DEVE := {read "r_dev_ev.data" as "&lt;1n&gt;" comment "#"};
+set DEVF := {read "r_dev_flex.data" as "&lt;1n&gt;" comment "#"};
+set DEVB := {read "r_dev_batt.data" as "&lt;1n&gt;" comment "#"};
+set RNF := {read "r_rnf.data" as "&lt;1n,2n&gt;" comment "#"};
+set RNN := {read "r_rnn.data" as "&lt;1n&gt;" comment "#"};
+param rncap[RNN*TT] := read "r_rncap.data" as "&lt;1n,2n&gt; 3n" comment "#";
+param cap[TT] := read "r_cap.data" as "&lt;1n&gt; 2n" comment "#";
+param base[TT] := read "r_base.data" as "&lt;1n&gt; 2n" comment "#";
+param price[TT] := read "r_price.data" as "&lt;1n&gt; 2n" comment "#";
+param peakp := read "r_peak.data" as "1n" use 1 comment "#";
+
+# THE COLUMNS. All nine base names, declared in every master model (the
+# interface-closure rule compares declared base names); a kind absent from
+# this subtree is declared over an empty set. BUY, AGG and BTN are FREE.
+var BUY[TT] real &gt;= -infinity &lt;= infinity;
+var PEAK real &gt;= 0;
+var AGG[TT * ALLM] real &gt;= -infinity &lt;= infinity;
+var EVX[TT * DEVE] real &gt;= 0;
+var FLL[TT * DEVF] real &gt;= 0 &lt;= 1;
+var BTC[TT * DEVB] real &gt;= 0;
+var BTD[TT * DEVB] real &gt;= 0;
+var BTS[TT * DEVB] real &gt;= 0;
+var BTN[TT * DEVB] real &gt;= -infinity &lt;= infinity;
+
+minimize cost:
+  (sum &lt;t&gt; in TT: price[t] * BUY[t]) + peakp * PEAK;
+
+#@begin_constraints
+subto rmp_bal: forall &lt;t&gt; in TT do
+  BUY[t] - ((sum &lt;f&gt; in KA with &lt;f&gt; in STUB: AGG[t,f])) == 0;
+subto rmp_cap: forall &lt;t&gt; in TT do
+  BUY[t] &lt;= cap[t];
+subto rmp_ncap: forall &lt;n,t&gt; in RNN*TT do
+  ((sum &lt;nn,f&gt; in RNF with nn == n and &lt;f&gt; in STUB: AGG[t,f])) &lt;= rncap[n,t];
+subto rmp_pkr: forall &lt;t&gt; in TT do
+  PEAK - BUY[t] &gt;= base[t];
+#@end_constraints
+
+include "Sub_01.zpl";
+</code></pre></div>
+<p><code>Sub_01.zpl</code>, which the root's model includes: one coordinator's load columns
+and its capacity over them, for each of the root's 16 children.</p>
+<p><code>tests/fixtures/lfl/f5_n256_t96_s20262201_wide_root_k4_lean/Sub_01.zpl</code>:</p>
+<div class="highlight"><pre><span></span><code>#
+# f5_n256_t96_s20262201_wide_root_k4_lean -- the root's per-child block rows: each child's whole subtree.
+# Generated by tests/tools/perf/gen_perf.py; regenerate rather than edit.
+#
+# One group per child, routed by the child's service id (the first index of
+# every row name under -n cf): the child's whole subtree. The `with &lt;c&gt; in subprob_ids`
+# guard is the distribution requirement: subprob_ids is a per_service_id collection,
+# whole at the master and narrowed to the one child at a subproblem.
+#   sub_bal   a master's load column equals the loads of its nesting children
+#   sub_mcap  a master's capacity per slot
+#   sub_ncap  a non-master node's capacity per slot over its frontier
+#   sub_eve   an EV takes its energy inside its window
+#   sub_flc   a flexible load is a convex combination of its start times
+#   sub_soc   a battery's cyclic state of charge (eta and 1/eta as data)
+#   sub_net   a battery home's net load
+
+subto sub_stub: forall &lt;c,t&gt; in STUB*TT with &lt;c&gt; in subprob_ids do
+  AGG[t,c] &lt;= scap[c,t];
+</code></pre></div>
+<p>Each listing is its file byte for byte from the line after the notice, but for
+three comment lines, two in <code>M_1048.zpl</code> and one in the root's model, from
+which a reference to an internal working document is left out. Each cut is
+marked ….</p>
+<h2 id="the-tree-of-services">The tree of services<a class="headerlink" href="#the-tree-of-services" title="Permanent link">&para;</a></h2>
+<p>The generator puts a master at some levels of the grid. A node with no
+service of its own keeps its capacity rows with the master or the leaf that
+covers it. Every <a href="../../glossary/#boundary">boundary</a> of every tree is
+Dantzig-Wolfe and price-directed: a parent prices, and a child answers with a
+column. The definition names COIN-OR's Decomposition for Integer Programming
+framework (DIP) at every master, and HiGHS at every subproblem service, a
+coordinator's as well as a leaf's: every master runs DIP, and every leaf
+prices with HiGHS (design). A coordinator answers its parent as a master: it
+solves its own model with the exact <a href="../../glossary/#engine">engine</a> that the
+model's size chooses, CLP below 50,000 rows and HiGHS at or above (<a href="../method/#engines-and-settings">Engines
+and settings</a>). In the timed runs that was
+CLP at every coordinator at 4,096 and 8,192 devices and at every feeder of the
+deeper tree, and HiGHS at each of its substations; on the trees of 64, 256,
+and 1,024 devices, CLP at every coordinator (measured on the release commit).</p>
+<table>
+<thead>
+<tr>
+<th>level of the grid</th>
+<th>64 devices</th>
+<th>64 devices</th>
+<th>64 devices</th>
+<th>256 devices</th>
+<th>1,024 devices</th>
+<th>1,024 devices, deeper</th>
+<th>4,096 devices</th>
+<th>8,192 devices</th>
+<th>4,096 devices, deeper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the system</td>
+<td>the root</td>
+<td>the root</td>
+<td>the root</td>
+<td>the root</td>
+<td>the root</td>
+<td>the root</td>
+<td>the root</td>
+<td>the root</td>
+<td>the root</td>
+</tr>
+<tr>
+<td>substations</td>
+<td>the root's rows</td>
+<td>the root's rows</td>
+<td>2 coordinators</td>
+<td>the root's rows</td>
+<td>the root's rows</td>
+<td>4 coordinators</td>
+<td>the root's rows</td>
+<td>the root's rows</td>
+<td>4 coordinators</td>
+</tr>
+<tr>
+<td>feeders</td>
+<td>the root's rows</td>
+<td>4 coordinators</td>
+<td>4 coordinators</td>
+<td>the root's rows</td>
+<td>16 coordinators</td>
+<td>16 coordinators</td>
+<td>16 coordinators</td>
+<td>32 coordinators</td>
+<td>16 coordinators</td>
+</tr>
+<tr>
+<td>transformers</td>
+<td>16 coordinators</td>
+<td>16 coordinators</td>
+<td>16 coordinators</td>
+<td>16 coordinators</td>
+<td>the leaves' rows</td>
+<td>the leaves' rows</td>
+<td>the leaves' rows</td>
+<td>the leaves' rows</td>
+<td>the leaves' rows</td>
+</tr>
+<tr>
+<td>devices</td>
+<td>64 leaves of 1</td>
+<td>64 leaves of 1</td>
+<td>64 leaves of 1</td>
+<td>64 leaves of 4</td>
+<td>64 leaves of 16</td>
+<td>64 leaves of 16</td>
+<td>64 leaves of 64</td>
+<td>64 leaves of 128</td>
+<td>64 leaves of 64</td>
+</tr>
+<tr>
+<td><a href="../../glossary/#service-level">service levels</a></td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>boundaries</td>
+<td>80</td>
+<td>84</td>
+<td>86</td>
+<td>80</td>
+<td>80</td>
+<td>84</td>
+<td>80</td>
+<td>96</td>
+<td>84</td>
+</tr>
+</tbody>
+</table>
+<p>The grid of 64 devices has 2 substations, 4 feeders, and 16 transformers; of
+256 devices, 2, 4, and 16; of 1,024 devices, 4, 16, and 64; of 4,096 devices,
+4, 16, and 256; of 8,192 devices, 4, 32, and 512. Each transformer has 16
+devices, and at 64 devices 4 (design).</p>
+<h2 id="the-data">The data<a class="headerlink" href="#the-data" title="Permanent link">&para;</a></h2>
+<p>The generator draws every number of a problem from one random generator,
+seeded with the problem's seed, its count of devices, and the constant 22.
+Every measured problem of the family has the seed 20262201 (design). It
+draws:</p>
+<ul>
+<li><strong>The devices:</strong> 35 percent vehicle chargers, 35 percent flexible loads,
+  and 30 percent battery homes, in exact counts placed by the seed: 22,
+  22, and 20 at 64 devices; 90, 90, and 76 at 256; 358, 358, and 308 at 1,024;
+  1,434, 1,434, and 1,228 at 4,096; 2,867, 2,867, and 2,458 at 8,192.</li>
+<li><strong>The vehicle chargers:</strong> each transformer's area is a home area, a work
+  area, or mixed (with probabilities 0.5, 0.25, and 0.25), and a charger
+  charges at home with probability 0.9, 0.15, or 0.55 by its area. At home it
+  arrives at a normal 18.5 h with a deviation of 1.5 h, within 15 to 23 h,
+  leaves the next morning at a normal 7.5 h with a deviation of 1.0 h, within
+  5.5 to 10 h, and takes 10 to 40 kWh. Away from home it arrives at a normal
+  8.5 h with a deviation of 0.8 h, within 7 to 11 h, stays a normal 8.5 h with
+  a deviation of 1.0 h, within 6 to 10 h, and takes 6 to 20 kWh. Its rate is
+  3.7, 7.4, or 11.0 kilowatts (kW), with probabilities 0.3, 0.5, and 0.2.</li>
+<li><strong>The flexible loads:</strong> a wet appliance with probability 0.4, which runs 1
+  to 3 h at 1.8 to 2.4 kW with its last part at 0.2 to 0.6 kW; otherwise a
+  heating load, which runs 1.5 to 5 h at 2 to 4 kW. Its window opens at 0 to
+  24 h and lasts its run and 3 to 12 h more; its up to 16 start times are
+  spread evenly over the window.</li>
+<li><strong>The battery homes:</strong> a battery of 5 to 13.5 kWh, its least stored energy
+  a tenth of that, its power 0.35 to 0.5 of its storage per hour; a household
+  consumption of 0.2 to 0.5 kW with a morning peak of 0.5 to 1.5 kW and an
+  evening peak of 1 to 2.5 kW, each peak shifted by up to half an hour; solar
+  panels of 3 to 8 kW at their peak under a cloud factor of 0.6 to 1.0.</li>
+<li><strong>The base loads:</strong> each transformer a residential load of 4 to 10 kW at its
+  peak, with a morning and an evening peak; each node has, besides, a block of
+  customers of its own, in a window that depends on its level (transformers
+  about 21 h, feeders 13 h, substations 2 h, the system 7.5 h), shifted by up
+  to 1.5 h and 4 to 7 h long. A node's base load is its own block and its
+  children's base loads.</li>
+<li><strong>The capacities:</strong> each node above the devices has a critical window of 8
+  to 10 h, placed where it overlaps its ancestors' windows least. Inside it
+  the node carries its rating; outside it, 1.5 times its rating, and never
+  less than 1.05 times its natural peak. A node's capacity in a slot is that
+  rating less its base load in the slot.</li>
+<li><strong>The ratings:</strong> each node's rating lies between its tightest feasible
+  rating and its natural peak, at one fraction of the way for each level of
+  the grid. From the transformers up, each level's fraction is bisected until
+  27 to 43 percent of the level's capacity rows bind at the optimum; then
+  passes tighten again only a level that has left the band of 20 to 50
+  percent. Each step of that search solves the whole problem with HiGHS's dual
+  simplex.</li>
+<li><strong>The prices:</strong> 0.12 euros per kWh with a morning and an evening peak and a
+  midday and a night dip, each slot moved by up to 0.01 euros, rounded to five
+  decimals; the peak price 0.25 euros per kW for the day.</li>
+</ul>
+<p>Every range above is drawn uniformly unless its line gives it as normal
+(design).</p>
+<p>A problem's folder is named for the row of the fixtures' manifest that makes
+it: <code>f5_n256_t96_s20262201_wide_root_k4_lean</code> is the grid family, 256
+devices, 96 slots, the seed 20262201, masters at the system and the
+transformers (<code>wide_root</code>; <code>wide_coord</code> puts them at the system and the
+feeders, <code>depth4_wide</code> at the system, the substations, and the feeders,
+<code>depth4</code> at the system, the feeders, and the transformers, and <code>depth5</code> at all
+four levels above the devices), 4
+devices in a leaf, and <code>lean</code>: a parent's model holds a coordinator child as
+its load columns and capacity alone, and a leaf child whole (design).</p>
+<h2 id="sizes">Sizes<a class="headerlink" href="#sizes" title="Permanent link">&para;</a></h2>
+<p>The size of each model, as rows by columns, then its nonzeros, the objective's
+left out; for a master's own rows, their count, the master's own columns, and
+the nonzeros of those rows, wherever they lie. Each was counted from the model
+compiled alone by the product's own Zimpl, as its service stages it (design).
+For every run of the results page, each figure that the run's records also
+give is the same (measured on the release commit).</p>
+<table>
+<thead>
+<tr>
+<th>the tree</th>
+<th>one leaf (service 9968)</th>
+<th>one coordinator's own rows (service 1048)</th>
+<th>that coordinator's gathered model</th>
+<th>the root's own rows</th>
+<th>the root's gathered model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>64 devices, three service levels</td>
+<td>1 by 16, 16</td>
+<td>192 rows, 96 own columns, 555 nonzeros</td>
+<td>387 by 587, 1,334</td>
+<td>864 rows, 97 own columns, 4,992 nonzeros</td>
+<td>7,820 by 10,661, 29,848</td>
+</tr>
+<tr>
+<td>64 devices, four service levels</td>
+<td>1 by 16, 16</td>
+<td>192 rows, 96 own columns, 576 nonzeros</td>
+<td>2,122 by 3,080, 7,664</td>
+<td>480 rows, 97 own columns, 1,152 nonzeros</td>
+<td>8,204 by 11,045, 28,312</td>
+</tr>
+<tr>
+<td>64 devices, five service levels</td>
+<td>1 by 16, 16</td>
+<td>192 rows, 96 own columns, 384 nonzeros</td>
+<td>4,436 by 6,256, 15,408</td>
+<td>288 rows, 97 own columns, 576 nonzeros</td>
+<td>8,396 by 11,237, 28,504</td>
+</tr>
+<tr>
+<td>256 devices</td>
+<td>386 by 839, 1,415</td>
+<td>192 rows, 96 own columns, 2,068 nonzeros</td>
+<td>1,545 by 3,012, 7,000</td>
+<td>864 rows, 97 own columns, 4,992 nonzeros</td>
+<td>18,708 by 36,478, 90,782</td>
+</tr>
+<tr>
+<td>1,024 devices</td>
+<td>876 by 1,958, 4,828</td>
+<td>192 rows, 96 own columns, 6,533 nonzeros</td>
+<td>4,078 by 8,437, 26,399</td>
+<td>672 rows, 97 own columns, 3,456 nonzeros</td>
+<td>69,740 by 141,257, 450,884</td>
+</tr>
+<tr>
+<td>1,024 devices, deeper</td>
+<td>876 by 1,958, 4,828</td>
+<td>192 rows, 96 own columns, 576 nonzeros</td>
+<td>16,886 by 34,189, 112,191</td>
+<td>288 rows, 97 own columns, 768 nonzeros</td>
+<td>70,124 by 141,641, 450,500</td>
+</tr>
+<tr>
+<td>4,096 devices</td>
+<td>4,459 by 9,325, 22,656</td>
+<td>192 rows, 96 own columns, 27,547 nonzeros</td>
+<td>16,500 by 34,628, 111,322</td>
+<td>672 rows, 97 own columns, 3,456 nonzeros</td>
+<td>266,964 by 558,640, 1,770,985</td>
+</tr>
+<tr>
+<td>8,192 devices</td>
+<td>7,581 by 16,203, 38,516</td>
+<td>192 rows, 96 own columns, 27,166 nonzeros</td>
+<td>15,736 by 33,127, 107,907</td>
+<td>672 rows, 97 own columns, 6,528 nonzeros</td>
+<td>533,638 by 1,118,689, 3,544,092</td>
+</tr>
+<tr>
+<td>4,096 devices, deeper</td>
+<td>4,459 by 9,325, 22,656</td>
+<td>192 rows, 96 own columns, 576 nonzeros</td>
+<td>70,585 by 146,504, 462,172</td>
+<td>288 rows, 97 own columns, 768 nonzeros</td>
+<td>267,348 by 559,024, 1,770,601</td>
+</tr>
+</tbody>
+</table>
+<p>The nonzeros of a master's own rows include their entries in the columns of
+the models below it. A coordinator's own rows are its balance and its
+capacity, 96 each, and its own columns are its 96 load columns: each capacity
+row holds its slot's load column alone, and each balance row holds that
+column and the entries of its children's columns in its slot. So 192 of the
+nonzeros of its own rows lie in its own columns, and the others in the
+columns of the models below it; the rest of its model is its leaves' models.
+The root's own rows are the system's balance, capacity, and peak, and, in the
+trees of three service levels, the capacities of the nodes above the
+coordinators; its own columns are the system's purchase in each slot and the
+peak. So 384 of the nonzeros of its own rows lie in its own columns, and the
+others in its children's load columns, which its model holds before it
+gathers. In the deeper tree a substation's own model, before it gathers, has
+576 rows, 480 columns, and 960 nonzeros: its own rows and the load columns and
+capacity of its 4 feeders; one of its feeders (service 1128) has 192 own rows
+and the model 16,691 by 34,813 with 109,069 nonzeros (design). A gathered model
+that holds a coordinator's coordinators is its own rows and columns with each
+child's gathered model in place of that child's load columns and capacity. The
+problems of 64 devices name no lean copies: a parent holds each child's model
+whole, so each master's model compiled alone is already its gathered model
+(design).</p>
+<p>The root's gathered model is the whole problem as one linear program. At 256
+and 1,024 devices the problem's twin, which the generator writes as one model,
+compiles to exactly its rows, columns, and nonzeros; at 4,096 and 8,192
+devices it is the model of the direct solve (<a href="../method/#the-direct-solve">How the measurements were
+made</a>). The deeper tree is the same problem as the
+tree of three levels at 4,096 devices, with one more load column and balance
+row for each substation and slot: 384 rows and 384 columns more (design).</p>
+<h2 id="a-revision">A revision<a class="headerlink" href="#a-revision" title="Permanent link">&para;</a></h2>
+<p>B, the <a href="../../glossary/#revision">revision</a> on the results page, is written by
+<code>tests/tools/perf/gen_revision.py --change demand</code>. It counts a tenth of all
+the devices of the problem, rounded to the nearest whole number, with a half
+rounded to the even one, and takes that many devices from the vehicle chargers
+and battery homes, the first in the order of their ids; where there are fewer,
+it stops with an error. It scales by 0.95 each chosen charger's energy for the
+day and each chosen battery home's consumption in every slot, to six
+significant digits. Each is the right-hand side of a row, so each node that
+holds it writes the new number into its model, and nothing is compiled again
+(design).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>devices changed</th>
+<th>chargers</th>
+<th>battery homes</th>
+<th>numbers changed</th>
+<th>data files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>64 devices, three service levels</td>
+<td>6</td>
+<td>6</td>
+<td>0</td>
+<td>6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>64 devices, four service levels</td>
+<td>6</td>
+<td>6</td>
+<td>0</td>
+<td>12</td>
+<td>3</td>
+</tr>
+<tr>
+<td>64 devices, five service levels</td>
+<td>6</td>
+<td>6</td>
+<td>0</td>
+<td>18</td>
+<td>4</td>
+</tr>
+<tr>
+<td>256 devices</td>
+<td>26</td>
+<td>12</td>
+<td>14</td>
+<td>1,356</td>
+<td>6</td>
+</tr>
+<tr>
+<td>1,024 devices</td>
+<td>102</td>
+<td>57</td>
+<td>45</td>
+<td>4,377</td>
+<td>6</td>
+</tr>
+<tr>
+<td>1,024 devices, deeper</td>
+<td>102</td>
+<td>57</td>
+<td>45</td>
+<td>4,377</td>
+<td>6</td>
+</tr>
+<tr>
+<td>4,096 devices</td>
+<td>410</td>
+<td>211</td>
+<td>199</td>
+<td>19,315</td>
+<td>6</td>
+</tr>
+<tr>
+<td>4,096 devices, deeper</td>
+<td>410</td>
+<td>211</td>
+<td>199</td>
+<td>19,315</td>
+<td>6</td>
+</tr>
+<tr>
+<td>8,192 devices</td>
+<td>819</td>
+<td>447</td>
+<td>372</td>
+<td>36,159</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>The counts are those of the tool run on each problem's files (design). On the
+trees of 64 devices the same six chargers change, and each further level of
+coordinators holds the changed numbers once more. At
+4,096 devices the root's record of B names 19,315 right-hand sides changed and
+no bound or cost, and 13 of the 81 services wrote the change into their
+models: the 3 coordinators that hold those files and 10 of their leaves. At
+8,192 devices the root's record names 36,159 (measured on the release commit).</p>
+<h2 id="the-plan-selection-family">The plan-selection family<a class="headerlink" href="#the-plan-selection-family" title="Permanent link">&para;</a></h2>
+<p>The integer runs of the page on the graphics processing unit (GPU), <a href="../../gpu/#cuopt-at-an-integer-root">The GPU
+in the solution</a>, and the plan-selection
+trees of the <a href="../">results page</a>, are a second family, of
+plan selection. Each site chooses one of its plans, a binary choice, buys
+items to meet its demand, each item capped by its plan's supply, and the plans
+share a budget at the root (design).</p>
+<table>
+<thead>
+<tr>
+<th>row</th>
+<th>tree</th>
+<th>the whole problem</th>
+<th>the root's gathered model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>w8</td>
+<td>a root over 8 sites</td>
+<td>417 by 464, 64 integer</td>
+<td>the same</td>
+</tr>
+<tr>
+<td>w16</td>
+<td>a root over 16 sites</td>
+<td>3,233 by 3,456, 256 integer</td>
+<td>the same</td>
+</tr>
+<tr>
+<td>s1, s2, s3</td>
+<td>a root, 4 coordinators, 16 leaves</td>
+<td>1,686 by 1,904, 256 integer</td>
+<td>1,942 by 2,160, 512 integer</td>
+</tr>
+<tr>
+<td>d4</td>
+<td>a root, 2 coordinators, 4 coordinators, 16 leaves</td>
+<td>1,710 by 1,928, 256 integer</td>
+<td>2,222 by 2,440, 768 integer</td>
+</tr>
+</tbody>
+</table>
+<p>In the trees with coordinators each plan choice below a coordinator is copied
+into the coordinator's model, one integer column and one row for each, so that
+the parent sees it; at d4 it is copied at both levels (design). The rows are
+generated from the fixtures' manifest each time a <a href="../../glossary/#lane">lane</a>
+runs them; the seeds
+are 20261122 and 20261123 for w8 and w16, 20261401 to 20261403 for s1 to s3,
+and 20261411 for d4 (design). The GPU page measures w16 on the release commit
+and the other five on an earlier build; the results page measures s3 and d4 on
+the release commit (<a href="../#integer-trees-cbc-cuopt-and-symphony">Integer trees: CBC, cuOpt, and
+SYMPHONY</a>).</p>
+<p>The linear row that the results page measures,
+<code>f4_d3_c44_choose_n200_s20261901_ib50</code>, is a root over 4 coordinators, each
+over 4 leaves. Each leaf is a production unit that takes a convex combination
+of its 200 options, each with a cost, an output, and a use of each of 4 shared
+resources; each coordinator has decisions of its own, a capacity expansion of
+each shared resource and a level of local processing, with rows of its own over
+its leaves (design). Each coordinator's costs for those decisions stand in a
+row of its model, which passes them into a column that it reports to the root,
+and not in its objective (design). (See <a href="../../known-issues/#a-coordinators-objective-counts-for-nothing">Known
+issues</a>.) Its
+whole problem is 70 rows by 3,248 columns, with 37,294 nonzeros and no integer
+column, compiled alone by the product's own Zimpl, and the root's gathered
+model is the same (design; the root's record of its gathered model, measured on
+the release commit, gives the same). The generator makes it from the fixtures'
+manifest:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>tests/tools/perf/gen_perf.py<span class="w"> </span>--from-manifest<span class="w"> </span>tests/fixtures/lfl/MANIFEST.tsv<span class="w"> </span>--row<span class="w"> </span>f4_d3_c44_choose_n200_s20261901_ib50<span class="w"> </span>--out<span class="w"> </span>&lt;dir&gt;
+</code></pre></div>
+<p>It wrote the problem's 41 files, and each matched the digest that the manifest
+gives (measured on the tag, one run).</p>
+<p>On the results page each of these three rows sends a second submission: the
+whole definition again, with the replacements of an update document applied. No
+timed run sent an update document itself. For the linear row the replacements
+are those of <code>tests/e2e/lfl/updates/x_lp_demand.update.json</code>, which raise the
+root's demand from 321 to 330 in one data file. For s3 and d4 they are those of
+<code>tests/e2e/lfl/updates/x_int_same.update.json</code>, which holds none, so that the
+second submission is the initial submission again (design). That file carries
+the id of s3; the timing script reads only its replacements, so it serves d4 as
+it is (design).</p>
+<p>The two trees of six service levels on the results page, <code>d6-dwben-cbc-clp</code>
+and <code>d6-dwben-highs-highs</code>, are configurations of the <a href="../../quality/tests/#the-configuration-ladder">configuration
+ladder</a>.</p>
+<h2 id="in-the-source-tree">In the source tree<a class="headerlink" href="#in-the-source-tree" title="Permanent link">&para;</a></h2>
+<p>The source tree holds the generator (<code>tests/tools/perf/gen_perf.py</code>, with the
+modules it imports), the revision writer, the fixtures' manifest, and the
+problems of 256 and 1,024 devices with masters at the system and the feeders
+or the transformers, under <code>tests/fixtures/lfl/</code>. It does not hold the grid
+problems of 64 devices, the deeper problems of 1,024 and 4,096 devices, or the
+problems of 4,096 and 8,192 devices, nor any run's records. The
+plan-selection problems are rows of the fixtures' manifest, and the trees of
+six service levels are configurations of the ladder.</p>
+<h2 id="making-the-large-problems-again">Making the large problems again<a class="headerlink" href="#making-the-large-problems-again" title="Permanent link">&para;</a></h2>
+<p>The calibration files of the measured problems are a download offered with
+the release, outside the source tree: the archive
+<code>plasticfog-v0.2.0-pre-calibration.tar.gz</code> (sha256
+<code>ee911b0ea17533b4e184fb1d0a321426aa8758ab160205cb17c6b040b171e75b</code>), on the
+release's page on GitHub,
+<a href="https://github.com/stanmanwplan/PlasticFog/releases/tag/v0.2.0-pre">https://github.com/stanmanwplan/PlasticFog/releases/tag/v0.2.0-pre</a>. It
+unpacks into the folder <code>plasticfog-v0.2.0-pre-calibration/</code>, which holds:</p>
+<ul>
+<li><code>calibration/</code>: the file that the generator writes when it calibrates a
+  grid's capacities, a file for each grid that was measured; the file of 64
+  devices serves the three problems of that size, and the files of 1,024 and
+  4,096 devices serve both problems of their sizes;</li>
+<li><code>SHA256SUMS</code>: the sha256 of those files;</li>
+<li><code>digests/</code>: for each problem that the source tree does not hold, the three
+  grid problems of 64 devices, the deeper problem of 1,024 devices, the
+  problems of 4,096 devices, and the problem of 8,192 devices, the sha256 of
+  every file that the generator writes for it, as the measured problem holds
+  it;</li>
+<li><code>README.txt</code>, which says what this part says.</li>
+</ul>
+<p>Unpack it, name its <code>calibration/</code> folder in <code>PF_F5_PHYS_CACHE</code>, and run the
+problem's command from <a href="../method/#the-commands">The commands</a>. The generator
+then reads the capacities from the file and solves nothing. For the problem of
+4,096 devices with masters at the system and the feeders:</p>
+<div class="highlight"><pre><span></span><code>tar<span class="w"> </span>-xzf<span class="w"> </span>plasticfog-v0.2.0-pre-calibration.tar.gz
+<span class="nb">export</span><span class="w"> </span><span class="nv">PF_F5_PHYS_CACHE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/plasticfog-v0.2.0-pre-calibration/calibration"</span>
+python3<span class="w"> </span>tests/tools/perf/gen_perf.py<span class="w"> </span>--family<span class="w"> </span>f5<span class="w"> </span>--seed<span class="w"> </span><span class="m">20262201</span><span class="w"> </span>--id<span class="w"> </span>f5_n4096_t96_s20262201_wide_coord_k64_lean<span class="w"> </span>--out<span class="w"> </span>&lt;dir&gt;<span class="w"> </span>--tree<span class="w"> </span><span class="m">4</span>,4,16,16<span class="w"> </span>--slots<span class="w"> </span><span class="m">96</span><span class="w"> </span>--shape<span class="w"> </span>WIDE_COORD<span class="w"> </span>--devices-per-leaf<span class="w"> </span><span class="m">64</span><span class="w"> </span>--copies<span class="w"> </span>lean<span class="w"> </span>--pricing-call-ceiling<span class="w"> </span><span class="m">1000000</span><span class="w"> </span>--reply-timeout-seconds<span class="w"> </span><span class="m">3600</span><span class="w"> </span>--results-wait-seconds<span class="w"> </span><span class="m">5400</span>
+<span class="nb">cd</span><span class="w"> </span>&lt;dir&gt;<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span><span class="nv">$PF_F5_PHYS_CACHE</span><span class="s2">/../digests/f5_n4096_t96_s20262201_wide_coord_k64_lean.sha256"</span>
+</code></pre></div>
+<p>The first two lines run where the download is, and the third from the root of
+the source tree; <code>&lt;dir&gt;</code> is an empty folder of yours. The last line finds the
+list of digests through <code>PF_F5_PHYS_CACHE</code>, which the second line set, and
+compares every file with its digest; each line it prints must end <code>OK</code>. The
+problem of 256 devices and the problem of 1,024 devices at three service
+levels are in the source tree, under <code>tests/fixtures/lfl/</code>, with the digests
+of their files in
+<code>tests/fixtures/lfl/MANIFEST.tsv</code>: compare the files that the generator writes
+with the tree's. The problem above was made this way, from the download alone,
+in a clean copy of the tag, with Python unable to load HiGHS so that
+the generator could solve nothing. Making it took 2.49 s, and each of its 434
+files matched its digest (measured on the tag, one run). The problem of 64
+devices at three service levels was made the same way, with its own arguments
+in the third line and its own list in the fourth: each of its 370 files
+matched its digest (measured on the tag, one run).</p>
+<p>The grid problems of <a href="../#depth-size-and-the-engine-at-the-root">Depth, size, and the engine at the
+root</a> that the
+source tree does not hold were made again at the tag, each into an
+empty folder with its arguments from <a href="../method/#the-commands">The commands</a>,
+and every file of each was compared by its sha256 with the measured problem's.
+Each was made again byte for byte: the problems of 64 devices at three, four,
+and five service levels, with 370, 470, and 514 files, and the problem of
+1,024 devices at four service levels, with 480 (measured on the tag, one run).
+The three of 64 devices were made with <code>PF_F5_PHYS_CACHE</code> naming an empty
+folder: the generator calibrated their grid with HiGHS and kept one file,
+which serves all three and is the download's file of 64 devices. The problem of 1,024 devices took its capacities from
+the download's file of 1,024 devices, which serves both problems of that size,
+and solved nothing.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Stan Stringfellow · PlasticFog v0.2.0 (pre-release) — December 2026 · License: Eclipse Public License 2.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

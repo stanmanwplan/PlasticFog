@@ -1,0 +1,5558 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A distributed framework for nested, mixed-paradigm decomposition optimization">
+      
+      
+      
+        <link rel="canonical" href="https://stanmanwplan.github.io/PlasticFog/known-issues/">
+      
+      
+        <link rel="prev" href="../measurements/method/">
+      
+      
+        <link rel="next" href="../getting-started/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Known issues - PlasticFog</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#known-issues" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="PlasticFog" class="md-header__button md-logo" aria-label="PlasticFog" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PlasticFog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Known issues
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="PlasticFog" class="md-nav__button md-logo" aria-label="PlasticFog" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    PlasticFog
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurements
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Measurements
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../measurements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../measurements/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The measured problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../measurements/method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the measurements were made
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known issues
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known issues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#answers-and-what-they-say" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Answers and what they say
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Answers and what they say">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-exit-status-and-the-proof-word" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The exit status and the proof word
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-vocabularies-of-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two vocabularies of proof
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checks-that-only-the-deep-gate-makes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks that only the deep gate makes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-quadratic-objective-is-dropped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A quadratic objective is dropped
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-coordinators-objective-counts-for-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A coordinator's objective counts for nothing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coefficients-past-six-significant-digits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coefficients past six significant digits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-that-are-accepted-and-not-applied" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings that are accepted and not applied
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-cap-on-pricing-rounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A cap on pricing rounds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pricing-rounds-on-small-grid-trees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pricing rounds on small grid trees
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-integer-document-under-the-application-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An integer document under the application contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-whole-model-check-does-not-reach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the whole-model check does not reach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-proof-takes-on-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a proof takes on trust
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-readers-take-as-written" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the readers take as written
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edges-of-the-arithmetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edges of the arithmetic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unbounded-and-infeasible-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unbounded and infeasible blocks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integer-nodes-at-round-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integer nodes at round zero
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-resource-directed-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The resource-directed path
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#revisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revisions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Revisions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#after-a-close-a-poor-starting-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After a close, a poor starting point
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-gpu-point-refused-or-a-gpu-solve-too-slow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A GPU point refused, or a GPU solve too slow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-capacity-written-in-one-place-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A capacity written in one place only
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-infeasible-revision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An infeasible revision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-change-that-compiles-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A change that compiles again
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-update-replaces-a-whole-data-resource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An update replaces a whole data resource
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-after-an-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        start after an update
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-update-the-services-refuse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An update the services refuse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-late-adoption-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A late adoption record
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stopping-pausing-and-losing-a-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stopping, pausing, and losing a service
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stopping, pausing, and losing a service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-stop-waits-for-the-round-in-flight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A stop waits for the round in flight
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-halted-answers-count-of-rounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The halted answer's count of rounds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stopping-every-service-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stopping every service at once
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-transport-librarys-own-shutdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The transport library's own shutdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-child-lost-before-its-first-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A child lost before its first status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-lost-service-is-not-recovered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A lost service is not recovered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-lost-status-message" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A lost status message
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-stopped-node-marked-paused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A stopped node marked paused
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-exception-from-cuopt-at-a-childs-pricing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An exception from cuOpt at a child's pricing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#large-trees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Large trees
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Large trees">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pricing-rounds-alone-reach-no-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pricing rounds alone reach no answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-coordinator-that-lacks-a-childs-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A coordinator that lacks a child's model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-start-up-that-does-not-recover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A start-up that does not recover
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-client-refused-at-its-check-of-connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A client refused at its check of connections
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-network-and-the-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The network and the hosts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The network and the hosts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nothing-on-the-wire-is-authenticated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nothing on the wire is authenticated
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-conductor-starts-no-remote-service-under-rtps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The conductor starts no remote service under RTPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rtps-on-one-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RTPS on one host
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-hosts-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A host's names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-reconnect-at-start-up-on-one-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A reconnect at start-up on one host
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-workbench-and-its-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The workbench and its commands
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The workbench and its commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pf-spec-validate-and-its-exit-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pf spec validate and its exit status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pf-spec-validate-deep-and-the-advisories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pf spec validate --deep and the advisories
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-conductor-busy-with-a-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A conductor busy with a validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-bare-profile-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A bare profile name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-command-at-once-after-pf-conductor-stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A command at once after pf conductor stop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-capability-document-and-the-gpu-kind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The capability document and the GPU kind
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-command-schema-and-patch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The command schema and patch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-stays-on-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What stays on disk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#readiness-read-from-the-registration-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Readiness read from the registration log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-document-submitted-by-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A document submitted by file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smaller-issues-of-the-workbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smaller issues of the workbench
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authoring-and-the-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authoring and the gates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Authoring and the gates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#refused-when-it-solves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refused when it solves
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#valid-models-the-gates-refuse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Valid models the gates refuse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-query-placement-that-requires-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A query placement that requires capabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-index-value-equal-to-a-service-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An index value equal to a service id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-service-id-in-a-rows-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A service id in a row's name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maximize-in-the-prompt-packs-ampl-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maximize in the prompt pack's AMPL mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installation-and-the-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation and the build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-test-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The test suite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-source-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The source tree
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decided-and-left-as-they-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decided, and left as they are
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smaller-shortfalls-not-listed-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smaller shortfalls not listed here
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reporting-a-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reporting a problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and startup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running the tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/what-fits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Currently implemented decomposition architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/first-problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring a Problem
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Authoring a Problem
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/problem-definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/four-ways/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem definitions, four ways
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/authoring-route/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The authoring route
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/llm-authoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring with a language model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/nested-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A nested problem, created and run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/zimpl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/zimpl-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl language reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compilation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Operating
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Running and Operating
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/workbench-tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/workbench/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/re-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Re-optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/pause-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pause, resume, stop, and related commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/reading-an-answer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading an answer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The GPU in the solution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/app-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services & control plane
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/state-machine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decomposition paradigms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/hard-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The hard problems, briefly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Gathering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model Gathering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model-gathering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Farming
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Speculative Farming
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/using/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using speculative farming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_4" id="__nav_11_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Theory topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/column-generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Column generation & pricing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/first-order-lp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-order LP & inexactness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/proof-debt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proof debt & certification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/theory/k-exchange/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    K-exchange farming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Competitive analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_6" id="__nav_11_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Approaches
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Approaches
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/plasmo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plasmo.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/coluna/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coluna.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/sddp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDDP.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/scenario-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenario decomposition frameworks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/gpu-first/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU-first solvers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/competitive/monolithic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monolithic solvers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speculative-farming/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_2" id="__nav_12_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/data/schemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/data/artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files & artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_3" id="__nav_12_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedding the libraries
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Embedding the libraries
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/problem-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality & Testing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality & Testing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Philosophy & methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/tests/harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test harness & fixtures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/why/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why these tests are meaningful
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/tests/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The fast suite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/tests/lanes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The lanes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quality/claims/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the tests hold
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upcoming features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/gpu-cpu-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU-CPU methods: ideas for exploration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#answers-and-what-they-say" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Answers and what they say
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Answers and what they say">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-exit-status-and-the-proof-word" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The exit status and the proof word
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-vocabularies-of-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two vocabularies of proof
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checks-that-only-the-deep-gate-makes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks that only the deep gate makes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-quadratic-objective-is-dropped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A quadratic objective is dropped
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-coordinators-objective-counts-for-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A coordinator's objective counts for nothing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coefficients-past-six-significant-digits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coefficients past six significant digits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-that-are-accepted-and-not-applied" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings that are accepted and not applied
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-cap-on-pricing-rounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A cap on pricing rounds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pricing-rounds-on-small-grid-trees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pricing rounds on small grid trees
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-integer-document-under-the-application-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An integer document under the application contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-whole-model-check-does-not-reach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the whole-model check does not reach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-proof-takes-on-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a proof takes on trust
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-readers-take-as-written" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the readers take as written
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edges-of-the-arithmetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edges of the arithmetic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unbounded-and-infeasible-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unbounded and infeasible blocks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integer-nodes-at-round-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integer nodes at round zero
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-resource-directed-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The resource-directed path
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#revisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revisions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Revisions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#after-a-close-a-poor-starting-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After a close, a poor starting point
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-gpu-point-refused-or-a-gpu-solve-too-slow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A GPU point refused, or a GPU solve too slow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-capacity-written-in-one-place-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A capacity written in one place only
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-infeasible-revision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An infeasible revision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-change-that-compiles-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A change that compiles again
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-update-replaces-a-whole-data-resource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An update replaces a whole data resource
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-after-an-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        start after an update
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-update-the-services-refuse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An update the services refuse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-late-adoption-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A late adoption record
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stopping-pausing-and-losing-a-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stopping, pausing, and losing a service
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stopping, pausing, and losing a service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-stop-waits-for-the-round-in-flight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A stop waits for the round in flight
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-halted-answers-count-of-rounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The halted answer's count of rounds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stopping-every-service-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stopping every service at once
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-transport-librarys-own-shutdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The transport library's own shutdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-child-lost-before-its-first-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A child lost before its first status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-lost-service-is-not-recovered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A lost service is not recovered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-lost-status-message" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A lost status message
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-stopped-node-marked-paused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A stopped node marked paused
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-exception-from-cuopt-at-a-childs-pricing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An exception from cuOpt at a child's pricing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#large-trees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Large trees
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Large trees">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pricing-rounds-alone-reach-no-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pricing rounds alone reach no answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-coordinator-that-lacks-a-childs-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A coordinator that lacks a child's model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-start-up-that-does-not-recover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A start-up that does not recover
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-client-refused-at-its-check-of-connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A client refused at its check of connections
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-network-and-the-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The network and the hosts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The network and the hosts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nothing-on-the-wire-is-authenticated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nothing on the wire is authenticated
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-conductor-starts-no-remote-service-under-rtps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The conductor starts no remote service under RTPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rtps-on-one-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RTPS on one host
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-hosts-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A host's names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-reconnect-at-start-up-on-one-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A reconnect at start-up on one host
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-workbench-and-its-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The workbench and its commands
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The workbench and its commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pf-spec-validate-and-its-exit-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pf spec validate and its exit status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pf-spec-validate-deep-and-the-advisories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pf spec validate --deep and the advisories
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-conductor-busy-with-a-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A conductor busy with a validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-bare-profile-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A bare profile name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-command-at-once-after-pf-conductor-stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A command at once after pf conductor stop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-capability-document-and-the-gpu-kind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The capability document and the GPU kind
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-command-schema-and-patch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The command schema and patch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-stays-on-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What stays on disk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#readiness-read-from-the-registration-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Readiness read from the registration log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-document-submitted-by-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A document submitted by file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smaller-issues-of-the-workbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smaller issues of the workbench
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authoring-and-the-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authoring and the gates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Authoring and the gates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#refused-when-it-solves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refused when it solves
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#valid-models-the-gates-refuse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Valid models the gates refuse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-query-placement-that-requires-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A query placement that requires capabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-index-value-equal-to-a-service-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An index value equal to a service id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-service-id-in-a-rows-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A service id in a row's name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maximize-in-the-prompt-packs-ampl-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maximize in the prompt pack's AMPL mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installation-and-the-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation and the build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-test-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The test suite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-source-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The source tree
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decided-and-left-as-they-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decided, and left as they are
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smaller-shortfalls-not-listed-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smaller shortfalls not listed here
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reporting-a-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reporting a problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="known-issues">Known issues<a class="headerlink" href="#known-issues" title="Permanent link">&para;</a></h1>
+<p>This page lists what this pre-release does that a user may not expect, and
+where it falls short of what the other pages describe. Each issue says what
+the product does and what you can do about it, and how it is known:</p>
+<ul>
+<li><strong>measured on the release commit:</strong> seen in runs of this release;</li>
+<li><strong>measured on an earlier build:</strong> seen in runs of an earlier build, and not
+  run again on this release;</li>
+<li><strong>design:</strong> a reading of this release's source, not shown by a run;</li>
+<li><strong>measured on the release's code:</strong> seen in a run of the configuration ladder, made with the programs of the release commit (<a href="../measurements/#labels-on-other-pages">Labels on other pages</a>);</li>
+<li><strong>open:</strong> not established either way.</li>
+</ul>
+<p>The issues that bear on an answer come first. A page that touches one of them
+links to it here.</p>
+<h2 id="answers-and-what-they-say">Answers and what they say<a class="headerlink" href="#answers-and-what-they-say" title="Permanent link">&para;</a></h2>
+<h3 id="the-exit-status-and-the-proof-word">The exit status and the proof word<a class="headerlink" href="#the-exit-status-and-the-proof-word" title="Permanent link">&para;</a></h3>
+<p>The application's exit status follows the status word alone. An <code>optimal</code>
+answer exits 0 even where a node of it says <code>unproven</code>, and its <a href="../glossary/#results-document">results
+document</a>'s proof word then reads <code>unproven</code> (design). Read the proof word, in
+the results document or in the summary <code>pf run</code> prints, and not the exit
+status: exit 0 says what the status is, and the document says what was proved
+(<a href="../guide/reading-an-answer/#the-exit-status">Reading an answer</a>).</p>
+<h3 id="two-vocabularies-of-proof">Two vocabularies of proof<a class="headerlink" href="#two-vocabularies-of-proof" title="Permanent link">&para;</a></h3>
+<p>The results document's proof word is one of <code>proven</code>,
+<code>proven_under_contract</code>, <code>unproven</code>, and <code>none</code>. A node's own <code>proofStatus</code>, in the provenance below it, is <code>proved</code> or
+<code>unproven</code> (a third word, <code>not_applicable</code>, is reserved and never written)
+(design). Read each in its own words: <a href="../guide/reading-an-answer/#the-proof-word">Reading an
+answer</a> gives both.</p>
+<h3 id="checks-that-only-the-deep-gate-makes">Checks that only the deep gate makes<a class="headerlink" href="#checks-that-only-the-deep-gate-makes" title="Permanent link">&para;</a></h3>
+<p>An objective that uses a sibling's columns is seen only by the <a href="../glossary/#gate">deep
+gate</a>. A plain submission does not run it: such a model is
+solved as written, and its answer can read <code>optimal</code> with the wrong objective
+(design). A row that spans two children and a column declared in two blocks are
+refused by the master as it sets up its model as well, with the codes the deep
+gate gives, and the application exits 9 (design). Run the deep gate on every new
+or changed definition, with <code>pf spec validate --deep</code> or
+<code>pf_App --dry-run --deep</code>.</p>
+<h3 id="a-quadratic-objective-is-dropped">A quadratic objective is dropped<a class="headerlink" href="#a-quadratic-objective-is-dropped" title="Permanent link">&para;</a></h3>
+<p>An objective with a quadratic term passes both gates, and the term is dropped
+without a word: the run answers the linear part. A copy of the radio station
+whose objective squares each choice answered <code>optimal</code>, <code>proven</code>, at 0, where
+its optimum is 7 (measured on the release commit). Keep every objective
+linear (<a href="../getting-started/what-fits/#the-limits-that-decide-whether-a-model-fits">The limits that decide whether a model fits</a>).</p>
+<h3 id="a-coordinators-objective-counts-for-nothing">A coordinator's objective counts for nothing<a class="headerlink" href="#a-coordinators-objective-counts-for-nothing" title="Permanent link">&para;</a></h3>
+<p>A coordinator is a master that is itself a child (a <a href="../glossary/#mid">mid</a>).
+Its model carries no objective of its own. Its inner objective is replaced by
+the prices its parent sends, and the <a href="../glossary/#agreement">agreement</a> check's
+reference drops it as well, so a cost written in a coordinator's objective
+changes neither the run nor the reference, and nothing refuses it or says so
+(design). Do not write costs in a coordinator's objective: they are not used. A
+cost that a row of the coordinator's model passes into a column that the
+coordinator reports to its parent is used where its parent counts that column
+in its objective, or passes it on in the same way (design). The measured
+plan-selection problems carry each coordinator's costs in this way. (See <a href="../measurements/problems/#the-plan-selection-family">The
+measured problems</a>.)</p>
+<h3 id="coefficients-past-six-significant-digits">Coefficients past six significant digits<a class="headerlink" href="#coefficients-past-six-significant-digits" title="Permanent link">&para;</a></h3>
+<p>A number written with more than six significant digits is refused, but a
+coefficient the model computes, such as <code>1/3</code>, is not seen, and reaches the
+engines rounded to about six digits (design). Where six digits are not enough,
+scale the row so that its coefficients are exact in six: multiply a row that
+holds <code>1/3</code> by 3.</p>
+<h3 id="settings-that-are-accepted-and-not-applied">Settings that are accepted and not applied<a class="headerlink" href="#settings-that-are-accepted-and-not-applied" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A definition's <code>solver.options</code> block is accepted and recorded, and no
+  engine reads it; the deep gate says so in an advisory for each service's
+  block, <code>solver.options_inert</code> (design). Set an engine's limits with the <a href="../glossary/#configuration-key">configuration keys</a>
+  (<a href="../getting-started/what-fits/#how-a-configuration-key-is-set">How a configuration key is set</a>).</li>
+<li><code>execution.convergenceTolerance</code> is accepted and checked, and no node
+  applies it: a resource-directed master stops at its own default and says so
+  in its record, <code>execution.option_not_applied</code> (design). Do not rely on it to
+    end a <a href="../glossary/#campaign">campaign</a> sooner or later.</li>
+<li>A boundary's <code>options.onMissingSubproblem</code> is checked, and then no service
+  reads it: the policy for a missing child is taken from the environment
+  variables <code>PF_SUBPROB_POLICY_&lt;serviceId&gt;</code> and <code>PF_MISSING_SUBPROB_POLICY</code>,
+  and then from a default. The gate says so in a warning on every boundary that
+  sets the key, <code>boundary.option_not_applied</code>; the key's value decides only
+  whether a document is refused, for <code>substitute</code> on a resource boundary
+  (design). Set the policy with those variables
+  (<a href="../getting-started/what-fits/#environment-variables">Environment variables</a>).</li>
+</ul>
+<h3 id="a-cap-on-pricing-rounds">A cap on pricing rounds<a class="headerlink" href="#a-cap-on-pricing-rounds" title="Permanent link">&para;</a></h3>
+<p><code>execution.maxIterations</code> caps the root's pricing rounds, and it binds only
+where the root is left to price. With the release's settings a price-directed
+root whose subtree holds an integer column certifies its gathered integer
+model before its first pricing round, and the campaign ends there: such a tree
+reaches no cap, and ends <code>optimal</code> where a capped campaign was expected
+(design; measured on the release's code, one run). A root that prices stops
+after the cap or after its first phase's rounds and one more, whichever is
+more: the cap is compared only in the second phase, whose first round always
+runs, and <code>rounds</code> counts the rounds of both phases. Caps of 1, 1, and 2 gave
+2, 3, and 3 rounds (measured on the release's code, one run). To cap a
+campaign on such a tree, leave the root to price, with
+<code>pf.oracle.placement=mids</code> (measured on the release's code, one run;
+<code>frontier</code> and <code>none</code> leave the root to price as well, design), and read
+<code>rounds</code> as the count of both phases. On the grid trees of 64 devices, a root
+left to price ended with no answer (<a href="#pricing-rounds-on-small-grid-trees">Pricing rounds on small grid
+trees</a>).</p>
+<h3 id="pricing-rounds-on-small-grid-trees">Pricing rounds on small grid trees<a class="headerlink" href="#pricing-rounds-on-small-grid-trees" title="Permanent link">&para;</a></h3>
+<p>The default placement, <code>all</code>, answered every tree measured. Pricing by rounds
+did not on the generated grid trees of 64 devices (measured on the release
+commit, one run each, each allowed 600 s):</p>
+<table>
+<thead>
+<tr>
+<th><a href="../glossary/#service-level">service levels</a></th>
+<th><code>pf.oracle.placement=mids</code></th>
+<th><code>pf.oracle.placement=none</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td><code>unknown</code> after 223 rounds: a valid bound equal to the optimal value, and no solution</td>
+<td><code>iteration_limit</code> when the root's time ran out: a bound, and no solution</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>error</code> in the root's first round</td>
+<td><code>iteration_limit</code> in the root's first round: a bound, and no solution</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>error</code> in the root's first round</td>
+<td><code>error</code> when the root's time ran out, in its first round</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>mids</code> at three service levels, the root reached a point of the optimal
+value, and its own check refused it. At four and five service levels, a
+coordinator that prices gathering coordinators answered with no column. On
+the grid tree of 256 devices at three service levels, <code>mids</code> ended <code>optimal</code>
+/ <code>proven</code> after 287 rounds and 151.76 s, against 6.86 s with <code>all</code>. On
+these trees, keep the default placement (<a href="../measurements/#model-gathering-against-pricing-rounds">Model gathering against pricing
+rounds</a>).</p>
+<h3 id="an-integer-document-under-the-application-contract">An integer document under the application contract<a class="headerlink" href="#an-integer-document-under-the-application-contract" title="Permanent link">&para;</a></h3>
+<p>The suite runs the application contract on linear documents only: four
+<a href="../glossary/#lane">lanes</a>, three at 1e-4 and one at 1e-9. An integer document
+under the contract was sent to a GPU root in four runs, and in none was the
+GPU's point admitted at the integer node: the point was refused in two, and the
+engine ran to its limit in two. The <a href="../glossary/#the-words">words</a> were right
+(measured on the release commit). The case of an integer node whose GPU point
+is admitted under the contract is reached by no test and no measurement, and
+the condition that keeps <a href="../glossary/#the-step-after-round-zero">the step after round
+zero</a> out of it holds by a reading of
+the source alone (open). Where such an answer matters, compare it with a solve
+of your own.</p>
+<h3 id="where-the-whole-model-check-does-not-reach">Where the whole-model check does not reach<a class="headerlink" href="#where-the-whole-model-check-does-not-reach" title="Permanent link">&para;</a></h3>
+<p>The agreement check solves a definition's tree as one model beside the run
+(<a href="../glossary/#single-assembled-model">single assembled model</a>). The assembler
+refuses the trees of the generated grid family: the release refuses the suite's
+256-device tree, and the route refused every size measured on an earlier build.
+The check therefore does not reach those trees, and <a href="../guide/reading-an-answer/#the-whole-model-check-and-where-it-does-not-reach">Reading an
+answer</a>
+says what stands in for it there. The check has four edges more:</p>
+<ul>
+<li>It loses an indexed resource-directed coupling, an element of an indexed
+  parent variable bound to a child's, and then reports a disagreement that is
+    not one, never an agreement that is not one (design). Where it reports a
+  disagreement on such a model, compare the answer with a solve of your own.</li>
+<li>It names a child's data file <code>s&lt;id&gt;_&lt;name&gt;</code>, and an authored data file of
+    that very name is taken in its place (design). Avoid data files so named
+  where <code>--monolith</code> or <code>--agree</code> is used.</li>
+<li><code>run_document.sh --agree</code> prints <code>RESULT: PASS (agree=skip)</code> for a document
+  the deep gate refuses (design), including one it refuses only on the advisory
+  <code>coverage.unproven_shape</code>, a decomposition architecture or an engine that no
+  lane has run: a resource master's engine in two configurations of the ladder,
+  and a tree of four levels in two more (measured on the release's code, one
+  run). The agreement was not checked. Read the word in parentheses.</li>
+<li>For an integer document with a <a href="../glossary/#mid">mid</a>, Zimpl may refuse the assembled model at
+  a mid's coupling row, as it does for 17 of the ladder's 19 integer
+  configurations with a mid (measured on the release's code, one run). The
+  check then has no value: it prints <code>agree=no</code> with the reason that the
+  helper gave no value, and the lane's last line reads <code>RESULT: FAIL</code>, though
+  the run's answer may be right. Read the reason before the word, and check
+  such an answer against a value of your own.</li>
+</ul>
+<h3 id="what-a-proof-takes-on-trust">What a proof takes on trust<a class="headerlink" href="#what-a-proof-takes-on-trust" title="Permanent link">&para;</a></h3>
+<p>Four things a proof uses are taken as their source declares them; <a href="../guide/reading-an-answer/#what-a-proof-takes-on-trust">Reading an
+answer</a> lists them.
+Three consequences stand (design):</p>
+<ul>
+<li>The bounds a proof takes from a child's rows are not confirmed when the plan
+  executes. Confirming them with the child is designed and not built.</li>
+<li>The bound from the children's prices sums, in double precision, each child's
+  optimum as its engine reports it at the engine's tolerances. It is a bound in
+  exact arithmetic over those optima, not a bound rounded outward.</li>
+<li>A price reply carries no stamp of the child's model's revision. The stamp is
+  checked when a <a href="../glossary/#slice">slice</a>, a plan, or a candidate is
+  confirmed, so a child's model that changes after a campaign's last
+  confirmation is not noticed by that campaign.</li>
+</ul>
+<p>They ask nothing of you in a normal run: they say what a <code>proven</code> rests on.</p>
+<h3 id="what-the-readers-take-as-written">What the readers take as written<a class="headerlink" href="#what-the-readers-take-as-written" title="Permanent link">&para;</a></h3>
+<p>The code that reads a results document takes the envelope's objective, bound,
+gap, and words to agree, and does not check them; the code that reads a child's
+shipped model, and the code that reads the compiler's table of pricing columns,
+take their input to be the product's own encoding (design). No part of the
+product writes input they would misread. Do not hand them files from another
+source.</p>
+<h3 id="edges-of-the-arithmetic">Edges of the arithmetic<a class="headerlink" href="#edges-of-the-arithmetic" title="Permanent link">&para;</a></h3>
+<p>These need inputs that no normal run produces (design):</p>
+<ul>
+<li>A block that a master prices in its own process drops its point's
+  coordinates below 1e-8, and keeps its engine's word that the price is the
+  minimum. A dropped coordinate with a large cost can then make the block's
+  price an invalid bound. A leaf in a service of its own reports such a loss
+  and is not affected.</li>
+<li>Several <a href="../glossary/#point-check">point checks</a> read a bound of 1e20 or more as no bound, where another
+  part of the product keeps it finite. Keep finite bounds below 1e20.</li>
+<li>A row that the exact sum cannot settle is refused, rightly, and the
+  refusal's record names the wrong side and an activity of 0.</li>
+<li>On the resource-directed path, a ray's orientation is judged twice: once
+  where its certifying value is computed, and again by the cut makers, which
+  try the ray as delivered and negated and decide on the cut itself. It is not
+  known to produce a wrong cut.</li>
+<li>The results collector keeps one envelope for each node, the last one heard,
+  with nothing that tells an earlier inner campaign's envelope from a later
+  one's: a late envelope of an earlier inner campaign could replace a node's
+  current one (open).</li>
+</ul>
+<h3 id="unbounded-and-infeasible-blocks">Unbounded and infeasible blocks<a class="headerlink" href="#unbounded-and-infeasible-blocks" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A price block whose pricing problem has a ray ends the run with
+  <code>solver.block_unbounded</code>, since no master carries rays, even where the
+  linking rows bound the whole problem (design). Bound the block's columns.</li>
+<li>Under SYMPHONY, a leaf's unbounded block is not reported as one: the run
+  ends <code>error</code>, exit 7, naming an exception of the master's fallback solve,
+  where HiGHS and CBC name the unbounded block (design).</li>
+<li>A cuOpt price leaf that reports its block dual infeasible on an ordinary
+  request is published as a proved unbounded block, and the campaign ends in a
+  named error, without asking the exact engine the deployment names (design).</li>
+<li>A coordinator whose inner campaign proves its block empty says so, and the
+  answer is <code>infeasible</code>, exit 2. A coordinator asked by its parent for what
+  its inner problem cannot deliver, where its block is not empty, has no way to
+  say so: it prices again, and the campaign does not end before its window
+  (design). Where a campaign runs to its window with no answer, check each
+  coordinator's model with a solve of your own.</li>
+</ul>
+<h3 id="integer-nodes-at-round-zero">Integer nodes at round zero<a class="headerlink" href="#integer-nodes-at-round-zero" title="Permanent link">&para;</a></h3>
+<p>An integer node closes at <a href="../glossary/#round-zero">round zero</a> less often than
+it could (design):</p>
+<ul>
+<li>Where the point it offers misses the strict check and only its columns'
+  exact point passes, it does not close at round zero on that offer.</li>
+<li>With no point from its gathered integer model, it closes at round zero only
+  where its master's own value meets the bound on a point the check accepted.</li>
+<li>A coordinator below the root closes its round zero only on its master's own
+  value.</li>
+</ul>
+<p>In each case the node prices on as usual, and its word is not affected:
+nothing needs doing.</p>
+<p>Whether a block's objective constant can reach a coordinator's solve of its
+gathered integer model, which copies no constant and no sense, is not
+established (open).</p>
+<h3 id="the-resource-directed-path">The resource-directed path<a class="headerlink" href="#the-resource-directed-path" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A converged campaign with a HiGHS master can, rarely, go on installing a cut
+  it already satisfies, and end at its iteration limit as <code>iteration_limit</code> /
+  <code>unproven</code> with the right objective (measured on an earlier build).</li>
+<li>A child takes its engine's optimal word as feasibility: its recourse point is
+  not checked against its own rows at the contract's tolerance (design).</li>
+<li>A master row that mixes the recourse variable with a first-stage column is
+  accepted, and the run ends in the named error <code>benders.negative_gap</code>
+  (design). Write the recourse variable alone in its rows.</li>
+<li>Restarting a child during a campaign while a second submission is queued is
+  not supported: the child can take up the second model and answer the first
+  campaign with a cut computed on it (design). Restart a child only between
+  campaigns.</li>
+<li>At a child, a late acknowledgment of a stop or a pause from an earlier
+  campaign can end the current campaign (design).</li>
+<li>No run has published a pause to a live resource-directed master, and a leaf
+  of that path refuses a <a href="../glossary/#spot-update">spot update</a> until its parent ends the campaign
+  (design). On that path, send a spot update after the campaign ends, and
+  do not count on a pause.</li>
+<li>The deep gate and the agreement check cannot read a resource-directed tree
+  nested in another, and the deep gate refuses query placements (design).</li>
+<li>A resource-directed root whose first cut master is unbounded ends <code>unknown</code>,
+  exit 7, whether or not the problem is bounded: before its children's cuts
+  reach it, the master's columns are bounded only by its own rows, and an
+  unbounded relaxation proves nothing about the problem. The diagnostics say
+  so: the cut master was unbounded before its cuts bounded it (design). A
+  resource-directed model therefore never ends <code>unbounded</code>, and the release
+  does not tell an unbounded model from a bounded one in this case. Bound every
+  column the master allocates in the master's own model, with a bound the
+  problem implies.</li>
+</ul>
+<h2 id="revisions">Revisions<a class="headerlink" href="#revisions" title="Permanent link">&para;</a></h2>
+<h3 id="after-a-close-a-poor-starting-point">After a close, a poor starting point<a class="headerlink" href="#after-a-close-a-poor-starting-point" title="Permanent link">&para;</a></h3>
+<p>After any close at round zero, the root keeps the point of its last GPU
+answer as the start of the next revision's solve. From that start the GPU's
+answer to a data revision can miss the contract on a few rows, or not end
+within its time limit. The root then solves cold, and where that answer is
+refused or late too, the exact engine answers: the word is <code>proven</code>, and the
+time is the exact engine's, many minutes at 4,096 and 8,192 devices (measured
+on the release commit; <a href="../guide/re-optimization/#after-a-close-a-poor-starting-point">Re-optimization</a>
+gives the runs). A price change at 4,096 devices took 843.4 s after a close,
+where the same document sent after the initial submission took 29.90 s (the
+latter measured on an earlier build), and the same change at 8,192 devices
+took 1,691.8 s (measured on the release commit).
+<code>pf.oracle.root_warm=exact</code> starts the GPU cold at every
+revision, which leaves the kept point out and has costs of its own
+(<a href="../guide/re-optimization/#what-the-root-keeps-from-one-solve-to-the-next">Re-optimization</a>).</p>
+<h3 id="a-gpu-point-refused-or-a-gpu-solve-too-slow">A GPU point refused, or a GPU solve too slow<a class="headerlink" href="#a-gpu-point-refused-or-a-gpu-solve-too-slow" title="Permanent link">&para;</a></h3>
+<p>A GPU point that the check refuses is followed by the exact engine's solve,
+bounded by its own limit. Where that GPU solve started from the last answer's
+point, a cold solve on the GPU comes first, and the exact engine's solve
+follows where that point is refused or late too. Where the GPU engine cannot
+reach the tolerance on a revision's model within its limit, the revision pays
+that limit and then the exact engine's
+whole solve (measured on the release commit; <a href="../gpu/#the-contract-did-its-job">The GPU in the
+solution</a>). The limit is
+<code>pf.oracle.engine_s</code>, 300 s for a GPU solve where it is not set: a lower limit
+hands a slow revision to the exact engine sooner. cuOpt is asked for the tolerance
+on each constraint, absolute and relative, while the contract admits a row
+within the tolerance times the larger of 1 and its side: the two differ by up
+to a factor of two at a side of 1, and the contract decides (design). The GPU
+serialization lock waits without a deadline, and where its file cannot be
+opened the solve goes ahead without it (design).</p>
+<h3 id="a-capacity-written-in-one-place-only">A capacity written in one place only<a class="headerlink" href="#a-capacity-written-in-one-place-only" title="Permanent link">&para;</a></h3>
+<p>A coordinator's capacity appears in its own model and in the root's copy of it,
+the rows that stand in for that coordinator in the root's own model. The two
+are separate resources of the document, so an update, or a revision submitted
+whole, must change both. Nothing refuses one that changes only one of them, and
+it makes the document inconsistent: of 8 submissions of such documents, 6
+reached no answer before the run was stopped (at 4,096 devices the stop's
+answer read <code>halted</code> / <code>none</code>), and 2 were answered by the root's exact engine,
+and nothing in the product reports the disagreement (measured on the release
+commit). Change a capacity in both places
+(<a href="../guide/re-optimization/#a-capacity-written-in-one-place-only">Re-optimization</a>).
+The same holds wherever a parent holds a copy of a master below it. A leaf's
+block inside its master needs nothing more: the master compiles it from the
+same data resource as the leaf, so one change reaches both.</p>
+<h3 id="an-infeasible-revision">An infeasible revision<a class="headerlink" href="#an-infeasible-revision" title="Permanent link">&para;</a></h3>
+<p>A revision whose model has no feasible point gets at best an answer whose proof
+word is <code>none</code>, and at scale no answer: the root's exact engine finds the
+<a href="../glossary/#the-gathered-model">gathered model</a> infeasible, and nothing ends
+the campaign on that answer (measured on the release commit, and on an earlier
+build at 4,096 devices;
+<a href="../guide/re-optimization/#an-infeasible-revision">Re-optimization</a>). Check a
+revision that tightens capacities or demands against a solve of your own before
+you send it.</p>
+<h3 id="a-change-that-compiles-again">A change that compiles again<a class="headerlink" href="#a-change-that-compiles-again" title="Permanent link">&para;</a></h3>
+<p>A revision that changes a coefficient or the model's structure compiles again,
+and the root drops what it kept and solves cold, as it does an initial
+submission (design). Where you can, express a change as costs, column bounds, or
+right-hand sides, which are written into the models with no compile
+(<a href="../guide/compilation/">Compilation</a>).</p>
+<h3 id="an-update-replaces-a-whole-data-resource">An update replaces a whole data resource<a class="headerlink" href="#an-update-replaces-a-whole-data-resource" title="Permanent link">&para;</a></h3>
+<p>An update cannot name one value inside a data file. A change of a model or of
+data names one model's text or one data resource, whole, so a change of one
+number replaces the file, or the inline text, that holds it (design). Each
+node then works out which of the values it reads moved, and writes those into
+the model it holds.</p>
+<h3 id="start-after-an-update"><code>start</code> after an update<a class="headerlink" href="#start-after-an-update" title="Permanent link">&para;</a></h3>
+<p>The control message <code>start</code> reruns the last solve, and after an update it is
+refused (design). Sent against the update's <a href="../glossary/#topology-file">topology
+file</a>, the client refuses it before anything is
+sent, exit 4 with <code>command.start_after_update</code>; sent against the submission's
+own, the root records the same code and solves nothing. Submit the definition
+the update wrote out beside its topology file: that submission solves the new
+revision.</p>
+<h3 id="an-update-the-services-refuse">An update the services refuse<a class="headerlink" href="#an-update-the-services-refuse" title="Permanent link">&para;</a></h3>
+<p><code>pf_App --update</code> exits 0 when the services refuse the update: exit 0 says
+that the update was distributed, not that every service took it up (design).
+Read the services' own records to see which of them took it up. A
+resource-directed leaf refuses an update until its parent has ended the
+campaign it serves, and a campaign that ends normally sends it no such signal
+(<code>PF_UPDATE refused ... reason=resource_campaign_not_ended</code>). Submit the
+definition the update wrote out: that submission hands the leaf the revision.</p>
+<h3 id="a-late-adoption-record">A late adoption record<a class="headerlink" href="#a-late-adoption-record" title="Permanent link">&para;</a></h3>
+<p>After a spot update, an unchanged child whose record of adoption arrives
+after its coordinator has adopted the update is never counted as ready, and its
+block waits out the readiness window (design). The window bounds that wait:
+<a href="#a-child-lost-before-its-first-status">A child lost before its first status</a>
+says how it is set.</p>
+<h2 id="stopping-pausing-and-losing-a-service">Stopping, pausing, and losing a service<a class="headerlink" href="#stopping-pausing-and-losing-a-service" title="Permanent link">&para;</a></h2>
+<h3 id="a-stop-waits-for-the-round-in-flight">A stop waits for the round in flight<a class="headerlink" href="#a-stop-waits-for-the-round-in-flight" title="Permanent link">&para;</a></h3>
+<p>A stop takes effect at the head of the root's next pricing round, not at once:
+the round in flight runs to its end first, and under pricing rounds in which
+every child prices exactly that includes the root's exact solve of its master
+and its children's pricing. A stop sent during such rounds took 90, 95, and 204
+s to end a 4,096-device campaign, and did not end an 8,192-device campaign
+within 300 s in three runs (measured on the release commit). No engine reads a
+stop, so a stop waits for the engine's call to return (design). The stop is
+still the clean way to end a campaign: send it, and wait for the <code>halted</code>
+answer (<a href="../guide/pause-resume/#stopped">Pause, resume, stop, and related
+commands</a>).</p>
+<h3 id="the-halted-answers-count-of-rounds">The halted answer's count of rounds<a class="headerlink" href="#the-halted-answers-count-of-rounds" title="Permanent link">&para;</a></h3>
+<p>A stop's <code>halted</code> answer names the round at whose head the campaign ended, as
+the envelope counts it, and in parentheses the rounds completed. On a root over
+several coordinators the count in parentheses is the count of price
+publications instead: a campaign of 16 coordinators stopped after 9 rounds read
+<code>pricing round 10 (176 rounds completed)</code>, where 176 is 16 coordinators times
+11 (measured on the release commit). Read the count in parentheses as price
+publications.</p>
+<h3 id="stopping-every-service-at-once">Stopping every service at once<a class="headerlink" href="#stopping-every-service-at-once" title="Permanent link">&para;</a></h3>
+<p>Told to stop all at once in the middle of a campaign, most services of a large
+run crash in the transport library while it shuts down (measured on an earlier
+build). End the campaign with a stop first, and stop the services after its
+<code>halted</code> answer: every service then exits normally.</p>
+<h3 id="the-transport-librarys-own-shutdown">The transport library's own shutdown<a class="headerlink" href="#the-transport-librarys-own-shutdown" title="Permanent link">&para;</a></h3>
+<p>After a campaign that lost a peer, the transport library can fault while it
+shuts down. The exit status is decided before that shutdown begins, the
+shutdown runs under a limit, and after a campaign that lost a peer the
+application skips it and says so on its departure record. A <code>PF_EXIT</code> record
+that names <code>outcome=signal</code> or <code>limit_reached</code> after a service's results is the
+library's shutdown, not the solve's (measured on an earlier build).</p>
+<h3 id="a-child-lost-before-its-first-status">A child lost before its first status<a class="headerlink" href="#a-child-lost-before-its-first-status" title="Permanent link">&para;</a></h3>
+<p>A master learns of a child from the child's own status messages. A child lost
+before the master ever learned of it is not seen as lost: it is named only by
+the readiness window (<code>pf.hosting.ready_timeout_s</code>, 1,200 s by default, or a
+master's own <code>limits.readinessSeconds</code>), and costs that whole window (design).
+A shorter window names such a child sooner; set it to what your tree needs to
+stand up.</p>
+<h3 id="a-lost-service-is-not-recovered">A lost service is not recovered<a class="headerlink" href="#a-lost-service-is-not-recovered" title="Permanent link">&para;</a></h3>
+<p>PlasticFog does not checkpoint a solve and recover it after a service is lost:
+a lost child is resolved by its parent's <a href="../glossary/#failure-policy">failure policy</a>, and an answer that
+then rests on a <a href="../glossary/#stand-in">stand-in</a> says so (design). Give each
+child the failure policy its block can bear, and read the answer's words: an
+answer that rests on a stand-in is never <code>optimal</code>.</p>
+<h3 id="a-lost-status-message">A lost status message<a class="headerlink" href="#a-lost-status-message" title="Permanent link">&para;</a></h3>
+<p>A status message that a master did not receive is counted only in total, as
+the transport's count of lost samples (<code>SAMPLE_LOST</code>), and not for each writer
+(design). The count says that messages were lost, not whose, and nothing in
+a run's settings changes that.</p>
+<h3 id="a-stopped-node-marked-paused">A stopped node marked paused<a class="headerlink" href="#a-stopped-node-marked-paused" title="Permanent link">&para;</a></h3>
+<p>After a pause and then a stop, a stopped node can stay marked paused in the
+<a href="../glossary/#topology-file">topology file</a> (design). The node is stopped; the
+file's mark is stale.</p>
+<h3 id="an-exception-from-cuopt-at-a-childs-pricing">An exception from cuOpt at a child's pricing<a class="headerlink" href="#an-exception-from-cuopt-at-a-childs-pricing" title="Permanent link">&para;</a></h3>
+<p>An exception that cuOpt throws while a child prices is caught only by the
+child's outermost handler: the child's command ends with a failure record and
+no reply to the price request (design). Nothing in a run's settings changes
+it. Where a child's log shows such a failure beside a cuOpt solve, report it
+with that log (<a href="#reporting-a-problem">Reporting a problem</a>).</p>
+<h2 id="large-trees">Large trees<a class="headerlink" href="#large-trees" title="Permanent link">&para;</a></h2>
+<h3 id="pricing-rounds-alone-reach-no-answer">Pricing rounds alone reach no answer<a class="headerlink" href="#pricing-rounds-alone-reach-no-answer" title="Permanent link">&para;</a></h3>
+<p>On the generated trees of 4,096 and 8,192 devices, a campaign that has to reach
+its word through pricing rounds alone reached none. With cuOpt at the root and
+no application contract, the root cannot admit cuOpt's point, and its answer
+has to come from pricing rounds in which every child prices exactly. No answer
+came before the time limit at 4,096 devices, where the run was then stopped and
+its answer read <code>halted</code> / <code>none</code>, or before the memory limit at 8,192, in one
+run at each size (measured on the release commit). With the root not solving
+its gathered model, no run reached an answer, and the coordinators' memory grew
+in such rounds and was not given back (measured on an earlier build). On these
+trees run the GPU root under the application contract,
+<code>pf.oracle.point_contract</code> with <code>pf.contract.row_tol</code>, or HiGHS at the root
+(<a href="../gpu/#the-words-are-the-other-half-of-the-result">The GPU in the solution</a>).</p>
+<h3 id="a-coordinator-that-lacks-a-childs-model">A coordinator that lacks a child's model<a class="headerlink" href="#a-coordinator-that-lacks-a-childs-model" title="Permanent link">&para;</a></h3>
+<p>A coordinator that lacks the model of one of its child coordinators does not
+use model gathering. It prices all its children by plain column generation, and
+declines its own parent's request for its model, so no coordinator above it
+uses model gathering either (design). Its answer is checked as every answer is,
+and comes by pricing rounds, which on large trees may reach no answer. A design
+for this case, and what a prototype outside the product showed of it, are under
+<a href="../roadmap/#coordinators-that-ship-no-model">Coordinators that ship no
+model</a>.</p>
+<h3 id="a-start-up-that-does-not-recover">A start-up that does not recover<a class="headerlink" href="#a-start-up-that-does-not-recover" title="Permanent link">&para;</a></h3>
+<p>A start-up can fail: one batch of services is launched and never registers with the <a href="../glossary/#the-register">Register</a>, the run ends with no results, and nothing
+launches that batch again. It was seen once in a lane, which passed when run
+again, and its cause is not established (open). Stop the services and start
+them again.</p>
+<h3 id="a-client-refused-at-its-check-of-connections">A client refused at its check of connections<a class="headerlink" href="#a-client-refused-at-its-check-of-connections" title="Permanent link">&para;</a></h3>
+<p>On a <a href="../glossary/#constellation">constellation</a> of 4,096 devices on one host, a client that submits to the
+running services can be refused at its own check of its connections, when one
+coordinator's results writer never matches it: the submission ends
+<code>transport.results_unmatched</code>, exit 13, with nothing published (measured on an
+earlier build). The client is told. Send the submission again.</p>
+<h2 id="the-network-and-the-hosts">The network and the hosts<a class="headerlink" href="#the-network-and-the-hosts" title="Permanent link">&para;</a></h2>
+<h3 id="nothing-on-the-wire-is-authenticated">Nothing on the wire is authenticated<a class="headerlink" href="#nothing-on-the-wire-is-authenticated" title="Permanent link">&para;</a></h3>
+<p>The default discovery joins a multicast group and binds UDP on every
+interface, and each service's data port listens on every interface, with no
+authentication (design). Two constellations on one Data Distribution Service (DDS) domain find each other
+and mix their runs. Run PlasticFog on a network you trust, and give each
+constellation a domain of its own. Under the Real-Time Publish-Subscribe (RTPS) form of discovery, the port
+numbers of adjacent domains overlap, with an effect not measured: leave a gap of at least two
+between the domains of constellations on one host (design).</p>
+<h3 id="the-conductor-starts-no-remote-service-under-rtps">The conductor starts no remote service under RTPS<a class="headerlink" href="#the-conductor-starts-no-remote-service-under-rtps" title="Permanent link">&para;</a></h3>
+<p>A deployment the <a href="../glossary/#conductor">conductor</a> starts on a second host runs
+under the repository form of discovery only: the conductor does not start a
+remote service under RTPS, the form that suits two hosts (design). Across
+hosts, deploy in the repository form, or start the services with the test
+harness and a <a href="../glossary/#host-map">host map</a>, as the measured two-host runs
+were started (<a href="../getting-started/network/#the-two-forms-of-discovery">The network</a>).</p>
+<h3 id="rtps-on-one-host">RTPS on one host<a class="headerlink" href="#rtps-on-one-host" title="Permanent link">&para;</a></h3>
+<p>On one host, RTPS with multicast discovery stands up slowly. A tree of 97
+services gave no run under it in eleven attempts: in 8 it did not stand up
+within the harness's 180 s, and in 3 it stood up in 345 to 348 s and the
+application gave up when the <a href="../glossary/#the-register">Register</a> did not
+answer it within 30 s. The same tree stood up in the repository form; one host
+with unicast peers is untested at that size. In an environment that shares its
+machine's network, as a container with host networking does, multicast RTPS
+stood up far more slowly than the repository form in one run (measured on an
+earlier build). On one host, use the repository form (<a href="../getting-started/network/#the-two-forms-of-discovery">The
+network</a>).</p>
+<h3 id="a-hosts-names">A host's names<a class="headerlink" href="#a-hosts-names" title="Permanent link">&para;</a></h3>
+<p>Every PlasticFog process looks up its host's fully qualified name as it starts,
+and the services look up the host's addresses. Where an address has no name in
+<code>/etc/hosts</code> and the name service answers slowly, every start waits for it, and
+the suites fail on registrations that time out. A host with no fully qualified
+name makes every process say so in its error stream (measured on an earlier
+build). <a href="../getting-started/network/#names-for-every-address-of-a-host">The network</a>
+gives the remedy.</p>
+<h3 id="a-reconnect-at-start-up-on-one-host">A reconnect at start-up on one host<a class="headerlink" href="#a-reconnect-at-start-up-on-one-host" title="Permanent link">&para;</a></h3>
+<p>A leaf's connection to its host's own network address can be reset and made
+again while a run starts. It was once seen to delay a start, and in later runs
+cost no measurable time (measured on an earlier build). Nothing needs doing.</p>
+<h2 id="the-workbench-and-its-commands">The workbench and its commands<a class="headerlink" href="#the-workbench-and-its-commands" title="Permanent link">&para;</a></h2>
+<h3 id="pf-spec-validate-and-its-exit-status"><code>pf spec validate</code> and its exit status<a class="headerlink" href="#pf-spec-validate-and-its-exit-status" title="Permanent link">&para;</a></h3>
+<p><code>pf spec validate</code> exits 0 with either verdict. The verdict is the first word
+it prints, <code>VALID</code> or <code>REFUSED</code>: a script must read the word, not the exit
+status. With <code>--deep</code>, the line under the verdict still names
+<code>pf_App --dry-run</code> as its authority, although the deep gate has run (measured
+on the release commit).</p>
+<h3 id="pf-spec-validate-deep-and-the-advisories"><code>pf spec validate --deep</code> and the advisories<a class="headerlink" href="#pf-spec-validate-deep-and-the-advisories" title="Permanent link">&para;</a></h3>
+<p>The report of <code>pf spec validate --deep</code> lifts the dry run's error and warning
+lines and not its advisories, so a <code>coverage.unproven_shape</code> advisory never
+shows there. It also lifts any line of a model that holds the letters <code>refus</code>,
+comments included (measured on the release commit). Run
+<code>pf_App --dry-run --deep</code> to see the advisories
+(<a href="../guide/workflow/#what-a-refusal-is-not">Workflow overview</a>).</p>
+<h3 id="a-conductor-busy-with-a-validation">A conductor busy with a validation<a class="headerlink" href="#a-conductor-busy-with-a-validation" title="Permanent link">&para;</a></h3>
+<p>While a validation runs, up to two minutes, the conductor answers nothing
+else: a status, a log request, a stop, or a pause for a campaign in flight, and
+a second validation all wait for it (design). Do not validate while a campaign
+you may need to stop is running. A conductor started without <code>--app-dir</code>
+refuses <code>pf spec validate</code> (<code>no staged constellation to submit against</code>),
+although a validation submits nothing (design): start the conductor with
+<code>--app-dir</code> to validate.</p>
+<h3 id="a-bare-profile-name">A bare profile name<a class="headerlink" href="#a-bare-profile-name" title="Permanent link">&para;</a></h3>
+<p><code>pf deploy plan</code> and <code>pf deploy start</code> refuse a bare profile name, <code>local</code>
+included, although their usage offers one: <code>pf</code> takes the name as a file in
+the current directory, and the conductor refuses it as missing (measured on the
+release commit). Give the profile's path
+(<a href="../guide/workbench/#pf-deploy">Workbench reference</a>).</p>
+<h3 id="a-command-at-once-after-pf-conductor-stop">A command at once after <code>pf conductor stop</code><a class="headerlink" href="#a-command-at-once-after-pf-conductor-stop" title="Permanent link">&para;</a></h3>
+<p><code>pf conductor stop</code> returns when the conductor has agreed to stop, a moment
+before it has gone. A <code>pf</code> command given in that moment starts a new
+conductor, which can find the old one's lock and exit; <code>pf</code> then reports that
+nothing answered, and the next command starts a conductor without the options
+the failed one gave: the application directory, the domain, and the port
+(measured on an earlier build). Wait two seconds after <code>pf conductor stop</code>,
+and give those options again (<a href="../getting-started/installation/#stopping">Stopping</a>).</p>
+<h3 id="the-capability-document-and-the-gpu-kind">The capability document and the GPU kind<a class="headerlink" href="#the-capability-document-and-the-gpu-kind" title="Permanent link">&para;</a></h3>
+<p><code>pf capabilities</code> lists the GPU kind as refused on every host, even where
+cuOpt runs, while a definition's check accepts <code>kind: gpu</code> wherever cuOpt
+loads (design). Read the GPU kind from a definition's check, not from the
+capability document.</p>
+<h3 id="the-command-schema-and-patch">The command schema and <code>patch</code><a class="headerlink" href="#the-command-schema-and-patch" title="Permanent link">&para;</a></h3>
+<p>The published schema of the command document names six verbs and not
+<code>patch</code>, which the application accepts (design). A command document that uses
+<code>patch</code> is refused by a validator that reads the published schema, and taken
+by the application. Check a <code>patch</code> document with the application, not with
+the published schema.</p>
+<h3 id="reading-logs">Reading logs<a class="headerlink" href="#reading-logs" title="Permanent link">&para;</a></h3>
+<p><code>pf logs</code> applies no cursor: each call returns the lines from the start, and
+<code>--follow</code> returns at once, as a plain call does (design).
+<code>pf logs --terminal tmux</code> fails with five or more streams, and every later call
+fails with <code>duplicate session</code> until the tmux session is removed by hand
+(design). Use it with at most four streams, and remove the session after.</p>
+<h3 id="what-stays-on-disk">What stays on disk<a class="headerlink" href="#what-stays-on-disk" title="Permanent link">&para;</a></h3>
+<p>Every <code>pf deploy start</code> copies the service directories, with their programs,
+into a directory of its own under <code>~/.plasticfog/runs/</code>, and a kept run of a
+large tree keeps a copy of the program every service runs from. Nothing
+removes them (design). Remove old deployments by hand, as
+<a href="../getting-started/installation/#what-stays-on-disk">What stays on disk</a> shows,
+and keep a large run only when you need it
+(<a href="../guide/nested-example/#the-run">A nested example</a>).</p>
+<h3 id="readiness-read-from-the-registration-log">Readiness read from the registration log<a class="headerlink" href="#readiness-read-from-the-registration-log" title="Permanent link">&para;</a></h3>
+<p>The conductor decides that a service is ready by counting registrations in the Register's log, and a count read from an unfinished or an earlier
+record can be taken for a new registration (design). A deployment can then
+report a service ready before it is. Where a deployment reports ready and a
+service does not answer, stop the deployment and its conductor, and start the
+deployment again on a new conductor: a conductor serves one deployment in its
+life.</p>
+<h3 id="a-document-submitted-by-file">A document submitted by file<a class="headerlink" href="#a-document-submitted-by-file" title="Permanent link">&para;</a></h3>
+<p>A run of a document submitted by file, rather than imported, keeps none of its
+result envelopes in the catalog, so <code>pf results</code> lists no events for it; its
+results document on disk is whole (design). Import the document and run the
+stored revision to keep its envelopes in the catalog.</p>
+<h3 id="smaller-issues-of-the-workbench">Smaller issues of the workbench<a class="headerlink" href="#smaller-issues-of-the-workbench" title="Permanent link">&para;</a></h3>
+<p>Each of these is a reading of the source (design):</p>
+<ul>
+<li>Choosing among ambiguous revisions fails when the answer comes after 5
+  seconds: the conductor closes a connection idle that long. Answer the
+  prompt within 5 seconds, or name the revision.</li>
+<li>The conductor finds <code>DCPSInfoRepo</code> on the <code>PATH</code> it was started with: a
+  conductor started from a shell without the environment fails every
+  repository-form deployment (<code>DCPSInfoRepo exited before writing repo.ior</code>).
+  Start the conductor from a shell with the environment loaded.</li>
+<li><code>pf logs</code>, <code>pf results</code>, <code>pf campaign start</code>, and <code>pf campaign status</code> print
+  the reply's JSON even without <code>--json</code>.</li>
+<li><code>pf spec import</code> accepts <code>--source-root</code> and ignores it: an import reads the
+  sources beside the document only. Import a document from the directory that
+  holds its sources.</li>
+<li><code>pf spec export --out DIR</code> overwrites files already there without a word.
+  Export into an empty directory.</li>
+<li>The script that assembles a <a href="../glossary/#prompt-pack">prompt pack</a>, <code>tests/promptpack/build_pack.sh</code>,
+  writes its report in a way that empties a file its output is sent to: run
+  with <code>&gt;&gt; build.log</code>, it loses what the log held. Pipe its output instead, as
+  in <code>... | tee -a build.log</code>.</li>
+<li>The radio station's own <a href="../glossary/#launcher">launcher</a> profile is refused under the default RTPS
+  discovery, with no hint. Use it in the repository form.</li>
+<li>A service started by hand takes <code>--help</code> as a start, and prints
+  <code>discovery=rtps</code> while it falls back to the repository form when the
+  conductor's discovery file is absent. Start services through the conductor.</li>
+<li>A service whose standard output is a full pipe that nobody reads does not
+  reach its exit: the shutdown's last record is a blocking write. Run services
+  with their output drained, to a file or a reader.</li>
+<li>A service that holds no problem yet records a refused command as an error
+  for what it is handed: a leaf started again between campaigns, for the
+  master's earlier allocations replayed to it; a master whose setup a refused
+  document ended, for the setup command. These records do not mean that a
+  command was lost.</li>
+<li>A query placement can be given the service a document reserves explicitly,
+  and then no eligible service is tried. Do not mix explicit and queried
+  placements of one service type in one document.</li>
+<li>A file the product rewrites takes the default mode, so a file readable by
+  its owner alone becomes readable by others.</li>
+<li>The conductor's control socket has no rate limit. It is meant for one
+  operator's commands, not for a flood of them.</li>
+<li>The refusal of a <code>perturbation.epsilon</code> of 1 or more says that at one a
+  coefficient may change sign. At 1 a coefficient can reach zero and cannot
+  change sign (design). The bound is right; go by the arithmetic of
+  <a href="../speculative-farming/using/#step-1-design-the-farm">Using speculative farming</a>,
+  not the message's reason.</li>
+</ul>
+<h2 id="authoring-and-the-gates">Authoring and the gates<a class="headerlink" href="#authoring-and-the-gates" title="Permanent link">&para;</a></h2>
+<h3 id="refused-when-it-solves">Refused when it solves<a class="headerlink" href="#refused-when-it-solves" title="Permanent link">&para;</a></h3>
+<p>A ranged row at a price master (a row bounded on both sides) passes the deep
+gate and is refused, by name, when the run solves, and so do special ordered set
+constraints of type 1 and type 2, SOS1 and SOS2 (design). Write a ranged row at a master as two rows of one side
+each.</p>
+<h3 id="valid-models-the-gates-refuse">Valid models the gates refuse<a class="headerlink" href="#valid-models-the-gates-refuse" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The word <code>minimize</code> inside a Zimpl string literal of a mixed model makes the
+  check of resource costs read a recourse cost as promoted, and a valid model
+  is refused (design). Keep the word out of string literals.</li>
+<li>A byte-order mark at the start of a model or a data file passes the first
+  gate and fails the deep gate, with messages that name a generated file
+  (design). Save models and data without one.</li>
+</ul>
+<h3 id="a-query-placement-that-requires-capabilities">A query placement that requires capabilities<a class="headerlink" href="#a-query-placement-that-requires-capabilities" title="Permanent link">&para;</a></h3>
+<p>The <a href="../glossary/#codec">codec</a> accepts a query placement that requires capabilities, or that asks
+for an ordering other than <code>any</code>, and the application refuses it, in a
+submission, in its dry run, and so in <code>pf spec validate</code>: the submission asks
+the registry only for a type and a count of available services (design). The
+warning on a <code>kind: gpu</code> binding, <code>solver.gpu_capability_unverified</code>, names
+such a query as its repair. Leave the warning instead: it changes no exit
+status.</p>
+<h3 id="an-index-value-equal-to-a-service-id">An index value equal to a service id<a class="headerlink" href="#an-index-value-equal-to-a-service-id" title="Permanent link">&para;</a></h3>
+<p>A numeric index in a model equal to a <a href="../glossary/#service-id">service id</a> routes a row to that child's
+block (design). Keep index values apart from service ids
+(<a href="../getting-started/what-fits/#how-a-service-gets-its-id">How a service gets its id</a>).</p>
+<h3 id="a-service-id-in-a-rows-name">A service id in a row's name<a class="headerlink" href="#a-service-id-in-a-rows-name" title="Permanent link">&para;</a></h3>
+<p>The prompt pack tells a model that a row carries its service id as a
+substring of its name; the compiler matches the id as a whole token, as the
+<a href="../guide/zimpl/#constraint-names-carry-the-decomposition">Zimpl reference</a>
+says (design). Name a generated model's rows as that reference shows.</p>
+<h3 id="maximize-in-the-prompt-packs-ampl-mode">Maximize in the prompt pack's AMPL mode<a class="headerlink" href="#maximize-in-the-prompt-packs-ampl-mode" title="Permanent link">&para;</a></h3>
+<p>The prompt pack's AMPL mode lists the objective's sense as translating
+directly, while the gate refuses every <code>maximize</code>; the repair turns it into a
+minimization (design). Write the objective as a minimization
+(<a href="../guide/authoring-route/">The authoring route</a>).</p>
+<h2 id="installation-and-the-build">Installation and the build<a class="headerlink" href="#installation-and-the-build" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The environment template sets <code>LD_LIBRARY_PATH</code> outright, prepends to <code>PATH</code>
+  each time it is read, and its cuOpt lines preload a CUDA runtime into every
+  program and name a <code>python3.12</code> directory (design). Treat it as a starting
+  point: <a href="../getting-started/installation/#the-environment-script">The environment
+  script</a> says what it
+  does to every shell.</li>
+<li><code>highs_vendor.sh</code>'s export line and its <code>--tsan</code> default ignore
+  <code>VENDOR_ROOT</code>, as does the build's error message for HiGHS; <code>refresh.sh</code> works
+  only from the tree's root; and programs built again are not staged again
+  without a word (design). Run <code>refresh.sh</code> from the tree's root, and stage
+  again after a rebuild.</li>
+<li>Build parallelism defaults to five jobs, in the HiGHS script and in the
+  installation page's commands (design). Set the job count to your host's
+  cores.</li>
+<li>A missing COIN-OR only warns when the build is configured (<code>COIN_OR_ROOT is
+  not set and COIN_OR_INSTALL_DIR is not exported</code>), and the build then stops
+  at the first file that includes a COIN-OR header (<code>coin/UtilGraphLib.h: No
+  such file or directory</code>) (design). COIN-OR is required, with the patched DIP
+  in the prefix the environment script names (<a href="../getting-started/installation/#coin-or-with-the-patched-dip">COIN-OR with the patched
+  DIP</a>).</li>
+<li>The build prints compiler warnings from two places in the tree's own code
+  (<a href="../getting-started/installation/#the-build">The build</a>), and the header of
+  the tool that counts warnings says that there are none (measured on the
+  release commit).</li>
+<li>The <a href="../glossary/#fast-suite">fast suite</a> and <code>pf_App --dry-run</code> write files into the current directory
+  and the source tree: graph files, and Python's <code>__pycache__</code> (design). Run
+  the dry run from a scratch directory.</li>
+</ul>
+<h2 id="the-test-suite">The test suite<a class="headerlink" href="#the-test-suite" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The suite runs the application contract on linear documents only. Its
+  largest fixture is a tree of 1,024 devices: behavior at 4,096 and 8,192
+  devices is measured and not tested. Which lines of the source the suite
+  reaches has not been measured (<a href="../quality/tests/#where-the-suite-is-thin">Where the suite is
+  thin</a>).</li>
+<li>A lane that needs cuOpt is skipped only where cuOpt cannot run at all. On a
+  host whose cuOpt library lacks the integer interface, the integer lanes run
+  and fail: CBC answers in place of the refused integer engine, and the lanes
+  fail on the engine that their records expect, never with a wrong answer
+  (design). They need cuOpt with its integer interface, which version 26.08.00
+  has.</li>
+<li>Five unit tests are weaker than their names: three check a local copy of a
+  product decision and not the decision itself, and two supply the property
+  they claim to observe (design).</li>
+</ul>
+<h2 id="the-source-tree">The source tree<a class="headerlink" href="#the-source-tree" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Four files and one patch hold code of other projects and keep those
+  projects' licenses (design). <code>pf_AlpsDecompModel.h</code> and the patch in
+  <code>vendor_patches/dip/</code> hold code of DIP, a COIN-OR project (Eclipse Public
+  License 1.0). <code>pf_zimpl/pf_ZimplBridgeGlue.c</code> holds code of Zimpl (GNU Lesser
+  General Public License, version 3 or later). <code>ngraph.hpp</code> and <code>set_ops.hpp</code>
+  come from NGraph++, a graph library that the National Institute of Standards
+  and Technology (NIST) placed in the public domain. <code>THIRD_PARTY_NOTICES.md</code> at
+  the root lists them, with every part that the build links, and the folder
+  <code>LICENSES</code> holds the texts.</li>
+<li>Some names in the tree are older than the product's name: the repository's
+  folder in the pages' commands, <code>resolvium_foundational_framework</code>, which also
+  heads the tree's <code>README.md</code>, and the environment script
+  <code>env_foundational_framework.sh</code>, with its template and the build's hint that
+  names it; they are names only, and the pre-release keeps them (design).</li>
+<li>126 models keep an older notice, which names another holder and no license,
+  because a kept record of a run holds the digest of each, and a changed byte
+  would part the model from its record (open): the 81 instance models of the
+  like-for-like and performance runs, with 2 copies of performance models; the
+  5 models of the nested example; and 38 models of the end-to-end fixtures, two
+  models and their copies. Like every file of PlasticFog's own, they are
+  licensed under the Eclipse Public License 2.0. The generator of the
+  performance and like-for-like instances, <code>tests/tools/perf/gen_perf.py</code>,
+  writes the same notice into the models it makes, so that an instance made
+  again agrees with its recorded digests.</li>
+</ul>
+<h2 id="decided-and-left-as-they-are">Decided, and left as they are<a class="headerlink" href="#decided-and-left-as-they-are" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A claim that an inexact engine made and an exact engine then certified does
+  not make its round exact: the round still closes as inexact. The cautious
+  close is the contract's intent (design).</li>
+<li>The check that compares a shipped model with its child's own price is not
+  made cheaper (design).</li>
+</ul>
+<h2 id="smaller-shortfalls-not-listed-here">Smaller shortfalls not listed here<a class="headerlink" href="#smaller-shortfalls-not-listed-here" title="Permanent link">&para;</a></h2>
+<p>Other shortfalls are known and are not listed here: edges of malformed input
+that no part of the product writes, the texts of tools and messages, paths that
+a normal run does not take, the test suite's own tools, and sentences of the
+source tree's design records that describe an earlier state. None is known to
+change a word, a bound, or a number of a measured answer.</p>
+<h2 id="reporting-a-problem">Reporting a problem<a class="headerlink" href="#reporting-a-problem" title="Permanent link">&para;</a></h2>
+<p>Open an issue in the repository on GitHub, at
+<a href="https://github.com/stanmanwplan/PlasticFog/issues">github.com/stanmanwplan/PlasticFog/issues</a>.
+A report that can be acted on has:</p>
+<ul>
+<li>the commit: the line <code>build/pf_App --version</code> prints (a tree built without
+  <code>.git</code> prints <code>unknown</code>: build from a checkout, as the installation page
+  says);</li>
+<li>the host: the Ubuntu release, whether it is WSL2, the processors and memory,
+  and the GPU and driver if cuOpt is involved;</li>
+<li>the problem definition and its model and data files, or the name of the test
+  or example;</li>
+<li>the exact command, its exit code, and its last lines;</li>
+<li>the results document and the <a href="../glossary/#topology-file">topology file</a> beside it, if the run wrote them;</li>
+<li>the services' streams: for a workbench run the directory
+  <code>~/.plasticfog/runs/deploy-&lt;deployment&gt;</code>, for a test its kept work directory
+  under <code>tests/e2e/.runs</code>;</li>
+<li>for a wrong or doubtful answer, the answer you expected and how you know it.</li>
+</ul>
+<p>A crash or a hang in a normal run, and an answer whose word says more than was
+proved, are the reports that matter most.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Stan Stringfellow · PlasticFog v0.2.0 (pre-release) — December 2026 · License: Eclipse Public License 2.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

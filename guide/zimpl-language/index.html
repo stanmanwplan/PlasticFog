@@ -1,0 +1,4238 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A distributed framework for nested, mixed-paradigm decomposition optimization">
+      
+      
+      
+        <link rel="canonical" href="https://stanmanwplan.github.io/PlasticFog/guide/zimpl-language/">
+      
+      
+        <link rel="prev" href="../zimpl/">
+      
+      
+        <link rel="next" href="../compilation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Zimpl language reference - PlasticFog</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#zimpl-language-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="PlasticFog" class="md-header__button md-logo" aria-label="PlasticFog" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PlasticFog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Zimpl language reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PlasticFog" class="md-nav__button md-logo" aria-label="PlasticFog" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    PlasticFog
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurements
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Measurements
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../measurements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../measurements/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The measured problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../measurements/method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the measurements were made
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../known-issues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known issues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and startup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running the tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/what-fits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Currently implemented decomposition architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring a Problem
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Authoring a Problem
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../problem-definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../four-ways/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem definitions, four ways
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authoring-route/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The authoring route
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-authoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring with a language model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nested-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A nested problem, created and run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zimpl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl language reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl language reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-compiler-and-the-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The compiler, and the examples
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expressions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Expressions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numbers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#strings-and-truth-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strings and truth values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sum-and-forall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sum and forall
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tuples
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#defining-a-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defining a set
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#referring-to-the-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referring to the members
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operators
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sets-with-a-condition-and-indexed-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sets with a condition, and indexed sets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-a-line-is-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a line is split
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The template
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compilation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Operating
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Running and Operating
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workbench-tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workbench/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../re-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Re-optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pause-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pause, resume, stop, and related commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reading-an-answer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading an answer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The GPU in the solution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/app-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services & control plane
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/state-machine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decomposition paradigms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/hard-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The hard problems, briefly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Gathering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model Gathering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-gathering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Farming
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Speculative Farming
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/using/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using speculative farming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_4" id="__nav_11_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Theory topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/column-generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Column generation & pricing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/first-order-lp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-order LP & inexactness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/proof-debt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proof debt & certification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/k-exchange/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    K-exchange farming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Competitive analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_6" id="__nav_11_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Approaches
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Approaches
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/plasmo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plasmo.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/coluna/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coluna.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/sddp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDDP.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/scenario-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenario decomposition frameworks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/gpu-first/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU-first solvers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/monolithic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monolithic solvers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_2" id="__nav_12_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data/schemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data/artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files & artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_3" id="__nav_12_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedding the libraries
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Embedding the libraries
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/problem-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality & Testing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality & Testing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Philosophy & methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test harness & fixtures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/why/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why these tests are meaningful
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The fast suite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/lanes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The lanes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/claims/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the tests hold
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upcoming features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/gpu-cpu-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU-CPU methods: ideas for exploration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-compiler-and-the-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The compiler, and the examples
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expressions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Expressions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numbers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#strings-and-truth-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strings and truth values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sum-and-forall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sum and forall
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tuples
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#defining-a-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defining a set
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#referring-to-the-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referring to the members
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operators
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sets-with-a-condition-and-indexed-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sets with a condition, and indexed sets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-a-line-is-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a line is split
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The template
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="zimpl-language-reference">Zimpl language reference<a class="headerlink" href="#zimpl-language-reference" title="Permanent link">&para;</a></h1>
+<p>PlasticFog models are written in Zimpl, the algebraic modeling language of
+Thorsten Koch at the Zuse Institute Berlin. This page is a short reference to
+the language as PlasticFog's compiler accepts it: objectives, constraints,
+variables, expressions, commands, tuples, sets, parameters, functions, and
+data files. It leaves out the parts of Zimpl a PlasticFog model does not use.</p>
+<p>What makes a model decomposable — the constraint markers, the names of the
+rows, the two guards, where a model's data comes from, and which features have
+been run end to end — is on the <a href="../zimpl/">Zimpl reference</a> page. Read that
+page before writing a model for a tree; read this one for the language.</p>
+<h2 id="the-compiler-and-the-examples">The compiler, and the examples<a class="headerlink" href="#the-compiler-and-the-examples" title="Permanent link">&para;</a></h2>
+<p>A service compiles its models in process, with the Zimpl library the
+installation builds: Zimpl 3.8.0 at one pinned commit. The same commit also
+builds the Zimpl command line, so a model can be compiled alone, as one
+compiles a source file to see its errors:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/dev/repos/resolvium_foundational_framework/examples/zimpl_reference/expressions<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>zimpl<span class="w"> </span>-v0<span class="w"> </span>-t<span class="w"> </span>mps<span class="w"> </span>-o<span class="w"> </span>/tmp/expressions<span class="w"> </span>expressions.zpl
+</code></pre></div>
+<p>It prints what the model's <code>do print</code> lines ask for and writes the compiled
+model to <code>/tmp/expressions.mps</code>. A model is compiled from its own directory,
+where the data files it reads are.</p>
+<p>Every example on this page is a file under <code>examples/zimpl_reference/</code> in the
+source tree, and each was compiled as it stands, by the command line and by
+the library. Where a line of an example prints a value, the comment beside it
+gives the value the compile printed. Zimpl prints a set as its kind, the
+number of parts of its tuples, and its members, <code>List: |1|{&lt;1&gt;,&lt;3&gt;}</code>; the
+comments give the members, in the order printed.</p>
+<h2 id="objectives">Objectives<a class="headerlink" href="#objectives" title="Permanent link">&para;</a></h2>
+<p>A model has one linear objective.</p>
+<div class="highlight"><pre><span></span><code>minimize &lt;name&gt;: &lt;linear term&gt;;
+</code></pre></div>
+<p><strong>Write the objective as a minimum.</strong> A model that states <code>maximize</code> is
+refused when it is submitted, with the code <code>zimpl.maximize_unsupported</code>:
+Zimpl turns a maximum into a minimum of the negated objective without saying
+so in what it writes, and an answer would then be reported with the wrong
+sign. Negate the coefficients and minimize.</p>
+<p>In a price-directed tree the objective is written once, in the master's file,
+and it names the columns of every child; the <a href="../zimpl/">Zimpl reference</a> says
+how it is scoped so that each child keeps only its own part.</p>
+<p>A constant in the objective is allowed. Zimpl carries it as a column it adds
+itself, named <code>@@ObjOffset</code> and fixed at 1.</p>
+<p><code>examples/zimpl_reference/objective/objective.zpl</code>:</p>
+<div class="highlight"><pre><span></span><code># One objective, with a constant term. Zimpl carries the constant as a column
+# it adds itself, fixed at 1.
+
+set segments := { &lt;1,2&gt;, &lt;2,3&gt;, &lt;1,3&gt; };
+param seg_length[segments] := &lt;1,2&gt; 4, &lt;2,3&gt; 5, &lt;1,3&gt; 7;
+var SEG_SELECTED[segments] binary;
+
+minimize route_length:
+  sum &lt;i,j&gt; in segments: seg_length[i,j] * SEG_SELECTED[i,j] + 10;
+
+subto rmp_001: sum &lt;i,j&gt; in segments: SEG_SELECTED[i,j] &gt;= 1;
+</code></pre></div>
+<h2 id="constraints">Constraints<a class="headerlink" href="#constraints" title="Permanent link">&para;</a></h2>
+<p>A constraint states a relation between two linear terms. One statement can
+generate many rows, with <code>forall</code>.</p>
+<div class="highlight"><pre><span></span><code>subto &lt;name&gt;: &lt;term&gt; &lt;sense&gt; &lt;term&gt;;
+subto &lt;name&gt;: &lt;expression&gt; &lt;sense&gt; &lt;term&gt; &lt;sense&gt; &lt;expression&gt;;
+</code></pre></div>
+<p><code>&lt;sense&gt;</code> is <code>&lt;=</code>, <code>&gt;=</code>, or <code>==</code>. The second form is a ranged row: its two
+senses must be the same and neither may be <code>==</code>. A ranged row runs in a leaf's
+model and is refused at the solve in a price master's; the <a href="../zimpl/#the-feature-matrix">feature
+matrix</a> has the measurement.</p>
+<p>The name of a row is not free in a PlasticFog model: it says whose row it is.
+Master rows are named <code>rmp_&lt;nnn&gt;</code> and a child's rows <code>sub&lt;nnn&gt;_&lt;mmm&gt;</code>, indexed
+over the set of child ids; the <a href="../zimpl/#constraint-names-carry-the-decomposition">Zimpl
+reference</a> gives the rule
+and the reason.</p>
+<p><code>examples/zimpl_reference/constraints/constraints.zpl</code>:</p>
+<div class="highlight"><pre><span></span><code># The forms of a constraint.
+
+set I := { 1 .. 5 };
+var x[I] real &gt;= 0 &lt;= 10;
+var y[I] real &gt;= 0 &lt;= 10;
+var z[I] integer &gt;= -5 &lt;= 5;
+
+minimize total: sum &lt;i&gt; in I: (x[i] + y[i]);
+
+# One row.
+subto rmp_001: sum &lt;i&gt; in I: x[i] &gt;= 7;
+
+# One row for each member of a set.
+subto sub000_001: forall &lt;i&gt; in I do x[i] - y[i] &lt;= 3;
+
+# A ranged row: both senses must be the same, and neither may be ==.
+subto sub000_002: 2 &lt;= x[1] + y[1] &lt;= 9;
+
+# if within a term: the else part is required, and both parts hold variables.
+subto sub000_003: sum &lt;i&gt; in I: if (i mod 2 == 0) then 3 * x[i] else -2 * y[i] end &lt;= 30;
+
+# if within a constraint: two variants of the row. The else part is optional.
+subto sub000_004: forall &lt;i&gt; in I do
+  if (i mod 2 == 0) then 3 * x[i] &gt;= 4 else -2 * y[i] &lt;= 3 end;
+
+# Rows grouped with and: the group is generated together.
+subto sub000_005: forall &lt;i&gt; in I:
+  if (i &gt; 3)
+    then x[1] + x[2] &gt;= i and x[2] + x[3] &gt;= i
+    else y[1] + y[2] &lt;= i + 10
+  end;
+
+# The absolute value of a term of bounded integer variables.
+subto sub000_006: vabs(sum &lt;i&gt; in I: z[i]) &lt;= 15;
+</code></pre></div>
+<p>Four forms in that example deserve a word.</p>
+<ul>
+<li><strong><code>if</code> within a term.</strong> The <code>else</code> part is required, and both parts must
+  hold variables.</li>
+<li><strong><code>if</code> within a constraint.</strong> It chooses between two variants of the row;
+  the <code>else</code> part may be left out. A <code>forall</code> may stand inside either part.</li>
+<li><strong><code>and</code>.</strong> Rows joined by <code>and</code> are generated together. It is most useful
+  with <code>forall</code> and <code>if</code>.</li>
+<li><strong><code>vabs(t)</code>.</strong> The absolute value of the term <code>t</code>, which must be a linear
+  term of bounded integer or binary variables. Zimpl generates the extra rows
+  and columns that express it.</li>
+</ul>
+<h2 id="variables">Variables<a class="headerlink" href="#variables" title="Permanent link">&para;</a></h2>
+<p>A variable is <code>real</code>, <code>integer</code>, or <code>binary</code>; <code>real</code> is the default. A real or
+integer variable has a lower bound of 0 and no upper bound unless the
+declaration gives others, and a bound may be <code>infinity</code> or <code>-infinity</code>. A
+binary variable is 0 or 1.</p>
+<p>A variable may be indexed by a set, and a bound may be computed from the
+index. The index is written as a tuple, in angle brackets: <code>var T[&lt;k&gt; in A]</code>.</p>
+<p>An integer variable may carry two hints for the solver: <code>priority</code>, its
+priority in branching, and <code>startval</code>, a starting value. Where both are given,
+<code>priority</code> comes first. <code>implicit binary</code> declares a variable that takes only
+the values 0 and 1 in every solution although the solver need not branch on
+it.</p>
+<p><code>examples/zimpl_reference/variables/variables.zpl</code>:</p>
+<div class="highlight"><pre><span></span><code># The kinds of variable, their bounds, and the two hints an integer variable
+# may carry.
+
+set A := { 1 .. 3 };
+set C := { &lt;1,2&gt;, &lt;2,5&gt; };
+param p[A] := &lt;1&gt; 10, &lt;2&gt; 20, &lt;3&gt; 30;
+
+var x1;                                 # real, from 0 to infinity
+var x2 binary;                          # 0 or 1
+var x3 integer &gt;= -infinity;            # a free integer
+var y[A] real &gt;= 2 &lt;= 18;               # one variable for each member of A
+var z[&lt;a,b&gt; in C] integer &gt;= a * 10 &lt;= if b &lt;= 3 then p[b] else infinity end;
+var w implicit binary;                  # binary, and the solver need not branch on it
+var T[&lt;k&gt; in A] integer &gt;= 1 &lt;= 3 * k priority 50 startval 2 * k;
+
+minimize total: x1 + x2 + x3 + w + sum &lt;a&gt; in A: (y[a] + T[a]) + sum &lt;a,b&gt; in C: z[a,b];
+
+subto rmp_001: x1 + x3 &gt;= 1;
+</code></pre></div>
+<h2 id="expressions">Expressions<a class="headerlink" href="#expressions" title="Permanent link">&para;</a></h2>
+<h3 id="numbers">Numbers<a class="headerlink" href="#numbers" title="Permanent link">&para;</a></h3>
+<p>A numeric expression is a number (<code>2</code>, <code>-6.5</code>, <code>5.234e-12</code>), a parameter with
+a numeric value, or one of the operators and functions below. Zimpl computes
+with exact rational numbers, except in the four functions marked.</p>
+<table>
+<thead>
+<tr>
+<th>operator or function</th>
+<th>what it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a^b</code>, <code>a**b</code></td>
+<td><code>a</code> to the power <code>b</code>; <code>b</code> must be an integer</td>
+</tr>
+<tr>
+<td><code>a+b</code>, <code>a-b</code>, <code>a*b</code>, <code>a/b</code></td>
+<td>sum, difference, product, quotient</td>
+</tr>
+<tr>
+<td><code>a mod b</code></td>
+<td>the remainder of <code>a</code> divided by <code>b</code></td>
+</tr>
+<tr>
+<td><code>abs(a)</code></td>
+<td>the absolute value</td>
+</tr>
+<tr>
+<td><code>sgn(a)</code></td>
+<td>1 where <code>a</code> is positive, -1 where it is negative, 0 otherwise</td>
+</tr>
+<tr>
+<td><code>floor(a)</code>, <code>ceil(a)</code></td>
+<td><code>a</code> rounded down, rounded up</td>
+</tr>
+<tr>
+<td><code>round(a)</code></td>
+<td><code>a</code> rounded to the nearest integer; a half rounds away from zero</td>
+</tr>
+<tr>
+<td><code>a!</code></td>
+<td>the factorial; <code>a</code> must be a nonnegative integer</td>
+</tr>
+<tr>
+<td><code>sqrt(a)</code>, <code>log(a)</code>, <code>ln(a)</code>, <code>exp(a)</code></td>
+<td>the square root, the logarithms to base 10 and base e, the exponential: computed in double precision</td>
+</tr>
+<tr>
+<td><code>min(S)</code>, <code>max(S)</code></td>
+<td>the least and the greatest member of a set of numbers</td>
+</tr>
+<tr>
+<td><code>min(a,b,c)</code>, <code>max(a,b,c)</code></td>
+<td>the least and the greatest of a list</td>
+</tr>
+<tr>
+<td><code>min &lt;s&gt; in S: e(s)</code>, <code>max &lt;s&gt; in S: e(s)</code></td>
+<td>the least and the greatest value of an expression over a set</td>
+</tr>
+<tr>
+<td><code>sum &lt;s&gt; in S: e(s)</code>, <code>prod &lt;s&gt; in S: e(s)</code></td>
+<td>the sum and the product of an expression over a set</td>
+</tr>
+<tr>
+<td><code>card(S)</code></td>
+<td>the number of members of a set</td>
+</tr>
+<tr>
+<td><code>ord(A,n,c)</code></td>
+<td>part <code>c</code> of member <code>n</code> of the set <code>A</code></td>
+</tr>
+<tr>
+<td><code>length(s)</code></td>
+<td>the number of characters of a string</td>
+</tr>
+<tr>
+<td><code>if a then b else c end</code></td>
+<td><code>b</code> where <code>a</code> is true, <code>c</code> otherwise</td>
+</tr>
+</tbody>
+</table>
+<p>Write the expression after <code>min ... :</code> or <code>max ... :</code> in parentheses when it
+holds an operator: <code>max &lt;i&gt; in S: (i mod 5)</code>.</p>
+<p>Zimpl also has <code>random(m,n)</code>, a pseudo-random number between <code>m</code> and <code>n</code>. Do
+not use it in a PlasticFog model. Each service compiles its own copy of a
+model, and a model that draws a random number is a different model at each
+compile.</p>
+<h3 id="strings-and-truth-values">Strings and truth values<a class="headerlink" href="#strings-and-truth-values" title="Permanent link">&para;</a></h3>
+<p>A string stands between double quotes. <code>+</code> joins two strings, <code>length(s)</code>
+counts the characters, and <code>substr(s, begin, length)</code> takes a part: <code>begin</code>
+counts from 0, and a negative <code>begin</code> counts from the end.</p>
+<p>Numbers and strings are compared with <code>&lt;</code>, <code>&lt;=</code>, <code>==</code>, <code>!=</code>, <code>&gt;=</code>, and <code>&gt;</code>,
+and the results are combined with <code>and</code>, <code>or</code>, <code>xor</code>, and <code>not</code>.</p>
+<p><code>if &lt;condition&gt; then &lt;expression&gt; else &lt;expression&gt; end</code> and <code>ord(set, member,
+part)</code> give a number, a string, or a truth value, as their parts do.</p>
+<p><code>examples/zimpl_reference/expressions/expressions.zpl</code>:</p>
+<div class="highlight"><pre><span></span><code># Numbers, strings and truth values. Each line prints what the comment says.
+
+set S := { 3, 1, 2 };
+set A := { "a", "b", "c" };
+
+do print 2^10, " ", 2**3;                          # 1024 8
+do print 7 mod 3, " ", 7 / 2;                      # 1 3.5
+do print abs(-3), " ", sgn(-2);                    # 3 -1
+do print floor(-1.5), " ", ceil(1.2);              # -2 2
+do print round(2.4), " ", round(2.5);              # 2 3
+do print 5!;                                       # 120
+do print sqrt(16), " ", exp(0), " ", ln(1), " ", log(100);   # 4 1 0 2
+do print min(S), " ", max(S), " ", card(S);        # 1 3 3
+do print min(4, 2, 9), " ", max(4, 2, 9);          # 2 9
+do print min &lt;s&gt; in S: (s * s);                    # 1
+do print sum &lt;s&gt; in S: s, " ", prod &lt;s&gt; in S: s;   # 6 6
+do print ord(A, 2, 1);                             # b
+do print if card(S) &gt; 2 then "big" else "small" end;         # big
+
+do print "m_" + "box";                             # m_box
+do print length("m_box"), " ", substr("m_box", 2, 3);        # 5 box
+
+do print 3 &lt; 4 and not (3 == 4);                   # true
+do print 3 &gt;= 4 or 3 != 4;                         # true
+do print (3 &lt; 4) xor (4 &lt; 5);                      # false
+</code></pre></div>
+<h3 id="sum-and-forall">sum and forall<a class="headerlink" href="#sum-and-forall" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>sum &lt;index&gt; do &lt;term&gt;
+forall &lt;index&gt; do &lt;term&gt;
+</code></pre></div>
+<p>An index is a tuple, a set, and an optional condition: <code>&lt;i,j&gt; in S with i &lt;
+j</code>. The tuple must have as many parts as the members of the set. <code>:</code> may stand
+for <code>do</code> and <code>|</code> for <code>with</code>, which reads more like the mathematics. Sums and
+<code>forall</code> statements may be nested.</p>
+<p>A name in an index that is already defined is not a new index: it stands for
+its value, and the index matches only the members that carry that value. The
+same holds inside a function for a name defined outside it. The example below
+relies on it twice.</p>
+<p><code>examples/zimpl_reference/sum_forall/sum_forall.zpl</code>:</p>
+<div class="highlight"><pre><span></span><code># sum and forall, and what a name that is already defined does in an index.
+
+set K := { 1 .. 3 };
+param k := 5;
+var z[K * { 1 .. 3 }] real &gt;= 0 &lt;= 1;
+
+# k is a parameter with the value 5, so &lt;i,k&gt; matches only the pairs whose
+# second part is 5: the sum is 1 + 2 + ... + 10.
+do print sum &lt;i,k&gt; in { 1 .. 10 } * { 1 .. 50 } do i;          # 55
+
+# The same sum with a colon for do and a bar for with.
+do print sum &lt;i&gt; in { 1 .. 10 } | i mod 2 == 0 : i;            # 30
+
+minimize total: sum &lt;a,b&gt; in K * { 1 .. 3 }: z[a,b];
+
+# One row for each a in K; inside, a is fixed and b runs.
+subto sub000_001: forall &lt;a&gt; in K do sum &lt;a,b&gt; in K * { 1 .. 3 } do z[a,b] &gt;= 1;
+</code></pre></div>
+<h2 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h2>
+<p>Two commands act while a model is compiled, not while it is solved.</p>
+<p><strong><code>do print</code></strong> shows the value of an expression: a number, a string, a truth
+value, a set, or a tuple, or a list of numbers and strings separated by
+commas. With <code>forall</code> in front it prints once for each member. Compiled by the
+command line, the output appears in the terminal. Compiled in a service, it
+appears in the service's own output, after the line <code>*** pf_ZimplBridge: Zimpl
+wrote to stdout during the compile:</code>.</p>
+<p><strong><code>do check</code></strong> tests a condition and stops the compile when it is false, with
+<code>*** Error 900: Check failed!</code>. Use it to state what the data must satisfy. A
+model that fails a check does not compile, and a definition whose model does
+not compile is reported by the <a href="../../glossary/#deep-gate">deep gate</a> as
+<code>zimpl.compile_failed</code>.</p>
+<p><code>examples/zimpl_reference/commands/commands.zpl</code>:</p>
+<div class="highlight"><pre><span></span><code># do print shows a value while the model is compiled; do check stops the
+# compile when its condition is false.
+
+set I := { 1 .. 10 };
+set P := { 1 .. 3 };
+set PI := P * { 1 .. 2 };
+
+do print I;
+do print "Cardinality of I: ", card(I);
+do forall &lt;i&gt; in I with i &gt; 8 do print sqrt(i);
+
+do check card(I) == 10;
+do forall &lt;p&gt; in P do check sum &lt;p,i&gt; in PI: 1 &gt;= 1;
+</code></pre></div>
+<h2 id="tuples">Tuples<a class="headerlink" href="#tuples" title="Permanent link">&para;</a></h2>
+<p>A tuple is an ordered list of a fixed number of parts, each a number or a
+string, separated by commas between angle brackets:</p>
+<div class="highlight"><pre><span></span><code>&lt;1,2,3&gt;
+&lt;"small_box","large_box"&gt;
+&lt;"pi",3.14159265&gt;
+</code></pre></div>
+<h2 id="sets">Sets<a class="headerlink" href="#sets" title="Permanent link">&para;</a></h2>
+<h3 id="defining-a-set">Defining a set<a class="headerlink" href="#defining-a-set" title="Permanent link">&para;</a></h3>
+<p>A set is a collection of tuples between braces:</p>
+<div class="highlight"><pre><span></span><code>set &lt;name&gt; := &lt;set expression&gt;;
+</code></pre></div>
+<ul>
+<li>Each tuple occurs once in a set, and the tuples have no order a model may
+  rely on.</li>
+<li>All tuples of a set have the same number of parts, and part <code>n</code> is a number
+  in all of them or a string in all of them.</li>
+<li>A set of one-part tuples may be written without the angle brackets, in all
+  its members or in none: <code>{1,2,3}</code> and <code>{&lt;1&gt;,&lt;2&gt;,&lt;3&gt;}</code> are the same set, and
+  <code>{1,2,&lt;3&gt;}</code> is an error.</li>
+</ul>
+<h3 id="referring-to-the-members">Referring to the members<a class="headerlink" href="#referring-to-the-members" title="Permanent link">&para;</a></h3>
+<p>A template tuple names the parts: <code>&lt;a,b&gt; in S</code> runs over the members of <code>S</code>
+and calls their parts <code>a</code> and <code>b</code>. A value in the template selects: <code>&lt;1,b&gt; in
+S</code> matches only the members whose first part is 1. A name that is already
+defined stands for its value in the same way.</p>
+<h3 id="operators">Operators<a class="headerlink" href="#operators" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>operator</th>
+<th>what it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A * B</code>, <code>A cross B</code></td>
+<td>every pair of a member of <code>A</code> and a member of <code>B</code></td>
+</tr>
+<tr>
+<td><code>A + B</code>, <code>A union B</code></td>
+<td>the members of either</td>
+</tr>
+<tr>
+<td><code>A inter B</code></td>
+<td>the members of both</td>
+</tr>
+<tr>
+<td><code>A \ B</code>, <code>A - B</code>, <code>A without B</code></td>
+<td>the members of <code>A</code> that are not in <code>B</code></td>
+</tr>
+<tr>
+<td><code>A symdiff B</code></td>
+<td>the members of exactly one of the two</td>
+</tr>
+<tr>
+<td><code>{n .. m by s}</code>, <code>{n to m by s}</code></td>
+<td>the integers from <code>n</code> to <code>m</code> in steps of <code>s</code>; the step is 1 where <code>by s</code> is left out</td>
+</tr>
+<tr>
+<td><code>proj(A, &lt;e1,...,en&gt;)</code></td>
+<td>the tuples of <code>A</code> reduced to the parts named, in the order named</td>
+</tr>
+<tr>
+<td><code>union &lt;i&gt; in I: S[i]</code>, <code>inter &lt;i&gt; in I: S[i]</code></td>
+<td>the union and the intersection of an indexed set's members</td>
+</tr>
+<tr>
+<td><code>argmin &lt;i&gt; in I: e(i)</code>, <code>argmax &lt;i&gt; in I: e(i)</code></td>
+<td>the member at which the expression is least, is greatest</td>
+</tr>
+<tr>
+<td><code>argmin(n) &lt;i&gt; in I: e(i)</code>, <code>argmax(n) &lt;i&gt; in I: e(i)</code></td>
+<td>the <code>n</code> members at which it is least, is greatest; a tie makes the choice among equals arbitrary</td>
+</tr>
+<tr>
+<td><code>if a then B else C end</code></td>
+<td><code>B</code> where <code>a</code> is true, <code>C</code> otherwise</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sets-with-a-condition-and-indexed-sets">Sets with a condition, and indexed sets<a class="headerlink" href="#sets-with-a-condition-and-indexed-sets" title="Permanent link">&para;</a></h3>
+<p><code>{ &lt;i,j&gt; in Q with i &gt; j }</code> keeps the members that satisfy the condition.</p>
+<p>A set may be indexed by another set, which gives one set for each member of
+the index: <code>S[7]</code> is the set at index 7. An indexed set is assigned in one of
+three ways: by a list of pairs of an index and a set; by an expression in the
+index, <code>set B[&lt;i&gt; in I] := { 3 * i }</code>; or by one of the functions below.</p>
+<table>
+<thead>
+<tr>
+<th>function</th>
+<th>what it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>powerset(A)</code></td>
+<td>every subset of <code>A</code></td>
+</tr>
+<tr>
+<td><code>subsets(A,n)</code></td>
+<td>every subset of <code>A</code> with <code>n</code> members</td>
+</tr>
+<tr>
+<td><code>subsets(A,n,m)</code></td>
+<td>every subset of <code>A</code> with <code>n</code> to <code>m</code> members</td>
+</tr>
+<tr>
+<td><code>indexset(A)</code></td>
+<td>the index set of an indexed set <code>A</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>examples/zimpl_reference/sets/sets.zpl</code>:</p>
+<div class="highlight"><pre><span></span><code># Tuples and sets.
+
+# Sets of tuples. A set of one-part tuples may leave the brackets out.
+set my_set_1 := { &lt;1&gt;, &lt;2&gt;, &lt;3&gt; };
+set my_set_2 := { "abc", "def", "ghi" };
+set my_set_3 := { &lt;1,2,"x"&gt;, &lt;32,11,"y"&gt;, &lt;787,12.6,"abc"&gt; };
+
+set A := { "a", "b", "c" };
+set B := { 1, 2, 3 };
+
+# Operators.
+set D := A cross B;
+set E := { 6 to 9 } union B without { 2, 3 };
+set F := { 1 to 3 } * { 10 to 11 } * { "A", "B" };
+set G := proj(F, &lt;3,1&gt;);
+set H := { 1 .. 5 } symdiff { 4 .. 8 };
+set N := { 1 .. 10 by 3 };
+set DIFF := B \ { 2 };
+set DIFF2 := B - { 2 };
+do print card(D);                                  # 9
+do print DIFF;                                     # 1, 3
+do print DIFF2;                                    # 1, 3
+do print A inter { "a", "z" };                     # a
+do print E;                                        # 6, 7, 8, 9, 1
+do print G;                                        # &lt;"A",1&gt; ... &lt;"B",3&gt;
+do print H;                                        # 1, 2, 3, 6, 7, 8
+do print N;                                        # 1, 4, 7, 10
+
+# Referencing a set: a template names the parts; a value in it selects.
+do print sum &lt;a,2&gt; in D: 1;                        # 3
+
+# A set restricted by a condition.
+set V := { &lt;a,2&gt; in A * B with a == "a" or a == "b" };
+set W := argmin(3) &lt;i,j&gt; in B * B: i + j;
+set AMIN := argmin &lt;i&gt; in B: (i - 2) * (i - 2);
+set AMAX := argmax &lt;i&gt; in B: i * i;
+set AMAX2 := argmax(2) &lt;i&gt; in B: i;
+do print V;                                        # &lt;"a",2&gt;, &lt;"b",2&gt;
+do print W;                                        # &lt;1,2&gt;, &lt;1,1&gt;, &lt;2,1&gt;
+do print AMIN;                                     # 2
+do print AMAX;                                     # 3
+do print AMAX2;                                    # 2, 3
+
+# Indexed sets: a set for each member of another set.
+set I := { 1 .. 3 };
+set X[I] := &lt;1&gt; { "a", "b" }, &lt;2&gt; { "c", "e" }, &lt;3&gt; { "f" };
+set Y[&lt;i&gt; in I] := { 3 * i };
+set Q[] := powerset(I);
+set J := indexset(Q);
+set S[] := subsets(I, 2);
+set T[] := subsets(I, 1, 2);
+set K[&lt;i&gt; in I] := if i mod 2 == 0 then { i } else { -i } end;
+set U := union &lt;i&gt; in I: X[i];
+set IN := inter &lt;j&gt; in J: Q[j];
+do print U;                                        # a, b, c, e, f
+do print card(J), " ", card(IN);                   # 8 0
+do print Y[2];                                     # 6
+do print K[3];                                     # -3
+</code></pre></div>
+<h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
+<p>A parameter is a constant. Without an index it is one value; with an index set
+it has one value for each member that is given one. A member need not be given
+a value as long as the model never asks for it, and <code>default</code> names the value
+of the members that were given none.</p>
+<p><code>examples/zimpl_reference/parameters/parameters.zpl</code>:</p>
+<div class="highlight"><pre><span></span><code># Parameters are constants: one value, or one for each member of a set.
+
+set A := { 12 .. 30 };
+set C := { &lt;1,2,"x"&gt;, &lt;6,5,"y"&gt;, &lt;3,7,"z"&gt; };
+
+param q := 5;
+param u[A] := &lt;13&gt; 17, &lt;17&gt; 29, &lt;23&gt; 14 default 99;
+param amin := min(A);                              # 12
+param umin := min &lt;a&gt; in A: u[a];                  # 14
+param mmax := max &lt;i&gt; in { 1 .. 10 }: (i mod 5);   # 4
+param w[C] := &lt;1,2,"x"&gt; 1/2, &lt;6,5,"y"&gt; 2/3;        # no value for &lt;3,7,"z"&gt;
+param x[&lt;i&gt; in { 1 .. 8 } with i mod 2 == 0] := 3 * i;
+
+do print q, " ", u[13], " ", u[14];                # 5 17 99
+do print amin, " ", umin, " ", mmax;               # 12 14 4
+do print w[1,2,"x"], " ", x[4];                    # 0.5 12
+</code></pre></div>
+<h2 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h2>
+<p>A function is an expression with a name and arguments. The keyword says what
+it returns: <code>defnumb</code> a number, <code>defstrg</code> a string, <code>defbool</code> a truth value,
+<code>defset</code> a set.</p>
+<div class="highlight"><pre><span></span><code>defnumb &lt;name&gt;(&lt;arguments&gt;) := &lt;expression&gt;;
+</code></pre></div>
+<p>The expression may use the arguments and every set and parameter declared
+before it. Once defined, the function is called by its name.</p>
+<p><code>examples/zimpl_reference/functions/functions.zpl</code>:</p>
+<div class="highlight"><pre><span></span><code># Functions: an expression with a name and arguments.
+
+set K := { 1 .. 10 };
+
+defnumb dist(a, b) := sqrt(a * a + b * b);
+defstrg huehott(a) := if a &lt; 0 then "hue" else "hott" end;
+defbool wirklich(a, b) := a &lt; b and a &gt;= 10 or b &lt; 5;
+defset bigger(i) := { &lt;j&gt; in K with j &gt; i };
+
+do print dist(3, 4);                               # 5
+do print huehott(-1), " ", huehott(1);             # hue hott
+do print wirklich(10, 11);                         # true
+do print wirklich(1, 7);                           # false
+do print bigger(8);                                # 9, 10
+</code></pre></div>
+<h2 id="data-files">Data files<a class="headerlink" href="#data-files" title="Permanent link">&para;</a></h2>
+<p>A set or a parameter can be read from a file:</p>
+<div class="highlight"><pre><span></span><code>read &lt;file&gt; as &lt;template&gt; [skip n] [use n] [match s] [comment s]
+</code></pre></div>
+<p>In a PlasticFog tree a data file is a resource of the <a href="../../glossary/#problem-definition">problem
+definition</a>, and a model opens it by its
+bare name; the <a href="../zimpl/#where-the-data-comes-from">Zimpl reference</a> says
+which node's files a model can read.</p>
+<h3 id="how-a-line-is-split">How a line is split<a class="headerlink" href="#how-a-line-is-split" title="Permanent link">&para;</a></h3>
+<p>Each line is split into fields:</p>
+<ul>
+<li>Spaces and tabs at the two ends of the line are dropped.</li>
+<li>A space, a tab, a comma, a semicolon, or a colon starts a new field, and the
+  spaces and tabs around it are dropped.</li>
+<li>Between double quotes those characters are part of the field. The quotes
+  themselves are not: <code>"San Diego"</code> is read as the nine characters between
+  them.</li>
+<li>A text field that holds none of those characters needs no quotes.</li>
+</ul>
+<p>Each of these lines has three fields:</p>
+<div class="highlight"><pre><span></span><code>Box_12;07;3
+multi-rotor-drone 3 8
+"Port A-12"; Dock-23 45
+,,2
+</code></pre></div>
+<h3 id="the-template">The template<a class="headerlink" href="#the-template" title="Permanent link">&para;</a></h3>
+<p>The template says which fields make a tuple and what each is: a field number
+followed by <code>n</code> for a number or <code>s</code> for a string. <code>&lt;2n,7s,1n&gt;</code> makes a tuple
+of field 2 as a number, field 7 as a string, and field 1 as a number. For a
+parameter the template is the tuple and then the value: <code>&lt;1s&gt; 2n</code>.</p>
+<p><code>&lt;n+&gt;</code> and <code>&lt;s+&gt;</code> read every field of every line as a member of a set of
+numbers or of strings.</p>
+<h3 id="the-options">The options<a class="headerlink" href="#the-options" title="Permanent link">&para;</a></h3>
+<p>The options may come in any order.</p>
+<ul>
+<li><code>skip n</code> passes over the first <code>n</code> lines.</li>
+<li><code>use n</code> reads <code>n</code> lines and no more.</li>
+<li><code>match s</code> reads only the lines that match the regular expression <code>s</code>, in the
+  POSIX extended syntax.</li>
+<li><code>comment s</code> names the characters that begin a comment; a line ends for the
+  reader at the first of them.</li>
+</ul>
+<p>Empty lines, comment lines, and lines that do not match are not counted by
+<code>skip</code> and <code>use</code>.</p>
+<p>A read may be followed by members written in the model, as the example shows,
+and one value is read into a parameter by a template of one field with <code>use 1</code>
+or from a file of one line.</p>
+<p><strong>Twelve lines are reserved.</strong> A line of a model or of a data file that is
+exactly one of <code>@bm</code>, <code>@em</code>, <code>@br</code>, <code>@er</code>, <code>@bs</code>, <code>@es</code>, <code>@bd</code>, <code>@ed</code>, <code>@bn</code>,
+<code>@en</code>, <code>@bl</code>, or <code>@el</code> is refused when the definition is submitted, with the
+code <code>source.reserved_line</code>: PlasticFog frames a model and its data with those
+lines when it ships them between services. Do not make <code>@</code> a comment
+character.</p>
+<p><code>examples/zimpl_reference/data_files/data_files.zpl</code>:</p>
+<div class="highlight"><pre><span></span><code># Reading sets and parameters from data files. Each line prints what the
+# comment says.
+
+# Fields 1, 5 and 2 of each line, as a string and two numbers; the first line
+# is skipped and two lines are used.
+set city_info := { read "city_data.txt" as "&lt;1s,5n,2n&gt;" skip 1 use 2 };
+do print city_info;                    # &lt;"San Diego",7,12&gt;, &lt;"Chicago",5,4&gt;
+
+# One string to a line.
+set P := { read "nodes.txt" as "&lt;1s&gt;" };
+
+# A parameter: the tuple, then the value. Lines that begin with # are comments.
+param cost[P] := read "cost.txt" as "&lt;1s&gt; 2n" comment "#";
+do print cost["Chicago"];              # 1200
+
+# Fields may be separated by a colon; the value may be a string.
+set Q := { read "data2.txt" as "&lt;3s,1n,2n&gt;" };
+param cost2[Q] := read "data2.txt" as "&lt;3s,1n,2n&gt; 4s";
+do print cost2["bc",2,3];              # con2
+
+# Only the lines that match a regular expression.
+set M := { read "my_data.dat" as "&lt;1s&gt;" match "^[a-c]" };
+do print M;                            # a, b, c
+
+# A read followed by members written in the model.
+set A := { read "test.txt" as "&lt;2n&gt;", &lt;5&gt;, &lt;6&gt; };
+do print A;                            # 8, 7, 5, 6
+set VALUES := { &lt;1,2&gt;, &lt;3,4&gt;, &lt;5,6&gt;, &lt;7,8&gt; };
+param my_values[VALUES] := read "values.txt" as "&lt;1n,2n&gt; 3n", &lt;1,2&gt; 17, &lt;3,4&gt; 29;
+do print my_values[5,6], " ", my_values[1,2];      # 55 17
+
+# One value: the third field of the fifth line.
+param n := read "my_data.dat" as "3n" skip 4 use 1;
+do print n;                            # 50
+
+# Every value of a file into a set.
+set X := { read "stream.txt" as "&lt;n+&gt;" };
+do print card(X);                      # 14
+</code></pre></div>
+<p>The files the example reads:</p>
+<p><code>examples/zimpl_reference/data_files/city_data.txt</code>:</p>
+<div class="highlight"><pre><span></span><code>City,Num,X,Y,Value
+"San Diego",12,x,y,7
+Chicago,4,x,y,5
+Berlin,2,x,y,8
+</code></pre></div>
+<p><code>examples/zimpl_reference/data_files/nodes.txt</code>:</p>
+<div class="highlight"><pre><span></span><code>"San Diego"
+Chicago
+Berlin
+</code></pre></div>
+<p><code>examples/zimpl_reference/data_files/cost.txt</code>:</p>
+<div class="highlight"><pre><span></span><code># Name Price
+"San Diego" 1000
+Chicago 1200
+Berlin 1400
+</code></pre></div>
+<p><code>examples/zimpl_reference/data_files/data2.txt</code>:</p>
+<div class="highlight"><pre><span></span><code>1:2:ab:con1
+2:3:bc:con2
+4:5:de:con3
+</code></pre></div>
+<p><code>examples/zimpl_reference/data_files/my_data.dat</code>:</p>
+<div class="highlight"><pre><span></span><code>a 1 10
+b 2 20
+c 3 30
+d 4 40
+e 5 50
+</code></pre></div>
+<p><code>examples/zimpl_reference/data_files/test.txt</code>:</p>
+<div class="highlight"><pre><span></span><code>9 7
+9 8
+</code></pre></div>
+<p><code>examples/zimpl_reference/data_files/values.txt</code>:</p>
+<div class="highlight"><pre><span></span><code>5 6 55
+7 8 77
+</code></pre></div>
+<p><code>examples/zimpl_reference/data_files/stream.txt</code>:</p>
+<div class="highlight"><pre><span></span><code>1 2 3 7 9 5 6 23
+63 37 88
+4
+87 27
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Stan Stringfellow · PlasticFog v0.2.0 (pre-release) — December 2026 · License: Eclipse Public License 2.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

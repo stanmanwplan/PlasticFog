@@ -1,0 +1,3859 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A distributed framework for nested, mixed-paradigm decomposition optimization">
+      
+      
+      
+        <link rel="canonical" href="https://stanmanwplan.github.io/PlasticFog/guide/workbench-tutorial/">
+      
+      
+        <link rel="prev" href="../compilation/">
+      
+      
+        <link rel="next" href="../workbench/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Workbench tutorial - PlasticFog</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#workbench-tutorial" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="PlasticFog" class="md-header__button md-logo" aria-label="PlasticFog" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PlasticFog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Workbench tutorial
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PlasticFog" class="md-nav__button md-logo" aria-label="PlasticFog" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    PlasticFog
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurements
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Measurements
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../measurements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../measurements/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The measured problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../measurements/method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the measurements were made
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../known-issues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known issues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and startup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running the tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/what-fits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Currently implemented decomposition architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-problem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring a Problem
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Authoring a Problem
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../problem-definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../four-ways/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem definitions, four ways
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authoring-route/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The authoring route
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-authoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring with a language model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nested-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A nested problem, created and run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zimpl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zimpl-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zimpl language reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compilation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Operating
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Running and Operating
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench tutorial
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-workbench-and-its-conductor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The workbench and its conductor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-problem-into-the-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A problem into the catalog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inside-a-problem-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inside a problem definition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#three-ways-to-a-running-constellation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three ways to a running constellation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Three ways to a running constellation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-deployment-supervisor-starts-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The deployment supervisor starts it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-second-workbench-attaches-to-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A second workbench attaches to it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-launcher-starts-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The launcher starts it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-run-leaves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a run leaves
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What a run leaves">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-results-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The results document
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-topology-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The topology file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The records
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stopping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stopping
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workbench/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workbench reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../re-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Re-optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pause-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pause, resume, stop, and related commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reading-an-answer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading an answer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The GPU in the solution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/app-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services & control plane
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/state-machine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decomposition paradigms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/hard-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The hard problems, briefly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Gathering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model Gathering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-gathering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Farming
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Speculative Farming
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/using/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using speculative farming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_4" id="__nav_11_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Theory topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/column-generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Column generation & pricing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/first-order-lp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-order LP & inexactness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/proof-debt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proof debt & certification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/theory/k-exchange/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    K-exchange farming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Competitive analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_6" id="__nav_11_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Approaches
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Approaches
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/plasmo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plasmo.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/coluna/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coluna.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/sddp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDDP.jl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/scenario-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenario decomposition frameworks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/gpu-first/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU-first solvers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/competitive/monolithic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monolithic solvers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../speculative-farming/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_2" id="__nav_12_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data/schemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data/artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files & artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_3" id="__nav_12_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedding the libraries
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Embedding the libraries
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/problem-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality & Testing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality & Testing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Philosophy & methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test harness & fixtures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/why/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why these tests are meaningful
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The fast suite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/tests/lanes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The lanes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality/claims/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the tests hold
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upcoming features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/gpu-cpu-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU-CPU methods: ideas for exploration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-workbench-and-its-conductor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The workbench and its conductor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-problem-into-the-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A problem into the catalog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inside-a-problem-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inside a problem definition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#three-ways-to-a-running-constellation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three ways to a running constellation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Three ways to a running constellation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-deployment-supervisor-starts-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The deployment supervisor starts it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-second-workbench-attaches-to-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A second workbench attaches to it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-launcher-starts-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The launcher starts it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-run-leaves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a run leaves
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What a run leaves">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-results-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The results document
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-topology-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The topology file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The records
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stopping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stopping
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="workbench-tutorial">Workbench tutorial<a class="headerlink" href="#workbench-tutorial" title="Permanent link">&para;</a></h1>
+<p>This page works through the <a href="../../glossary/#workbench">workbench</a> once, step by
+step: a problem into the catalog, the three ways a
+<a href="../../glossary/#constellation">constellation</a> comes to be running for it, a
+run, and the reading of what the run left. It uses the radio station example
+and one host. Every command was run in the order given, in one terminal on a
+clean installation, and the output shown under a command is what that run
+printed (measured on the tag). The process ids, the run ids, and the times will
+differ on your machine. (See <a href="../../measurements/#labels-on-other-pages">Labels on other
+pages</a>.) The commands run in the
+repository's root, where the first of them goes; a block of several lines is
+typed a line at a time.</p>
+<p>The page takes up where <a href="../../getting-started/installation/#startup-the-first-run">the first
+run</a> left off: the
+staged copies of the service directories in <code>~/pf-first</code>, with the Data Distribution Service (DDS) domain 440 written into them, and <code>radio_station.spawn@1</code> in the catalog. The
+<a href="../workbench/">Workbench reference</a> has every command and option; this page is
+the path through them.</p>
+<h2 id="the-workbench-and-its-conductor">The workbench and its conductor<a class="headerlink" href="#the-workbench-and-its-conductor" title="Permanent link">&para;</a></h2>
+<p><code>pf</code> is the command. It holds nothing itself: every question goes to the
+<a href="../../glossary/#conductor">conductor</a>, a process that stays resident, keeps
+the catalog, starts and stops services, and runs submissions. <code>pf</code> starts one
+if none is running, and the options that say where the conductor works are
+given on that first command:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/dev/repos/resolvium_foundational_framework
+build/pf<span class="w"> </span>--app-dir<span class="w"> </span>~/pf-first/app<span class="w"> </span>--domain<span class="w"> </span><span class="m">440</span><span class="w"> </span>--inforepo-port<span class="w"> </span><span class="m">12540</span><span class="w"> </span>ping
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>pong  pid 121  protocol v1
+  socket   /home/user/.plasticfog/conductor.sock
+  catalog  /home/user/.plasticfog/catalog.sqlite
+  app dir  /home/user/pf-first/app
+  run root /home/user/.plasticfog/runs
+  domain   440 / inforepo port 12540
+  runs     0
+</code></pre></div>
+<p><code>--app-dir</code> is the staged application directory; the service directories are
+beside it. The domain and the port are the wire this conductor's services use:
+a wire of your own keeps a tutorial apart from any other constellation on the
+host. The conductor's home is <code>~/.plasticfog</code>.</p>
+<h2 id="a-problem-into-the-catalog">A problem into the catalog<a class="headerlink" href="#a-problem-into-the-catalog" title="Permanent link">&para;</a></h2>
+<p>The radio station example has two <a href="../../glossary/#problem-definition">problem
+definitions</a> of the same problem. They
+differ in one thing, how each service is placed. <code>radio_spawn.problem.json</code>
+places every service by <code>spawn</code>: a deployment starts the services and owns
+them. <code>radio.problem.json</code> places every service by its id, <code>explicit</code>: it
+names services that are expected to be running, and it is the form the <a href="../../glossary/#deep-gate">deep
+gate</a> takes, since the deep gate needs ids. Their models and data are the same
+text (<a href="../authoring-route/#the-radio-stations-two-definitions">The authoring
+route</a> shows how to see
+that). The first run used the first. Take the second through the two gates and
+into the catalog:</p>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>spec<span class="w"> </span>validate<span class="w"> </span>--file<span class="w"> </span>examples/radio_station/radio.problem.json<span class="w"> </span>--source-root<span class="w"> </span>examples/radio_station
+build/pf<span class="w"> </span>spec<span class="w"> </span>validate<span class="w"> </span>--file<span class="w"> </span>examples/radio_station/radio.problem.json<span class="w"> </span>--source-root<span class="w"> </span>examples/radio_station<span class="w"> </span>--deep
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>VALID  /home/user/dev/repos/resolvium_foundational_framework/examples/radio_station/radio.problem.json
+  authority  pf_App --dry-run (exit 0)
+VALID  /home/user/dev/repos/resolvium_foundational_framework/examples/radio_station/radio.problem.json
+  authority  pf_App --dry-run (exit 0)
+</code></pre></div>
+<p>The first command is the <a href="../../glossary/#codec">codec</a> gate and the second adds the deep gate, which
+compiles every model as the runtime would stage it. The verdict is the first
+word, <code>VALID</code> or <code>REFUSED</code>; the line under it names the program that judged
+and its exit status. <code>pf spec validate</code> itself exits 0 with either verdict, so
+a script reads the word (<a href="../../known-issues/#pf-spec-validate-and-its-exit-status">Known
+issues</a>).</p>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>spec<span class="w"> </span>import<span class="w"> </span>examples/radio_station/radio.problem.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>imported radio_station@1
+  contentHash       6526e726a5b97ed9837f27119d6d83bca60384ca8030f7f2db81f1f6ed75a88d
+  validationStatus  valid   (as ingested; run `pf spec validate` for the authority)
+  applicationId     catalog.applicationId
+  storedSources     6
+  unresolved        0
+</code></pre></div>
+<p>The catalog only ever grows. A definition is stored under its application's
+name and a revision number, with the sources it names, and importing the same
+file again stores a further revision. Find what is there, and look at one:</p>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>spec<span class="w"> </span>search<span class="w"> </span>radio
+build/pf<span class="w"> </span>spec<span class="w"> </span>show<span class="w"> </span>radio_station@1<span class="w"> </span>--view<span class="w"> </span>summary
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>2 candidate(s) for 'radio'  [fts5]
+  [1] radio_station@1  text  score 1.8832817337461299e-06
+      The radio station: two studios, one night engineer
+      { "catalog": { "applicationId": "radio_station", "tags": [ "example", "price_directed", "flat" ], "title": "The radio station: two studios, ...
+  [2] radio_station.spawn@1  text  score 1.8728448275862071e-06
+      The radio station, with services the deployment starts
+      { "catalog": { "applicationId": "radio_station.spawn", "tags": [ "example", "price_directed", "flat", "spawn" ], "title": "The radio station...
+radio_station@1
+  title             The radio station: two studios, one night engineer
+  problemId         radio_station
+  contentHash       6526e726a5b97ed9837f27119d6d83bca60384ca8030f7f2db81f1f6ed75a88d
+  schemaVersion     pf.problem_definition.v1
+  author            
+  created           2026-12-31T09:46:47Z
+  stored status     valid   (as ingested, not a validation verdict)
+  rootNodeId        station
+  nodes/boundaries  3/2
+  sources           6
+</code></pre></div>
+<h2 id="inside-a-problem-definition">Inside a problem definition<a class="headerlink" href="#inside-a-problem-definition" title="Permanent link">&para;</a></h2>
+<p>A definition is one JSON document. Its parts, in the file just imported:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import json; d = json.load(open("examples/radio_station/radio.problem.json")); print(list(d))'</span>
+python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import json; d = json.load(open("examples/radio_station/radio.problem.json")); print(list(d["topology"]))'</span>
+python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import json; d = json.load(open("examples/radio_station/radio.problem.json")); print(json.dumps(d["topology"]["nodes"]["studio_a"], indent=1))'</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>['schemaVersion', 'catalog', 'problem', 'resources', 'topology', 'execution']
+['rootNodeId', 'nodes', 'boundaries']
+{
+ "role": "subproblem",
+ "level": 1,
+ "services": {
+  "priceSubproblem": {
+   "modelRef": "studio_show",
+   "solver": {
+    "kind": "cpu",
+    "engine": "symphony",
+    "options": {}
+   },
+   "placement": {
+    "explicit": {
+     "serviceIds": [
+      10058
+     ]
+    }
+   },
+   "dataRefs": [
+    "subprobs",
+    "rmp",
+    "formats"
+   ],
+   "metadata": {}
+  }
+ },
+ "metadata": {}
+}
+</code></pre></div>
+<p><code>problem</code> names the problem and its revision. <code>resources</code> lists the models and
+the data, each with where its text is. <code>topology</code> is the tree: the
+<code>rootNodeId</code>, the <code>nodes</code> — each with its role, its service, the model, and the
+data that service gets, where it is placed and the
+<a href="../../glossary/#engine">engine</a> it runs — and the <code>boundaries</code>, one for each
+child, with the method that joins it to its parent. <code>execution</code> holds the
+limits and tolerances of a run and what results come back, and <code>catalog</code> the
+name the catalog files the definition under. <a href="../problem-definitions/">Problem
+definitions</a> has every field.</p>
+<h2 id="three-ways-to-a-running-constellation">Three ways to a running constellation<a class="headerlink" href="#three-ways-to-a-running-constellation" title="Permanent link">&para;</a></h2>
+<h3 id="the-deployment-supervisor-starts-it">The deployment supervisor starts it<a class="headerlink" href="#the-deployment-supervisor-starts-it" title="Permanent link">&para;</a></h3>
+<p>A <a href="../../glossary/#deployment">deployment</a> is the set of services one problem
+needs. The conductor plans one from the definition before it starts anything:</p>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>deploy<span class="w"> </span>plan<span class="w"> </span>radio_station.spawn@1
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>plan radio_station.spawn@1  profile local
+  problem      radio_station_spawn  root station
+  domain       440 / inforepo port 12540
+  infoRepo     spawn
+  actions      5
+    spawn  register [reg]
+      readiness  process_banner, deadline 30s (banner 30s)
+    spawn  overallProblem [ovr]
+      readiness  registry_registration, deadline 60s (banner 30s)
+    spawn  priceMaster [rmp]  station/priceMaster
+      readiness  registry_registration, deadline 60s (banner 30s)
+    spawn  priceSubproblem [sub1]  studio_a/priceSubproblem
+      readiness  registry_registration, deadline 60s (banner 30s)
+    spawn  priceSubproblem [sub2]  studio_b/priceSubproblem
+      readiness  registry_registration, deadline 60s (banner 30s)
+</code></pre></div>
+<p>Five services to start besides the repository, each with the sign by which the
+conductor will know it is ready and how long it will wait for it. Start them:</p>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>deploy<span class="w"> </span>start<span class="w"> </span>radio_station.spawn@1
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>deployment radio_station.spawn-r1-121.1-cd2af0e4
+  owned      6
+  discovered 0
+  ready  inforepo  infoRepo  pid 134
+  ready  reg  register  pid 141
+  ready  ovr  overallProblem  pid 151
+  ready  rmp  priceMaster  pid 161
+  ready  sub1  priceSubproblem  pid 171
+  ready  sub2  priceSubproblem  pid 180
+</code></pre></div>
+<p><code>owned</code> are the processes this deployment started and will stop. Each runs
+from a private copy of its service directory under the conductor's home. <code>pf
+deploy status</code> prints the same table at any later time.</p>
+<h3 id="a-second-workbench-attaches-to-it">A second workbench attaches to it<a class="headerlink" href="#a-second-workbench-attaches-to-it" title="Permanent link">&para;</a></h3>
+<p>A definition with explicit placements starts nothing. Its deployment looks for
+the services it names and attaches to the ones it finds: this is how a problem
+is run on a constellation that something else keeps running — an operator's
+deployment, a test harness, another user's workbench. Here a second conductor,
+with a socket, a catalog, and a run directory of its own, stands in for that
+other user:</p>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>--socket<span class="w"> </span>~/pf-first/second.sock<span class="w"> </span>--catalog-db<span class="w"> </span>~/pf-first/second.sqlite<span class="w"> </span>--run-root<span class="w"> </span>~/pf-first/second-runs<span class="w"> </span>--app-dir<span class="w"> </span>~/pf-first/app<span class="w"> </span>--domain<span class="w"> </span><span class="m">440</span><span class="w"> </span>--inforepo-port<span class="w"> </span><span class="m">12540</span><span class="w"> </span>ping
+build/pf<span class="w"> </span>--socket<span class="w"> </span>~/pf-first/second.sock<span class="w"> </span>spec<span class="w"> </span>import<span class="w"> </span>examples/radio_station/radio.problem.json
+build/pf<span class="w"> </span>--socket<span class="w"> </span>~/pf-first/second.sock<span class="w"> </span>deploy<span class="w"> </span>plan<span class="w"> </span>radio_station@1
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>pong  pid 192  protocol v1
+  socket   /home/user/pf-first/second.sock
+  catalog  /home/user/pf-first/second.sqlite
+  app dir  /home/user/pf-first/app
+  run root /home/user/pf-first/second-runs
+  domain   440 / inforepo port 12540
+  runs     0
+imported radio_station@1
+  contentHash       6526e726a5b97ed9837f27119d6d83bca60384ca8030f7f2db81f1f6ed75a88d
+  validationStatus  valid   (as ingested; run `pf spec validate` for the authority)
+  applicationId     catalog.applicationId
+  storedSources     6
+  unresolved        0
+plan radio_station@1  profile local
+  problem      radio_station  root station
+  domain       440 / inforepo port 12540
+  infoRepo     expected to be running
+  actions      3
+    attach  priceMaster  station/priceMaster
+      readiness  registry_query, deadline 60s
+    attach  priceSubproblem  studio_a/priceSubproblem
+      readiness  registry_query, deadline 60s
+    attach  priceSubproblem  studio_b/priceSubproblem
+      readiness  registry_query, deadline 60s
+</code></pre></div>
+<p>The plan has no <code>spawn</code>, only <code>attach</code>: each service is looked up in the
+<a href="../../glossary/#the-register">Register</a> by the id the definition gives it.</p>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>--socket<span class="w"> </span>~/pf-first/second.sock<span class="w"> </span>deploy<span class="w"> </span>start<span class="w"> </span>radio_station@1
+build/pf<span class="w"> </span>--socket<span class="w"> </span>~/pf-first/second.sock<span class="w"> </span>run<span class="w"> </span>radio_station@1<span class="w"> </span>--wait<span class="w"> </span><span class="m">120</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>deployment radio_station-r1-192.1-6a5340ca
+  owned      0
+  discovered 3
+  bound    priceMaster  (not ours)
+  bound    priceSubproblem  (not ours)
+  bound    priceSubproblem  (not ours)
+run radio_station-r1-192.1
+  status       optimal / proven
+  objective    7.0
+  exit         0
+  results      /home/user/pf-first/second-runs/radio_station-r1-192.1/results.json
+  correlation  radio_station@r1.dbe0e29c9e74-1012.e580249efd9e6f5c
+</code></pre></div>
+<p><code>discovered 3</code> and <code>owned 0</code>: the three services were found and none is this
+deployment's. The run is a second problem definition answered by the same
+running services. Stopping this deployment stops nothing it did not start:</p>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>--socket<span class="w"> </span>~/pf-first/second.sock<span class="w"> </span>deploy<span class="w"> </span>stop
+build/pf<span class="w"> </span>--socket<span class="w"> </span>~/pf-first/second.sock<span class="w"> </span>conductor<span class="w"> </span>stop
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>deployment radio_station-r1-192.1-6a5340ca stopped
+left running (this deployment never started these)
+    priceMaster
+      this deployment discovered or attached to this service and never started it, so it is left running
+    priceSubproblem
+      this deployment discovered or attached to this service and never started it, so it is left running
+    priceSubproblem
+      this deployment discovered or attached to this service and never started it, so it is left running
+conductor 192 is stopping
+</code></pre></div>
+<h3 id="the-launcher-starts-it">The launcher starts it<a class="headerlink" href="#the-launcher-starts-it" title="Permanent link">&para;</a></h3>
+<p>On another host the conductor does not start a service itself. It starts a
+small program there, the launcher <code>pf_Launch</code>, over <code>ssh</code>; the launcher starts
+the service, is its parent, relays its output, and stops it when told to or,
+by the profile's choice, when the connection is lost. Which services go to
+which host, and by which means, is a deployment profile: a JSON file under
+<code>~/.plasticfog/profiles/</code>. The same means works on the conductor's own host
+without <code>ssh</code>, as the provider <code>launch</code>, and that is enough to see it.</p>
+<p>A conductor serves one deployment in its life. To deploy again, stop the
+deployment and its conductor; the next <code>pf</code> command starts a new conductor,
+and takes the options that say where it works, as the first one did. <code>pf
+conductor stop</code> returns when the conductor has agreed to stop, a moment before
+it has gone, and a conductor that is started in that moment finds the old
+one's lock and gives up: hence the pause of two seconds below. Stop the
+deployment and its conductor, and put the example's one-host profile in place:</p>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>deploy<span class="w"> </span>stop
+build/pf<span class="w"> </span>conductor<span class="w"> </span>stop
+sleep<span class="w"> </span><span class="m">2</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span>~/.plasticfog/profiles
+cp<span class="w"> </span>examples/radio_station/launcher.profile.json<span class="w"> </span>~/.plasticfog/profiles/launcher.json
+cat<span class="w"> </span>~/.plasticfog/profiles/launcher.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>deployment radio_station.spawn-r1-121.1-cd2af0e4 stopped
+drained (this deployment started these)
+  inforepo  infoRepo  exit 0
+  reg  register  exit 0
+  ovr  overallProblem  exit 0
+  rmp  priceMaster  exit 0
+  sub1  priceSubproblem  exit 0
+  sub2  priceSubproblem  exit 0
+conductor 121 is stopping
+{ "schemaVersion": "pf.deploy_profile.v1", "name": "launcher", "conductorHost": "here",
+  "hosts": { "here": { "address": "127.0.0.1", "provider": "launch" } },
+  "placements": { },
+  "defaultHost": "here", "infoRepo": { "host": "here" }, "onChannelLoss": "keep" }
+</code></pre></div>
+<p>The profile names one host, <code>here</code>, at 127.0.0.1, reached by the provider
+<code>launch</code>. It places no service by name, so every service goes to its default
+host, and so does the discovery repository; <code>onChannelLoss</code> <code>keep</code> leaves a
+service running if the conductor's connection to its launcher is lost, and the
+conductor attaches to it again. Plan again with it, giving <code>--profile</code> the
+profile's path. A bare name does not work at this release: <code>pf</code> takes
+<code>launcher</code>, and even the built-in <code>local</code>, as a file in the current directory,
+and the conductor refuses it as missing (a <a href="../../known-issues/#a-bare-profile-name">known issue</a>).
+The new conductor takes the options again, as the first one did:</p>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>--app-dir<span class="w"> </span>~/pf-first/app<span class="w"> </span>--domain<span class="w"> </span><span class="m">440</span><span class="w"> </span>--inforepo-port<span class="w"> </span><span class="m">12540</span><span class="w"> </span>deploy<span class="w"> </span>plan<span class="w"> </span>radio_station.spawn@1<span class="w"> </span>--profile<span class="w"> </span>~/.plasticfog/profiles/launcher.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>plan radio_station.spawn@1  profile launcher
+  problem      radio_station_spawn  root station
+  domain       440 / inforepo port 12540
+  infoRepo     spawn on here (127.0.0.1)
+  profileFile  /home/user/.plasticfog/profiles/launcher.json
+  conductor    here  onChannelLoss keep
+  host         here  127.0.0.1  launch
+  actions      5
+    spawn  register [reg]  host here (launch)
+      readiness  process_banner, deadline 30s (banner 30s)
+    spawn  overallProblem [ovr]  host here (launch)
+      readiness  registry_registration, deadline 60s (banner 30s)
+    spawn  priceMaster [rmp]  station/priceMaster  host here (launch)
+      readiness  registry_registration, deadline 60s (banner 30s)
+    spawn  priceSubproblem [sub1]  studio_a/priceSubproblem  host here (launch)
+      readiness  registry_registration, deadline 60s (banner 30s)
+    spawn  priceSubproblem [sub2]  studio_b/priceSubproblem  host here (launch)
+      readiness  registry_registration, deadline 60s (banner 30s)
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>deploy<span class="w"> </span>start<span class="w"> </span>radio_station.spawn@1<span class="w"> </span>--profile<span class="w"> </span>~/.plasticfog/profiles/launcher.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>deployment radio_station.spawn-r1-228.1-610c59ca
+  owned      6
+  discovered 0
+  ready  inforepo  infoRepo  pid 231
+  ready  reg  register  pid 238  host here (launch)  channel attached  remote pid 239  reattached 0
+  ready  ovr  overallProblem  pid 249  host here (launch)  channel attached  remote pid 250  reattached 0
+  ready  rmp  priceMaster  pid 260  host here (launch)  channel attached  remote pid 261  reattached 0
+  ready  sub1  priceSubproblem  pid 271  host here (launch)  channel attached  remote pid 272  reattached 0
+  ready  sub2  priceSubproblem  pid 281  host here (launch)  channel attached  remote pid 282  reattached 0
+</code></pre></div>
+<p>Each row now has two process ids: the launcher's, which is the conductor's
+child, and the service's, which is the launcher's. The deployment
+<code>tests/e2e/examples/two_hosts/remote_profile.json</code> in the source tree is the
+same thing across two hosts, with the provider <code>ssh</code> and placeholder
+addresses.</p>
+<h2 id="a-run">A run<a class="headerlink" href="#a-run" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>run<span class="w"> </span>radio_station.spawn@1<span class="w"> </span>--wait<span class="w"> </span><span class="m">120</span>
+build/pf<span class="w"> </span>status
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>run radio_station.spawn-r1-228.1
+  status       optimal / proven
+  objective    7.0
+  exit         0
+  results      /home/user/.plasticfog/runs/radio_station.spawn-r1-228.1/results.json
+  correlation  radio_station_spawn@r1.224677cbf88e-1012.f973d14167c0df9f
+1 run(s)
+  radio_station.spawn-r1-228.1  optimal  exit 0
+</code></pre></div>
+<p><code>pf run</code> submits the definition to the constellation as a
+<a href="../../glossary/#campaign">campaign</a> and waits for its answer. The exit status
+of the application is the status of the submission: 0 is an optimum with no
+part of it substituted. A second <code>pf run</code> is a second submission to the same
+running services.</p>
+<p>One service can be stopped and started again in place, and the constellation
+goes on:</p>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>deploy<span class="w"> </span>restart<span class="w"> </span>sub2
+build/pf<span class="w"> </span>run<span class="w"> </span>radio_station.spawn@1<span class="w"> </span>--wait<span class="w"> </span><span class="m">120</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>restarted sub2  restartCount 1  drainedBy term  previous pid 281  pid 306  remote pid 307  ready
+deployment radio_station.spawn-r1-228.1-610c59ca
+  owned      6
+  discovered 0
+  ready  inforepo  infoRepo  pid 231
+  ready  reg  register  pid 238  host here (launch)  channel attached  remote pid 239  reattached 0
+  ready  ovr  overallProblem  pid 249  host here (launch)  channel attached  remote pid 250  reattached 0
+  ready  rmp  priceMaster  pid 260  host here (launch)  channel attached  remote pid 261  reattached 0
+  ready  sub1  priceSubproblem  pid 271  host here (launch)  channel attached  remote pid 272  reattached 0
+  ready  sub2  priceSubproblem  pid 306  host here (launch)  channel attached  remote pid 307  reattached 0  restarted 1
+run radio_station.spawn-r1-228.2
+  status       optimal / proven
+  objective    7.0
+  exit         0
+  results      /home/user/.plasticfog/runs/radio_station.spawn-r1-228.2/results.json
+  correlation  radio_station_spawn@r1.224677cbf88e-1012.cca1d1167a903db1
+</code></pre></div>
+<h2 id="what-a-run-leaves">What a run leaves<a class="headerlink" href="#what-a-run-leaves" title="Permanent link">&para;</a></h2>
+<p>Everything is under the conductor's home:</p>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>~/.plasticfog
+ls<span class="w"> </span>~/.plasticfog/runs
+<span class="nv">r</span><span class="o">=</span><span class="k">$(</span>ls<span class="w"> </span>-td<span class="w"> </span>~/.plasticfog/runs/radio_station.spawn-r1-*<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="k">)</span>
+ls<span class="w"> </span><span class="nv">$r</span>
+du<span class="w"> </span>-sh<span class="w"> </span>~/.plasticfog/runs/deploy-*
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>catalog.sqlite
+catalog.sqlite-shm
+catalog.sqlite-wal
+conductor.sock
+conductor.sock.lock
+conductor.sock.log
+profiles
+runs
+deploy-radio_station.spawn-r1-121.1-cd2af0e4
+deploy-radio_station.spawn-r1-228.1-610c59ca
+deploy-radio_station.spawn-r1-32.1-ab459f4b
+radio_station.spawn-r1-228.1
+radio_station.spawn-r1-228.2
+radio_station.spawn-r1-32.1
+validate.log
+app.log
+pf_transport.ini
+results.json
+results.json.topology.json
+results.json.topology.json.lock
+spec
+335M    /home/user/.plasticfog/runs/deploy-radio_station.spawn-r1-121.1-cd2af0e4
+412M    /home/user/.plasticfog/runs/deploy-radio_station.spawn-r1-228.1-610c59ca
+335M    /home/user/.plasticfog/runs/deploy-radio_station.spawn-r1-32.1-ab459f4b
+</code></pre></div>
+<ul>
+<li><code>catalog.sqlite</code> is the catalog.</li>
+<li><code>runs/&lt;run id&gt;/</code> is one run: its <a href="../../glossary/#results-document">results
+  document</a> <code>results.json</code>, the <a href="../../glossary/#topology-file">topology file</a>
+  beside it, the application's output, and under <code>spec/</code> the definition and
+  the sources exactly as they were submitted.</li>
+<li><code>runs/deploy-&lt;deployment id&gt;/</code> is one deployment: the private copy each
+  service ran from, and each service's output as <code>&lt;service&gt;.log</code>.</li>
+</ul>
+<p>The third command keeps the newest run's directory, the run just made, in <code>r</code>,
+and the commands below read it there. The last lines are the size of each
+deployment's directory, six services each: nearly all of it is the copy of its
+binary that each service ran from. A deployment's directory is yours to remove
+once the deployment is stopped.</p>
+<h3 id="the-results-document">The results document<a class="headerlink" href="#the-results-document" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'"(status|proofStatus|objectiveValue|bestBound|gap|rounds)"'</span><span class="w"> </span><span class="nv">$r</span>/results.json
+grep<span class="w"> </span>-A4<span class="w"> </span><span class="s1">'"diagnostics"'</span><span class="w"> </span><span class="nv">$r</span>/results.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-c1-150
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>    "bestBound": 7.0,
+    "gap": 0.0,
+    "objectiveValue": 7.0,
+    "rounds": 0,
+    "status": "optimal",
+  "proofStatus": "proven",
+    "diagnostics": [
+      "produced by RMP module 286156345221914820 on RMP service 1038",
+      "true_bound=7; alps_global_lb=7; incumbent=7; tolerance=absolute=9.9999999999999995e-07,relative=none",
+      "proof=certified_mip;trust=shipped_models;probe=0/0_agree_at_ustar",
+      "bound_lagrangian=6.9999999999999991; bound_certificate=7; bestBound is the certificate's (the fused MIP's, over the models the children shipped
+</code></pre></div>
+<p>The answer is the <code>overall</code> <a href="../../glossary/#envelope">envelope</a> of the
+document. <code>status</code> and <code>proofStatus</code> are <a href="../../glossary/#the-words">the
+words</a>: how the search ended and what was proved.
+<code>objectiveValue</code> is the value, <code>bestBound</code> the bound, <code>gap</code> their distance,
+and <code>rounds</code> the pricing rounds the master ran. Here the gap is 0 in 0 rounds:
+the subtree holds integer columns, so the master solved its children's models
+together as an integer program and issued a
+<a href="../../glossary/#certificate">certificate</a>, and the diagnostics say so
+(<code>proof=certified_mip</code>). A value that was not formed is <code>null</code>, never a number
+that stands for one. <a href="../reading-an-answer/">Reading an answer</a> has every word
+and every field.</p>
+<h3 id="the-topology-file">The topology file<a class="headerlink" href="#the-topology-file" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import json, sys; t = json.load(open(sys.argv[1])); [print(k, v["role"], v["placementServiceIds"], [e["engine"] for e in v["enginesByRole"].values()]) for k, v in t["nodes"].items()]'</span><span class="w"> </span><span class="nv">$r</span>/results.json.topology.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>station master [1038] ['dip']
+studio_a subproblem [10058] ['symphony']
+studio_b subproblem [10048] ['symphony']
+</code></pre></div>
+<p>It is the tree as the services ran it: each node with its role, the service it
+was placed on, and its engine. Commands to a running problem — pause, resume,
+stop, an update — are addressed by the names in this file.</p>
+<h3 id="the-records">The records<a class="headerlink" href="#the-records" title="Permanent link">&para;</a></h3>
+<p>A service writes <a href="../../glossary/#record">records</a> on its output: one line, one
+fact. The conductor keeps each service's output, and <code>pf logs</code> reads it back.
+The master's record of how its campaign ended:</p>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>logs<span class="w"> </span>--service<span class="w"> </span>rmp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span><span class="s1">'PF_ORACLE_INTEGER event=campaign[^"]*'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span>-E<span class="w"> </span><span class="s1">'(role|solved|one_round|certified|incumbent_value|bound_filed|trust|bound_lagrangian)=[^ ]*'</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>role=root
+solved=fused_mip
+one_round=1
+certified=1
+incumbent_value=7
+bound_filed=7
+trust=shipped_models
+bound_lagrangian=6.9999999999999991
+</code></pre></div>
+<p>The same lines are in the deployment's directory, <code>rmp.log</code>, with a label in
+front of each. <code>one_round=1 certified=1</code>: the root proved in one step, by a
+certificate. <code>bound_filed</code> is the certificate's bound, over the models the
+children shipped, and <code>bound_lagrangian</code> the bound from the children's own
+exact pricing of their models at the certificate's prices: the two agree to
+fifteen digits.</p>
+<h2 id="stopping">Stopping<a class="headerlink" href="#stopping" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>build/pf<span class="w"> </span>deploy<span class="w"> </span>stop
+build/pf<span class="w"> </span>conductor<span class="w"> </span>stop
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>deployment radio_station.spawn-r1-228.1-610c59ca stopped
+drained (this deployment started these)
+  inforepo  infoRepo  exit 0
+  reg  register  host here (launch)  remote pid 239  drainedBy term  exit 0
+  ovr  overallProblem  host here (launch)  remote pid 250  drainedBy term  exit 0
+  rmp  priceMaster  host here (launch)  remote pid 261  drainedBy term  exit 0
+  sub1  priceSubproblem  host here (launch)  remote pid 272  drainedBy term  exit 0
+  sub2  priceSubproblem  host here (launch)  remote pid 307  drainedBy term  exit 0
+conductor 228 is stopping
+</code></pre></div>
+<p><code>drainedBy term</code>: each launcher was told to stop its service and did. The
+catalog, the runs, and the deployments' directories stay where they are.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Stan Stringfellow · PlasticFog v0.2.0 (pre-release) — December 2026 · License: Eclipse Public License 2.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
