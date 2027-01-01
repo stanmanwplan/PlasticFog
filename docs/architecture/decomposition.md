@@ -1,23 +1,24 @@
 # Decomposition paradigms
 
-<!-- dc:status=polished dc:owner=DC1 -->
-
 This page explains the two decomposition paradigms PlasticFog implements —
 price-directed (Dantzig–Wolfe) and resource-directed (Benders) — how they nest,
 how they compose with each other, and what the current runtime executes and
-refuses. It assumes you know linear and mixed-integer programming; it assumes
-nothing about this framework.
+refuses. It assumes you know linear and mixed-integer programming (LP and
+MIP); it assumes nothing about this framework.
 
 ## The two directions
 
 Both paradigms split one large problem into a coordinating **master** and
 several **subproblems**, and both iterate. What differs is what travels between
-them.
+them. The [oracle](../model-gathering/index.md) is the short way to a proof: a master that holds
+its subproblems' models solves them together, starts from the parts of that
+optimum, and closes in one exact exchange with its subproblems instead of many
+rounds; it is on by default, and it covers subproblems with integer columns.
 
 In a **price-directed** decomposition, the master holds the linking constraints
 and hands the children *prices* on the shared resources. Each child answers
 with a **column** — a complete proposal for its own part of the problem,
-attractive at those prices. The master collects proposals, re-optimises over
+attractive at those prices. The master collects proposals, re-optimizes over
 the ones it holds, and hands down new prices. A column is a proposal the master
 may decline.
 
@@ -42,14 +43,17 @@ and reads proposals back, which is why a `lagrangian` binding is spellable in a
 document at all, although this runtime carries no implementation of one and
 refuses it with a note.
 
-**DIP** is the decomposition framework beneath the price path rather than a
-solver, and it exposes several algorithm variants. The one PlasticFog reaches is
-its price-and-cut algorithm, and that is fixed in the RMP service rather than
-selected by the document: the branch-and-cut variant is reachable in the code
+COIN-OR's Decomposition for Integer Programming (**DIP**) is the
+decomposition framework beneath the price path rather than a solver, and it
+exposes several algorithm variants. The one PlasticFog reaches is its
+price-and-cut algorithm, and that choice is made in the master's own service,
+the restricted master problem's service (the
+[RMP service](../glossary.md#rmp-service)), not in the document: the branch-and-cut variant is reachable in the code
 only behind a parameter the service never sets, and DIP's remaining variants are
-never constructed. **SYMPHONY**, **CBC**, **CLP**, **HiGHS** and **NVIDIA
-cuOpt** are engines — they solve the LPs and MIPs a decomposition poses at a
-master or at a block, and none of them performs any decomposition itself.
+never constructed. **SYMPHONY**, the default pricing engine, **CBC**,
+**CLP**, **HiGHS**, and **NVIDIA cuOpt** are engines: they solve the LPs and
+MIPs a decomposition poses at a master or at a block, and none of them performs
+any decomposition itself.
 
 ## One bound, two representations
 
@@ -60,10 +64,9 @@ method below computes is the optimum over that hull intersected with the
 complicating rows. What varies is how the hull is represented.
 
 Inner methods build it from the inside, as convex combinations of extreme
-points the subproblem oracle proposes — Dantzig–Wolfe column generation is the
+points the subproblem proposes — Dantzig–Wolfe column generation is the
 primal form and Lagrangian relaxation its dual. Outer methods build it from the
-outside, as an accumulation of valid inequalities, using the same oracle to
-separate: a point that cannot be expressed as a convex combination of the
+outside, as an accumulation of valid inequalities, using the same subproblem to separate: a point that cannot be expressed as a convex combination of the
 hull's points yields a certificate, and the certificate is a cut.
 
 The two arrive at the same bound, and the hybrids run both at once — which is
@@ -71,7 +74,7 @@ what the names in DIP mean. Price-and-cut adds outer cuts to the inner master;
 relax-and-cut adds them to the Lagrangian; the pure cutting-plane method is the
 outer method alone. PlasticFog's shipped price-directed path is DIP's
 price-and-cut; the outer-only realization exists in DIP and is not reachable
-through a problem definition today.
+through a [problem definition](../glossary.md#problem-definition) today.
 
 None of this is Benders: the outer method here works the same structural split
 as column generation, while Benders decomposes along a different one.
@@ -80,9 +83,9 @@ as column generation, while Benders decomposes along a different one.
 
 `paradigm: price_directed`, `binding: dantzig_wolfe` — the two fields a
 [problem definition](../guide/problem-definitions.md) sets on a boundary to ask
-for this shape.
+for this decomposition architecture.
 
-The shape to recognise is several units, each with its own internal choices,
+The shape to recognize is several units, each with its own internal choices,
 contending for something the parent hands out. The authoring guide's worked
 example is a radio station with two studios sharing one night engineer who
 gives the building five hours. Studio A can broadcast live at a cost of 2,
@@ -93,8 +96,8 @@ Enumerate the four combinations and two are over budget; the cheapest feasible
 pair costs 7. Now notice the property that makes the instance worth
 decomposing: each studio's *own* cheapest choice is live, and the sum of the
 two independent minima is 5 — strictly better than the true optimum, and
-unreachable. The engineer-hour row is exactly what the two studios cannot see
-about each other, and pricing it is exactly what makes them see it. A run that
+unreachable. The engineer-hour row is what the two studios cannot see about
+each other, and pricing it is what makes them see it. A run that
 failed to coordinate could not land on 7 by accident.
 
 In the runtime, the master is a restricted master over the columns its children
@@ -102,8 +105,8 @@ have proposed so far, driven by COIN-OR's DIP, and the children are separate
 services solving their own blocks. The master's coupling rows are the ones the
 author marks; everything else belongs to a block, and the block a row belongs
 to is read out of the row's own name. A child solves only in response to
-prices — it is given no standing instruction to solve — which is why a
-subproblem service receives a setup verb and no solve verb.
+prices: the instruction to solve travels with each price vector its master
+publishes, and a child is given no standing instruction to solve.
 
 ## Resource-directed: Benders
 
@@ -138,17 +141,17 @@ allocation that admits a recourse must satisfy
 ```
 
 The two families share one core — coefficients are a multiplier dotted with the
-linking columns, the right-hand side is that multiplier dotted with the row
-bounds — and differ only in that the optimality cut additionally carries the
+[linking columns](../glossary.md#linking-column), the right-hand side is that multiplier dotted with the row
+bounds — and differ only in that the [optimality cut](../glossary.md#optimality-cut) additionally carries the
 epigraph column. They are implemented as one core with a flag precisely so the
 two cannot drift apart in sign.
 
 Two conventions are worth stating because implicit ones are how sign errors
 survive. All subproblem rows are put in `>=` form: a `<=` row is negated when
 the linking system is built, and an equality needs no negation at all, because
-its multiplier is free in sign — which is exactly what an equality's dual is.
+its multiplier, like the dual of any equality, is free in sign.
 And a Farkas ray is defined only up to positive scaling, so the implementation
-normalises it by its largest absolute component — a solver returning `(2,2,2)`
+normalizes it by its largest absolute component — a solver returning `(2,2,2)`
 and one returning `(1,1,1)` then produce the same row.
 
 The optimality cut also carries a built-in check. Evaluated at the allocation
@@ -185,13 +188,12 @@ feasible. A missing or infeasible child contributes no bound, and summing what
 is left would understate the total and let the loop stop early on a bound
 nothing supports.
 
-Feasibility cuts are not aggregated. Each is a statement about one child's own
+[Feasibility cuts](../glossary.md#feasibility-cut) are not aggregated. Each is a statement about one child's own
 recourse, carries no epigraph term, and is strictly stronger installed
 separately.
 
-This is recorded plainly because it is the single easiest way to get a Benders
-master confidently wrong, and because it was found by running the loop rather
-than by reading it.
+This is said plainly because it is the single easiest way to get a Benders
+master confidently wrong.
 
 ### Bounds, and what "converged" requires
 
@@ -204,11 +206,17 @@ of the real problem, and an allocation a child never answered for has an
 unknown cost; an incumbent from either would be an upper bound nothing
 supports.
 
-Convergence requires **both** halves: a round that installed nothing anywhere
-*and* a closed gap. "No cut" alone can mean every child was merely satisfied at
-a point the master has not yet costed. A round that installs nothing while the
-gap is still open is reported as a **stall** — `feasible`, not `optimal` — with
-a diagnostic, because nothing in the next round would differ.
+Convergence requires **both** halves: a round that installs nothing *and* a
+closed gap. Every child sends its cut in every round, whatever the master's
+epigraph stands at, and the master installs the round's summed cut only where
+the epigraph is still short of the children's total recourse by more than the
+loop's tolerance. A round that installs nothing is therefore one in which the
+epigraph has caught up. The answer is then `optimal` where the gap, with what
+the bound can be off by added to it, lies within the loop's tolerance, and
+`feasible`, not `optimal`, with a diagnostic otherwise. A round that installed
+nothing while the epigraph was still short would be reported as a **stall**,
+`feasible` with a diagnostic, because nothing in the next round would differ;
+since every child sends its cut, the release does not reach it.
 
 ### Integer recourse is refused
 
@@ -223,8 +231,8 @@ same. The document-level check sees the *document* and refuses an
 integer-capable engine selected for a resource-subproblem role. The runtime
 check sees the *compiled model* and refuses any integer column in the recourse,
 whatever the document said. The second is the authoritative one and the first
-cannot replace it, because a document may honestly select a continuous engine
-and still supply a model with a binary variable in it.
+cannot replace it, because a document may select a continuous engine, as the rule asks, and
+still supply a model with a binary variable in it.
 
 ## Nesting
 
@@ -261,18 +269,19 @@ asked.
 
 ## Mixed composition
 
-The claim the mixed shape tests is one sentence: **a node's decomposition
-paradigm is a local decision, and its parent neither knows nor cares.**
+The claim the mixed decomposition architecture tests is one sentence: **a node's
+decomposition paradigm is a local decision, and its parent neither knows nor
+cares.**
 
-The shape that executes today is a price-directed root over a mid that is a
-price-directed subproblem upward and a resource-directed master downward. The
-branch between the two paradigms sits at the last point where both still want
-the same thing — a price vector arrived and was decoded — and nothing above the
-branch, nor anything in the reply path below either campaign, mentions which
-side was taken.
+The decomposition architecture that executes today is a price-directed root over
+a mid that is a price-directed subproblem upward and a resource-directed master
+downward. The branch between the two paradigms sits at the last point where both
+still want the same thing — a price vector arrived and was decoded — and nothing
+above the branch, nor anything in the reply path below either
+[campaign](../glossary.md#campaign), mentions which side was taken.
 
 One detail is specific to a resource-directed mid. A price mid gets its upward
-interface structurally, from the block generator's notion of columns belonging
+interface structurally, from the [block generator](../glossary.md#block-generator)'s notion of columns belonging
 to no child block. A resource master runs no block generator — it has no blocks
 — so its interface is assembled from declared data instead: the union of every
 coupling name across its resource boundaries and every name the parent actually
@@ -286,15 +295,21 @@ that column took the value zero.
 
 ## What executes, and what refuses
 
-Four shapes execute today, and each is proved by a document run end to end
-against an independently derived optimum:
+Five decomposition architectures execute, and each is proved by a document run
+end to end against an independently derived optimum:
 
-| Shape | Structure | Paradigm and binding |
+| Decomposition architecture | Structure | Paradigm and binding |
 |---|---|---|
 | flat price | root over leaves | price-directed / Dantzig–Wolfe |
-| nested price | root over mid over leaves | price-directed / Dantzig–Wolfe at both levels |
+| nested price | root over mids over leaves | price-directed / Dantzig–Wolfe at every level |
 | flat resource | root over leaves | resource-directed / Benders |
 | mixed | price root over a resource mid | price above, Benders below, pure-feasibility recourse |
+| nested resource | resource root over a resource mid over leaves | Benders at both levels, continuous, three [service levels](../glossary.md#service-level) |
+
+The nested resource decomposition architecture runs only under the conditions
+that [Currently implemented decomposition
+architectures](../getting-started/what-fits.md#the-decomposition-architectures-that-run)
+lists; outside them it is refused.
 
 Refusals come in two kinds, and the difference matters to an author. A
 **compatibility note** means the document is *valid* and this runtime cannot
@@ -304,8 +319,9 @@ parse or at build. Integer resource recourse, substitution on a resource child,
 one node mastering some children price-directed and others resource-directed,
 results scoped to a non-master, and a price-over-resource mid with a non-zero
 epigraph are refusal codes. A resource boundary above a price boundary, a
-resource boundary above another resource boundary, a Lagrangian binding, and a
-subgradient binding carry notes.
+resource boundary above another resource boundary outside the nested resource
+decomposition architecture's conditions, a Lagrangian binding, and a subgradient
+binding carry notes.
 
 **Substitution is refused on a resource child because there is no local
 surrogate for a cut.** On the price path there is one: a block whose subproblem
@@ -322,51 +338,32 @@ Both kinds are held in place by a test that asserts the *exact* note text or
 the *exact* code rather than merely that something was refused — because "it
 was refused" is satisfied by a document that was invalid for an unrelated
 reason, which is how a control silently stops testing what it names. The
-purpose of that file, in one sentence: a silent capability claim cannot appear
+purpose of that test, in one sentence: a silent capability claim cannot appear
 without failing a named test.
 
 ## Known limits
 
-None of the following withdraws a shape. Each is a condition under which a
-document *of* a listed shape does not finish, named so that if you meet one you
-recognise it instead of doubting the shape. Each has a fixture that pins it.
+None of these withdraws a decomposition architecture. A mid that its parent asks
+for what its inner problem cannot deliver has no way to say so, on the nested
+price and the mixed architectures alike, and the campaign does not end before
+its window; a mid whose inner campaign proves its block empty does say so, and
+the answer is `infeasible`. [Known
+issues](../known-issues.md#unbounded-and-infeasible-blocks) gives both, and what
+the resource-directed path does not yet do has entries of its own there ([The
+resource-directed path](../known-issues.md#the-resource-directed-path)).
 
-**A mid cannot report an infeasible inner problem upward.** If a parent prices
-a mode the mid's inner problem cannot deliver, the mid has no way to say so; it
-re-prices instead and the campaign does not finish. This shows up on both the
-nested-price and the mixed shapes — two code paths, one missing capability. A
-nested document whose every advertised mode is deliverable runs to its optimum
-in seconds.
-
-**A four-leaf flat price campaign on the pinned instance does not converge**
-within its window. What is measured is the round count, not a leaf-count rule;
-whether the cause is the leaf count, that instance's degeneracy, or the round
-rate against the transport is explicitly not settled.
-
-**A flat Benders master over more than one child can stall short of the
-optimum.** This one is a runtime defect rather than a shape limit, and its
-condition is numeric: when each child's own recourse is individually within the
-epigraph but their sum exceeds it, every child answers "no cut", the stall rule
-fires, and the loop stops with the true optimum strictly between its own bound
-and its own incumbent. The cause is that the master's epigraph stands for the
-sum while the decision to send a cut is taken per child against that same
-total, and a child comparing its own recourse against an aggregate cannot
-decide whether the aggregate cut is violated.
-
-The last one is the one to internalise, and it is also the clearest argument
-for the status vocabulary: until it is fixed, read `feasible` with a non-zero
-gap as "not proven optimal", which is exactly what it says. A run that reported
-`optimal` there would be a worse failure — the loop claiming a proof it does
-not have.
+Read `feasible` with a non-zero gap as "not proven optimal". That is what the
+word says. A run that reported `optimal` where its bounds had not met would be
+a worse failure: the loop claiming a proof it does not have.
 
 ## A note on lineage
 
 PlasticFog does not fork DIP. The one place it reaches into the vendored
 sources is a pre-hook on DIP's pricing loop. DIP calls the application's
 relaxed-solve once per block, and each of those calls publishes to one
-subproblem service and blocks until that service answers — so the remote solves
-are serialised inside every pricing round, three round trips where one would
-do. The hook lets the application answer *all* blocks of a round in one call,
+subproblem service and blocks until that service answers, so the remote solves
+are serialized inside every pricing round: one round trip for each block where
+one for the round would do. The hook lets the application answer *all* blocks of a round in one call,
 so it can publish every block's prices together and let the remote solves
 overlap. It fires only in the rounds where DIP itself is already doing all
 blocks; round-robin rounds keep the per-block path untouched.

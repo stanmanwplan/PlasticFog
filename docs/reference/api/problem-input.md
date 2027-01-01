@@ -1,19 +1,17 @@
 # Problem input
 
-<!-- dc:status=polished dc:owner=DC4a -->
-
 The problem-input library is the C++ entry point for everything an author
-writes: a problem definition, a spot update against one, or a control command
+writes: a [problem definition](../../glossary.md#problem-definition), a [spot update](../../glossary.md#spot-update) against one, or a control command
 addressed at a running problem. This page documents the calls a program makes
 against those documents — parsing, validation, canonical form, transactional
 ownership of the active definition — and the error surface the validator
 refuses with.
 
-Four headers make up the surface: `pf_ProblemInput.h` (the codec and semantic
+Four headers make up the surface: `pf_ProblemInput.h` (the [codec](../../glossary.md#codec) and semantic
 validator), `pf_ProblemInput_Manager.h` (the transactional owner),
-`pf_Json.h` (the value type everything is expressed in) and `pf_Hash.h` (the
-content hash). They build into `pf_problem_input`, which links no DDS, no
-COIN-OR and no SQLite; see the [API overview](index.md).
+`pf_Json.h` (the value type everything is expressed in), and `pf_Hash.h` (the
+content hash). They build into `pf_problem_input`, which links no library of
+the Data Distribution Service (DDS), no COIN-OR, and no SQLite; see the [API overview](index.md).
 
 For the fields these documents carry, rather than the calls that read them, see
 [Problem definitions](../../guide/problem-definitions.md) and
@@ -40,8 +38,9 @@ still imports.
 ## Reading a document
 
 `pf_ProblemInput` is a class of static functions. Its header states the scope
-of the whole class: "All APIs are DDS-free and can be called from an LLM tool, a
-local app, or an API handler."
+of the whole class: every call is free of DDS, and can be made from a tool
+driven by a large language model, from a local application, or from a request
+handler.
 
 Every entry point takes an output object, a report, and options; every one
 returns `pf_Status` — the shared return convention, documented under
@@ -93,14 +92,14 @@ that decide a revision's identity.
 Defaulted fields are materialized in the canonical document rather than left
 implicit. The header states the consequence for the solver block: "a document
 that omits `solver` and one that states the role default emit the same bytes and
-therefore the same content hash."
+therefore the same content hash".
 
 Optional top-level blocks work the other way, and each carries its own `present`
 flag. `pf_RunSpec`, `pf_ObservabilitySpec`, `pf_SolverGuarantee`,
-`pf_SolverSpeculation`, `pf_SolverCertification` and `pf_CatalogSpec` are
-"emitted into canonical JSON only when the document carried it, so every
-definition written before they existed canonicalizes to the bytes it always did
-and its `contentHash` does not move."
+`pf_SolverSpeculation`, `pf_SolverCertification`, and `pf_CatalogSpec` are each
+emitted into canonical JSON only when the document carried the block, so a
+definition that leaves a block out canonicalizes to the same bytes, and the
+same `contentHash`, as it would if the block did not exist.
 
 ## Commands against a topology
 
@@ -108,20 +107,20 @@ Two calls answer the questions a command document cannot answer alone.
 
 | Member | Signature (verbatim) | Purpose |
 |---|---|---|
-| `validateCommand` | `static pf_Status validateCommand(const pf_ProblemCommand& command, const pf_ProblemDefinition& problem, pf_ProblemInput_Report& report);` | the cross-document rules: the command names this problem, every target exists, `start` and `request_results` address a master-side node |
+| `validateCommand` | `static pf_Status validateCommand(const pf_ProblemCommand& command, const pf_ProblemDefinition& problem, pf_ProblemInput_Report& report);` | the cross-document rules: the command names this problem, its `baseRevision` pin (when it carries one) is the definition's revision, every target exists, and `start` and `request_results` address a master-side node; a warning when `applyToChildren` is set beside `targets.all`, which already selects every node |
 | `expandTargets` | `static std::vector<std::string> expandTargets(const pf_ProblemCommand& command, const pf_ProblemDefinition& problem);` | the ordered node list a command addresses |
 
 `expandTargets` is documented as pure — "it reads the definition and returns a
 list" — and its order is defined: each target's descendants are appended
 depth-first in pre-order when `applyToChildren` is set, and "duplicates are
-removed keeping first occurrence, so overlapping targets expand once."
+removed keeping first occurrence, so overlapping targets expand once".
 
-## Identifiers, vocabulary and capability
+## Identifiers, vocabulary, and capability
 
 | Member | Signature (verbatim) | Purpose |
 |---|---|---|
 | `stableId` | `static std::uint64_t stableId(const std::string& problemId, const std::string& elementKind, const std::string& elementId) noexcept;` | "Deterministic nonzero module ID derived from problem, element kind, and stable element ID" |
-| `toString` | `static const char* toString(pf_ServiceRole value) noexcept;` | the wire spelling of an enum value; overloads exist for every enum on this page |
+| `toString` | `static const char* toString(pf_ServiceRole value) noexcept;` | the wire spelling of an enum value; the overloads are listed below the table |
 | `serviceRoleFromString` | `static bool serviceRoleFromString(std::string_view text, pf_ServiceRole& value) noexcept;` | parse a role name |
 | `solverKindFromString` | `static bool solverKindFromString(std::string_view text, pf_SolverKind& value) noexcept;` | parse a solver kind |
 | `solverEngineFromString` | `static bool solverEngineFromString(std::string_view text, pf_SolverEngine& value) noexcept;` | parse an engine name |
@@ -138,7 +137,8 @@ removed keeping first occurrence, so overlapping targets expand once."
 `pf_DecompositionParadigm`, `pf_DecompositionBinding`, `pf_ServiceRole`,
 `pf_DataDistribution`, `pf_CouplingDiscoveryMode`, `pf_CouplingKind`,
 `pf_PromotionRole`, `pf_ProblemUpdateMode`, `pf_InterruptDirective`,
-`pf_SolverKind`, `pf_SolverEngine` and `pf_ProblemCommandVerb`.
+`pf_SolverKind`, `pf_SolverEngine`, `pf_ProblemCommandVerb`, and
+`pf_LimitSource`.
 
 `solverEngineIsExecutable` is not a compile-time constant for every engine. The
 header records that `cuopt` "is answered by a live probe" — "its adapter is
@@ -146,9 +146,10 @@ compiled in unconditionally, and whether it can solve depends on a shared
 library and a CUDA device this build never links" — while every other engine is
 still decided at compile time. `solverKindIsExecutable` answers `gpu` through
 the same probe, "because this build's only GPU-capable adapter IS cuopt and a
-`gpu` kind is a request for it by capability rather than by name."
+`gpu` kind is a request for it by capability rather than by name".
 
-The role defaults are stated in the header: `priceMaster` is DIP, `resourceMaster`
+The role defaults are stated in the header: `priceMaster` is
+COIN-OR's Decomposition for Integer Programming framework (DIP), `resourceMaster`
 is CBC, `priceSubproblem` is SYMPHONY, `resourceSubproblem` is CLP. Which
 engines a role *accepts*, as opposed to which it defaults to, is on
 [Problem definitions](../../guide/problem-definitions.md).
@@ -170,7 +171,7 @@ value: it is passed in, filled, and read back.
 | `toText` | `std::string toText() const;` | the human-readable rendering |
 | `clear` | `void clear() noexcept;` | discard everything recorded |
 
-Each diagnostic carries four fields — `level`, `pointer`, `code` and `message` —
+Each diagnostic carries four fields, `level`, `pointer`, `code`, and `message`,
 where `level` is `pf_ProblemInput_DiagnosticLevel::Warning` or `::Error`.
 
 ## Options
@@ -203,7 +204,7 @@ what it holds; the field-level meaning of the document these mirror is on
 | `pf_CouplingDeclaration` | one crossing symbol: `couplingKey`, `kind`, `parentSymbol`, `childSymbol`, `ownerNodeId`, `valueType`, optional `promotion` |
 | `pf_ProblemModelSpec` / `pf_ProblemDataSpec` | a named model or data resource and its source |
 | `pf_ProblemTextSource` | `inline` or `file`, the resolved bytes, and the `sha256` that pins them |
-| `pf_PlacementSpec` | where a role's solve runs: `Explicit`, `Query`, `Spawn` or `Auto`, exactly one populated |
+| `pf_PlacementSpec` | where a role's solve runs: `Explicit`, `Query`, `Spawn`, `Auto`, or `Local`, exactly one populated |
 | `pf_PlacementQuery` | the registry selector: `type`, `count`, `requireCapabilities`, `availableOnly`, `selection` |
 | `pf_SolverSpec` | `kind`, `engine`, opaque `options`, and the optional `guarantee` and `speculation` blocks |
 | `pf_SolverGuarantee` | what an answer must certify (`requirement`, `onUncertifiedAction`, optional fallback engine) and the `certification` policy |
@@ -213,7 +214,7 @@ what it holds; the field-level meaning of the document these mirror is on
 | `pf_ProblemResultsSpec` | `returnMode`, `output`, `waitSeconds`, `variableFilter`, `interimProgress`, `returnScopes` |
 | `pf_RunSpec` | repeated execution: `mode`, `count`, `intervalSeconds`, `overlap`, `warmStart`, `stop` |
 | `pf_ObservabilitySpec` | result streaming and log display policy |
-| `pf_CatalogSpec` | "INERT identity metadata for an application catalogue: who this definition is, not what it does" |
+| `pf_CatalogSpec` | inert identity metadata for an application's catalog: who the definition is, not what it does; never refused |
 | `pf_ProblemUpdate` | a patch against an exact base: `baseRevision`, `baseContentHash`, `mode`, `interrupt`, `payload` |
 | `pf_ProblemCommand` | a verb, its `targets`, `applyToChildren`, and an optional `baseRevision` pin |
 
@@ -228,18 +229,23 @@ Six lookups on `pf_ProblemDefinition` save a caller writing its own traversal:
 | `childBoundaries` | `std::vector<const pf_ProblemBoundarySpec*> childBoundaries(const std::string& nodeId) const;` | the edges down from a node |
 | `parentBoundary` | `const pf_ProblemBoundarySpec* parentBoundary(const std::string& nodeId) const noexcept;` | the edge up from a node |
 
-Several blocks in this model are valid to author and not executable by the
-current build; a `spawn` or `auto` placement, a `gpu` kind and a `runSpec` mode
-other than `once` are the header's own examples. Each is carried through the
-schema and refused at submit rather than silently ignored, and the refusal names
-the pass that retires it.
+The codec accepts every placement, every solver kind, and every run mode; what
+runs each depends on the entry point. A `spawn` or `auto` placement is started
+by a deployment (`pf deploy start`, then `pf run` through the [conductor](../../glossary.md#conductor)):
+`pf_App`, its dry run, and `pf spec validate` resolve only explicit, local, and
+query placements, and refuse the other two by saying so. A `gpu` kind is a
+request for cuOpt by capability, and it is answered as the `cuopt` engine is,
+by a probe of the machine: where the probe fails, the submission is refused,
+and the message names the probe's outcome. A `runSpec` is read by the
+conductor, which executes all four of its modes (`pf campaign start`);
+`pf_App` reads none and solves a definition once.
 
 ## Owning the active definition
 
 `pf_ProblemInput_Manager` is the transactional owner of one problem definition.
 Its header states the guarantee: it is a "Thread-safe transactional owner of the
 active problem definition", and updates "are applied to a copy, fully re-parsed
-and re-validated, and become visible atomically only after validation succeeds."
+and re-validated, and become visible atomically only after validation succeeds".
 
 | Member | Signature (verbatim) | Purpose |
 |---|---|---|
@@ -260,27 +266,27 @@ and re-validated, and become visible atomically only after validation succeeds."
 `Observer` is `std::function<void(const pf_ProblemInput_Commit&)>`. The header
 states the callback contract: notifications "are serialized in commit order and
 invoked outside the state mutex", and "a callback may safely call back into the
-manager; such nested notifications are queued behind the current one."
+manager; such nested notifications are queued behind the current one".
 
 A commit describes what changed. `pf_ProblemInput_Commit` carries the new
 `snapshot`, the previous and new revision and content hash, `fullReplacement`,
 `requiresSolveInterrupt`, the `interruptDirective` the update asked for, and a
 `pf_ProblemInput_ChangeSet`. The change set classifies the diff — whether
-topology, model logic, data, placement, execution or metadata changed — lists
-the affected node, boundary, model and data ids, and carries the JSON Pointers
+topology, model logic, data, placement, execution, or metadata changed — lists
+the affected node, boundary, model, and data ids, and carries the JSON Pointers
 that moved.
 
 !!! note
-    The manager classifies and reports; it does not act. Its header is explicit:
-    "The manager does not itself stop a solve; `requiresSolveInterrupt` tells the
-    future generalized app whether it should ask its solve controller to do so."
+    The [problem-input manager](../../glossary.md#problem-input-manager) classifies and reports; it does not act. It does
+    not itself stop a solve: `requiresSolveInterrupt` tells the caller whether to ask its
+    solve controller to.
 
 ### Updating a running problem
 
 `validateUpdateAgainstRuntime` answers the question `applyUpdate` would answer,
 against a copy that is then discarded. Nothing is committed and no observer
 fires whatever the verdict, "so a caller may ask this question of a live manager
-freely." The optimistic-concurrency check still fires first: an update built
+freely". The optimistic-concurrency check still fires first: an update built
 against a stale revision is refused before any runtime rule is consulted.
 
 Four rules are then checked against the supplied runtime summary. The header
@@ -295,11 +301,11 @@ names them:
 
 The first three are waived by `interrupt: always` — "the operator has said to
 interrupt the solve, so disturbing it is the instruction rather than the
-accident." The fourth is not waivable: "interrupting a solve still leaves the
-removed node's descendants with no parent to report to."
+accident". The fourth is not waivable: "interrupting a solve still leaves the
+removed node's descendants with no parent to report to".
 
 All four gate structure rather than content, and all four are asked of the
-target's own subtree rather than of the run. Every change to models, data or
+target's own subtree rather than of the run. Every change to models, data, or
 execution policy passes them, so it is legal against a target that is solving or
 paused; a structural change is refused only when the target's own subtree holds
 such a node, whatever the rest of the hierarchy is doing.
@@ -312,10 +318,10 @@ describes it as "A small, dependency-free JSON value and codec" implementing
 JSON Patch (RFC 6902), and JSON Merge Patch (RFC 7396)".
 
 Its type is one of `Null`, `Boolean`, `SignedInteger`, `UnsignedInteger`,
-`Number`, `String`, `Array` or `Object`, and the accessors follow that list:
+`Number`, `String`, `Array`, or `Object`, and the accessors follow that list:
 `type()`, `typeName()`, the `isX()` predicates, the throwing `asX()` accessors,
 the non-throwing `tryGetX()` accessors, `size()`, `empty()`, `find()`,
-`operator[]` and `at()`.
+`operator[]`, and `at()`.
 
 Three members carry rules worth stating:
 
@@ -340,7 +346,7 @@ Three members carry rules worth stating:
 
 Parsing is bounded, and the bounds are visible to the caller.
 `pf_JsonParseOptions` carries `maxInputBytes` (16 MiB), `maxDepth` (128),
-`maxContainerEntries` (1,000,000) and `rejectDuplicateObjectKeys`, which
+`maxContainerEntries` (1,000,000), and `rejectDuplicateObjectKeys`, which
 defaults to `true`.
 
 ## Content hashing
@@ -357,56 +363,63 @@ lowercase hexadecimal strings."
 ## The refusal surface
 
 Every refusal is a `(code, pointer, message)` triple, and the code is the part a
-program matches on. The authoring reference states the rule plainly: match on
-the code, edit at the pointer, and "never key a repair on the message's wording,
-which is human text and may be reworded between builds."
+program matches on: match on the code and edit at the pointer. The message is
+human text and may be reworded between builds, so never key a repair on its
+wording. The repository's `docs/authoring/codes.md` gives every code with its
+pointer and its repair.
 
 ```
 error [run_spec.count_required] /runSpec/count: Run mode 'counted' requires 'count'.
        ^ code                    ^ pointer      ^ message
 ```
 
-Two gates produce codes. The **codec** is what `pf spec validate` runs; the
-**reviewer** is the same with `--deep`, and it compiles the model. The codec runs
-first, so a document it refuses never reaches the reviewer.
+Two gates refuse a document before it runs. The **codec** is what
+`pf spec validate` runs; the **deep gate** is the same with `--deep`, and it compiles the model. The codec runs first, so a document it refuses never reaches the deep gate. The table gives their families; a command's codes, and the codes a
+running solve reports, are in the same list in the repository.
 
 | Family | Gate | Pointer discipline | What it covers |
 |---|---|---|---|
 | `schema.*` | codec | the offending node | shape: required properties, types, enums, bounds, unknown properties, identifier patterns, hash format, unsupported and legacy versions |
 | `topology.*` | codec | the node or boundary at fault | the tree: root, parents, cycles, reachability, levels, roles, downward paradigm uniformity, depth and edge bounds |
-| `boundary.*` | codec | the boundary or one of its endpoints | one edge: paradigm/binding legality, the master- and subproblem-side services it requires, and two unsupported shapes |
-| `coupling.*` | codec, two from the reviewer | the declaration | who owns what crosses: duplicate keys, ownership outside the boundary, unserializable symbols, and (reviewer) symbols that resolve on neither compiled side |
-| `placement.*` | codec, one from the reviewer | the placement block | empty or nested `auto` lists; and the deep gate's requirement that placements be explicit |
+| `boundary.*` | codec | the boundary or one of its endpoints | one edge: paradigm/binding legality, the master- and subproblem-side services it requires, and two unsupported decomposition architectures |
+| `coupling.*` | codec, two from the deep gate | the declaration | who owns what crosses: declarations missing where the mode needs them, duplicate keys, ownership outside the boundary, unserializable symbols, a resource boundary that declares nothing but the epigraph, and (deep gate) a symbol that is not a column of its own side's compiled model |
+| `placement.*` | codec, one from the deep gate | the placement block | empty or nested `auto` lists; a `local` placement's block id, role, boundary, engine, and place in an `auto` list; and the deep gate's item for each query placement, which it cannot resolve |
 | `run_spec.*` | codec | `/runSpec/...` | count and interval, each required by its mode and refused beside any other |
 | `update.*` | codec, patch mode only | `/payload`, `/update/...`, or the node at fault | the payload's shape against `update.mode`; the `baseRevision` compare-and-swap guard and the runtime-summary match; the four changes refused against a running solve, and the note that records an `interrupt: always` waiver |
-| `solver.*` | codec | the solver block | engine/role legality, guarantee fallbacks, ray capability, farm legality, certification sampling |
+| `solver.*` | codec, one from the deep gate | the solver block | engine and role legality, guarantee fallbacks, ray capability, farm legality, certification sampling, options that cannot be stamped, and (deep gate) the advisory that no engine reads `solver.options` |
 | `problem.*`, `results.*`, `catalog.*` | codec | the field named | integer recourse engines; `returnScopes` entries that name no node or no master; a catalog id that is not a stable id |
-| `zimpl.*` | codec, then reviewer | the model source | first the marker and include rules the codec checks without compiling; then staging and compile failures, whose `cause=` token is the repair |
-| `monolith.*` | reviewer, `--monolith` only | the node that decides the shape | the assembler has no rule for this shape and refuses rather than approximating it |
-| `coverage.*` | reviewer | the topology node concerned | **informational, never a defect** |
+| `zimpl.*` | codec, then the deep gate | the model source | first the marker and include rules the codec checks without compiling; then staging and compile failures, whose `cause=` token is the repair |
+| `monolith.*` | deep gate, `--monolith` only | the node that decides the decomposition architecture | the assembler has no rule for this architecture and refuses rather than approximating it |
+| `coverage.*` | deep gate | the topology node concerned | **informational, never a defect** |
 
 Three classes of code are not defects and should not be repaired as if they
 were.
 
 A code whose suffix is `_not_executed` means the document is **valid** and states
-something this build does not execute yet; the message names the pass that
-retires the refusal. The authoring reference is emphatic about the wrong
-response: "Never rewrite a ratchet refusal into an approximation of what was
-asked for."
+something this build does not execute. One is emitted,
+`solver.rider_timeout_not_executed`, at a `riderTimeout` block whose
+`onExhaustion` is `degrade`, and its message says that the definition is valid
+and refused at submit. Do not repair it by rewriting the block into an
+approximation of what was asked for: remove the block, and say what was
+dropped.
 
 `coverage.unproven_shape` is an advisory. The definition is valid and
-executable; one dimension of it has never been run end to end by a test lane.
-The line begins `warning`, the exit status is unaffected, and it appears only
-under `--deep`. Repairing it by editing the document toward a proven shape
+executable; one dimension of it has never been run end to end by a test
+[lane](../../glossary.md#lane). The line begins `advisory`, the exit status is
+unaffected, and the application's dry run prints it only under `--deep`. `pf
+spec validate --deep` does not show it (a [known
+issue](../../known-issues.md#pf-spec-validate-deep-and-the-advisories)).
+Repairing it by editing the document toward a proven decomposition architecture
 "changes what you asked for in order to quiet a message that says nothing is
-wrong."
+wrong".
 
 Some `solver.*` codes are warnings rather than errors — a fallback engine stated
 beside `action: refuse`, a seed beside a mode with nothing to randomize, a
 `kind: gpu` assertion no document can settle.
 
-Two reviewer codes deserve a reader's attention because they describe models
-that compile and then answer the wrong question:
-`zimpl.row_spans_two_children` and `zimpl.objective_leaks_sibling_columns` are
-labelled **silent defect** in the authoring reference, because in each case the
-model "solves a different problem and reports `optimal`".
+Two deep-gate codes describe models that compile and would answer a different
+question. The master refuses the first, `zimpl.row_spans_two_children`, as it
+sets up its model as well. Only the deep gate sees the second,
+`zimpl.objective_leaks_sibling_columns`: a plain submission of such a model
+reports `optimal` with the wrong objective ([Known
+issues](../../known-issues.md#checks-that-only-the-deep-gate-makes)).

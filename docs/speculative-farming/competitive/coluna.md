@@ -1,14 +1,12 @@
 # Coluna.jl
 
-<!-- dc:status=polished dc:owner=DC3 -->
-
 Coluna.jl is a branch-and-price framework, which makes it the closest
 comparison on this list at the level of *algorithm*: it is a column-generation
 framework, and so is part of PlasticFog.
 
 ## What it is
 
-Coluna.jl implements branch-and-price — and branch-price-and-cut — over JuMP,
+Coluna.jl implements branch-and-price (and branch-price-and-cut) over JuMP,
 with the decomposition expressed through BlockDecomposition annotations on the
 model. The user annotates which parts of a JuMP model form the blocks and which
 constraints link them, and Coluna builds and runs the column-generation and
@@ -31,14 +29,14 @@ distributed runtime.** Coluna's blocks are objects in one Julia session. In
 PlasticFog a block is a long-lived service that may be on another machine, and
 a pricing round is a publication to every block and a reply from each. That
 difference is the origin of most of what is on the
-[Theory](../theory.md) pages: proof tokens on the wire, a master that
+[Theory](../theory.md) pages: [proof tokens](../../glossary.md#proof-token) on the wire, a master that
 adjudicates claims it cannot recompute, timeouts on certifications, and a trust
 boundary between the process that proposes and the process that decides.
 
 Two further differences follow from the same root. PlasticFog composes
-paradigms — a Dantzig–Wolfe master over a block that runs its own Benders loop
-— across processes, and it places services at run time, with a live control
-plane and updates against a running system.
+paradigms (a Dantzig–Wolfe master over a block that runs its own Benders loop)
+across processes, and it places services when a problem is submitted, with a
+live control plane and revisions applied to a running system.
 
 ## When to prefer Coluna.jl
 
@@ -48,7 +46,7 @@ service substrate. Coluna will give you branching over the column-generation
 tree, which is a substantial piece of machinery, with far less operational
 surface than a distributed runtime carries.
 
-Prefer PlasticFog when the blocks genuinely need to be separate processes, when
+Prefer PlasticFog when the blocks need to be separate processes, when
 they need different engines, or when an inexact engine's claims need an
 exactness contract around them.
 

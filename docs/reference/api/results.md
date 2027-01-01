@@ -1,11 +1,9 @@
 # Results
 
-<!-- dc:status=polished dc:owner=DC4a -->
-
 A solve returns a `pf.results_envelope.v1` object: the outcome, the solution, and
 an account of how the answer was produced. This page documents the envelope's
 declared shape in `pf_Results_Types.h` and the collector and publisher in
-`pf_Results_Gateway.h` that move it between a running constellation and a caller.
+`pf_Results_Gateway.h` that move it between a running [constellation](../../glossary.md#constellation) and a caller.
 
 The envelope has no `.schema.json` file. It is declared in C++, and this header
 is the contract.
@@ -24,17 +22,18 @@ information.
 ## The envelope
 
 `pf_ResultsEnvelope` is serialized into the payload field the runtime publishes.
-Its header notes one property a caller depends on: "Parsing never throws: this
-type is decoded inside a DDS listener callback, where an exception would cross a
-callback boundary. Every failure comes back as a `pf_Status`." That is the
+Its header notes one property a caller depends on: parsing never throws,
+because the type is decoded inside a listener callback of the Data Distribution
+Service (DDS), where an exception would cross a callback boundary. Every
+failure comes back as a `pf_Status`. That is the
 shared return convention of every surface here; see
 [Errors and status](index.md#errors-and-status).
 
 | Member | Signature (verbatim) | Purpose |
 |---|---|---|
-| `correlationId` | `std::string correlationId;` | the campaign this envelope answers |
+| `correlationId` | `std::string correlationId;` | the [campaign](../../glossary.md#campaign) this envelope answers |
 | `overallProblemId` | `std::uint64_t overallProblemId = 0U;` | the problem's runtime id |
-| `scope` | `std::string scope = "overall";` | who is speaking: `"overall"`, `"rmp"`, `"subproblem:<id>"` or `"node:<id>"` |
+| `scope` | `std::string scope = "overall";` | who is speaking: `"overall"`, `"rmp"`, `"subproblem:<id>"`, or `"node:<id>"` |
 | `isFinal` | `bool isFinal = true;` | false for an interim envelope |
 | `status` | `pf_SolveStatus status = pf_SolveStatus::Unknown;` | the terminal outcome |
 | `objectiveValue` | `double objectiveValue = 0.0;` | the objective as reported |
@@ -44,15 +43,25 @@ shared return convention of every surface here; see
 | `rounds` | `std::uint32_t rounds = 0U;` | how many rounds ran |
 | `primalValues` | `std::vector<pf_ResultsVariable> primalValues;` | the solution, as name/value pairs |
 | `primalValuesTruncated` | `bool primalValuesTruncated = false;` | the payload cap bound |
-| `degradedBlocks` | `std::vector<pf_ResultsDegradation> degradedBlocks;` | blocks priced locally after a failure |
+| `degradedBlocks` | `std::vector<pf_ResultsDegradation> degradedBlocks;` | the blocks whose child gave no usable answer in a round ([degraded block](../../glossary.md#degraded-block)) |
 | `diagnostics` | `std::vector<std::string> diagnostics;` | free-text diagnostics |
 | `substitutedBlocks` | `std::vector<pf_ResultsSubstitution> substitutedBlocks;` | blocks priced by substitution rather than by their service |
-| `serviceErrors` | `std::vector<pf_ResultsServiceError> serviceErrors;` | structured failures that travelled app-ward as data |
+| `serviceErrors` | `std::vector<pf_ResultsServiceError> serviceErrors;` | structured failures that reached the application as data |
 | `producerServiceId` | `std::uint64_t producerServiceId = 0U;` | "Producer identity, for auditing" |
 | `paradigm` | `std::string paradigm;` | the paradigm this envelope was produced under |
-| `feasibilityCuts` | `int feasibilityCuts = 0;` | feasibility cuts, under a resource paradigm |
-| `optimalityCuts` | `int optimalityCuts = 0;` | optimality cuts, under a resource paradigm |
+| `feasibilityCuts` | `int feasibilityCuts = 0;` | [feasibility cuts](../../glossary.md#feasibility-cut), under a resource paradigm |
+| `optimalityCuts` | `int optimalityCuts = 0;` | [optimality cuts](../../glossary.md#optimality-cut), under a resource paradigm |
 | `perNode` | `std::vector<pf_ResultsNodeProvenance> perNode;` | each node's own account of what it did |
+| `localBlocks` | `std::vector<pf_ResultsLocalBlock> localBlocks;` | blocks this master priced in its own process by designation; written only where there are any |
+| `contract` | `std::string contract;` | the conditions an optimum was proved under (`app<tol>`, `shipped_models`); empty, and not written, where there are none |
+
+A value the solve did not produce has no number. The [results document](../../glossary.md#results-document) writes
+it as `null`: read `objectiveValue`, `bestBound`, and `gap` each on its own,
+and take a `0.0` for a real zero. On the wire the envelope keeps `0.0` in the
+member and lists the absent fields in its last diagnostic
+(`absent=bestBound,gap`); the application translates, and its console prints
+`none` for them. In the results document, `provenance.pricing` says how the
+blocks were priced.
 
 Seven members answer questions about the envelope rather than carrying data:
 
@@ -61,18 +70,20 @@ Seven members answer questions about the envelope rather than carrying data:
 | `toJson` | `pf_JsonValue toJson() const;` | the envelope as a JSON value |
 | `serialize` | `std::string serialize() const;` | "Deterministic compact JSON, suitable for the wire" |
 | `parse` | `static pf_Status parse(const std::string& payload, pf_ResultsEnvelope& output);` | decode a payload; a failed status on malformed input |
-| `degraded` | `bool degraded() const noexcept` | "True when any block was priced locally because a subproblem failed" |
-| `pricingDistributed` | `bool pricingDistributed() const noexcept` | "True only when every block was priced by its own subproblem service" |
+| `degraded` | `bool degraded() const noexcept` | true when `degradedBlocks` is not empty |
+| `pricingDistributed` | `bool pricingDistributed() const noexcept` | true when no block was substituted; false when any block was |
 | `pricingProvenance` | `const char* pricingProvenance() const noexcept` | the wire spelling: `"distributed"` or `"mixed"` |
 | `toSummaryText` | `std::string toSummaryText() const;` | "One-line human summary for operator output" |
 
-`pricingDistributed()` is the header's recommended one-line question: false means
-at least one block was not priced by its subproblem service.
+`pricingDistributed()` is the one-line question to ask: false means at least
+one block was priced on a [stand-in](../../glossary.md#stand-in) rather than by
+its subproblem service. It counts substitution records, including any the
+payload cap shed, so it stays false when the list was cut.
 
 The cut counts matter under a resource paradigm and are not decoration:
 "'Optimal' from a Benders master is a claim that the loop closed its gap, and the
 cut counts are what let a reader tell a genuine closure from a master that never
-received a single cut and declared its unconstrained relaxation optimal."
+received a single cut and declared its unconstrained relaxation optimal".
 
 ### Version stability
 
@@ -82,12 +93,10 @@ The schema version string is a constant:
 inline constexpr const char* PF_RESULTS_ENVELOPE_SCHEMA_VERSION = "pf.results_envelope.v1";
 ```
 
-Fields have been added to this envelope more than once, and the version has not
-moved. The rule the header states is why: "A bump would be required only if a
-field became mandatory or an existing field changed its type or meaning; neither
-happened." Every additive field is optional on the wire and emitted only when
-set, so an envelope produced today "serializes to the identical byte sequence it
-produced before this field existed."
+The version moves only if a field becomes mandatory or an existing field
+changes its type or meaning. Every optional field is emitted only when set, so
+an envelope that uses none of them serializes to the same bytes as one whose
+producer does not know them.
 
 ## Terminal status
 
@@ -110,12 +119,21 @@ Two free functions convert it: `const char* pf_SolveStatusToString(pf_SolveStatu
 status) noexcept;` and `pf_SolveStatus pf_SolveStatusFromString(const
 std::string& text) noexcept;`.
 
-`Optimal` is deliberately narrow. The header states that it "is a mathematical
-claim about the model that was actually solved, and it stays exactly as it is" —
-which is why a degraded or substituted pricing path is recorded in the
-provenance arrays instead of being folded into the status. A caller "must
-therefore never be unable to tell 5.33-with-all-blocks-priced-remotely from
-5.33-with-block-2-substituted."
+`Optimal` is a claim about the problem the definition states. A block priced on its master's own copy in
+place of its service (a [stand-in](../../glossary.md#stand-in)) means the
+campaign solved the definition with that copy in the block's place, so the
+answer claims no proof of the original problem: where the search would say
+`Optimal`, the envelope says `Feasible` and the results document `unproven`,
+and its diagnostics name the services stood in for (`stand_in=`). The
+provenance arrays below say which blocks and why. [Reading an
+answer](../../guide/reading-an-answer.md) gives every status and proof word
+with the exit status beside it.
+
+The results document carries one more word at its head, `proofStatus`:
+`proven`, `proven_under_contract`, `unproven`, or `none`, with the envelope's
+`contract` beside the second. A node's record below has a `proofStatus` of its own, in other words,
+`proved` or `unproven` (a third word, `not_applicable`, is reserved and never
+written): the two vocabularies differ in spelling (a [known issue](../../known-issues.md#two-vocabularies-of-proof)).
 
 ## Per-node provenance
 
@@ -132,7 +150,7 @@ from a child's own envelope when that child was named by
 | `status` | `pf_SolveStatus status = pf_SolveStatus::Unknown;` | "This node's own terminal status, as it reported it" |
 | `innerTruncated` | `bool innerTruncated = false;` | true when this node's inner loop stopped on a bound rather than on convergence |
 | `substitutedBlocks` | `std::vector<pf_ResultsSubstitution> substitutedBlocks;` | "Blocks THIS node substituted, in this node's own block numbering" |
-| `degradedBlocks` | `std::vector<pf_ResultsDegradation> degradedBlocks;` | "Blocks THIS node priced locally after a failure" |
+| `degradedBlocks` | `std::vector<pf_ResultsDegradation> degradedBlocks;` | the blocks of this node whose child gave no usable answer in a round |
 | `hasGap` | `bool hasGap = false;` | whether this node produced a gap at all |
 | `gap` | `double gap = 0.0;` | that gap, emitted only when `hasGap` |
 | `engine` | `std::string engine;` | "The engine that actually solved here, as the solver reported it" |
@@ -140,25 +158,25 @@ from a child's own envelope when that child was named by
 | `proofStatus` | `std::string proofStatus;` | "'proved' \| 'unproven' \| 'not_applicable'. Empty is NOT OBSERVED" |
 
 `hasGap` exists so that a node that never produced a bound reports nothing rather
-than zero: "writing 0.0 would claim it closed one."
+than zero: "writing 0.0 would claim it closed one".
 
 `proofStatus` is the sharpest case of the absent-means-not-observed rule.
 "`unproven` and 'not observed' are DIFFERENT facts, and only the first is
-something a node said." The vocabulary is closed, and because the decode runs on
-a DDS listener thread, a word this build does not recognize is dropped to empty
+something a node said". The vocabulary is closed, and because the decode runs on
+a listener thread, a word this build does not recognize is dropped to empty
 rather than propagated.
 
 The two vocabularies in play are deliberately different, and the header explains
 which question each answers: an envelope's `scope` says which `returnScopes`
 entry this envelope is answering, spelled `node:<logicalNodeId>`; a `perNode`
 entry's `nodePath` says where in the *running* tree something happened, spelled
-in service ids. Only the second can be produced by a root that observed a node
+in [service ids](../../glossary.md#service-id). Only the second can be produced by a root that observed a node
 solely through a relayed status, "because a relay carries service ids and not
-node ids."
+node ids".
 
 Three helpers make the node-scope spelling safe to construct and parse, and the
-header notes why the prefix is checked rather than assumed: "a node id is
-operator-authored and a scope string is parsed on a DDS listener thread."
+header notes why the prefix is checked rather than assumed: a node id is
+written by an operator, and a scope string is parsed on a listener thread.
 
 | Member | Signature (verbatim) | Purpose |
 |---|---|---|
@@ -174,15 +192,26 @@ The two scope constants are `PF_RESULTS_SCOPE_OVERALL` (`"overall"`) and
 Two records describe a block that was not priced the way the topology says it
 should have been. They are separate types because they are separate facts.
 
-`pf_ResultsDegradation` is "One block whose pricing subproblem did not answer, so
-DIP priced that block locally with CBC instead of using the distributed
-subproblem service." It carries `blockId`, `subproblemServiceId` and a `reason`
-of `"reply_timeout"` or `"empty_reply"`. The header says why the record exists at
-all: "Without this record the only evidence is a line in the RMP service's
-stdout."
+`pf_ResultsDegradation` is one block whose child gave no usable answer in a
+round. It carries `blockId`, `subproblemServiceId`, and a `reason`: the child
+did not answer in time (`reply_timeout`); its answer was empty, lost, or a
+reported failure (`empty_reply`, `reply_lost`, `child_reported_state`); the
+request or the column could not be built or sent (`request_build_failed`,
+`publish_failed`, `column_build_failed`, `block_mapping_inconsistent`); a block
+priced in the master's own process failed (`local_infeasible`,
+`local_solve_failed`); or the child was lost or never ready (`peer_lost`,
+`children_not_ready`, with the child's `host`). The
+envelope's diagnostics say what became of the block: it was priced on a
+stand-in, it stayed on the columns its master already held, or its [failure
+policy](../../glossary.md#failure-policy) ended the campaign. Without the record the only evidence would be a
+line in the master's own output.
 
 `pf_ResultsSubstitution` is one block priced by substitution under a stated
-failure policy.
+failure policy. Substitution is the default for a leaf below a price-directed
+parent. Below a resource-directed parent, for a child that is itself a [mid](../../glossary.md#mid), and
+for children not ready when the campaign starts, the default is to end the
+campaign, so such an answer carries no substitution ([Pause, resume, stop, and
+related commands](../../guide/pause-resume.md)).
 
 | Member | Signature (verbatim) | Purpose |
 |---|---|---|
@@ -196,15 +225,16 @@ failure policy.
 | `roundsSkipped` | `int roundsSkipped = 0;` | how many rounds it was skipped for |
 | `reincludedAtRound` | `int reincludedAtRound = -1;` | "the round in which a Paused-cause skip was CLEARED, or -1 if it never was" |
 
-Substitution is not always sound, and the header is explicit that the system must
-say so: for a block whose data is replicated, a local fallback "is a fair
-approximation"; for a block whose data exists only on the remote node, "the same
-substitution yields a confidently wrong answer rather than a degraded one."
+Substitution is never a proof. The copy a master prices is the definition's
+statement of the block, not the service's model: for a block whose data is
+replicated it may be close, and for a block whose data exists only on the
+remote node it may not be. So an answer over a substituted block is never
+`Optimal`, and the record says which block it was and why.
 
 A substituted block is not published to again for the rest of the solve, which
 "turns one reply timeout per round into one per solve at the cost of foreclosing
-mid-solve recovery" — and making the skip visible "is what keeps that trade
-honest." One cause reverses: a `paused` peer is expected to come back, so its
+mid-solve recovery", and the skip is recorded so that a reader of the results
+can see that trade was made. One cause reverses: a `paused` peer is expected to come back, so its
 skip is cleared when the subproblem resumes, while the record itself survives.
 Reading `roundSkipped` alone answers "is it skipped now"; the pair
 (`roundsSkipped`, `reincludedAtRound`) answers "what happened".
@@ -218,7 +248,7 @@ as data rather than as silence."
 |---|---|---|
 | `originServiceId` | `std::uint64_t originServiceId = 0U;` | which service produced it |
 | `category` | `std::string category;` | the error category string |
-| `code` | `std::string code;` | the error code string, e.g. `"transport.timeout"` |
+| `code` | `std::string code;` | the error code string, for example `"transport.timeout"` |
 | `scope` | `std::string scope;` | `"overall"`, `"rmp"`, or a `subproblem:<id>[/subproblem:<id>]*` path |
 | `iterCount` | `std::uint32_t iterCount = 0U;` | the iteration it arrived at |
 | `detail` | `std::string detail;` | free text |
@@ -228,8 +258,8 @@ can name its route from the root".
 
 ## Payload bounds
 
-Two constants are applied at the publishing site "so a large solution cannot
-produce a DDS sample the transport will not carry":
+Two constants are applied at the publishing site, so that a large solution
+cannot produce a sample the transport will not carry:
 
 ```cpp
 inline constexpr std::size_t PF_RESULTS_MAX_PRIMAL_VALUES = 50000U;
@@ -238,7 +268,7 @@ inline constexpr std::size_t PF_RESULTS_MAX_PAYLOAD_BYTES = 8U * 1024U * 1024U;
 
 These are distinct from the presentation filter an author writes. The header
 says which is which: `execution.results.variableFilter` "is a presentation filter
-applied by the submitting app; these bounds are what actually protect the wire."
+applied by the submitting app; these bounds are what actually protect the wire".
 
 ## Collecting results
 
@@ -254,17 +284,17 @@ The `nacked` flag short-circuits a wait that has become pointless: it is true
 "when a status with scope 'overall' and a validation or transport category
 arrived BEFORE any result", which means the submission was rejected or could not
 be distributed, "instead of letting the application sit out its full results
-timeout for an answer that was never going to come."
+timeout for an answer that was never going to come".
 
 `serviceErrors` is populated "whether or not a result ever arrives, which is the
-point: the case this channel exists for is the one where no result is coming."
+point: the case this channel exists for is the one where no result is coming".
 
 ### `pf_ResultsCollector`
 
 Fed by the results listener, it demultiplexes envelopes by correlation id and
 completes a waitable gate when the final `"overall"` envelope arrives. The header
-states the concurrency contract: "Every member is thread-safe: envelopes arrive
-on a DDS listener thread while the submitting thread waits."
+states the concurrency contract: every member is thread-safe, because
+envelopes arrive on a listener thread while the submitting thread waits.
 
 | Member | Signature (verbatim) | Purpose |
 |---|---|---|
@@ -279,16 +309,16 @@ record whose correlation id is empty "is delivered to every waiting campaign",
 because a producer that never received one — a service rejecting a submission
 before it has parsed a correlation id — "would have no other way to reach the
 only application that is waiting, and dropping those records would silently
-re-create the very silence this channel removes."
+re-create the very silence this channel removes".
 
 `waitForFinal` returns true only when a final envelope was received, and the
 output is filled either way with whatever accumulated. When at least one non-root
 scope was expected, the wait continues for a bounded settle window after the
 root's envelope, "because a mid publishes from its own process on its own
-schedule; the root's answer is not evidence that the mid's has landed." The
+schedule; the root's answer is not evidence that the mid's has landed". The
 return value does not depend on that window: a campaign whose mid never answers
-still returns true with the root's result and carries no entry for that node,
-"which is exactly what 'ABSENT means not observed' requires."
+still returns true with the root's result and carries no entry for that node.
+The header's rule for that case is "ABSENT means not observed".
 
 The window's ceiling is declared beside the envelope:
 
@@ -301,7 +331,7 @@ in hand, so a healthy campaign pays one poll interval."
 
 ### `pf_ResultsPublisher`
 
-The node-side publisher, called by solver managers at a terminal solve state.
+The node-side publisher, called by [solver managers](../../glossary.md#solver-manager) at a terminal solve state.
 "A failed results write is reported and swallowed: losing a result must not kill
 a solve service that has already done the work."
 
@@ -318,14 +348,15 @@ Two free functions read the routing options the submitting app minted:
 | `pf_Results_FindReturnTo` | `bool pf_Results_FindReturnTo(pf_Commands& commands, std::uint64_t& returnToServiceId);` | the return-to service id |
 | `pf_Results_FindCorrelationId` | `bool pf_Results_FindCorrelationId(pf_Commands& commands, std::string& correlationId);` | the campaign correlation id |
 
-Both return false when the option is absent, "which is the normal case for the
-legacy demo path that mints neither."
+Both return false when the option is absent, as it is for a submission that
+mints neither.
 
 ## Beyond one run
 
-An envelope is what one run returns. The Workbench keeps them: each run's own
+An envelope is what one run returns. The [Workbench](../../glossary.md#workbench) keeps them: each run's own
 results document is ingested into a persistent, hierarchy-aware results plane,
-one row per envelope the document carries, "stored as the document carried it".
+one row per envelope the document carries, each stored as the document carried
+it.
 Ingestion parses that document rather than reading a wire, and the `results.query`
 and `results.follow` verbs read it back. See
 [Workbench reference](../../guide/workbench.md) and

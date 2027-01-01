@@ -1,11 +1,10 @@
 # Control API
 
-<!-- dc:status=polished dc:owner=DC4a -->
-
 Two different surfaces control PlasticFog, and this page keeps them apart. The
 **conductor control API** is the request/reply protocol the `pf` front end speaks
-to a resident `pf_Conductor` over a Unix-domain socket. The **DDS control plane**
-is the command object a running service receives once a problem is live.
+to a resident `pf_Conductor` over a Unix-domain socket. The **control plane** is
+the command object a running service receives over the Data Distribution
+Service (DDS) once a problem is live.
 
 They are declared in different headers, carried over different transports, and
 answer to different callers. Nothing on one side is a synonym for anything on the
@@ -14,11 +13,10 @@ other.
 ## The conductor control API
 
 `pf_Conductor_ControlApi.h` declares the whole wire in namespace `pf_ControlApi`.
-Its header states the scope: everything in the file "is transport-neutral in the
-DDS sense — it links `pf_Json` and nothing else — so the framing, the verb table,
-the error vocabulary, the lock discipline and the capabilities document can all
-be unit-tested without a socket, without a catalog, and without a running
-constellation."
+Its header states the scope: everything in the file links `pf_Json` and nothing
+of DDS, so the framing, the verb table, the error vocabulary, the lock
+discipline, and the capabilities document can all be tested without a socket,
+without a catalog, and without a running [constellation](../../glossary.md#constellation).
 
 ### Framing
 
@@ -36,14 +34,14 @@ done      {"id":...,"ok":true,"done":true}  terminates a streaming verb
 `constexpr int kProtocolVersion = 1;` is "The only protocol version this build
 speaks."
 
-Three properties are stated as rules rather than as behaviour. A line is never
+Three properties are stated as rules rather than as behavior. A line is never
 pretty-printed on the wire, "because a reader that splits on `'\n'` has to be
-able to trust that a newline ends a message." The `id` is echoed back byte for
+able to trust that a newline ends a message". The `id` is echoed back byte for
 byte as the client sent it, whatever JSON type it had — "Rewriting a client's
 correlation token into the server's preferred type is how a client stops being
 able to match a reply to its request." And a version mismatch is decided before
 the verb is even looked at: "a client speaking a protocol this build does not
-know is not a client whose verb should be guessed at."
+know is not a client whose verb should be guessed at".
 
 ### Messages
 
@@ -76,7 +74,7 @@ know is not a client whose verb should be guessed at."
 
 `decodeRequest` fails softly by design: the caller "answers with that code rather
 than closing the connection, because a client that sent one bad line is still a
-client."
+client".
 
 This codec is the one place on these pages that does **not** return `pf_Status`:
 a wire codec answers with the vocabulary code the protocol defines, so the
@@ -100,10 +98,10 @@ Closed, and spelled once in the header as a set of extern constants.
 | `kErrorUnavailable` | `unavailable` | the conductor is not configured for this |
 | `kErrorInternal` | `internal` | anything the daemon did not expect |
 
-`unavailable` is deliberately distinct from `run_failed`. As the design memo puts
-it: "This conductor was started without a constellation to talk to" and "the
-submission failed" call for completely different operator responses, and
-collapsing them into one code would make the first look like the second.
+`unavailable` is deliberately distinct from `run_failed`: a conductor started
+without a constellation to talk to and a submission that failed call for
+different responses from an operator, and one code for both would make the
+first look like the second.
 
 An error's `detail` may add fields — `ambiguous` attaches its candidates,
 `run_failed` attaches the run record — but may never rewrite `code` or `message`.
@@ -116,13 +114,13 @@ An error's `detail` may add fields — `ambiguous` attaches its candidates,
 | `lockPathFor` | `std::string lockPathFor(const std::string& socketPath);` | "The single-instance lock that guards one socket path" |
 | `ensureRuntimeDirectory` | `bool ensureRuntimeDirectory(const std::string& socketPath, std::string& error);` | create the socket's directory with mode 0700 |
 
-The directory mode is chmodded rather than passed to `mkdir`, "because mkdir
-honours the umask and a world-readable control socket directory would be a
-decision made by omission." The socket itself is chmodded to 0600 after `bind`
-for the same reason.
+The directory's mode is set with `chmod` rather than passed to `mkdir`,
+because `mkdir` honors the umask, and a world-readable control socket directory
+would be a decision made by omission. The socket itself is set to 0600 after
+`bind` for the same reason.
 
-Honouring `$PF_CONDUCTOR_SOCK` everywhere is what lets a test lane run a
-conductor whose socket, lock, catalog and run directory all live inside its own
+Honoring `$PF_CONDUCTOR_SOCK` everywhere is what lets a test [lane](../../glossary.md#lane) run a
+conductor whose socket, lock, catalog, and run directory all live inside its own
 run directory. What a run directory holds is described under
 [Files & artifacts](../data/artifacts.md).
 
@@ -132,19 +130,15 @@ run directory. What a run directory holds is described under
 |---|---|---|
 | `knownVerbs` | `const std::vector<std::string>& knownVerbs();` | "Every verb v1 answers, in a stable order" |
 | `isKnownVerb` | `bool isKnownVerb(const std::string& verb);` | membership in that table |
-| `isDeferredVerb` | `bool isDeferredVerb(const std::string& verb);` | verbs named as arriving in a later pass |
+| `isDeferredVerb` | `bool isDeferredVerb(const std::string& verb);` | verbs named ahead of their implementation; none in this build |
 | `deferredVerbPrefixes` | `const std::vector<std::string>& deferredVerbPrefixes();` | "Deferred verb prefixes, for the capabilities document" |
 | `capabilitiesDocument` | `pf_JsonValue capabilitiesDocument();` | "What this build can execute" |
 
-The deferral machinery exists so that a future capability can be *listed* rather
-than discovered by guessing: a deferred verb answers `unknown_verb` exactly as a
-typo does, because "a verb that a later pass will implement is not a verb this
-build half-implements."
-
-**This build defers nothing it has named.** The workbench close records
-twenty-two verbs, one protocol version, and an empty deferred-verb list — "this
-build defers no verb it has named, which is a stronger statement than any
-non-empty list can make."
+The deferral list exists so that a verb named ahead of its implementation is
+*listed* rather than discovered by guessing; a deferred verb answers
+`unknown_verb` exactly as a typo does. **This build defers nothing it has
+named:** it answers twenty-three verbs in one protocol version, and its list is
+empty.
 
 | Verb group | Verbs |
 |---|---|
@@ -153,46 +147,45 @@ non-empty list can make."
 | the catalog | `spec.import`, `spec.show`, `spec.search`, `spec.validate`, `spec.diff`, `spec.export` |
 | running a problem | `run.submit`, `run.command`, `run.status` |
 | repeated execution | `campaign.start`, `campaign.status` |
-| deployment | `deploy.plan`, `deploy.start`, `deploy.status`, `deploy.stop` |
+| deployment | `deploy.plan`, `deploy.start`, `deploy.status`, `deploy.stop`, `deploy.restart` |
 | the results plane | `results.query`, `results.follow` |
 | logs | `logs.tail` |
-| the prompt pack | `promptpack.build` |
+| the [prompt pack](../../glossary.md#prompt-pack) | `promptpack.build` |
 
-Four verbs stream events before their reply — `run.submit`, `deploy.start`,
-`campaign.start` and `results.follow`. `run.submit` emits a `submitting` event
+Four verbs stream events before their reply: `run.submit`, `deploy.start`,
+`campaign.start`, and `results.follow`. `run.submit` emits a `submitting` event
 naming the run and the document before the child process is started, and
 terminates with a reply carrying both `data` and `done: true`.
 
-The capabilities document is described as "sourced, not stated" — it is built
-from the current refusal state, "so the document is a map of the ratchet and not
-just a feature list" — and it is deterministic: "the same bytes on every
-invocation of the same build."
+The capabilities document is read, when the verb is answered, from the [codec](../../glossary.md#codec) and
+the engine backends that decide what a submission may use, so it cannot
+disagree with a refusal. It is deterministic: the same bytes on every
+invocation of the same build.
 
 For what each verb does from a user's seat, see
 [Workbench reference](../../guide/workbench.md).
 
 ### Autostart
 
-A missing socket is not an error. The rule is a pure function, "so the CLI's
-autostart rule is a unit test rather than a lane."
+A missing socket is not an error. The rule is a pure function of two inputs, so
+a unit test holds it.
 
 | Member | Signature (verbatim) | Purpose |
 |---|---|---|
 | `Autostart` | `enum class Autostart { Connect, Spawn, Suppressed };` | connect to an existing socket, start a conductor, or fail because `--no-autostart` was given |
 | `autostartDecision` | `Autostart autostartDecision(bool socketPresent, bool noAutostart);` | the decision, from those two inputs alone |
 
-A conductor started this way detaches and owns its own lifetime; the CLI process
-exiting never takes it down, "because a resident daemon whose life is tied to
-whichever CLI happened to start it is not resident."
+A conductor started this way detaches and owns its own lifetime; the client's
+process exiting never takes it down.
 
 ### Single instance
 
-`Lock` is an flock-based single-instance lock with stale detection. The header
+`Lock` is a single-instance lock, built on `flock`, with stale detection. The header
 explains why the distinction is reported rather than smoothed over: flock is
 released when the holding process dies however it dies, so "a conductor that was
 SIGKILLed leaves a lock file whose bytes still name it and whose lock is free",
 and "an operator who sees a conductor start after a crash should be told a crash
-happened."
+happened".
 
 | Member | Signature (verbatim) | Purpose |
 |---|---|---|
@@ -208,7 +201,7 @@ happened."
 
 ### Endpoints
 
-`Listener` is the server side: "bind, chmod 0600, listen."
+`Listener` is the server side: "bind, chmod 0600, listen".
 
 | Member | Signature (verbatim) | Purpose |
 |---|---|---|
@@ -220,10 +213,10 @@ happened."
 
 A socket file left behind by a dead conductor is unlinked first — "but ONLY after
 a `connect()` to it has been refused, so a live conductor's socket is never
-removed by a second one racing it."
+removed by a second one racing it".
 
 `Client` is the caller's side: "connect, one request at a time, replies read as
-lines."
+lines".
 
 | Member | Signature (verbatim) | Purpose |
 |---|---|---|
@@ -236,7 +229,7 @@ lines."
 
 `call` distinguishes the two failures a caller must not confuse: it "returns
 false only on a TRANSPORT failure; a well-formed error reply is returned through
-`reply` with kind `Error`." Event lines are appended to `events` when the pointer
+`reply` with kind `Error`". Event lines are appended to `events` when the pointer
 is non-null and dropped otherwise.
 
 Both endpoint classes are non-copyable, and both close in their destructors.
@@ -244,7 +237,7 @@ Both endpoint classes are non-copyable, and both close in their destructors.
 ### Line I/O
 
 Exposed "because both endpoints need exactly this and a second copy would be a
-second place for the framing to drift."
+second place for the framing to drift".
 
 | Member | Signature (verbatim) | Purpose |
 |---|---|---|
@@ -253,7 +246,8 @@ second place for the framing to drift."
 
 ### Exit status
 
-`pf` is a thin client, and its own header lists what it returns:
+`pf` is a thin client, and the head of its source, `pf_Cli.cpp`, lists what it
+returns:
 
 | Status | Meaning |
 |---|---|
@@ -261,6 +255,7 @@ second place for the framing to drift."
 | 1 | the conductor answered with an error, or could not be reached |
 | 2 | usage |
 | 4 | ambiguous selection in a non-interactive invocation |
+| 10 | `pf run`: the run ended with an answer and no proof (the application's own exit 10) |
 
 Exit 4 is the one worth knowing about. A catalog search returns a ranked list,
 always, and choosing among candidates belongs to the caller: a unique identity
@@ -277,20 +272,28 @@ declares, and it is not the conductor protocol above.
 ### Document verbs and wire commands
 
 A `pf.problem_command.v1` document names what an operator means; the wire
-constant names what the service machine does. The design memo gives the mapping:
+constant names what the service machine does. The application maps one to the
+other:
 
 | Document verb | Wire command | Reaches | Meaning |
 |---|---|---|---|
-| `start` | `cmd_SOLVE` | master | begin a campaign |
+| `start` | `cmd_SOLVE` | master | begin a [campaign](../../glossary.md#campaign) |
 | `pause` | `cmd_PAUSE` | any | stop responding or emitting at the round boundary; solve state preserved |
 | `resume` | `cmd_RESUME` | any | clear the pause |
-| `stop` | `cmd_HALT` | any | halt the active solve |
+| `stop` | `cmd_HALT` | any | end the active campaign, `halted`, at the head of the root's next pricing round: the round in flight runs to its end first |
 | `halt` | `cmd_STOP` | any | stop the process |
 | `request_results` | `cmd_RESULTS` | master | emit the current envelope |
+| `patch` | `cmd_PATCH` | any | change a limit of the running campaign from its next wait |
 
-`stop`→`cmd_HALT` and `halt`→`cmd_STOP` are crossed deliberately: "The document
-verbs are named for what an operator means; the wire constants are named for what
-the 2021 machine does."
+`stop`→`cmd_HALT` and `halt`→`cmd_STOP` are crossed deliberately: the document
+verbs are named for what an operator means, and the wire constants for what the
+service's state machine does. A `stop` ends the campaign and leaves the services
+up; a `halt` ends the service's process. No service acknowledges either, or a
+`start`: the client reports them as published, where a `pause`, a `resume`, or a
+`patch` is reported as acknowledged by every target. The published schema of the
+command document names six verbs and not `patch`, which the application accepts
+(a [known issue](../../known-issues.md#the-command-schema-and-patch)). How long a stop takes on a large tree
+is on that page too.
 
 The document-side vocabulary is the enum on the input side:
 
@@ -300,18 +303,21 @@ enum class pf_ProblemCommandVerb
     Start,
     Pause,
     Resume,
-    Stop,
+        Stop,
     Halt,
-    RequestResults
+    RequestResults,
+    // Change limits of a running campaign,
+    // addressed to nodes, service instances or templates.
+    Patch
 };
 ```
 
-Pause is a flag rather than a state. The memo records the reasoning: what pause
-has to change "is not what state a service is *in* but whether it *answers*" — at
-a subproblem, whether an arriving reduced-cost request is solved; at a master,
-whether another pricing round is started. A paused subproblem answers with a
-status record rather than falling silent, because "Silence already means
-something on this channel: it is what a dead peer produces."
+Pause is a flag rather than a state: what a pause changes is not the state a
+service is *in* but whether it *answers*. At a subproblem, it decides whether an
+arriving reduced-cost request is solved; at a master, whether another pricing
+round is started. A paused subproblem answers with a status record rather than
+falling silent, because silence already means something on this channel: it is
+what a dead peer produces.
 
 ### The command collection
 
@@ -325,7 +331,7 @@ to a published object or published itself.
 | copy assignment | `pf_Commands& operator=(const pf_Commands& other);` | deep copy, as for the copy constructor |
 | move constructor | `pf_Commands(pf_Commands&& other) noexcept = default;` | transfers ownership without cloning |
 | move assignment | `pf_Commands& operator=(pf_Commands&& other) noexcept = default;` | the same |
-| `setRecipient` | `void setRecipient(unsigned long long recipient);` | the service id that will receive this collection when it is published |
+| `setRecipient` | `void setRecipient(unsigned long long recipient);` | the [service id](../../glossary.md#service-id) that will receive this collection when it is published |
 | `getRecipient` | `unsigned long long getRecipient();` | that id |
 | `addCommand` | `void addCommand(pf_Command* pf_Command_ptr);` | add one command; **the collection takes ownership** |
 | `setCommands` | `void setCommands(pf_Commands* pf_Commands_ptr);` | replace the contents with another collection's |
@@ -339,19 +345,19 @@ to a published object or published itself.
 Ownership is the part to get right, and the header states it at length.
 `addCommand` takes ownership and will delete the command, so the caller "must
 therefore pass an object it is entitled to give away — in practice a fresh `new
-pf_Command`, or `x.clone()`." Never the address of a stack object, and never a
+pf_Command`, or `x.clone()`". Never the address of a stack object, and never a
 pointer something else already owns.
 
 `getCommands` returns raw pointers that "address commands owned by THIS
-pf_Commands and stay valid only for as long as it does." The header names the
+pf_Commands and stay valid only for as long as it does". The header names the
 trap directly: never write `module->getCommands().getCommands()` into a variable,
 "because the pf_Commands returned by a holder's getCommands() is a temporary and
-takes its commands with it." Bind the collection to a named value first.
+takes its commands with it". Bind the collection to a named value first.
 
 Because copies deep-clone rather than share, the by-value `setCommands`
 signatures elsewhere in the runtime are "both leak-free and double-free-proof:
 the callee owns its own copies and the caller may destroy its originals whenever
-it likes."
+it likes".
 
 !!! note
     A collection attached to a containing object — a module, say — is published
